@@ -1,14 +1,14 @@
 /* Anna Ready — one-press editorial system */
 :root {
-  --paper: #f3ebdd;
-  --paper-deep: #eadfcb;
-  --ink: #492b51;
-  --ink-text: #37243c;
+  --paper: oklch(0.942548130 0.020526805 81.781064);
+  --paper-deep: oklch(0.907076452 0.029285509 82.593089);
+  --ink: oklch(0.343078770 0.074349269 318.971512);
+  --ink-text: oklch(0.294119475 0.049551512 319.119508);
   --ink-70: rgba(73, 43, 81, .70);
   --ink-45: rgba(73, 43, 81, .45);
   --ink-15: rgba(73, 43, 81, .15);
-  --acid: #d6df66;
-  --acid-deep: #c3cd4a;
+  --acid: oklch(0.872816891 0.144985539 112.900736);
+  --acid-deep: oklch(0.816122957 0.152442923 113.461762);
   --rule: var(--ink-45);
   --rule-strong: var(--ink);
   --focus: var(--acid);
