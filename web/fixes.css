@@ -111,7 +111,7 @@
 /* Footer: contact, licence, back to top. One left edge (R7 alignment). */
 .site-footer { display: grid; gap: 12px 32px; grid-template-columns: 1fr auto; align-items: start; }
 .site-footer .footer-licence { grid-column: 1; max-width: 62ch; margin: 0; font: 400 .875rem/1.55 var(--read, sans-serif); letter-spacing: 0; text-transform: none; color: var(--ink-text, #37243c); }
-.site-footer .footer-licence a { color: inherit; }
+.site-footer .footer-licence a { color: inherit; padding-block: 13px; margin-block: -13px; /* 44px tap area, no layout change */ }
 .site-footer .footer-links { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px 24px; flex-wrap: wrap; justify-content: flex-end; }
 .site-footer .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink, #492b51); font: 700 .75rem/1 var(--label, monospace); letter-spacing: .08em; text-transform: uppercase; text-underline-offset: .3em; }
 html[lang="ko"] .site-footer .footer-links a { letter-spacing: 0; font-family: var(--read, sans-serif); }
