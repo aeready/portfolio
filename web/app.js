@@ -253,7 +253,7 @@
     </section>`;
   }
   function openProject(id, updateUrl = true, keepSlide = 0) {
-    const p = projects.find(item => item.id === id); if (!p) return;
+    const p = projects.find(item => item.id === id); if (!p || p.placeholder) return;
     const wasOpen = dialog.open;
     if (!wasOpen) { lastFocus = document.activeElement; listScrollY = window.scrollY; }
     if (!wasOpen || activeProject?.id !== id) activeGallery = 'slides'; activeProject = p; slideIndex = Math.max(0, Math.min(keepSlide, p.slides.length - 1));
@@ -357,7 +357,7 @@
     const download = event.target.closest('[data-original]');
     if (download) { const id = download.dataset.original; window.PortfolioDownloads.download(id, () => { if (activeProject?.original === id) renderDownloadState(); }, t('powerpointType')); return; }
     const neighbor = event.target.closest('[data-neighbor]');
-    if (neighbor) { let list = matchedProjects(); if (!list.some(p => p.id === activeProject.id)) list = projects; const i = list.findIndex(p => p.id === activeProject.id); openProject(list[(i + (neighbor.dataset.neighbor === 'next' ? 1 : -1) + list.length) % list.length].id); }
+    if (neighbor) { let list = matchedProjects().filter(p => !p.placeholder); if (!list.some(p => p.id === activeProject.id)) list = projects.filter(p => !p.placeholder); const i = list.findIndex(p => p.id === activeProject.id); openProject(list[(i + (neighbor.dataset.neighbor === 'next' ? 1 : -1) + list.length) % list.length].id); }
   });
   let touchStartX = null;
   dialog.addEventListener('touchstart', event => { if (event.target.closest('.gallery-stage')) touchStartX = event.changedTouches[0]?.screenX ?? null; }, {passive:true});

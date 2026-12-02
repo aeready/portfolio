@@ -6,6 +6,7 @@ const authorised=(request,env)=>Boolean(env.PORTFOLIO_UPLOAD_SECRET)&&safeEqual(
 const respond=(message,status)=>new Response(message,{status,headers:secure(new Headers({'content-type':'text/plain; charset=utf-8','cache-control':'no-store'}))});
 // Use the requested website file's extension rather than trusting object metadata.
 const SITE_OVERRIDES = new Map();
+const RETIRED_ASSETS = new Set();
 const immutableAsset=path=>/^\/assets\/.+--[a-f0-9]{12}\.(?:svg|png|jpe?g|webp|avif|woff2?)$/.test(path)||/^\/site--[a-f0-9]{12}\.js$/.test(path);
 const siteContentType=key=>{
  if(!key.startsWith('site/'))return null;
@@ -51,6 +52,7 @@ export default {async fetch(request,env){
  }
  if(!['GET','HEAD'].includes(request.method))return respond('Method not allowed',405);
  let path;try{path=decodeURIComponent(url.pathname);}catch{return respond('Not found',404);}
+ if(RETIRED_ASSETS.has(path))return respond('Gone',410);
  if(path.includes('..'))return respond('Not found',404);
  const override=SITE_OVERRIDES.get(path);
  if(override){

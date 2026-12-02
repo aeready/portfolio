@@ -270,7 +270,7 @@
   const decorateNext = () => {
     // Previous and Next both show the neighbour's number, name and cover (audit F11);
     // no wrap-around: Previous is hidden on the first project, Next on the last (F12).
-    const all = [...document.querySelectorAll('.project-collection > .project-card')];
+    const all = [...document.querySelectorAll('.project-collection > .project-card')].filter(c => !c.classList.contains('is-placeholder'));
     const currentId = history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
     let cards = all.filter(c => !c.hidden && getComputedStyle(c).display !== 'none');
     if (!cards.some(c => c.dataset.projectCard === currentId)) cards = all;
