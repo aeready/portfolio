@@ -10,7 +10,7 @@
   const FEATURED = ['adult-communication', 'reading-for-meaning', 'epik-music'];
   const TONES = ['lime', 'ink', 'cream'];
   // Display order of the projects (data order in projects.js is not the page order).
-  const ORDER = ['reading-for-meaning', 'epik-music', 'adult-communication', 'teacher-development', 'usa-camp-workbook', 'chuseok-thanksgiving-storybook'];
+  const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook'];
   function previewImage(variants, src, sizes, eager = false, pending = true) {
     const cls = pending ? 'preview-image image-pending' : 'preview-image';
     const asset = variants[src];
@@ -27,7 +27,6 @@
   // One card. The title link is the only focusable/announced control; its ::after stretches over the card
   // (stretched-link pattern), so the whole card is clickable while the text stays selectable by assistive tech.
   function renderCard(p, position, {t, variants, pending = true}) {
-    if (p.placeholder) return `<article id="explore-${escape(p.id)}" class="project-card is-compact is-placeholder" data-tone="${TONES[position % 3]}" data-project-card="${escape(p.id)}"><header class="project-heading"><span class="project-index" aria-hidden="true">${String(ORDER.indexOf(p.id)+1).padStart(2,'0')}</span></header></article>`;
     const featured = FEATURED.includes(p.id);
     const previews = [p.cover, p.previewSecondary, p.previewTertiary].filter(Boolean);
     const previewButtons = previews.map((src, index) => {

@@ -711,17 +711,6 @@ window.PORTFOLIO_PROJECTS = [
     "evidence": "Teachers turn a textbook topic into a short listening task and share a slide they created."
   },
   {
-    "id": "adult-communication",
-    "placeholder": true,
-    "categories": [],
-    "slides": [],
-    "documents": [],
-    "ko": {
-      "slides": [],
-      "documents": []
-    }
-  },
-  {
     "id": "teacher-development",
     "number": "04",
     "title": "Beyond Teacher Induction",
@@ -1245,16 +1234,5 @@ window.PORTFOLIO_PROJECTS = [
       5,
       2
     ]
-  },
-  {
-    "id": "chuseok-thanksgiving-storybook",
-    "placeholder": true,
-    "categories": [],
-    "slides": [],
-    "documents": [],
-    "ko": {
-      "slides": [],
-      "documents": []
-    }
   }
 ];
