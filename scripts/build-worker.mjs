@@ -7,7 +7,7 @@ const sources=core.map(name=>fs.readFileSync(`web/${name}`,'utf8')).join('\n');
 const retiredAssets=JSON.parse(fs.readFileSync('worker/retired-assets.json','utf8'));
 const referenced=[...sources.matchAll(/assets\/[\w./()+ -]+?\.(?:svg|png|jpe?g|webp|avif|woff2?|otf|pdf)/g)].map(match=>match[0]);
 const available=referenced.filter(path=>fs.existsSync(`web/${path}`));
-const hostedOriginals=new Set(['assets/anna-ready-cv.pdf','assets/how-does-it-taste-handout-optimized.pdf']);
+const hostedOriginals=new Set(['assets/anna-ready-cv.pdf','assets/how-does-it-taste-handout-optimized.pdf','assets/reading-for-meaning.pdf','assets/being-a-bee-sample.pdf']);
 const assets=[...new Set([...core.map(name=>name),...available.filter(path=>!path.endsWith('.pdf')||hostedOriginals.has(path))])].map(path=>{
  const extension=path.slice(path.lastIndexOf('.')+1).toLowerCase();return [path==='index.html'?'/':'/'+path,`web/${path}`,fileTypes[extension]];
 });
