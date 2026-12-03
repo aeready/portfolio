@@ -2,7 +2,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "reading-for-meaning",
     "original": "reading-for-meaning",
-    "number": "02",
+    "number": "01",
     "title": "Reading for Meaning",
     "label": "Teacher training",
     "categories": [
@@ -15,7 +15,7 @@ window.PORTFOLIO_PROJECTS = [
     "audienceLabel": "English educators in Korean schools",
     "format": "Teacher-training presentation & illustrative sample reading materials",
     "context": "Professional learning on EFL reading comprehension",
-    "summary": "A research-informed workshop on supporting EFL comprehension before, during, and after reading.",
+    "summary": "A 32-slide teacher-training resource translating before-, during-, and after-reading research into practical EFL support, with six sample pages.",
     "intro": "A professional-learning presentation translating reading-comprehension research into practical EFL teaching strategies. Six AI-assisted sample pages demonstrate classroom applications.",
     "role": "Teacher-training design, pedagogical research synthesis, instructional examples & AI-assisted sample material development",
     "contribution": "I structured a 32-slide sequence around before-, during-, and after-reading instruction and created six sample pages.",
@@ -188,34 +188,35 @@ window.PORTFOLIO_PROJECTS = [
         "Training slide"
       ]
     ],
+    "bookStartsAsSpread": true,
     "bookSlides": [
       [
-        "assets/reading-book-01--842f369fd2b5.webp",
+        "assets/reading-book-01--29651b537eb6.webp",
         "Being a Bee sample page 1 of 6: Cover.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-02--70f7a98174b4.webp",
+        "assets/reading-book-02--900efbabb163.webp",
         "Being a Bee sample page 2 of 6: Before you read.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-03--674bb9908732.webp",
+        "assets/reading-book-03--b49a7a686adb.webp",
         "Being a Bee sample page 3 of 6: Bees in our world.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-04--9a631bd1b873.webp",
+        "assets/reading-book-04--b21afb5ac78a.webp",
         "Being a Bee sample page 4 of 6: Collecting pollen.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-05--5da4ab08d16a.webp",
+        "assets/reading-book-05--d0fedcadf521.webp",
         "Being a Bee sample page 5 of 6: The queen bee.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-06--b5df49625189.webp",
+        "assets/reading-book-06--1d0484d51741.webp",
         "Being a Bee sample page 6 of 6: After you read.",
         "AI-assisted sample page"
       ]
@@ -255,7 +256,7 @@ window.PORTFOLIO_PROJECTS = [
       "audienceLabel": "한국 학교의 영어 교육자",
       "format": "교사 연수 발표 자료 및 예시 읽기 교재",
       "context": "영어 읽기 이해 지도 전문성 개발",
-      "summary": "읽기 이해 연구를 바탕으로 영어 학습자의 읽기 전·중·후 이해를 지원하는 교사 연수입니다.",
+      "summary": "읽기 전·중·후 전략을 실제 수업에 옮긴 32장 교사 연수 자료와 예시 읽기 자료 6쪽을 담았습니다.",
       "intro": "읽기 이해 연구를 실제 영어 수업 전략으로 풀어낸 교사 연수 자료입니다. AI를 활용한 예시 교재 6쪽으로 수업 적용을 보여 줍니다.",
       "role": "교사 연수 자료 기획, 교육 연구 자료 분석, 수업 사례 설계 및 AI 활용 예시 자료 개발",
       "contribution": "읽기 전·중·후 지도를 32장으로 구성하고, 예시 교재 6쪽을 제작했습니다.",
@@ -446,7 +447,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "epik-music",
-    "number": "03",
+    "number": "02",
     "title": "Music in English Classes",
     "label": "Teacher training",
     "categories": [
@@ -571,7 +572,7 @@ window.PORTFOLIO_PROJECTS = [
       [
         "assets/epik-workshop-full.pdf",
         "Workshop slide deck",
-        "PDF · 89 pages"
+        "PDF · 88 pages"
       ],
       [
         "assets/epik-course-guide.pdf",
@@ -682,7 +683,7 @@ window.PORTFOLIO_PROJECTS = [
       "documents": [
         [
           "워크숍 슬라이드 자료",
-          "PDF · 89쪽"
+          "PDF · 88쪽"
         ],
         [
           "강의 원고",
@@ -691,7 +692,7 @@ window.PORTFOLIO_PROJECTS = [
       ],
       "previewTertiaryAlt": "바람과 소망을 표현하는 팝송에서 음악 활용 지점을 찾습니다.",
       "displayTitle": "영어 수업과 음악",
-      "displayLabel": "교사 연수 · EPIK",
+      "displayLabel": "교사 연수 · 듣기 활동",
       "materialsNote": "PDF는 정적 자료이며 원본에 포함된 오디오와 동영상은 제공되지 않습니다.",
       "evidence": "교사는 교과서 주제를 짧은 듣기 활동으로 바꾸고 직접 만든 슬라이드를 공유합니다."
     },
@@ -700,7 +701,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/music-workshop/wanting-wishing--44b09d6a2c5b.webp",
     "previewTertiaryAlt": "Finding music windows through pop songs about wanting and wishing.",
     "displayTitle": "Music in English Classes",
-    "displayLabel": "Teacher training · EPIK",
+    "displayLabel": "Teacher training · Listening",
     "previewSecondary": "assets/music-workshop/micro-listening--520af0aedaa7.webp",
     "previewIndices": [
       0,
@@ -711,158 +712,12 @@ window.PORTFOLIO_PROJECTS = [
     "evidence": "Teachers turn a textbook topic into a short listening task and share a slide they created."
   },
   {
-    "id": "adult-communication",
-    "number": "01",
-    "title": "Clearer Global Communication",
-    "label": "Teacher training",
+    "id": "teacher-development",
+    "number": "03",
+    "title": "Beyond Teacher Induction",
+    "label": "Teacher development research",
     "categories": [
       "training"
-    ],
-    "audiences": [
-      "educators"
-    ],
-    "audienceLabel": "Gyeonggi education staff, including teachers and administrators",
-    "format": "Educator professional-development slides & applied tasks",
-    "context": "Global Skills Enhancement program for Gyeonggi education staff",
-    "summary": "A workplace communication module where education staff revise messages for audience, tone, clarity, and purpose.",
-    "intro": "A Global Skills Enhancement module for Gyeonggi education staff. Topic 3 focuses on editing, implementation, and feedback.",
-    "role": "Educator training materials development & activity design",
-    "contribution": "I developed the examples, C.L.E.A.R. framework, editing practice, and feedback sequence.",
-    "decisions": [
-      "Use realistic education-workplace writing tasks.",
-      "Compare how audience and purpose change tone and information needs."
-    ],
-    "note": "",
-    "cover": "assets/gse-new-title-optimized--19f081e564a3.webp",
-    "color": "sky",
-    "slides": [
-      [
-        "assets/gse-new-title-optimized--19f081e564a3.webp",
-        "Editing Skills, Implementation and Feedback introduces Topic 3 of the Global Skills Enhancement program.",
-        "Training slide"
-      ],
-      [
-        "assets/gse-new-context-optimized--3935cf794d60.webp",
-        "Context-appropriate writing starts with tone, audience, and purpose.",
-        "Training slide"
-      ],
-      [
-        "assets/gse-new-tone-optimized--b0ecae81330d.webp",
-        "Word choice, sentence length, greetings, punctuation, and directness change tone.",
-        "Training slide"
-      ],
-      [
-        "assets/gse-new-clear-optimized--5a90d5399d6b.webp",
-        "The C.L.E.A.R. method prompts context, language, expectations, assumptions, and respect.",
-        "Training slide"
-      ],
-      [
-        "assets/gse-new-audience-optimized--769b0009c340.webp",
-        "Different audiences—including foreign visitors, teachers, and public officials—need different information and tone.",
-        "Training slide"
-      ],
-      [
-        "assets/gse-new-worked-example-optimized--975edf4052a7.webp",
-        "A draft message is examined for unclear references, timing, idioms, and assumptions.",
-        "Training slide"
-      ],
-      [
-        "assets/gse-new-ai-tools-optimized--87d58db1471c.webp",
-        "A five-step prompt guide for reviewing AI-assisted translation and writing revisions.",
-        "Training slide"
-      ]
-    ],
-    "documents": [
-      [
-        "assets/downloads/editing-skills.pdf",
-        "Editing Skills PDF",
-        "PDF"
-      ]
-    ],
-    "materialsNote": "Selected slides are shown; the editable deck is not included.",
-    "source": "Slides from the revised Global Skills Enhancement module.",
-    "coverAlt": "Editing Skills, Implementation and Feedback introduces Topic 3 of the Global Skills Enhancement program.",
-    "previewSecondary": "assets/gse-new-context-optimized--3935cf794d60.webp",
-    "original": "adult-communication",
-    "ko": {
-      "title": "명확한 국제적 소통",
-      "label": "교사 연수",
-      "audienceLabel": "교사·행정 담당자 등 경기도교육청 교육 관계자",
-      "format": "교육 관계자 전문성 개발 슬라이드 및 실습",
-      "context": "경기도교육청 교육 관계자를 위한 글로벌 역량 강화 프로그램",
-      "summary": "교육 관계자가 독자, 어조, 명확성과 목적에 맞춰 업무 메시지를 수정하는 연수입니다.",
-      "intro": "경기도 교육 관계자를 위한 글로벌 역량 강화 프로그램입니다. Topic 3에서 편집, 실습, 피드백을 다룹니다.",
-      "role": "교육 관계자 연수 자료 개발 및 활동 설계",
-      "contribution": "예시, C.L.E.A.R. 방법, 글 수정 연습과 피드백 순서를 개발했습니다.",
-      "decisions": [
-        "교육 현장의 실제 업무 글쓰기를 활용했습니다.",
-        "독자와 목적에 따라 어조와 필요한 정보가 어떻게 달라지는지 비교했습니다."
-      ],
-      "note": "",
-      "materialsNote": "선정한 슬라이드를 제공합니다. 편집 가능한 전체 자료는 포함하지 않았습니다.",
-      "source": "개정된 글로벌 역량 강화 프로그램의 슬라이드입니다.",
-      "coverAlt": "글로벌 역량 강화 프로그램 Topic 3의 편집, 실습, 피드백을 소개하는 표지.",
-      "previewCaption": "교육 관계자를 위한 업무 소통 연수",
-      "slides": [
-        [
-          "글로벌 역량 강화 프로그램 Topic 3의 편집, 실습, 피드백을 소개하는 표지.",
-          "연수 슬라이드"
-        ],
-        [
-          "상황에 맞는 글쓰기를 어조, 독자, 목적의 세 가지 요소로 시작합니다.",
-          "연수 슬라이드"
-        ],
-        [
-          "단어 선택, 문장 길이, 인사말, 문장부호, 직접성이 어조에 미치는 영향을 보여 줍니다.",
-          "연수 슬라이드"
-        ],
-        [
-          "C.L.E.A.R. 방법으로 맥락, 언어, 기대, 전제, 존중을 확인합니다.",
-          "연수 슬라이드"
-        ],
-        [
-          "외국인 방문객, 교사, 공무원 등 독자에 따라 필요한 정보와 어조가 달라집니다.",
-          "연수 슬라이드"
-        ],
-        [
-          "초안의 불명확한 지시어, 일정, 관용어, 전제를 살펴보는 사례.",
-          "연수 슬라이드"
-        ],
-        [
-          "AI 번역·글쓰기 수정안을 검토하기 위한 다섯 단계 프롬프트 안내.",
-          "연수 슬라이드"
-        ]
-      ],
-      "documents": [
-        [
-          "Editing Skills PDF",
-          "PDF"
-        ]
-      ],
-      "previewTertiaryAlt": "단어 선택, 문장 길이, 인사말, 문장부호, 직접성이 어조에 미치는 영향을 보여 줍니다.",
-      "displayTitle": "명확한 국제적 소통",
-      "displayLabel": "교사 연수 · 성인 자료",
-      "evidence": "수정 사례에서 불명확한 지시어, 일정, 관용어, 전제를 찾습니다."
-    },
-    "previewCaption": "Educator training in workplace communication",
-    "previewTertiary": "assets/gse-new-tone-optimized--b0ecae81330d.webp",
-    "previewTertiaryAlt": "Word choice, sentence length, greetings, punctuation, and directness change tone.",
-    "displayTitle": "Clearer Global Communication",
-    "displayLabel": "Teacher training · Adult materials",
-    "previewIndices": [
-      0,
-      1,
-      2
-    ],
-    "evidence": "The worked revision identifies unclear references, timing, idioms, and assumptions."
-  },
-  {
-    "id": "teacher-development",
-    "number": "04",
-    "title": "Beyond Teacher Induction",
-    "label": "Educational research",
-    "categories": [
-      "research"
     ],
     "audiences": [
       "educators"
@@ -976,7 +831,7 @@ window.PORTFOLIO_PROJECTS = [
     "originalFormat": "pdf",
     "ko": {
       "title": "입문 연수 이후의 전문성 개발",
-      "label": "교육 연구",
+      "label": "교사 전문성 개발 연구",
       "audienceLabel": "교사교육 및 교육 분야 관계자",
       "format": "연구 발표",
       "context": "교육학 석사 과정",
@@ -1067,7 +922,7 @@ window.PORTFOLIO_PROJECTS = [
       "materialsNote": "갤러리와 PDF에 개정된 16장 전체 발표 자료를 담았습니다.",
       "previewTertiaryAlt": "입문 교육, 지속적 CPD, 구조화된 멘토링, 실천 중심 학습, 공정한 접근성에 관한 제언.",
       "displayTitle": "입문 연수 이후의 전문성 개발",
-      "displayLabel": "교육 연구",
+      "displayLabel": "응용 연구 · 교사 전문성 개발",
       "source": "갤러리와 PDF에 16장 전체 발표 자료를 담았습니다."
     },
     "previewCaption": "Research, context & recommendations",
@@ -1075,7 +930,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/teacher-development/preview-recommendations--a1e4091e4dda.webp",
     "previewTertiaryAlt": "Recommendations address induction, sustained CPD, structured mentoring, practice-based learning, and equitable access.",
     "displayTitle": "Beyond Teacher Induction",
-    "displayLabel": "Education research",
+    "displayLabel": "Applied research · Teacher development",
     "previewSecondary": "assets/teacher-development/preview-epik-limitations--fe3e79aae444.webp",
     "previewIndices": [
       0,
@@ -1086,11 +941,10 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "usa-camp-workbook",
-    "number": "05",
+    "number": "04",
     "title": "USA Camp",
     "label": "Curriculum design",
     "categories": [
-      "students",
       "curriculum"
     ],
     "audiences": [
@@ -1370,11 +1224,11 @@ window.PORTFOLIO_PROJECTS = [
         ]
       ],
       "displayTitle": "미국 문화 캠프",
-      "displayLabel": "교육과정 개발",
+    "displayLabel": "학습 자료 · 교육과정 설계",
       "previewTertiaryAlt": "미국 지도, 국기, 국가 상징과 주요 정보를 담은 USA Camp 국가 프로필 페이지."
     },
     "displayTitle": "USA Camp",
-    "displayLabel": "Curriculum development",
+    "displayLabel": "Learning materials · Curriculum design",
     "previewIndices": [
       0,
       5,
@@ -1382,322 +1236,445 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "chuseok-thanksgiving-storybook",
-    "number": "06",
-    "title": "How Does It Taste?",
-    "label": "Curriculum design",
+    "id": "korean-office-survival-guide",
+    "original": "korean-office-survival-guide",
+    "number": "05",
+    "title": "첫 출근 했습니다! — Korean Office Survival Guide",
+    "displayTitle": "Korean Office Survival Guide",
+    "label": "Curriculum · Business Korean",
+    "displayLabel": "Curriculum · Business Korean",
     "categories": [
-      "students",
       "curriculum"
     ],
     "audiences": [
-      "young"
+      "adults"
     ],
-    "audienceLabel": "Elementary Grades 3–4",
-    "format": "Digital storybook & lesson slides",
-    "context": "School-requested unit for a school visit program",
-    "summary": "A Grades 3–4 storybook unit connecting Chuseok and Thanksgiving through food and taste language.",
-    "intro": "A school-requested Grade 3–4 unit connecting Chuseok and Thanksgiving through a story about cousins Nomi and Tashi.",
-    "role": "Unit design, lesson materials & AI-assisted digital storybook production",
-    "contribution": "I developed the unit and AI-assisted storybook, with taste vocabulary, model dialogues, comprehension checks, and paired speaking.",
+    "audienceLabel": "Adults learning Korean for the workplace",
+    "format": "381-page self-study book, flashcards and Anki deck",
+    "context": "Business Korean and workplace communication",
+    "summary": "A self-study guide to using Korean at work, from getting titles right to writing messages and navigating meetings.",
+    "intro": "I built a self-study book for adults who already speak some Korean and are starting work in a Korean office. Readers follow a new hire at a fictional company and practice choosing what to say, write and ask in everyday workplace situations.",
+    "role": "Author and curriculum designer",
+    "contribution": "I structured the book around common workplace situations and paired the dialogues and practice tasks with printable flashcards and an Anki deck.",
     "decisions": [
-      "Use the cousins’ cultural exchange to connect the holidays.",
-      "Reinforce “How does it taste?” and “It’s…” through story and food examples."
+      "Use a fictional company and recurring colleagues so learners can see how a relationship changes the phrasing.",
+      "Pair model dialogues with phrases at different levels of formality and exercises that ask learners to choose or rewrite a response."
     ],
-    "evidence": "The unit practises taste language through a story, review questions, and paired dialogue.",
-    "note": "I used AI to produce the digital storybook; the gallery shows selected lesson pages.",
-    "cover": "assets/nomi-tashi-preview-title--570294e02a7c.webp",
-    "coverAlt": "How Does It Taste? Storybook title surrounded by autumn foods and the two cousins, Nomi and Tashi.",
-    "previewSecondary": "assets/nomi-tashi-preview-story--19b9ccf2795d.webp",
-    "previewCaption": "Storybook + taste-word lesson",
-    "color": "rose",
+    "evidence": "",
+    "note": "",
+    "source": "First edition, November 2026. The people, company and workplace documents in the book are fictional teaching examples.",
+    "cover": "assets/office-guide/cover--fda51c09b408.webp",
+    "coverAlt": "Front cover of 첫 출근 했습니다! — Korean Office Survival Guide.",
+    "previewSecondary": "assets/office-guide/book-spread--19bcf43f812b.webp",
+    "previewSecondaryAlt": "An open spread showing two sample pages.",
+    "previewTertiary": "assets/office-guide/cards-flatlay--79a3645f7224.webp",
+    "previewTertiaryAlt": "Korean vocabulary cards laid out on a table.",
+    "previewCaption": "Cover, a sample spread and the companion flashcards.",
+    "previewIndices": [
+      0,
+      3,
+      4
+    ],
+    "galleryLabels": [
+      "Book & videos",
+      "Read Chapter 1"
+    ],
     "slides": [
       [
-        "assets/nomi-tashi-preview-title--570294e02a7c.webp",
-        "How Does It Taste? The storybook title introduces the cousins and food theme.",
-        "Storybook cover"
+        "assets/office-guide/hands-holding-book--bd257517e70b.webp",
+        "Hands holding the book.",
+        "Book in hand"
       ],
       [
-        "assets/storybook-3--97bb5965d652.webp",
-        "Taste words are introduced with familiar foods and English–Korean labels.",
-        "Original slide 3"
+        "assets/office-guide/rotating-book--3971bb3a849b.webp",
+        "A rotating view of the book and its spine.",
+        "Rotating book mockup"
       ],
       [
-        "assets/storybook-26--7298d309b51d.webp",
-        "A Chuseok story scene uses kimchi to model “It’s spicy” and preference questions.",
-        "Original slide 26"
+        "assets/office-guide/book-and-cards--fea4fa1085e0.webp",
+        "The book and its companion flashcards.",
+        "Book and flashcards"
       ],
       [
-        "assets/storybook-56--802afa2195c1.webp",
-        "The holiday introduction connects family gatherings and shared meals.",
-        "Original slide 56"
+        "assets/office-guide/book-spread--19bcf43f812b.webp",
+        "An open spread showing two sample pages.",
+        "Sample spread"
       ],
       [
-        "assets/nomi-tashi-preview-story--19b9ccf2795d.webp",
-        "Nomi asks how turkey tastes; Tashi describes it as salty, like chicken.",
-        "Storybook dialogue · original slide 63"
+        "assets/office-guide/cards-flatlay--79a3645f7224.webp",
+        "Korean vocabulary cards laid out on a table.",
+        "Flashcard preview"
+      ]
+    ],
+    "videos": [
+      "assets/office-guide/hands-holding-book--dde66a4bb925.mp4",
+      "assets/office-guide/rotating-book--6a0835ace802.mp4"
+    ],
+    "bookSlides": [
+      [
+        "assets/office-guide/page-01--21c4a5a7610b.webp",
+        "Front cover.",
+        "Page 1"
       ],
       [
-        "assets/storybook-89--3a65d4784c82.webp",
-        "A paired speaking task asks learners to choose a food, ask about taste, and switch roles.",
-        "Original slide 89"
+        "assets/office-guide/page-02--b49de54fa8d5.webp",
+        "Book preview, page 2.",
+        "Page 2"
       ],
       [
-        "assets/how-does-it-taste-wordsearch--9098d2b97d5b.webp",
-        "A taste-word search reviews sweet, salty, spicy, sour, fresh, and delicious.",
-        "Taste-word handout · page 1"
+        "assets/office-guide/page-03--8997625c120b.webp",
+        "Book preview, page 3.",
+        "Page 3"
       ],
       [
-        "assets/how-does-it-taste-writing--acf58e8e9493.webp",
-        "A guided handout supports spelling, copying, and completing the sentence “It’s …”.",
-        "Taste-word handout · page 2"
+        "assets/office-guide/page-04--3501fb519409.webp",
+        "Book preview, page 4.",
+        "Page 4"
+      ],
+      [
+        "assets/office-guide/page-05--e330f230188c.webp",
+        "Book preview, page 5.",
+        "Page 5"
+      ],
+      [
+        "assets/office-guide/page-06--b1725eb05859.webp",
+        "Book preview, page 6.",
+        "Page 6"
+      ],
+      [
+        "assets/office-guide/page-07--6eda1be91069.webp",
+        "Book preview, page 7.",
+        "Page 7"
+      ],
+      [
+        "assets/office-guide/page-08--1a883c272952.webp",
+        "Book preview, page 8.",
+        "Page 8"
+      ],
+      [
+        "assets/office-guide/page-09--526ced65e9e5.webp",
+        "Book preview, page 9.",
+        "Page 9"
+      ],
+      [
+        "assets/office-guide/page-10--98b16b41666d.webp",
+        "Book preview, page 10.",
+        "Page 10"
+      ],
+      [
+        "assets/office-guide/page-11--63d741fcf6f7.webp",
+        "Book preview, page 11.",
+        "Page 11"
+      ],
+      [
+        "assets/office-guide/page-12--8822a4f58f05.webp",
+        "Chapter 1 opener: The Korean Company Map.",
+        "Page 12"
+      ],
+      [
+        "assets/office-guide/page-13--1132c463a7fb.webp",
+        "Book preview, page 13.",
+        "Page 13"
+      ],
+      [
+        "assets/office-guide/page-14--60260a98150d.webp",
+        "Book preview, page 14.",
+        "Page 14"
+      ],
+      [
+        "assets/office-guide/page-15--341958ff0fab.webp",
+        "Book preview, page 15.",
+        "Page 15"
+      ],
+      [
+        "assets/office-guide/page-16--2eb22c218a32.webp",
+        "Book preview, page 16.",
+        "Page 16"
+      ],
+      [
+        "assets/office-guide/page-17--f65714ca470a.webp",
+        "Book preview, page 17.",
+        "Page 17"
+      ],
+      [
+        "assets/office-guide/page-18--22b35a99e8e4.webp",
+        "Book preview, page 18.",
+        "Page 18"
+      ],
+      [
+        "assets/office-guide/page-19--05ed1979d6ac.webp",
+        "Book preview, page 19.",
+        "Page 19"
+      ],
+      [
+        "assets/office-guide/page-20--041fc7f36e84.webp",
+        "Book preview, page 20.",
+        "Page 20"
+      ],
+      [
+        "assets/office-guide/page-21--3d8f1270a492.webp",
+        "Book preview, page 21.",
+        "Page 21"
+      ],
+      [
+        "assets/office-guide/page-22--e644fcd77694.webp",
+        "Book preview, page 22.",
+        "Page 22"
+      ],
+      [
+        "assets/office-guide/page-23--72f43c12a484.webp",
+        "Book preview, page 23.",
+        "Page 23"
+      ],
+      [
+        "assets/office-guide/page-24--dab22f975805.webp",
+        "Book preview, page 24.",
+        "Page 24"
+      ],
+      [
+        "assets/office-guide/page-25--eb3ab98498c4.webp",
+        "Book preview, page 25.",
+        "Page 25"
+      ],
+      [
+        "assets/office-guide/page-26--dedf94b578ad.webp",
+        "Book preview, page 26.",
+        "Page 26"
+      ],
+      [
+        "assets/office-guide/page-27--5067e0b4be88.webp",
+        "Book preview, page 27.",
+        "Page 27"
+      ],
+      [
+        "assets/office-guide/page-28--f8fb7179760e.webp",
+        "Book preview, page 28.",
+        "Page 28"
+      ],
+      [
+        "assets/office-guide/page-29--44324bccdf61.webp",
+        "Book preview, page 29.",
+        "Page 29"
+      ],
+      [
+        "assets/office-guide/page-30--f8aa31d36f0b.webp",
+        "Book preview, page 30.",
+        "Page 30"
+      ],
+      [
+        "assets/office-guide/page-31--3434e8dd75c9.webp",
+        "Chapter 1 review and closing culture note.",
+        "Page 31"
       ]
     ],
     "documents": [
       [
-        "assets/how-does-it-taste-handout-optimized.pdf",
-        "Taste-word handout",
-        "PDF · 2 pages"
-      ],
-      [
-        "assets/downloads/how-does-it-taste-complete.pdf",
-        "Complete How Does It Taste? materials",
+        "assets/downloads/korean-office-survival-guide.pdf",
+        "Full book",
         "PDF"
+      ],
+      [
+        "assets/downloads/korean-office-flashcards.pdf",
+        "Flashcards",
+        "PDF"
+      ],
+      [
+        "assets/downloads/korean-office-anki.apkg",
+        "Anki flashcard deck",
+        "APKG"
       ]
     ],
-    "materialsNote": "Above: the full lesson PDF and a separate two-page taste-word handout.",
-    "source": "The gallery shows selected lesson pages; both supplied PDFs are linked below.",
-    "original": "chuseok-thanksgiving-storybook",
+    "materialsNote": "Import the .apkg file into Anki to study the flashcards. © 2026 Anna Ready. All rights reserved for the book and companion files.",
     "ko": {
-      "title": "어떤 맛이 나요?",
-      "label": "교육과정 설계",
-      "audienceLabel": "초등학교 3~4학년",
-      "format": "디지털 이야기책 및 수업 슬라이드",
-      "context": "학교 요청에 맞춘 학교 방문 프로그램 단원",
-      "summary": "음식과 맛 표현을 통해 추석과 추수감사절을 연결하는 초등 3–4학년 이야기책 단원입니다.",
-      "intro": "학교 요청에 따라 초등학교 3~4학년을 위해 노미와 타시의 이야기를 통해 추석과 추수감사절을 연결한 단원입니다.",
-      "role": "단원 설계, 수업 자료 및 AI 활용 디지털 이야기책 제작",
-      "contribution": "단원과 AI 활용 이야기책을 개발하고 맛 어휘, 대화 예시, 이해 확인, 짝 말하기 활동을 구성했습니다.",
+      "title": "첫 출근 했습니다! — Korean Office Survival Guide",
+      "displayTitle": "첫 출근 했습니다!",
+      "label": "교육과정 · 비즈니스 한국어",
+      "displayLabel": "교육과정 · 비즈니스 한국어",
+      "audienceLabel": "직장에서 쓸 한국어를 배우는 성인 학습자",
+      "format": "381쪽 독학 교재, 단어 카드 및 Anki 덱",
+      "context": "비즈니스 한국어와 직장 내 의사소통",
+      "summary": "직급과 호칭부터 메시지 작성과 회의까지, 직장에서 쓰는 한국어를 혼자 공부할 수 있는 교재입니다.",
+      "intro": "한국어를 어느 정도 할 수 있고 한국 회사에서 처음 일하는 성인 학습자를 위한 독학 교재를 만들었습니다. 가상의 회사에 입사한 인물을 따라가며 일상적인 업무 상황에서 무엇을 말하고, 쓰고, 질문할지 연습할 수 있습니다.",
+      "role": "교재 집필 및 교육과정 설계",
+      "contribution": "자주 마주하는 직장 상황을 중심으로 교재를 구성하고, 대화문과 연습 문제에 인쇄용 단어 카드와 Anki 덱을 함께 제작했습니다.",
       "decisions": [
-        "사촌들의 문화 교류 이야기로 두 명절을 연결했습니다.",
-        "이야기와 음식 예시에서 “How does it taste?”와 “It’s…”를 익히게 했습니다."
+        "가상의 회사와 여러 과에 등장하는 동료를 설정하여 상대와의 관계에 따라 표현이 어떻게 달라지는지 보여 줍니다.",
+        "예시 대화문과 함께 격식 수준에 따른 표현을 제시하고, 답변을 고르거나 고쳐 쓰는 문제를 넣었습니다."
       ],
-      "evidence": "이야기, 복습 문제, 짝 대화를 통해 맛 표현을 연습합니다.",
-      "note": "AI를 활용해 디지털 이야기책을 제작했습니다. 갤러리는 수업 자료 일부를 보여 줍니다.",
-      "materialsNote": "위에서 전체 수업 PDF와 별도의 2쪽 맛 표현 유인물을 볼 수 있습니다.",
-      "source": "갤러리에는 수업 자료 일부를 실었습니다. 제공된 PDF 두 종은 아래에 연결했습니다.",
-      "coverAlt": "가을 음식과 사촌 노미, 타시가 등장하는 How Does It Taste? 이야기책 표지.",
-      "previewCaption": "이야기책 + 맛 표현 수업",
+      "evidence": "",
+      "note": "",
+      "source": "2026년 11월 초판. 책에 등장하는 인물과 회사, 업무 문서는 학습을 위한 가상의 예시입니다.",
+      "coverAlt": "첫 출근 했습니다! 한국 직장 생활 안내서의 앞표지.",
+      "previewSecondaryAlt": "책을 펼친 두 페이지의 예시입니다.",
+      "previewTertiaryAlt": "한국어 단어 카드를 펼쳐 놓은 모습입니다.",
+      "previewCaption": "책 표지, 펼침면 예시와 단어 카드.",
+      "galleryLabels": [
+        "책과 영상",
+        "제1과 읽기"
+      ],
       "slides": [
         [
-          "이야기책 표지에서 두 사촌과 음식·맛이라는 주제를 소개합니다.",
-          "이야기책 표지"
+          "책을 손에 든 모습입니다.",
+          "책을 손에 든 모습"
         ],
         [
-          "익숙한 음식과 영어·한국어 표기로 맛 어휘를 도입합니다.",
-          "원본 3번 슬라이드"
+          "책이 회전하며 표지와 책등을 보여 줍니다.",
+          "회전하는 책 모형"
         ],
         [
-          "추석 이야기에서 김치로 “It’s spicy”와 선호 질문을 연습합니다.",
-          "원본 26번 슬라이드"
+          "책과 함께 사용하는 단어 카드입니다.",
+          "책과 단어 카드"
         ],
         [
-          "가족이 모여 함께 식사하는 명절의 공통점을 소개합니다.",
-          "원본 56번 슬라이드"
+          "책을 펼친 두 페이지의 예시입니다.",
+          "책 펼침면"
         ],
         [
-          "노미가 칠면조의 맛을 묻자 타시가 닭고기처럼 짭짤하다고 설명합니다.",
-          "이야기 대화 · 원본 63번 슬라이드"
+          "한국어 단어 카드를 펼쳐 놓은 모습입니다.",
+          "단어 카드 미리보기"
+        ]
+      ],
+      "bookSlides": [
+        [
+          "앞표지.",
+          "1쪽"
         ],
         [
-          "음식을 골라 맛을 묻고 답한 뒤 역할을 바꾸는 짝 말하기 과제.",
-          "원본 89번 슬라이드"
+          "책 미리보기 2쪽.",
+          "2쪽"
         ],
         [
-          "sweet, salty, spicy, sour, fresh, delicious 맛 어휘를 복습하는 단어 찾기 활동.",
-          "맛 표현 유인물 · 1쪽"
+          "책 미리보기 3쪽.",
+          "3쪽"
         ],
         [
-          "철자 쓰기와 It’s ___ 문장 완성을 연습하는 안내형 유인물.",
-          "맛 표현 유인물 · 2쪽"
+          "책 미리보기 4쪽.",
+          "4쪽"
+        ],
+        [
+          "책 미리보기 5쪽.",
+          "5쪽"
+        ],
+        [
+          "책 미리보기 6쪽.",
+          "6쪽"
+        ],
+        [
+          "책 미리보기 7쪽.",
+          "7쪽"
+        ],
+        [
+          "책 미리보기 8쪽.",
+          "8쪽"
+        ],
+        [
+          "책 미리보기 9쪽.",
+          "9쪽"
+        ],
+        [
+          "책 미리보기 10쪽.",
+          "10쪽"
+        ],
+        [
+          "책 미리보기 11쪽.",
+          "11쪽"
+        ],
+        [
+          "제1과 시작: 회사 조직과 호칭.",
+          "12쪽"
+        ],
+        [
+          "책 미리보기 13쪽.",
+          "13쪽"
+        ],
+        [
+          "책 미리보기 14쪽.",
+          "14쪽"
+        ],
+        [
+          "책 미리보기 15쪽.",
+          "15쪽"
+        ],
+        [
+          "책 미리보기 16쪽.",
+          "16쪽"
+        ],
+        [
+          "책 미리보기 17쪽.",
+          "17쪽"
+        ],
+        [
+          "책 미리보기 18쪽.",
+          "18쪽"
+        ],
+        [
+          "책 미리보기 19쪽.",
+          "19쪽"
+        ],
+        [
+          "책 미리보기 20쪽.",
+          "20쪽"
+        ],
+        [
+          "책 미리보기 21쪽.",
+          "21쪽"
+        ],
+        [
+          "책 미리보기 22쪽.",
+          "22쪽"
+        ],
+        [
+          "책 미리보기 23쪽.",
+          "23쪽"
+        ],
+        [
+          "책 미리보기 24쪽.",
+          "24쪽"
+        ],
+        [
+          "책 미리보기 25쪽.",
+          "25쪽"
+        ],
+        [
+          "책 미리보기 26쪽.",
+          "26쪽"
+        ],
+        [
+          "책 미리보기 27쪽.",
+          "27쪽"
+        ],
+        [
+          "책 미리보기 28쪽.",
+          "28쪽"
+        ],
+        [
+          "책 미리보기 29쪽.",
+          "29쪽"
+        ],
+        [
+          "책 미리보기 30쪽.",
+          "30쪽"
+        ],
+        [
+          "제1과 복습과 문화 이야기.",
+          "31쪽"
         ]
       ],
       "documents": [
         [
-          "맛 표현 유인물",
-          "PDF · 2쪽"
-        ],
-        [
-          "How does it taste 전체 자료",
+          "전체 교재",
           "PDF"
+        ],
+        [
+          "단어 카드",
+          "PDF"
+        ],
+        [
+          "Anki 단어 카드 덱",
+          "APKG"
         ]
       ],
-      "previewTertiaryAlt": "음식을 골라 맛을 묻고 답한 뒤 역할을 바꾸는 짝 말하기 과제.",
-      "displayTitle": "어떤 맛이 나요?",
-      "displayLabel": "이야기책과 말하기 활동 · 초등 자료"
-    },
-    "previewTertiary": "assets/storybook-89--3a65d4784c82.webp",
-    "previewTertiaryAlt": "A paired speaking task asks learners to choose a food, ask about taste, and switch roles.",
-    "displayTitle": "How Does It Taste?",
-    "displayLabel": "Storybook & speaking activities · Elementary materials",
-    "previewIndices": [
-      0,
-      4,
-      5
-    ]
-  },
-  {
-    "id": "advice-suggestions-lesson",
-    "number": "07",
-    "title": "Advice & Suggestions",
-    "label": "Learning materials",
-    "categories": [
-      "students",
-      "curriculum"
-    ],
-    "audiences": [
-      "young"
-    ],
-    "audienceLabel": "Middle-school English learners",
-    "format": "Lesson presentation & student handout",
-    "context": "Teacher-requested middle-school visit program lesson",
-    "summary": "A middle-school lesson distinguishing suggestions, advice, necessity, and warnings through guided practice.",
-    "intro": "A teacher-requested lesson for a middle-school visit program on the nuances of giving advice in English.",
-    "role": "Lesson planning, presentation & handout design",
-    "contribution": "I grouped common expressions by meaning and strength, then built practice around situations, a naturalness quiz, and advice prompts.",
-    "decisions": [
-      "Compare similar expressions by meaning and tone.",
-      "Move from Korean-supported examples to choosing and giving advice."
-    ],
-    "evidence": "Students compare expressions in context, choose natural responses, and practise giving advice.",
-    "note": "The gallery shows selected stills; the complete lesson deck is available as a PDF below.",
-    "cover": "assets/advice-title-optimized--cd4e4058dee6.webp",
-    "coverAlt": "Advice & Suggestions title slide with students discussing advice.",
-    "previewSecondary": "assets/advice-required-optimized--4f83c7476469.webp",
-    "previewTertiary": "assets/advice-difference-optimized--f3f86f13b841.webp",
-    "previewTertiaryAlt": "Comparison slide asking how advice and suggestion phrases differ.",
-    "previewCaption": "Nuance in everyday classroom English",
-    "color": "blue",
-    "slides": [
-      [
-        "assets/advice-title-optimized--cd4e4058dee6.webp",
-        "Advice & Suggestions: title slide introduces advice and suggestion expressions.",
-        "Lesson title"
-      ],
-      [
-        "assets/advice-required-optimized--4f83c7476469.webp",
-        "“You should,” “You need to,” and “You have to” are framed as advice and stronger necessity.",
-        "Advice expressions"
-      ],
-      [
-        "assets/advice-difference-optimized--f3f86f13b841.webp",
-        "A comparison asks how the advice and suggestion forms differ.",
-        "Expression comparison"
-      ],
-      [
-        "assets/advice-suggestions-optimized--fb6bf452ae05.webp",
-        "“How about” and “Why don’t you” introduce lighter suggestions.",
-        "Suggestions"
-      ],
-      [
-        "assets/advice-warning-optimized--a795f00052e2.webp",
-        "“You had better” is shown as a warning, with situational examples.",
-        "Warnings"
-      ],
-      [
-        "assets/advice-quiz-optimized--2de3f4082f57.webp",
-        "Students choose a natural response to a shoe-removal situation.",
-        "Practice quiz"
-      ],
-      [
-        "assets/advice-give-advice-optimized--928e77a50ba7.webp",
-        "A missing-hamster prompt invites students to give advice.",
-        "Speaking prompt"
-      ],
-      [
-        "assets/advice-handout-optimized--a829d71dfbfd.webp",
-        "The student handout summarizes the forms, their meaning, and when to use them.",
-        "Student handout"
-      ]
-    ],
-    "documents": [
-      [
-        "assets/advice-suggestions.pdf",
-        "Full lesson deck",
-        "PDF · 27 pages"
-      ]
-    ],
-    "source": "The gallery shows selected slides and the student handout; the complete lesson PDF is below.",
-    "original": "advice-suggestions-lesson",
-    "ko": {
-      "title": "조언과 제안 표현",
-      "label": "학습 자료",
-      "audienceLabel": "중학교 영어 학습자",
-      "format": "수업 발표 자료 및 학생용 유인물",
-      "context": "교사 요청에 맞춘 중학교 방문 수업",
-      "summary": "안내된 연습을 통해 영어의 제안, 조언, 필요·의무 표현과 경고를 구분하는 중학교 수업입니다.",
-      "intro": "중학교 방문 프로그램에서 영어 조언 표현의 뉘앙스를 다뤄 달라는 교사 요청으로 만든 수업입니다.",
-      "role": "수업 계획, 발표 자료 및 유인물 설계",
-      "contribution": "표현을 의미와 강도에 따라 묶고 상황 예시, 자연스러운 표현 고르기, 조언하기 활동을 구성했습니다.",
-      "decisions": [
-        "비슷한 표현의 의미와 말투를 비교했습니다.",
-        "한국어 설명에서 자연스러운 표현 선택과 직접 조언하기로 이어지게 했습니다."
-      ],
-      "evidence": "상황에 맞는 표현을 고르고 직접 조언하며 표현의 차이를 연습합니다.",
-      "note": "갤러리는 선정한 정지 화면입니다. 아래에서 전체 수업 자료를 PDF로 볼 수 있습니다.",
-      "source": "갤러리에는 슬라이드와 학생용 유인물 일부를 실었습니다. 전체 수업 PDF는 아래에서 볼 수 있습니다.",
-      "coverAlt": "학생들이 대화하는 그림과 Advice & Suggestions 제목이 있는 표지.",
-      "previewCaption": "일상 영어 조언 표현의 뉘앙스",
-      "previewTertiaryAlt": "조언과 제안 표현이 어떻게 다른지 묻는 비교 화면.",
-      "slides": [
-        [
-          "조언과 제안 표현을 소개하는 수업 표지.",
-          "수업 표지"
-        ],
-        [
-          "You should, You need to, You have to를 조언과 필수 표현으로 설명합니다.",
-          "조언 표현"
-        ],
-        [
-          "조언·필수 표현과 제안 표현의 차이를 묻는 비교 화면.",
-          "표현 비교"
-        ],
-        [
-          "How about과 Why don’t you로 가벼운 제안을 소개합니다.",
-          "제안 표현"
-        ],
-        [
-          "You had better를 경고 표현으로 소개하고 상황별 예시를 보여 줍니다.",
-          "경고 표현"
-        ],
-        [
-          "신발을 벗는 상황에 자연스러운 영어 표현을 고르는 퀴즈.",
-          "연습 퀴즈"
-        ],
-        [
-          "잃어버린 햄스터 상황에서 학생들이 조언을 말해 보는 활동.",
-          "말하기 활동"
-        ],
-        [
-          "학생용 유인물에 표현별 의미와 사용 상황을 정리했습니다.",
-          "학생용 유인물"
-        ]
-      ],
-      "documents": [
-        [
-          "전체 수업 자료",
-          "PDF · 27쪽"
-        ]
-      ],
-      "displayTitle": "조언과 제안 표현",
-      "displayLabel": "중등 자료"
-    },
-    "displayTitle": "Advice & Suggestions",
-    "displayLabel": "Secondary materials",
-    "previewIndices": [
-      0,
-      1,
-      2
-    ]
+      "materialsNote": "Anki에서 .apkg 파일을 가져와 단어 카드를 학습할 수 있습니다. 책과 관련 자료의 모든 권리를 보유합니다."
+    }
   }
 ];

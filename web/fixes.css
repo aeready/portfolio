@@ -37,22 +37,13 @@
    Stage 4 — phones (15 Nov 2026)
    ========================================================================== */
 
-/* "Email me" is the primary action (Decision 15 Nov). A Contact button sits in
-   the phone header so the email is one tap away from any scroll position
-   (R8 key action in thumb reach; R11 never hide contact). Desktop already
-   has Contact in the nav. */
+/* At phone widths, Contact is in the menu. The masthead keeps the language
+   switch and Menu in thumb reach. */
 .header-contact { display: none; }
 @media (max-width: 760px) {
-  .header-contact {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; min-width: 48px; padding: 0 12px;
-    background: var(--acid); color: var(--ink);
-    border: 1.5px solid var(--ink);
-    font: 700 .75rem/1 var(--label, var(--mono)); letter-spacing: .08em; text-transform: uppercase;
-    text-decoration: none;
-  }
-  html[lang="ko"] .header-contact { letter-spacing: 0; font-family: var(--read); }
-  .header-contact:active { transform: translate(2px, 2px); }
+  html body .site-header { min-height: 56px; padding-block: 4px; }
+  .site-header .identity img { width: 40px; height: 40px; }
+  :is(#education, #skills-heading) { scroll-margin-top: calc(var(--header-h, 56px) + 12px); }
 }
 @media (max-width: 360px) {
   .site-header .header-tools { gap: 6px; }
@@ -81,23 +72,13 @@
    Stage 4 — project pop-up, footer (15 Nov 2026)
    ========================================================================== */
 
-/* Pop-up header: show "2 of 7" on phones too (an old style.css rule hid it),
-   and lift every label to 12 px. */
-.dialog-top #project-position { display: inline-flex !important; align-items: center; }
+/* Project navigation and file labels stay readable. */
 .dialog-top .back-projects,
 .dialog-top #project-position,
 .gallery-tabs button,
 .file-scope,
 .document-format { font-size: max(.75rem, 1em) !important; }
 .dialog-top .back-projects, .file-scope, .document-format { font-size: .75rem !important; }
-@media (max-width: 760px) {
-  /* Row 1: back, language, close. Row 2: the "2 of 7" counter. */
-  .dialog-top { display: grid !important; grid-template-columns: 1fr auto auto; grid-template-areas: 'back lang close' 'pos pos pos'; align-items: center; gap: 4px 8px; }
-  .dialog-top .back-projects { grid-area: back; justify-self: start; padding-inline: 4px; }
-  .dialog-top #project-position { grid-area: pos; justify-self: start; margin: 0 0 4px 4px !important; }
-  .dialog-top .language-toggle { grid-area: lang; }
-  .dialog-top .close-button { grid-area: close; }
-}
 .gallery-controls button { font-size: 1rem !important; }
 
 /* The scope note is a sentence: set it as one, not as tracked capitals. */
@@ -171,6 +152,18 @@ html:not(.js) .project-skeleton { display: none; }
 /* Zoom view and contact sheet are top-level modal <dialog>s: reset the generic dialog box styling. */
 dialog.zoom-view, dialog.ed-sheet { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: auto; background: rgb(28 16 32 / .97); color: var(--paper); }
 dialog.zoom-view::backdrop, dialog.ed-sheet::backdrop { background: transparent; }
+
+/* Empty slots retained for the owner's upcoming portfolio update. */
+/* Deployment package rebuilt from the current source after the editorial pass. */
+
+/* Project detail: keep the gallery below the at-a-glance facts. The viewing-room
+   band previously pulled upward by 64px and covered audience/format/role text. */
+#project-dialog .gallery { margin-top: 0 !important; }
+#project-dialog .project-glance { position: relative; z-index: 2; }
+@media (min-width: 1001px) {
+  #project-dialog .gallery-stage { max-height: min(68vh, 760px); }
+  #project-dialog #gallery-image { max-height: min(68vh, 760px); object-fit: contain; }
+}
 
 /* Header résumé link: small outline icon instead of the text arrow (owner's pick, 1 Dec 2026). The arrow glyph stays in the markup, hidden; no new file. */
 .site-header a[href$="anna-ready-cv.pdf"] > span[aria-hidden="true"] { display: inline-block; width: 13px; height: 13px; margin-left: 4px; vertical-align: -2px; font-size: 0; line-height: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6h-6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3Cpath d='M11 13l9-9'/%3E%3Cpath d='M15 4h5v5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6h-6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3Cpath d='M11 13l9-9'/%3E%3Cpath d='M15 4h5v5'/%3E%3C/svg%3E") center / contain no-repeat; }
