@@ -4,7 +4,7 @@
   const variants = window.PORTFOLIO_PREVIEWS || {};
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
-  const {escape, projectTitleMarkup, ORDER} = window.PortfolioCards;
+  const {escape, projectTitleMarkup, ORDER, renderPlaceholder} = window.PortfolioCards;
   let language = 'en';
   try { if (localStorage.getItem('portfolio-language') === 'ko') language = 'ko'; } catch {}
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
@@ -115,8 +115,10 @@
     if (hydrate && language === 'en' && category === 'all' && grid.querySelectorAll('[data-project-card]').length === visible.length) {
       grid.removeAttribute?.('data-prerendered');
     } else {
-      grid.innerHTML = visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})).join('');
+      grid.innerHTML = visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})).join('') + (category === 'all' ? renderPlaceholder(visible.length, {t}) : '');
     }
+    const hasPlaceholder = grid.querySelectorAll?.('[data-placeholder]')?.length > 0;
+    if (category === 'all' && !hasPlaceholder) grid.innerHTML += renderPlaceholder(visible.length, {t});
     hydrate = false;
     wirePreviewImages(grid);
     grid.setAttribute('aria-busy', 'false');

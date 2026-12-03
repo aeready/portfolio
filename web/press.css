@@ -1401,6 +1401,89 @@ html { overflow-x: clip; }
 @media (max-width: 760px) { .work-tools.has-toggle, .work-tools.has-toggle #category-filters { -webkit-mask-image: none !important; mask-image: none !important; } .work-tools.has-toggle::after, .work-tools.has-toggle::before { content: none !important; } }
 @media (max-width: 760px) { .work-tools.has-toggle.is-open #category-filters button { align-items: center !important; } .work-tools.has-toggle.is-open #category-filters button::after { vertical-align: baseline; margin-left: auto; } }
 
+/* Desktop catalogue spreads: one large project beside two smaller ones.
+   The sixth slot is intentionally quiet until the next project is ready. */
+@media (min-width: 1001px) {
+  .project-collection {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
+    grid-template-rows: repeat(4, minmax(280px, auto));
+    gap: 0 10px;
+    align-items: stretch;
+  }
+  .project-collection > .project-card {
+    min-width: 0;
+    margin: 0 !important;
+    padding: clamp(24px, 2.6vw, 44px) clamp(20px, 2.4vw, 40px) !important;
+    border-top: 0 !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: clamp(14px, 1.4vw, 24px);
+    background: var(--band) !important;
+  }
+  .project-collection > .project-card::before { inset: 0 !important; }
+  .project-collection > .project-card::after { display: none !important; }
+  .project-collection > .project-card:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > .project-card:nth-child(2) { grid-column: 2; grid-row: 1; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: transparent; --tag-ink: var(--paper); }
+  .project-collection > .project-card:nth-child(3) { grid-column: 2; grid-row: 2; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > .project-card:nth-child(4) { grid-column: 1; grid-row: 3; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > .project-card:nth-child(5) { grid-column: 1; grid-row: 4; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > .project-card:nth-child(6) { grid-column: 2; grid-row: 3 / span 2; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: var(--acid); --tag-ink: var(--ink); }
+  .project-collection > [data-project-card="reading-for-meaning"] { grid-column: 1 !important; grid-row: 1 / span 2 !important; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > [data-project-card="epik-music"] { grid-column: 2 !important; grid-row: 1 !important; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: transparent; --tag-ink: var(--paper); }
+  .project-collection > [data-project-card="usa-camp-workbook"] { grid-column: 2 !important; grid-row: 2 !important; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > [data-project-card="teacher-development"] { grid-column: 1 !important; grid-row: 3 !important; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > [data-project-card="korean-office-survival-guide"] { grid-column: 1 !important; grid-row: 4 !important; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > .project-placeholder { grid-column: 2; grid-row: 3 / span 2; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: var(--acid); --tag-ink: var(--ink); }
+  .project-collection > .project-placeholder { min-width: 0; margin: 0 !important; padding: clamp(24px, 2.6vw, 44px) clamp(20px, 2.4vw, 40px) !important; clip-path: none !important; box-shadow: none !important; display: flex !important; flex-direction: column; align-items: stretch; gap: clamp(14px, 1.4vw, 24px); background: var(--band) !important; color: var(--band-text); }
+  .project-collection > .project-placeholder::before { content: '' !important; position: absolute; inset: 0 !important; z-index: 0; background: var(--grain-ink), var(--mottle-ink); background-size: 320px 320px, 512px 512px; pointer-events: none; }
+  .project-collection > .project-placeholder > * { position: relative; z-index: 2; }
+  .project-collection > .project-placeholder .project-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: start; margin: 0; }
+  .project-collection > .project-placeholder .project-index { grid-row: 1 / span 3; font-size: clamp(3rem, 4.5vw, 6rem); color: transparent; -webkit-text-stroke: 1.5px var(--band-ink); }
+  .project-collection > .project-placeholder .project-meta, .project-collection > .project-placeholder .project-title { grid-column: 2; }
+  .project-collection > .project-placeholder .project-meta { margin: 0; background: var(--tag-bg); color: var(--tag-ink); }
+  .project-collection > .project-placeholder .project-title { margin: 0; color: var(--band-ink); font-size: clamp(1.75rem, 2.35vw, 3.5rem); line-height: .95; }
+  .project-collection > .project-placeholder .placeholder-mark { order: 2; display: grid; place-items: center; flex: 1; min-height: 120px; border: 2px dashed var(--band-ink); color: var(--band-ink); font: 400 clamp(4rem, 7vw, 8rem)/1 var(--display); }
+  .project-collection > .project-placeholder .project-copy { order: 3; padding: 0; }
+  .project-collection > .project-placeholder .project-copy p { color: var(--band-text); font-size: 1rem; }
+  .project-collection > .project-card .project-heading,
+  .project-collection > .project-card .project-copy,
+  .project-collection > .project-card .artifact-arrangement { grid-area: auto !important; }
+  .project-collection > .project-card .project-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: start; margin: 0; }
+  .project-collection > .project-card .project-index { grid-row: 1 / span 3; font-size: clamp(3rem, 4.5vw, 6rem); }
+  .project-collection > .project-card .project-meta { grid-column: 2; margin: 0; }
+  .project-collection > .project-card .project-title { grid-column: 2; font-size: clamp(1.75rem, 2.35vw, 3.5rem) !important; max-width: none; }
+  .project-collection > .project-card .artifact-arrangement { order: 2; padding: 0 !important; margin: auto 0 0; box-shadow: none !important; }
+  .project-collection > .project-card .project-copy { order: 3; padding: 0; gap: 0; }
+  .project-collection > .project-card .project-copy .wall-label,
+  .project-collection > .project-card .project-copy > p { display: none; }
+  .project-collection > .project-card .project-foot { margin: 0; }
+  .project-collection > .project-card .project-action { display: inline-flex; padding: 10px 14px; background: var(--band-ink); color: var(--band); box-shadow: none; }
+  .project-collection > .project-card .artifact-main-frame { width: 100% !important; }
+  .project-collection > .project-card .preview-papers { display: block !important; }
+  .project-collection > .project-card .artifact-fixed { display: none !important; }
+  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) { padding: clamp(18px, 1.6vw, 28px) clamp(18px, 1.8vw, 30px) !important; }
+  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-index { font-size: clamp(2.5rem, 3vw, 4rem); }
+  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-title { font-size: clamp(1.35rem, 1.7vw, 2.2rem) !important; }
+  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .artifact-arrangement { margin-top: auto; }
+  .project-card--placeholder .placeholder-mark { order: 2; display: grid; place-items: center; flex: 1; min-height: 120px; border: 2px dashed currentColor; color: var(--band-ink); font: 400 clamp(4rem, 7vw, 8rem)/1 var(--display); }
+  .project-card--placeholder .placeholder-mark span { transform: rotate(-4deg); }
+  .project-card--placeholder .project-copy { order: 3; }
+  .project-card--placeholder .project-copy > p { display: block; color: var(--band-text); font-size: 1rem; }
+}
+
+/* Phones deliberately keep the original one-band rhythm, including slot 06. */
+@media (max-width: 1000px) {
+  .project-collection { display: block !important; }
+  .project-placeholder { min-height: 420px; position: relative; display: flex; flex-direction: column; padding: var(--s6) 0 var(--s7); border-top: 6px solid var(--ink); background: var(--band, var(--ink)); color: var(--band-text, var(--paper)); }
+  .project-placeholder .project-heading { position: relative; z-index: 1; }
+  .project-card--placeholder .placeholder-mark { display: grid; place-items: center; min-height: 180px; margin: var(--s3) 0; border: 2px dashed currentColor; color: var(--band-ink, var(--ink)); font: 400 6rem/1 var(--display); }
+}
+
 /* ==========================================================================
    Fourth pass (17 Nov 2026)
    ========================================================================== */

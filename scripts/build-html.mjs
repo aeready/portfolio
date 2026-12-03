@@ -20,12 +20,12 @@ function cards() {
   const window = {};
   const context = vm.createContext({window, console});
   for (const f of ['preview-assets.js', 'projects.js', 'locales.js', 'cards.js']) vm.runInContext(readFileSync(join(web, f), 'utf8'), context, {filename: f});
-  const {renderCard, ORDER} = window.PortfolioCards;
+  const {renderCard, renderPlaceholder, ORDER} = window.PortfolioCards;
   const ui = window.PORTFOLIO_LOCALES.en.ui;
   const t = (key, vars = {}) => { if (ui[key] === undefined) throw Error('Missing translation: ' + key); return ui[key].replace(/\{(\w+)\}/g, (_, n) => String(vars[n] ?? '')); };
   const projects = [...window.PORTFOLIO_PROJECTS].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   if (projects.length !== ORDER.length) throw Error('ORDER in cards.js does not match projects.js');
-  return projects.map((p, i) => '      ' + renderCard(p, i, {t, variants: window.PORTFOLIO_PREVIEWS, pending: false})).join('\n');
+  return projects.map((p, i) => '      ' + renderCard(p, i, {t, variants: window.PORTFOLIO_PREVIEWS, pending: false})).concat('      ' + renderPlaceholder(projects.length, {t})).join('\n');
 }
 function scripts() {
   const bundle = readdirSync(web).find(f => /^site--[a-f0-9]{12}\.js$/.test(f));

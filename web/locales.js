@@ -117,6 +117,10 @@ window.PORTFOLIO_LOCALES = {
       "backProjects": "Back to projects"
     },
     "ui": {
+      "placeholder.label": "Next project",
+      "placeholder.eyebrow": "Coming soon",
+      "placeholder.title": "New work in progress",
+      "placeholder.body": "A sixth project is being prepared and will be added here soon.",
       "siteTitle": "Anna Ready — Education Portfolio",
       "description": "Anna Ready designs teacher training, learning materials, curriculum and education tools for Korean and international contexts.",
       "languageLabel": "Switch website to Korean",
@@ -325,6 +329,10 @@ window.PORTFOLIO_LOCALES = {
       "backProjects": "프로젝트 목록으로"
     },
     "ui": {
+      "placeholder.label": "다음 프로젝트",
+      "placeholder.eyebrow": "곧 공개",
+      "placeholder.title": "새 프로젝트 준비 중",
+      "placeholder.body": "여섯 번째 프로젝트를 준비하고 있습니다. 곧 이 자리에 추가됩니다.",
       "siteTitle": "Anna Ready — 교육 포트폴리오",
       "description": "한국과 국제 교육 맥락을 위한 교사 연수, 학습 자료, 교육과정과 교육 도구를 설계합니다.",
       "languageLabel": "웹사이트를 영어로 전환",
