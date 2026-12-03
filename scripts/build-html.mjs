@@ -55,5 +55,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log('web/index.html is current'); process.exit(0);
   }
   writeFileSync(file, built);
-  console.log('web/index.html updated (7 cards, script bundle, Korean font hints)');
+  console.log('web/index.html updated (project cards, script bundle, Korean font hints)');
 }

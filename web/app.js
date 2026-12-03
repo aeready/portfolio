@@ -21,7 +21,7 @@
   function withViewTransition(callback, sharedCard = null, direction = '') {
     if (reduceMotion || !supportsViewTransitions) { callback(); return; }
     const cardCover = () => sharedCard?.querySelector?.('.artifact-main-frame') || null;
-    const pageCover = () => $('#open-image');
+    const pageCover = () => $('#video-stage')?.hidden === false ? $('#video-stage') : $('#open-image');
     const name = (el, value) => { if (el) el.style.viewTransitionName = value; };
     try {
       document.documentElement.classList.add('vt-' + (direction || 'swap'));
@@ -165,6 +165,21 @@
     const [src, caption, source] = slides[slideIndex];
     const img = $('#gallery-image');
     const stage = $('#open-image');
+    const video = $('#gallery-video');
+    if (video) {
+      const videoSource = activeGallery === 'slides' ? activeProject.videos[slideIndex] : null;
+      stage.hidden = Boolean(videoSource);
+      $('#video-stage').hidden = !videoSource;
+      if (videoSource) {
+        video.setAttribute('aria-label', source);
+        video.setAttribute('poster', src);
+        if (video.getAttribute('src') !== videoSource) video.setAttribute('src', videoSource);
+      } else if (video.getAttribute('src')) {
+        video.pause?.();
+        video.removeAttribute?.('src');
+        video.load?.();
+      }
+    }
     const sequence = ++slideLoadSequence;
     window.clearTimeout(slideLoadTimer);
     stage.classList.remove('is-loading');
@@ -256,10 +271,14 @@
     const p = projects.find(item => item.id === id); if (!p) return;
     const wasOpen = dialog.open;
     if (!wasOpen) { lastFocus = document.activeElement; listScrollY = window.scrollY; }
-    if (!wasOpen || activeProject?.id !== id) activeGallery = 'slides'; activeProject = p; slideIndex = Math.max(0, Math.min(keepSlide, p.slides.length - 1));
+    if (!wasOpen || activeProject?.id !== id) activeGallery = 'slides';
+    $('#gallery-video')?.pause?.();
+    activeProject = p;
+    const gallerySamples = currentSlides();
+    slideIndex = Math.max(0, Math.min(keepSlide, gallerySamples.length - 1));
     const file = window.PORTFOLIO_ORIGINALS[p.original];
     $('#project-position').textContent = t('projectPosition', {number:projects.indexOf(p) + 1, total:projects.length});
-    const mainSample = p.slides[slideIndex];
+    const mainSample = gallerySamples[slideIndex];
     const dimensions = variants[mainSample[0]] || {width:1872, height:1053};
     $('#project-detail').innerHTML = `
       <header class="detail-head"><p class="eyebrow">${escape(p.label)}</p><h2 id="project-title">${escape(p.title)}</h2><p>${escape(p.summary)}</p></header>
@@ -268,11 +287,12 @@
         <div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">
           ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
           <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span class="image-enlarge" aria-hidden="true">↗</span></a>
+          ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video></div>` : ''}
           <div class="gallery-controls"><span id="slide-count"></span><div><button id="previous-slide" type="button" aria-label="${escape(t('previousSample'))}">←</button><button id="next-slide" type="button" aria-label="${escape(t('nextSample'))}">→</button></div></div>
           <p id="gallery-caption" class="gallery-caption" aria-live="polite"></p>
           <div id="gallery-thumbnails" class="gallery-thumbnails" role="group" aria-label="${escape(t('chooseSample'))}"></div>
         </div>
-        <section class="project-materials"><h3>${escape(t('materials'))}</h3><p class="file-scope">${escape(p.materialsNote || (file.available !== false ? t('sourceAvailable') : p.documents.length ? t('editableUnavailable') : p.originalFormat === 'pdf' ? t('workbookUnavailable') : t('noFullFile')))}</p><div class="document-links">${p.documents.map((doc, i) => {const external=doc[0].startsWith('https://');return external ? `<a class="button ${i === 0 ? 'primary' : 'outline'}" href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-action">${escape(doc[1])} <span aria-hidden="true">↗</span></span><span class="sr-only">${escape(t('newTab'))}</span></a>` : `<div class="document-card ${i === 0 ? 'primary' : 'outline'}"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-actions"><a href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer">${escape(t('viewInNewTab'))} <span aria-hidden="true">↗</span><span class="sr-only">${escape(t('newTab'))}</span></a><a href="${escape(doc[0])}" download>${escape(t('downloadFile'))} <span aria-hidden="true">↓</span></a></span></div>`}).join('')}</div>${file.available === false ? '' : `<div class="original-material"><button id="download-original" class="text-link" type="button" data-original="${escape(p.original)}">${escape(t(p.originalFormat === 'pdf' ? 'downloadOriginalPdf' : 'downloadOriginal'))} <span aria-hidden="true">↓</span></button><p class="download-meta">${escape(t('largeDownload', {size:(file.bytes / 1000000).toFixed(1)}))}</p><p id="download-status" class="download-status" role="status" aria-live="polite"></p></div>`}</section>
+        <section class="project-materials"><h3>${escape(t('materials'))}</h3><p class="file-scope">${escape(p.materialsNote || (file.available !== false ? t('sourceAvailable') : p.documents.length ? t('editableUnavailable') : p.originalFormat === 'pdf' ? t('workbookUnavailable') : t('noFullFile')))}</p><div class="document-links">${p.documents.map((doc, i) => {const external=doc[0].startsWith('https://');return external ? `<a class="button ${i === 0 ? 'primary' : 'outline'}" href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-action">${escape(doc[1])} <span aria-hidden="true">↗</span></span><span class="sr-only">${escape(t('newTab'))}</span></a>` : `<div class="document-card ${i === 0 ? 'primary' : 'outline'}"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-actions">${doc[2] === 'APKG' ? '' : `<a href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer">${escape(t('viewInNewTab'))} <span aria-hidden="true">↗</span><span class="sr-only">${escape(t('newTab'))}</span></a>`}<a href="${escape(doc[0])}" download>${escape(t('downloadFile'))} <span aria-hidden="true">↓</span></a></span></div>`}).join('')}</div>${file.available === false ? '' : `<div class="original-material"><button id="download-original" class="text-link" type="button" data-original="${escape(p.original)}">${escape(t(p.originalFormat === 'pdf' ? 'downloadOriginalPdf' : 'downloadOriginal'))} <span aria-hidden="true">↓</span></button><p class="download-meta">${escape(t('largeDownload', {size:(file.bytes / 1000000).toFixed(1)}))}</p><p id="download-status" class="download-status" role="status" aria-live="polite"></p></div>`}</section>
         </div>
         <section class="detail-role"><h3>${escape(t('myContribution'))}</h3><p><strong>${escape(p.role)}</strong></p><p>${escape(p.contribution)}</p></section>
         <div class="detail-story">${renderProjectStory(p)}${p.evidence ? `<section class="story-section evidence-section"><h3>${escape(t('evidence'))}</h3><p>${escape(p.evidence)}</p></section>` : ''}${p.note ? `<p class="detail-callout">${escape(p.note)}</p>` : ''}<section class="story-section detail-context"><h3>${escape(t('projectDetails'))}</h3>${p.caseStudy ? `<p>${escape(p.intro)}</p>` : ''}<div class="detail-facts"><div><strong>${escape(t('audience'))}</strong>${escape(p.audienceLabel)}</div><div><strong>${escape(t('context'))}</strong>${escape(p.context)}</div><div><strong>${escape(t('format'))}</strong>${escape(p.format)}</div></div></section>${p.source ? `<section class="story-section source-note"><h3>${escape(t('sourceScope'))}</h3><p>${escape(p.source)}</p></section>` : ''}</div>
@@ -360,7 +380,7 @@
     if (neighbor) { let list = matchedProjects(); if (!list.some(p => p.id === activeProject.id)) list = projects; const i = list.findIndex(p => p.id === activeProject.id); openProject(list[(i + (neighbor.dataset.neighbor === 'next' ? 1 : -1) + list.length) % list.length].id); }
   });
   let touchStartX = null;
-  dialog.addEventListener('touchstart', event => { if (event.target.closest('.gallery-stage')) touchStartX = event.changedTouches[0]?.screenX ?? null; }, {passive:true});
+  dialog.addEventListener('touchstart', event => { if (event.target.closest('#open-image')) touchStartX = event.changedTouches[0]?.screenX ?? null; }, {passive:true});
   dialog.addEventListener('touchend', event => {
     if (touchStartX === null || !activeProject) return;
     const delta = (event.changedTouches[0]?.screenX ?? touchStartX) - touchStartX;
@@ -372,10 +392,12 @@
     // Arrow keys turn pages from anywhere on the project page, except inside
     // controls that use the arrows themselves (strips, cabinet, fields).
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.target.closest('#gallery-video')) return;
     if (!event.target.closest('.gallery') && event.target.closest('input, textarea, select, [role="tablist"], [role="slider"], .ed-cabinet, .ed-strip, .gallery-thumbnails')) return;
     event.preventDefault(); stepSlide(event.key === 'ArrowRight' ? 1 : -1);
   });
   dialog.addEventListener('close', () => {
+    $('#gallery-video')?.pause?.();
     document.body.classList.remove('modal-open'); activeProject = null;
     window.scrollTo({top:listScrollY, behavior:'instant'});
     if (lastFocus?.getAttribute('id')) { const current = $('#' + lastFocus.getAttribute('id')); if (current) current.focus({preventScroll:true}); }

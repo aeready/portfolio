@@ -3,6 +3,13 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 3 December 2026 · Korean Office Survival Guide
+
+- Added the office Korean book as project five, with two videos, a 31-page Chapter 1 preview, both original PDFs, and an importable Anki deck.
+- Consolidated the filters into Teacher Training, Curriculum, and Apps. Apps has a coming-soon state.
+- The book and its companion files are all rights reserved. The footer now accounts for project-specific terms.
+- Revert this update to restore the previous cards and filters.
+
 ## 22 Nov 2026 (8) — Accessibility, pre-rendered cards, one script bundle, indexing (main)
 
 - **Project cards** are now `<article>`s with the link on the title and a stretched `::after` (no more `aria-label` override; text readable by screen readers). Focus ring still shows on the whole card (`:has(:focus-visible)`); the title link draws none. `.project-0X` classes are gone: CSS uses `[data-project-card="…"]`.

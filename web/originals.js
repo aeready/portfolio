@@ -45,5 +45,22 @@ window.PORTFOLIO_ORIGINALS = {
     "bytes": 34070904,
     "sha256": "03036d56d8ab14acaf87ebffea36877492ce05f8836102d4130709432195676e",
     "url": "assets/originals/usa-camp-workbook.pdf"
+  },
+  "korean-office-survival-guide": {
+    "available": false,
+    "filename": "korean-office-survival-guide.pdf",
+    "bytes": 0,
+    "relatedFiles": [
+      {
+        "url": "assets/downloads/korean-office-survival-guide.pdf",
+        "bytes": 21455781,
+        "sha256": "c36daa9c5df5f9c7a0056e22f879e2a7a5c323f2461b78d013c2d127428a3dbe"
+      },
+      {
+        "url": "assets/downloads/korean-office-flashcards.pdf",
+        "bytes": 8956139,
+        "sha256": "7d496fbba46562a1236b4ae3ba1c8a0115492dd1f7020a297dba65245ab66d28"
+      }
+    ]
   }
 };

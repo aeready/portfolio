@@ -53,3 +53,24 @@ for(const file of ['style.css','overhaul-v2.css',bundleName,'robots.txt','sitema
  assert.equal(head.headers.get('content-length'),String(expected.length));assert.equal(await head.text(),'');
 }
 console.log('Compressed and shared embedded assets serve byte-exact content and HEAD metadata.');
+
+const videoFile = fs.readdirSync('web/assets/office-guide').find(name => /^hands-holding-book--.+\.mp4$/.test(name));
+const videoUrl = 'https://test/assets/office-guide/' + videoFile;
+const videoBytes = fs.readFileSync('web/assets/office-guide/' + videoFile);
+const videoHead = await built.fetch(new Request(videoUrl,{method:'HEAD'}),{});
+assert.equal(videoHead.headers.get('content-type'),'video/mp4');
+assert.equal(videoHead.headers.get('content-length'),String(videoBytes.length));
+assert.equal(videoHead.headers.get('accept-ranges'),'bytes');
+for (const [range,start,end] of [['bytes=0-127',0,127],['bytes=-32',videoBytes.length-32,videoBytes.length-1]]) {
+ const res = await built.fetch(new Request(videoUrl,{headers:{range}}),{});
+ assert.equal(res.status,206);
+ assert.equal(res.headers.get('content-range'),`bytes ${start}-${end}/${videoBytes.length}`);
+ assert.deepEqual(Buffer.from(await res.arrayBuffer()),videoBytes.subarray(start,end+1));
+}
+const unsatisfiable = await built.fetch(new Request(videoUrl,{headers:{range:'bytes=900000000-'}}),{});
+assert.equal(unsatisfiable.status,416);
+assert.equal(unsatisfiable.headers.get('content-range'),`bytes */${videoBytes.length}`);
+const deck = await built.fetch(new Request('https://test/assets/downloads/korean-office-anki.apkg'),{});
+assert.equal(deck.headers.get('content-type'),'application/zip');
+assert.deepEqual(Buffer.from(await deck.arrayBuffer()),fs.readFileSync('web/assets/downloads/korean-office-anki.apkg'));
+console.log('Video range requests and the downloadable Anki deck passed.');

@@ -38,7 +38,8 @@
       const current = b.getAttribute('aria-pressed') === 'true';
       return `<li style="--i:${i}"><button type="button" data-go="${i}" aria-label="${esc(b.getAttribute('aria-label') || String(i + 1))}"${current ? ' aria-current="page"' : ''}><img src="${esc(src)}"${srcset ? ` srcset="${esc(srcset)}" sizes="(max-width: 760px) 45vw, 260px"` : ''} alt="" loading="lazy" decoding="async"><span class="ed-sheet-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></button></li>`;
     }).join('');
-    sheet.querySelector('.ed-sheet-title').textContent = ui().sheetTitle || 'All pages';
+    const mediaTab = detail.querySelector('#gallery-video') && detail.querySelector('[data-gallery="slides"][aria-pressed="true"]');
+    sheet.querySelector('.ed-sheet-title').textContent = (mediaTab ? ui().mediaSheet : ui().sheetTitle) || 'All pages';
     sheet.querySelector('.ed-sheet-close').setAttribute('aria-label', ui().sheetClose || 'Close all pages');
     if (!sheet.open) sheet.showModal();
     (grid.querySelector('[aria-current]') || grid.querySelector('button'))?.focus({preventScroll: true});
@@ -53,7 +54,7 @@
     if (!go) return;
     detail.querySelectorAll('.gallery-thumbnails button')[+go.dataset.go]?.click();
     closeSheet();
-    detail.querySelector('#open-image')?.focus({preventScroll: true});
+    detail.querySelector('#open-image:not([hidden]), #video-stage:not([hidden]) video')?.focus({preventScroll: true});
   });
   dialog.addEventListener('close', closeSheet);
 
@@ -256,8 +257,10 @@
     }
     const b = controls?.querySelector('.ed-sheet-open');
     const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
-    if (b) setText(b.querySelector('.ed-sheet-label'), `${ui().sheetOpen || 'All pages'} · ${thumbs}`);
-    if (b) { b.querySelector('.ed-sheet-label').dataset.n = String(thumbs); b.setAttribute('aria-label', `${ui().sheetOpen || 'All pages'} · ${thumbs}`); }
+    const mediaTab = detail.querySelector('#gallery-video') && detail.querySelector('[data-gallery="slides"][aria-pressed="true"]');
+    const sheetName = mediaTab ? ui().mediaSheet : ui().sheetOpen;
+    if (b) setText(b.querySelector('.ed-sheet-label'), `${sheetName || 'All pages'} · ${thumbs}`);
+    if (b) { b.querySelector('.ed-sheet-label').dataset.n = String(thumbs); b.setAttribute('aria-label', `${sheetName || 'All pages'} · ${thumbs}`); }
     const gallery = detail.querySelector('.gallery');
     if (gallery && finePointer.matches && !gallery.querySelector('.ed-loupe-hint')) {
       const hint = el('p', 'ed-loupe-hint'); (gallery.querySelector('.gallery-controls') || gallery).append(hint);

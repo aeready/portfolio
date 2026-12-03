@@ -10,7 +10,7 @@
   const FEATURED = ['adult-communication', 'reading-for-meaning', 'epik-music'];
   const TONES = ['lime', 'ink', 'cream'];
   // Display order of the projects (data order in projects.js is not the page order).
-  const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook'];
+  const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
   function previewImage(variants, src, sizes, eager = false, pending = true) {
     const cls = pending ? 'preview-image image-pending' : 'preview-image';
     const asset = variants[src];

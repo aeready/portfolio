@@ -4,3 +4,6 @@ dist/
 
 .qa/
 node_modules/
+
+/web/assets/downloads/korean-office-survival-guide.pdf
+/web/assets/downloads/korean-office-flashcards.pdf

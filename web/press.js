@@ -141,7 +141,7 @@
 
   /* ---------- Gallery height fitted to the project's tallest slide -------- */
   const fitStage = () => {
-    const stage = document.querySelector('#project-dialog .gallery-stage');
+    const stage = document.querySelector('#project-dialog .gallery-stage:not([hidden])');
     const ratios = [...document.querySelectorAll('#project-dialog .gallery-thumbnails img')].map(i =>
       i.naturalWidth ? i.naturalHeight / i.naturalWidth : (+i.getAttribute('height') || 0) / (+i.getAttribute('width') || 1)).filter(r => r > 0);
     if (!stage || !ratios.length) return;

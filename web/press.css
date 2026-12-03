@@ -1297,7 +1297,7 @@ html { overflow-x: clip; }
    the gallery keeps one height so the page never jumps between slides. ---- */
 #project-dialog :is(.detail-role, .detail-story > *, .case-study > *:not(h3), .project-materials),
 #project-dialog .detail-role > p:first-of-type strong { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
-#project-dialog .gallery-stage {
+#project-dialog .gallery-stage:not([hidden]) {
   width: 100% !important; display: grid !important; place-items: center; justify-self: stretch;
 }
 #project-dialog #gallery-image { max-width: 100% !important; width: auto !important; height: auto !important; }
@@ -1494,3 +1494,16 @@ html { overflow-x: clip; }
 .zoom-view .zv-count { font: 700 .875rem/1 var(--label); letter-spacing: .04em; text-align: center; }
 @media (prefers-reduced-motion: no-preference) { .zoom-view[open] { animation: v2-fade-in 220ms ease both; } @keyframes v2-fade-in { from { opacity: 0; } to { opacity: 1; } } }
 #project-dialog .gallery-stage::before { left: var(--sx, 0) !important; top: var(--sy, 0) !important; width: var(--sw, 0) !important; height: var(--sh, 0) !important; right: auto !important; bottom: auto !important; }
+
+/* The book gallery uses the same stage for still previews and native video controls. */
+#project-dialog .gallery #video-stage { cursor: default; }
+#project-dialog .gallery #gallery-video {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+}
+#project-dialog .gallery :is(#open-image, #video-stage)[hidden] { display: none; }

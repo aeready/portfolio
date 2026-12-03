@@ -2468,5 +2468,529 @@ window.PORTFOLIO_PREVIEWS = {
         "bytes": 8948
       }
     ]
+  },
+  "assets/office-guide/hands-holding-book--bd257517e70b.webp": {
+    "original": "assets/office-guide/hands-holding-book--bd257517e70b.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 93744,
+    "outputs": [
+      {
+        "path": "assets/office-guide/hands-holding-book-160--4d7153b95846.webp",
+        "width": 160,
+        "height": 90,
+        "bytes": 4438
+      }
+    ]
+  },
+  "assets/office-guide/rotating-book--3971bb3a849b.webp": {
+    "original": "assets/office-guide/rotating-book--3971bb3a849b.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 21066,
+    "outputs": [
+      {
+        "path": "assets/office-guide/rotating-book-160--7afc1c2c6bc9.webp",
+        "width": 160,
+        "height": 90,
+        "bytes": 1406
+      }
+    ]
+  },
+  "assets/office-guide/book-and-cards--fea4fa1085e0.webp": {
+    "original": "assets/office-guide/book-and-cards--fea4fa1085e0.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 95694,
+    "outputs": [
+      {
+        "path": "assets/office-guide/book-and-cards-160--9043bb775296.webp",
+        "width": 160,
+        "height": 107,
+        "bytes": 4482
+      }
+    ]
+  },
+  "assets/office-guide/book-spread--19bcf43f812b.webp": {
+    "original": "assets/office-guide/book-spread--19bcf43f812b.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 120790,
+    "outputs": [
+      {
+        "path": "assets/office-guide/book-spread-160--eb0ba6d4a072.webp",
+        "width": 160,
+        "height": 107,
+        "bytes": 2062
+      }
+    ]
+  },
+  "assets/office-guide/cards-flatlay--79a3645f7224.webp": {
+    "original": "assets/office-guide/cards-flatlay--79a3645f7224.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 45380,
+    "outputs": [
+      {
+        "path": "assets/office-guide/cards-flatlay-160--94366ef64007.webp",
+        "width": 160,
+        "height": 107,
+        "bytes": 2392
+      }
+    ]
+  },
+  "assets/office-guide/page-01--21c4a5a7610b.webp": {
+    "original": "assets/office-guide/page-01--21c4a5a7610b.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 62528,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-01-160--97acaed6aae8.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 8220
+      }
+    ]
+  },
+  "assets/office-guide/page-02--b49de54fa8d5.webp": {
+    "original": "assets/office-guide/page-02--b49de54fa8d5.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 21530,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-02-160--261ef79cff9a.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 2412
+      }
+    ]
+  },
+  "assets/office-guide/page-03--8997625c120b.webp": {
+    "original": "assets/office-guide/page-03--8997625c120b.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 36014,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-03-160--9c6385301d30.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 1506
+      }
+    ]
+  },
+  "assets/office-guide/page-04--3501fb519409.webp": {
+    "original": "assets/office-guide/page-04--3501fb519409.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 70340,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-04-160--bb5fb28eb6e9.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3490
+      }
+    ]
+  },
+  "assets/office-guide/page-05--e330f230188c.webp": {
+    "original": "assets/office-guide/page-05--e330f230188c.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 61430,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-05-160--940da9b570f4.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 2980
+      }
+    ]
+  },
+  "assets/office-guide/page-06--b1725eb05859.webp": {
+    "original": "assets/office-guide/page-06--b1725eb05859.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 137184,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-06-160--77971710e129.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 5186
+      }
+    ]
+  },
+  "assets/office-guide/page-07--6eda1be91069.webp": {
+    "original": "assets/office-guide/page-07--6eda1be91069.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 115756,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-07-160--c2b5c234b312.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4492
+      }
+    ]
+  },
+  "assets/office-guide/page-08--1a883c272952.webp": {
+    "original": "assets/office-guide/page-08--1a883c272952.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 167262,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-08-160--241dfdf7beab.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 6266
+      }
+    ]
+  },
+  "assets/office-guide/page-09--526ced65e9e5.webp": {
+    "original": "assets/office-guide/page-09--526ced65e9e5.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 92572,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-09-160--d2ece10bdc25.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4204
+      }
+    ]
+  },
+  "assets/office-guide/page-10--98b16b41666d.webp": {
+    "original": "assets/office-guide/page-10--98b16b41666d.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 94162,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-10-160--3140d8084620.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4150
+      }
+    ]
+  },
+  "assets/office-guide/page-11--63d741fcf6f7.webp": {
+    "original": "assets/office-guide/page-11--63d741fcf6f7.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 88686,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-11-160--8156d909158c.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 5688
+      }
+    ]
+  },
+  "assets/office-guide/page-12--8822a4f58f05.webp": {
+    "original": "assets/office-guide/page-12--8822a4f58f05.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 94446,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-12-160--f5d59fe2718e.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 5282
+      }
+    ]
+  },
+  "assets/office-guide/page-13--1132c463a7fb.webp": {
+    "original": "assets/office-guide/page-13--1132c463a7fb.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 121544,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-13-160--337c9d62fd02.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 5204
+      }
+    ]
+  },
+  "assets/office-guide/page-14--60260a98150d.webp": {
+    "original": "assets/office-guide/page-14--60260a98150d.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 95292,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-14-160--06dd57fc36d2.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3776
+      }
+    ]
+  },
+  "assets/office-guide/page-15--341958ff0fab.webp": {
+    "original": "assets/office-guide/page-15--341958ff0fab.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 116310,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-15-160--f046d7b04682.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 5494
+      }
+    ]
+  },
+  "assets/office-guide/page-16--2eb22c218a32.webp": {
+    "original": "assets/office-guide/page-16--2eb22c218a32.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 78042,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-16-160--222e4be01301.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3932
+      }
+    ]
+  },
+  "assets/office-guide/page-17--f65714ca470a.webp": {
+    "original": "assets/office-guide/page-17--f65714ca470a.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 86784,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-17-160--c71730563392.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4590
+      }
+    ]
+  },
+  "assets/office-guide/page-18--22b35a99e8e4.webp": {
+    "original": "assets/office-guide/page-18--22b35a99e8e4.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 78448,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-18-160--bfee0f5c95da.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3512
+      }
+    ]
+  },
+  "assets/office-guide/page-19--05ed1979d6ac.webp": {
+    "original": "assets/office-guide/page-19--05ed1979d6ac.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 90868,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-19-160--53c960e36345.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4218
+      }
+    ]
+  },
+  "assets/office-guide/page-20--041fc7f36e84.webp": {
+    "original": "assets/office-guide/page-20--041fc7f36e84.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 87886,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-20-160--2512ed561058.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4008
+      }
+    ]
+  },
+  "assets/office-guide/page-21--3d8f1270a492.webp": {
+    "original": "assets/office-guide/page-21--3d8f1270a492.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 65324,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-21-160--1844042800e3.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3044
+      }
+    ]
+  },
+  "assets/office-guide/page-22--e644fcd77694.webp": {
+    "original": "assets/office-guide/page-22--e644fcd77694.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 61648,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-22-160--8b96be5a1471.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 2832
+      }
+    ]
+  },
+  "assets/office-guide/page-23--72f43c12a484.webp": {
+    "original": "assets/office-guide/page-23--72f43c12a484.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 72678,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-23-160--00fd8aa7a716.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3546
+      }
+    ]
+  },
+  "assets/office-guide/page-24--dab22f975805.webp": {
+    "original": "assets/office-guide/page-24--dab22f975805.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 68298,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-24-160--a45b66284900.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3320
+      }
+    ]
+  },
+  "assets/office-guide/page-25--eb3ab98498c4.webp": {
+    "original": "assets/office-guide/page-25--eb3ab98498c4.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 56516,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-25-160--179556f2fecb.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 2770
+      }
+    ]
+  },
+  "assets/office-guide/page-26--dedf94b578ad.webp": {
+    "original": "assets/office-guide/page-26--dedf94b578ad.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 58418,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-26-160--d04d8394946f.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 2822
+      }
+    ]
+  },
+  "assets/office-guide/page-27--5067e0b4be88.webp": {
+    "original": "assets/office-guide/page-27--5067e0b4be88.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 72474,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-27-160--e319a63376de.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3312
+      }
+    ]
+  },
+  "assets/office-guide/page-28--f8fb7179760e.webp": {
+    "original": "assets/office-guide/page-28--f8fb7179760e.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 144462,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-28-160--cab4dda29691.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 6242
+      }
+    ]
+  },
+  "assets/office-guide/page-29--44324bccdf61.webp": {
+    "original": "assets/office-guide/page-29--44324bccdf61.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 100784,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-29-160--635f0cf930d9.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 4868
+      }
+    ]
+  },
+  "assets/office-guide/page-30--f8aa31d36f0b.webp": {
+    "original": "assets/office-guide/page-30--f8aa31d36f0b.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 56372,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-30-160--49601c7abf45.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 3368
+      }
+    ]
+  },
+  "assets/office-guide/page-31--3434e8dd75c9.webp": {
+    "original": "assets/office-guide/page-31--3434e8dd75c9.webp",
+    "width": 1180,
+    "height": 1670,
+    "bytes": 108598,
+    "outputs": [
+      {
+        "path": "assets/office-guide/page-31-160--7399c9306a16.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 5116
+      }
+    ]
+  },
+  "assets/office-guide/cover--fda51c09b408.webp": {
+    "original": "assets/office-guide/cover--fda51c09b408.webp",
+    "width": 989,
+    "height": 1400,
+    "bytes": 59896,
+    "outputs": [
+      {
+        "path": "assets/office-guide/cover-160--618040d19965.webp",
+        "width": 160,
+        "height": 226,
+        "bytes": 8284
+      },
+      {
+        "path": "assets/office-guide/cover-480--e0ea9bf245b7.webp",
+        "width": 480,
+        "height": 679,
+        "bytes": 24904
+      }
+    ]
   }
 };

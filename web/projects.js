@@ -716,7 +716,7 @@ window.PORTFOLIO_PROJECTS = [
     "title": "Beyond Teacher Induction",
     "label": "Educational research",
     "categories": [
-      "research"
+      "training"
     ],
     "audiences": [
       "educators"
@@ -944,7 +944,6 @@ window.PORTFOLIO_PROJECTS = [
     "title": "USA Camp",
     "label": "Curriculum design",
     "categories": [
-      "students",
       "curriculum"
     ],
     "audiences": [
@@ -1234,5 +1233,447 @@ window.PORTFOLIO_PROJECTS = [
       5,
       2
     ]
+  },
+  {
+    "id": "korean-office-survival-guide",
+    "original": "korean-office-survival-guide",
+    "number": "05",
+    "title": "첫 출근 했습니다! — Korean Office Survival Guide",
+    "displayTitle": "Korean Office Survival Guide",
+    "label": "Curriculum · Business Korean",
+    "displayLabel": "Curriculum · Business Korean",
+    "categories": [
+      "curriculum"
+    ],
+    "audiences": [
+      "adults"
+    ],
+    "audienceLabel": "Adults learning Korean for the workplace",
+    "format": "381-page self-study book, flashcards and Anki deck",
+    "context": "Business Korean and workplace communication",
+    "summary": "A self-study guide to using Korean at work, from getting titles right to writing messages and navigating meetings.",
+    "intro": "I built a self-study book for adults who already speak some Korean and are starting work in a Korean office. Readers follow a new hire at a fictional company and practice choosing what to say, write and ask in everyday workplace situations.",
+    "role": "Author and curriculum designer",
+    "contribution": "I structured the book around common workplace situations and paired the dialogues and practice tasks with printable flashcards and an Anki deck.",
+    "decisions": [
+      "Use a fictional company and recurring colleagues so learners can see how a relationship changes the phrasing.",
+      "Pair model dialogues with phrases at different levels of formality and exercises that ask learners to choose or rewrite a response."
+    ],
+    "evidence": "",
+    "note": "",
+    "source": "First edition, November 2026. The people, company and workplace documents in the book are fictional teaching examples.",
+    "cover": "assets/office-guide/cover--fda51c09b408.webp",
+    "coverAlt": "Front cover of 첫 출근 했습니다! — Korean Office Survival Guide.",
+    "previewSecondary": "assets/office-guide/book-spread--19bcf43f812b.webp",
+    "previewSecondaryAlt": "An open spread showing two sample pages.",
+    "previewTertiary": "assets/office-guide/cards-flatlay--79a3645f7224.webp",
+    "previewTertiaryAlt": "Korean vocabulary cards laid out on a table.",
+    "previewCaption": "Cover, a sample spread and the companion flashcards.",
+    "previewIndices": [
+      0,
+      3,
+      4
+    ],
+    "galleryLabels": [
+      "Book & videos",
+      "Read Chapter 1"
+    ],
+    "slides": [
+      [
+        "assets/office-guide/hands-holding-book--bd257517e70b.webp",
+        "Hands holding the book.",
+        "Book in hand"
+      ],
+      [
+        "assets/office-guide/rotating-book--3971bb3a849b.webp",
+        "A rotating view of the book and its spine.",
+        "Rotating book mockup"
+      ],
+      [
+        "assets/office-guide/book-and-cards--fea4fa1085e0.webp",
+        "The book and its companion flashcards.",
+        "Book and flashcards"
+      ],
+      [
+        "assets/office-guide/book-spread--19bcf43f812b.webp",
+        "An open spread showing two sample pages.",
+        "Sample spread"
+      ],
+      [
+        "assets/office-guide/cards-flatlay--79a3645f7224.webp",
+        "Korean vocabulary cards laid out on a table.",
+        "Flashcard preview"
+      ]
+    ],
+    "videos": [
+      "assets/office-guide/hands-holding-book--dde66a4bb925.mp4",
+      "assets/office-guide/rotating-book--6a0835ace802.mp4"
+    ],
+    "bookSlides": [
+      [
+        "assets/office-guide/page-01--21c4a5a7610b.webp",
+        "Front cover.",
+        "Page 1"
+      ],
+      [
+        "assets/office-guide/page-02--b49de54fa8d5.webp",
+        "Book preview, page 2.",
+        "Page 2"
+      ],
+      [
+        "assets/office-guide/page-03--8997625c120b.webp",
+        "Book preview, page 3.",
+        "Page 3"
+      ],
+      [
+        "assets/office-guide/page-04--3501fb519409.webp",
+        "Book preview, page 4.",
+        "Page 4"
+      ],
+      [
+        "assets/office-guide/page-05--e330f230188c.webp",
+        "Book preview, page 5.",
+        "Page 5"
+      ],
+      [
+        "assets/office-guide/page-06--b1725eb05859.webp",
+        "Book preview, page 6.",
+        "Page 6"
+      ],
+      [
+        "assets/office-guide/page-07--6eda1be91069.webp",
+        "Book preview, page 7.",
+        "Page 7"
+      ],
+      [
+        "assets/office-guide/page-08--1a883c272952.webp",
+        "Book preview, page 8.",
+        "Page 8"
+      ],
+      [
+        "assets/office-guide/page-09--526ced65e9e5.webp",
+        "Book preview, page 9.",
+        "Page 9"
+      ],
+      [
+        "assets/office-guide/page-10--98b16b41666d.webp",
+        "Book preview, page 10.",
+        "Page 10"
+      ],
+      [
+        "assets/office-guide/page-11--63d741fcf6f7.webp",
+        "Book preview, page 11.",
+        "Page 11"
+      ],
+      [
+        "assets/office-guide/page-12--8822a4f58f05.webp",
+        "Chapter 1 opener: The Korean Company Map.",
+        "Page 12"
+      ],
+      [
+        "assets/office-guide/page-13--1132c463a7fb.webp",
+        "Book preview, page 13.",
+        "Page 13"
+      ],
+      [
+        "assets/office-guide/page-14--60260a98150d.webp",
+        "Book preview, page 14.",
+        "Page 14"
+      ],
+      [
+        "assets/office-guide/page-15--341958ff0fab.webp",
+        "Book preview, page 15.",
+        "Page 15"
+      ],
+      [
+        "assets/office-guide/page-16--2eb22c218a32.webp",
+        "Book preview, page 16.",
+        "Page 16"
+      ],
+      [
+        "assets/office-guide/page-17--f65714ca470a.webp",
+        "Book preview, page 17.",
+        "Page 17"
+      ],
+      [
+        "assets/office-guide/page-18--22b35a99e8e4.webp",
+        "Book preview, page 18.",
+        "Page 18"
+      ],
+      [
+        "assets/office-guide/page-19--05ed1979d6ac.webp",
+        "Book preview, page 19.",
+        "Page 19"
+      ],
+      [
+        "assets/office-guide/page-20--041fc7f36e84.webp",
+        "Book preview, page 20.",
+        "Page 20"
+      ],
+      [
+        "assets/office-guide/page-21--3d8f1270a492.webp",
+        "Book preview, page 21.",
+        "Page 21"
+      ],
+      [
+        "assets/office-guide/page-22--e644fcd77694.webp",
+        "Book preview, page 22.",
+        "Page 22"
+      ],
+      [
+        "assets/office-guide/page-23--72f43c12a484.webp",
+        "Book preview, page 23.",
+        "Page 23"
+      ],
+      [
+        "assets/office-guide/page-24--dab22f975805.webp",
+        "Book preview, page 24.",
+        "Page 24"
+      ],
+      [
+        "assets/office-guide/page-25--eb3ab98498c4.webp",
+        "Book preview, page 25.",
+        "Page 25"
+      ],
+      [
+        "assets/office-guide/page-26--dedf94b578ad.webp",
+        "Book preview, page 26.",
+        "Page 26"
+      ],
+      [
+        "assets/office-guide/page-27--5067e0b4be88.webp",
+        "Book preview, page 27.",
+        "Page 27"
+      ],
+      [
+        "assets/office-guide/page-28--f8fb7179760e.webp",
+        "Book preview, page 28.",
+        "Page 28"
+      ],
+      [
+        "assets/office-guide/page-29--44324bccdf61.webp",
+        "Book preview, page 29.",
+        "Page 29"
+      ],
+      [
+        "assets/office-guide/page-30--f8aa31d36f0b.webp",
+        "Book preview, page 30.",
+        "Page 30"
+      ],
+      [
+        "assets/office-guide/page-31--3434e8dd75c9.webp",
+        "Chapter 1 review and closing culture note.",
+        "Page 31"
+      ]
+    ],
+    "documents": [
+      [
+        "assets/downloads/korean-office-survival-guide.pdf",
+        "Full book",
+        "PDF"
+      ],
+      [
+        "assets/downloads/korean-office-flashcards.pdf",
+        "Flashcards",
+        "PDF"
+      ],
+      [
+        "assets/downloads/korean-office-anki.apkg",
+        "Anki flashcard deck",
+        "APKG"
+      ]
+    ],
+    "materialsNote": "Import the .apkg file into Anki to study the flashcards. © 2026 Anna Ready. All rights reserved for the book and companion files.",
+    "ko": {
+      "title": "첫 출근 했습니다! — Korean Office Survival Guide",
+      "displayTitle": "첫 출근 했습니다!",
+      "label": "교육과정 · 비즈니스 한국어",
+      "displayLabel": "교육과정 · 비즈니스 한국어",
+      "audienceLabel": "직장에서 쓸 한국어를 배우는 성인 학습자",
+      "format": "381쪽 독학 교재, 단어 카드 및 Anki 덱",
+      "context": "비즈니스 한국어와 직장 내 의사소통",
+      "summary": "직급과 호칭부터 메시지 작성과 회의까지, 직장에서 쓰는 한국어를 혼자 공부할 수 있는 교재입니다.",
+      "intro": "한국어를 어느 정도 할 수 있고 한국 회사에서 처음 일하는 성인 학습자를 위한 독학 교재를 만들었습니다. 가상의 회사에 입사한 인물을 따라가며 일상적인 업무 상황에서 무엇을 말하고, 쓰고, 질문할지 연습할 수 있습니다.",
+      "role": "교재 집필 및 교육과정 설계",
+      "contribution": "자주 마주하는 직장 상황을 중심으로 교재를 구성하고, 대화문과 연습 문제에 인쇄용 단어 카드와 Anki 덱을 함께 제작했습니다.",
+      "decisions": [
+        "가상의 회사와 여러 과에 등장하는 동료를 설정하여 상대와의 관계에 따라 표현이 어떻게 달라지는지 보여 줍니다.",
+        "예시 대화문과 함께 격식 수준에 따른 표현을 제시하고, 답변을 고르거나 고쳐 쓰는 문제를 넣었습니다."
+      ],
+      "evidence": "",
+      "note": "",
+      "source": "2026년 11월 초판. 책에 등장하는 인물과 회사, 업무 문서는 학습을 위한 가상의 예시입니다.",
+      "coverAlt": "첫 출근 했습니다! 한국 직장 생활 안내서의 앞표지.",
+      "previewSecondaryAlt": "책을 펼친 두 페이지의 예시입니다.",
+      "previewTertiaryAlt": "한국어 단어 카드를 펼쳐 놓은 모습입니다.",
+      "previewCaption": "책 표지, 펼침면 예시와 단어 카드.",
+      "galleryLabels": [
+        "책과 영상",
+        "제1과 읽기"
+      ],
+      "slides": [
+        [
+          "책을 손에 든 모습입니다.",
+          "책을 손에 든 모습"
+        ],
+        [
+          "책이 회전하며 표지와 책등을 보여 줍니다.",
+          "회전하는 책 모형"
+        ],
+        [
+          "책과 함께 사용하는 단어 카드입니다.",
+          "책과 단어 카드"
+        ],
+        [
+          "책을 펼친 두 페이지의 예시입니다.",
+          "책 펼침면"
+        ],
+        [
+          "한국어 단어 카드를 펼쳐 놓은 모습입니다.",
+          "단어 카드 미리보기"
+        ]
+      ],
+      "bookSlides": [
+        [
+          "앞표지.",
+          "1쪽"
+        ],
+        [
+          "책 미리보기 2쪽.",
+          "2쪽"
+        ],
+        [
+          "책 미리보기 3쪽.",
+          "3쪽"
+        ],
+        [
+          "책 미리보기 4쪽.",
+          "4쪽"
+        ],
+        [
+          "책 미리보기 5쪽.",
+          "5쪽"
+        ],
+        [
+          "책 미리보기 6쪽.",
+          "6쪽"
+        ],
+        [
+          "책 미리보기 7쪽.",
+          "7쪽"
+        ],
+        [
+          "책 미리보기 8쪽.",
+          "8쪽"
+        ],
+        [
+          "책 미리보기 9쪽.",
+          "9쪽"
+        ],
+        [
+          "책 미리보기 10쪽.",
+          "10쪽"
+        ],
+        [
+          "책 미리보기 11쪽.",
+          "11쪽"
+        ],
+        [
+          "제1과 시작: 회사 조직과 호칭.",
+          "12쪽"
+        ],
+        [
+          "책 미리보기 13쪽.",
+          "13쪽"
+        ],
+        [
+          "책 미리보기 14쪽.",
+          "14쪽"
+        ],
+        [
+          "책 미리보기 15쪽.",
+          "15쪽"
+        ],
+        [
+          "책 미리보기 16쪽.",
+          "16쪽"
+        ],
+        [
+          "책 미리보기 17쪽.",
+          "17쪽"
+        ],
+        [
+          "책 미리보기 18쪽.",
+          "18쪽"
+        ],
+        [
+          "책 미리보기 19쪽.",
+          "19쪽"
+        ],
+        [
+          "책 미리보기 20쪽.",
+          "20쪽"
+        ],
+        [
+          "책 미리보기 21쪽.",
+          "21쪽"
+        ],
+        [
+          "책 미리보기 22쪽.",
+          "22쪽"
+        ],
+        [
+          "책 미리보기 23쪽.",
+          "23쪽"
+        ],
+        [
+          "책 미리보기 24쪽.",
+          "24쪽"
+        ],
+        [
+          "책 미리보기 25쪽.",
+          "25쪽"
+        ],
+        [
+          "책 미리보기 26쪽.",
+          "26쪽"
+        ],
+        [
+          "책 미리보기 27쪽.",
+          "27쪽"
+        ],
+        [
+          "책 미리보기 28쪽.",
+          "28쪽"
+        ],
+        [
+          "책 미리보기 29쪽.",
+          "29쪽"
+        ],
+        [
+          "책 미리보기 30쪽.",
+          "30쪽"
+        ],
+        [
+          "제1과 복습과 문화 이야기.",
+          "31쪽"
+        ]
+      ],
+      "documents": [
+        [
+          "전체 교재",
+          "PDF"
+        ],
+        [
+          "단어 카드",
+          "PDF"
+        ],
+        [
+          "Anki 단어 카드 덱",
+          "APKG"
+        ]
+      ],
+      "materialsNote": "Anki에서 .apkg 파일을 가져와 단어 카드를 학습할 수 있습니다. 책과 관련 자료의 모든 권리를 보유합니다."
+    }
   }
 ];

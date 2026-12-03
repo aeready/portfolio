@@ -43,7 +43,7 @@ if(initialHash){assert(byId('project-dialog').open);assert.equal(history.state.p
 const projects=window.PORTFOLIO_PROJECTS;
 const grid=byId('project-grid');
 const cards=()=>[...grid.innerHTML.matchAll(/class="project-card\b/g)].length;
-assert.equal(projects.length,4);assert.equal(cards(),4);assert(!projects.some(p=>p.id==='adult-communication'||p.id==='chuseok-thanksgiving-storybook'||p.id==='advice-suggestions-lesson'));const reading=projects.find(p=>p.id==='reading-for-meaning');assert.equal(reading.slides.length,32);assert.equal(reading.bookSlides.length,6);
+assert.equal(projects.length,5);assert.equal(cards(),5);assert(!projects.some(p=>p.id==='adult-communication'||p.id==='chuseok-thanksgiving-storybook'||p.id==='advice-suggestions-lesson'));const reading=projects.find(p=>p.id==='reading-for-meaning');assert.equal(reading.slides.length,32);assert.equal(reading.bookSlides.length,6);
 function assertCardActions(){const previewCount=grid.children.filter(e=>e.classes.has('preview-open')).length;assert.equal(grid.children.filter(e=>e.attrs.tag==='img').length,previewCount,'Each preview has an image');assert.equal(previewCount,cards()*3,'Every card shows three preview images');assert(!grid.innerHTML.includes('artifact-caption'),'Descriptor slips are removed');const articles=grid.children.filter(e=>e.classes.has('project-card'));assert.equal(articles.length,cards(),'Every card is rendered');const links=grid.children.filter(e=>e.attrs.tag==='a'&&'data-project' in e.attrs);assert.equal(links.length,cards(),'One focus target (the title link) per card');assert.equal(grid.children.filter(e=>e.attrs.tag==='button').length,0,'No nested card buttons');assert(!grid.innerHTML.includes('title="'),'No hover tooltips on aria-hidden previews');for(const card of articles){assert.equal(card.attrs.tag,'article','Card is an <article>');assert(!('aria-label' in card.attrs),'Card text is not overridden by an aria-label');}for(const link of links){assert(link.attrs.href.startsWith('#project/'),'Card has a hash fallback');assert.equal(link.attrs['aria-controls'],'project-dialog');}}
 assertCardActions();assert.equal(document.documentElement.getAttribute('lang'),'en');
 await grid.emit('click',{target:byId('project-link-reading-for-meaning')});
@@ -61,15 +61,36 @@ await byId('dialog-language-toggle').emit('click');
 await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='slides')});
 assert.equal(thumbs().length,32);assert.equal(byId('gallery-image').src,reading.slides[0][0]);
 await byId('close-dialog').emit('click');
-const assetPaths=new Set(['preview-assets.js','assets/identity-cutouts--302c2deed319.svg','locales.js','originals.js','downloads.js','assets/contact-cutouts-ko--ca73061fcfe0.svg','assets/learning-collage-ko.svg']);for(const p of projects){assert(p.contribution.length>50);assert(p.slides.length>=2);for(const s of p.slides)assetPaths.add(s[0]);for(const s of p.bookSlides||[])assetPaths.add(s[0]);for(const d of p.documents)assetPaths.add(d[0]);assetPaths.add(p.cover);if(p.previewSecondary)assetPaths.add(p.previewSecondary);if(p.previewTertiary){assetPaths.add(p.previewTertiary);assert(p.previewTertiary!==p.cover&&p.previewTertiary!==p.previewSecondary);}}
+const book=projects.find(p=>p.id==='korean-office-survival-guide');
+assert.equal(window.PortfolioCards.ORDER.at(-1),book.id);
+await grid.emit('click',{target:byId('project-link-'+book.id)});
+assert.equal(byId('video-stage').hidden,false);
+assert.equal(byId('open-image').hidden,true);
+assert.equal(byId('gallery-video').getAttribute('src'),book.videos[0]);
+await byId('project-dialog').emit('click',{target:byId('next-slide')});
+assert.equal(byId('gallery-video').getAttribute('src'),book.videos[1]);
+await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='bookSlides')});
+assert.equal(byId('video-stage').hidden,true);
+assert.equal(byId('open-image').hidden,false);
+assert.equal(thumbs().length,31);
+await byId('project-dialog').emit('click',{target:thumbs()[30]});
+assert.equal(byId('gallery-image').src,book.bookSlides[30][0]);
+await byId('dialog-language-toggle').emit('click');
+assert.equal(byId('gallery-image').src,book.bookSlides[30][0]);
+assert.equal(byId('gallery-image').alt,book.ko.bookSlides[30][0]);
+assert(byId('next-slide').disabled);
+await byId('dialog-language-toggle').emit('click');
+await byId('close-dialog').emit('click');
+
+const assetPaths=new Set(['preview-assets.js','assets/identity-cutouts--302c2deed319.svg','locales.js','originals.js','downloads.js','assets/contact-cutouts-ko--ca73061fcfe0.svg','assets/learning-collage-ko.svg']);for(const p of projects){assert(p.contribution.length>50);assert(p.slides.length>=2);for(const s of p.slides)assetPaths.add(s[0]);for(const video of p.videos||[])assetPaths.add(video);for(const s of p.bookSlides||[])assetPaths.add(s[0]);for(const d of p.documents)assetPaths.add(d[0]);assetPaths.add(p.cover);if(p.previewSecondary)assetPaths.add(p.previewSecondary);if(p.previewTertiary){assetPaths.add(p.previewTertiary);assert(p.previewTertiary!==p.cover&&p.previewTertiary!==p.previewSecondary);}}
 for(const match of html.matchAll(/\s(?:src|href)="([^"]+)"/g)){const url=match[1];if(!url.startsWith('#')&&!url.startsWith('mailto:'))assetPaths.add(url);if(url.startsWith('#')&&!url.startsWith('#project/'))assert(all.has(url.slice(1)),`Broken anchor ${url}`);}
 for(const entry of Object.values(window.PORTFOLIO_PREVIEWS))for(const output of entry.outputs){assetPaths.add(output.path);assert.equal(fs.statSync(path.join(root,output.path)).size,output.bytes);}
 for(const match of fs.readFileSync(path.join(root,'style.css'),'utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)){if(!match[1].startsWith('data:'))assetPaths.add(match[1]);}
-const r2HostedAssets=new Set(['assets/downloads/editing-skills.pdf','assets/downloads/usa-camp-book.pdf','assets/downloads/how-does-it-taste-complete.pdf','assets/downloads/dogica-font-pack.zip','assets/downloads/teacher-development-final.pdf']);
+const r2HostedAssets=new Set(['assets/downloads/editing-skills.pdf','assets/downloads/usa-camp-book.pdf','assets/downloads/how-does-it-taste-complete.pdf','assets/downloads/dogica-font-pack.zip','assets/downloads/teacher-development-final.pdf',...Object.values(window.PORTFOLIO_ORIGINALS).flatMap(file=>file.relatedFiles?.map(record=>record.url)||[])]);
 for(const asset of assetPaths){if(asset.startsWith('https://')||asset==='assets/teacher-development-full.pdf'||r2HostedAssets.has(asset))continue;const [file,fragment]=asset.split('#');assert(fs.existsSync(path.join(root,file)),`Missing asset ${file}`);assert(fs.statSync(path.join(root,file)).size>0,`Empty asset ${file}`);if(fragment)assert(fs.readFileSync(path.join(root,file),'utf8').includes(`id="${fragment}"`),`Missing SVG symbol ${fragment}`);}
 for(const lang of ['en','ko']){
  if(document.documentElement.getAttribute('lang')!==lang)await byId('language-toggle').emit('click');
-for(const category of ['all','training','curriculum','students','research']){
+for(const category of ['all','training','curriculum','apps']){
   const b=filters().find(x=>x.dataset.filter===category);await byId('category-filters').emit('click',{target:b});
   const expected=projects.filter(p=>category==='all'||p.categories.includes(category)).length;
   assert.equal(cards(),expected);assertCardActions();assert.equal(byId('empty-state').hidden,expected>0);assert.equal(byId('result-count').textContent,lang==='ko'?`프로젝트 ${expected}개`:`${expected} ${expected===1?'project':'projects'}`);
@@ -77,7 +98,9 @@ for(const category of ['all','training','curriculum','students','research']){
 }
 if(document.documentElement.getAttribute('lang')!=='en')await byId('language-toggle').emit('click');
 await byId('empty-reset').emit('click');assert.equal(cards(),projects.length);history.replaceState(null,'','#work');
-assert.equal(projects.filter(p=>p.categories.includes('students')).length,1);
+assert(projects.every(p=>p.categories.every(category=>['training','curriculum','apps'].includes(category))));
+assert(projects.find(p=>p.id==='teacher-development').categories.includes('training'));
+assert.deepEqual([...projects.find(p=>p.id==='usa-camp-workbook').categories],['curriculum']);
 assert.equal(projects.filter(p=>p.audiences?.includes('young')).length,1);
 for(const p of projects){
  const target=byId('project-link-'+p.id);document.activeElement=target;await grid.emit('click',{target});assert(byId('project-dialog').open);assert(location.hash.endsWith(p.id));assert(byId('project-detail').innerHTML.includes(p.title.replaceAll('&','&amp;')));
@@ -97,7 +120,7 @@ for(const p of projects){
  await byId('close-dialog').emit('click');assert(!byId('project-dialog').open);assert(!document.body.classList.contains('modal-open'));assert.equal(location.hash,'#work');assert.equal(document.activeElement,byId('project-link-'+p.id),'Closing returns to the single card action');
 }
 await byId('language-toggle').emit('click');assert.equal(document.documentElement.getAttribute('lang'),'ko');assert.equal(storage.get('portfolio-language'),'ko');
-assert.equal(byId('result-count').textContent,'프로젝트 4개');
+assert.equal(byId('result-count').textContent,'프로젝트 5개');
 for(const p of projects){
  await grid.emit('click',{target:new Element({'data-project':p.id})});assert(byId('project-detail').innerHTML.includes(p.ko.title));assert.equal(byId('gallery-image').alt,p.ko.slides[0][0]);
  for(let i=1;i<p.slides.length;i++){await byId('project-dialog').emit('click',{target:byId('next-slide')});assert.equal(byId('gallery-image').alt,p.ko.slides[i][0]);}
