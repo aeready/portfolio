@@ -2196,374 +2196,254 @@ html body #background .timeline article[data-job="gige"] .timeline-date {
   html body #background .timeline article:nth-of-type(n) { margin-top:38px; }
 }
 
-/* Education + skills: editorial folio layout. */
-#background .qualifications {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:clamp(36px,5vw,72px);
-  width:100%;
-  max-width:none;
-  overflow:visible;
+/* Education and skills: one paper spread, isolated from the former notebook. */
+#background .credentials-folio {
+  --folio-rule: rgb(73 43 81 / .62);
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 20px;
+  color: var(--ink);
 }
-#background .qualifications > div:first-child {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px 36px;
-  width:100%;
+#background .credentials-folio :is(section, div, ul, li, p, h3, h4, h5) { min-width: 0; }
+#background .credentials-folio :where(h3, h4, h5, p, ul) { margin: 0; }
+#background .credentials-folio :is(h3, h4, h5) { color: var(--ink); text-shadow: none; }
+#background .credentials-folio .folio-heading {
+  width: 100%;
+  padding: 0 0 14px;
+  border-bottom: 3px solid var(--ink);
+  font: 700 clamp(3.5rem, 6vw, 6rem)/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0;
 }
-#background .qualifications > div:first-child > h3 {
-  grid-column:1 / -1;
-  border-bottom:2px solid var(--ink);
-  padding:0 0 18px;
-  margin:0;
+#background .education-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 0;
 }
-#background .qualifications > div:first-child > .degree {
-  position:relative;
-  display:grid;
-  grid-template-columns:112px minmax(0,1fr);
-  grid-template-areas:'seal title' 'seal body';
-  align-items:center;
-  min-width:0;
-  padding:24px 24px;
-  margin:0;
-  background:var(--paper);
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  rotate:none;
+#background .education-spread > h3 { grid-column: 1 / -1; }
+#background .credential {
+  position: relative;
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 10px 30px 16px 20px;
 }
-#background .qualifications > div:first-child > .degree + .degree {
-  border-left:2px solid var(--ink);
+#background .credential--msc { border-left: 1px solid var(--folio-rule); padding-left: 34px; }
+#background .credential-seal {
+  display: block;
+  width: 108px;
+  height: 112px;
+  object-fit: contain;
+  mix-blend-mode: normal;
 }
-#background .qualifications .degree > h4 {
-  grid-area:title;
-  display:block;
-  min-width:0;
-  margin:0;
-  padding:0;
-  background:none;
-  color:var(--ink);
-  font:700 clamp(1.6rem,1rem + 1.15vw,2.35rem)/1 var(--display);
-  text-transform:uppercase;
-  overflow-wrap:anywhere;
+#background .credential-copy h4 {
+  padding: 0;
+  font: 700 clamp(1.75rem, 2.7vw, 2.8rem)/1.05 var(--display);
+  text-transform: uppercase;
+  text-wrap: initial;
 }
-#background .qualifications .degree .university-lockup { display:contents; }
-#background .qualifications .degree .university-logo {
-  grid-area:seal;
-  width:96px;
-  height:96px;
-  padding:0;
-  margin:0;
-  object-fit:contain;
-  background:transparent;
-  border:0;
-  border-radius:0;
+#background .credential-copy p {
+  margin-top: 6px;
+  font: 500 clamp(1rem, 1.45vw, 1.3rem)/1.35 var(--read);
 }
-#background .qualifications .degree .university-lockup p {
-  grid-area:body;
-  min-width:0;
-  margin:0;
-  color:var(--ink);
-  font:600 clamp(1rem,.85rem + .25vw,1.2rem)/1.35 var(--read);
-  overflow-wrap:anywhere;
+#background .credential .degree-note {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 5px 10px;
+  background: var(--acid);
+  font-weight: 700;
+  white-space: normal;
 }
-#background .qualifications .degree .degree-note {
-  display:inline-block;
-  width:max-content;
-  max-width:100%;
-  padding:5px 10px;
-  margin-top:10px;
-  background:var(--acid);
-  color:var(--ink);
-  font:700 1rem/1.15 var(--read);
+#background .credential--msc { padding-top: 28px; }
+#background .credential .degree-badge {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 8px 12px;
+  rotate: 7deg;
+  background: var(--ink);
+  color: var(--acid);
+  font: 700 1.1rem/1 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-#background .qualifications .degree .degree-badge {
-  position:absolute;
-  top:-22px;
-  right:14px;
-  z-index:4;
-  padding:9px 14px;
-  background:var(--ink);
-  color:var(--acid);
-  font:700 1rem/1 var(--display);
-  text-transform:uppercase;
-  white-space:nowrap;
-  rotate:7deg;
-}
+html[lang="ko"] #background .credential .degree-badge { font-family: var(--read); font-size: .95rem; }
+html[lang="ko"] #background .credential-copy h4 { font: 900 clamp(1.35rem, 1.8vw, 1.9rem)/1.3 var(--read); }
+html[lang="ko"] #background .education-spread > .folio-heading { font-family: var(--read); font-size: clamp(2.8rem, 4.5vw, 4.4rem); font-weight: 900; }
 
-html body #background .skills-notebook {
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);
-  grid-template-rows:auto auto 1fr;
-  column-gap:36px;
-  row-gap:18px;
-  width:100%;
-  min-width:0;
-  margin:0;
-  padding:0;
-  background:none;
-  border:0;
-  box-shadow:none;
-  rotate:none;
-  overflow:visible;
+#background .skills-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 24px;
+  row-gap: 24px;
+  margin-top: 28px;
 }
-html body #background .skills-notebook::before,
-html body #background .skills-notebook::after { display:none; }
-html body #background .skills-notebook > h3 {
-  grid-column:1 / -1;
-  grid-row:1;
-  display:inline-flex;
-  align-items:baseline;
-  justify-self:start;
-  width:max-content;
-  max-width:100%;
-  gap:12px;
-  margin:0;
-  padding:5px 12px;
-  background:var(--acid);
-  color:var(--ink);
-  font:700 clamp(2.4rem,1.6rem + 2vw,4.5rem)/.95 var(--display);
-  text-transform:uppercase;
+#background .credentials-folio .skills-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
 }
-html body #background .skills-notebook > h3::after {
-  content:'역량';
-  display:inline-block;
-  padding:0;
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:700 clamp(1.2rem,1rem + .4vw,1.65rem)/1 var(--read);
-  rotate:none;
+#background .skills-heading .heading-korean { font: 700 clamp(1.4rem, 2vw, 2rem)/1.2 var(--read); }
+#background .folio-highlight {
+  display: inline;
+  padding: .06em .28em .09em;
+  border-radius: 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
-html[lang="ko"] body #background .skills-notebook > h3::after {
-  content:'Skills';
-  font:700 clamp(1.6rem,1.2rem + .7vw,2.25rem)/1 var(--display);
-  text-transform:uppercase;
+#background .highlight-lime { background: var(--acid); color: var(--ink); }
+#background .highlight-plum { background: var(--ink); color: var(--paper); }
+#background .highlight-sand { background: var(--paper-deep); color: var(--ink); }
+#background .language-directory { grid-column: 1; grid-row: 2; }
+#background .language-rows { display: grid; }
+#background .language-rows > span {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--folio-rule);
+  font: 400 clamp(1rem, 1.4vw, 1.2rem)/1.3 var(--read);
 }
-html body #background .skills-notebook > .lang-list {
-  grid-column:1;
-  grid-row:2;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:0;
-  margin:0;
-  padding:0;
-  border-top:1.5px solid var(--ink);
+#background .language-rows strong {
+  font: 700 clamp(1.4rem, 2vw, 2rem)/1.15 var(--display);
+  text-transform: uppercase;
 }
-html body #background .skills-notebook > .lang-list > span {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
-  gap:14px;
-  align-items:start;
-  padding:12px 0;
-  border-bottom:1.5px solid var(--ink);
-  font:400 1rem/1.35 var(--read);
+html[lang="ko"] #background .language-rows strong { font: 700 1.25rem/1.3 var(--read); }
+#background .strengths-directory { grid-column: 1; grid-row: 3; }
+#background .directory-subheading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 700 clamp(1.7rem, 2.4vw, 2.3rem)/1.1 var(--display);
+  text-transform: uppercase;
 }
-html body #background .skills-notebook > .lang-list strong {
-  min-width:0;
-  font:700 1.35rem/1 var(--display);
-  text-transform:uppercase;
+#background .directory-subheading [lang="ko"] { font: 600 .68em/1.2 var(--read); }
+#background .credentials-folio .expertise-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 0 0 0 25px;
+  list-style: none;
 }
-html body #background .skills-notebook > .strengths-title {
-  grid-column:1;
-  grid-row:3;
-  margin:10px 0 0;
-  color:var(--ink);
-  font:700 1.45rem/1 var(--display);
-  text-transform:uppercase;
+#background .expertise-list li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 3px;
+  font: 700 clamp(1rem, 1.4vw, 1.25rem)/1.35 var(--read);
 }
-html[lang="ko"] body #background .skills-notebook > .strengths-title {
-  font:700 1.25rem/1.2 var(--read);
-  text-transform:none;
+#background .expertise-list li::before {
+  content: '';
+  position: absolute;
+  top: .33em;
+  left: -23px;
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
 }
-html body #background .strength-chips {
-  grid-column:1;
-  grid-row:3;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:8px;
-  margin:54px 0 0;
-  padding:0;
-  list-style:none;
-}
-html body #background .strength-chips li {
-  display:flex;
-  align-items:baseline;
-  gap:8px;
-  width:max-content;
-  max-width:100%;
-  padding:4px 8px;
-  border:0;
-  border-radius:0;
-  rotate:none;
-  background:var(--paper-deep);
-  color:var(--ink);
-  font:700 1rem/1.2 var(--read);
-  white-space:normal;
-}
-html body #background .strength-chips li::before {
-  content:'';
-  flex:0 0 10px;
-  width:10px;
-  height:10px;
-  background:var(--ink);
-}
-html body #background .strength-chips li span {
-  order:initial;
-  font:600 .875rem/1.2 var(--read);
-}
-html body #background .strength-chips li:nth-child(2),
-html body #background .strength-chips li:nth-child(4) { background:var(--acid); }
-html body #background .strength-chips li:nth-child(3) { background:var(--ink); color:var(--paper); }
-html body #background .strength-chips li:nth-child(3) span { color:var(--paper); }
-html body #background .skills-notebook > .software-skills {
-  grid-column:2;
-  grid-row:2 / 4;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 22px;
-  min-width:0;
-  margin:0;
-  padding:0 0 0 28px;
-  border-left:1.5px solid var(--ink);
-}
-html body #background .skills-notebook .software-skills li,
-html body #background .skills-notebook .software-skills li:nth-child(n) {
-  display:grid;
-  grid-template-columns:58px minmax(0,1fr);
-  grid-template-rows:auto auto 1fr;
-  grid-template-areas:'tile name' 'tile alt' 'tile desc';
-  min-width:0;
-  min-height:0;
-  padding:12px 0;
-  margin:0;
-  border:0;
-  border-bottom:1.5px solid var(--ink);
-  border-radius:0;
-  background:none;
-  box-shadow:none;
-  color:var(--ink);
-  translate:none;
-}
-html body #background .skills-notebook .software-skills li .skill-logo,
-html body #background .skills-notebook .software-skills li:nth-child(n) .skill-logo {
-  grid-area:tile;
-  width:48px;
-  height:48px;
-  margin:0;
-  padding:0;
-  background:none;
-  border:0;
-  align-self:start;
-  justify-self:start;
-}
-html body #background .skills-notebook .software-skills li .skill-logo img,
-html body #background .skills-notebook .software-skills li .skill-logo img.square-logo,
-html body #background .skills-notebook .software-skills li .skill-logo img[src*="hancom"],
-html body #background .skills-notebook .software-skills li .skill-logo img[src*="adobe"] {
-  width:auto;
-  max-width:100%;
-  height:auto;
-  max-height:40px;
-}
-html body #background .skills-notebook .software-skills li > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) {
-  grid-area:name;
-  display:inline-block;
-  justify-self:start;
-  max-width:100%;
-  min-width:0;
-  padding:4px 8px;
-  margin:0;
-  background:var(--acid);
-  color:var(--ink);
-  font:700 1.15rem/1.05 var(--display);
-  text-transform:uppercase;
-  overflow-wrap:anywhere;
-}
-html[lang="ko"] body #background .skills-notebook .software-skills li > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) {
-  font:700 1rem/1.25 var(--read);
-  text-transform:none;
-}
-html body #background .skills-notebook .software-skills li:nth-child(2) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt),
-html body #background .skills-notebook .software-skills li:nth-child(5) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background:var(--ink); color:var(--paper); }
-html body #background .skills-notebook .software-skills li:nth-child(3) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt),
-html body #background .skills-notebook .software-skills li:nth-child(6) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background:var(--paper-deep); color:var(--ink); }
-html body #background .skills-notebook .software-skills li:nth-child(4) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background:var(--acid); color:var(--ink); }
-html body #background .skills-notebook .software-skills li > span.skill-alt {
-  grid-area:alt;
-  min-width:0;
-  padding:3px 8px 0;
-  margin:0;
-  color:var(--ink);
-  font:700 .85rem/1.15 var(--read);
-  opacity:1;
-}
-html body #background .skills-notebook .software-skills li .skill-desc {
-  grid-area:desc;
-  min-width:0;
-  padding:3px 8px 0;
-  margin:0;
-  color:var(--ink);
-  font:400 .95rem/1.3 var(--read);
-  overflow-wrap:anywhere;
-}
+#background .expertise-label { max-width: 100%; }
+#background .expertise-korean { font-size: .85em; font-weight: 400; }
 
-@media (max-width:1000px) {
-  #background .qualifications { gap:40px; }
-  #background .qualifications > div:first-child {
-    grid-template-columns:minmax(0,1fr);
-    gap:30px;
-  }
-  #background .qualifications > div:first-child > h3 {
-    padding-bottom:12px;
-  }
-  #background .qualifications > div:first-child > .degree {
-    grid-template-columns:72px minmax(0,1fr);
-    padding:22px 20px;
-    min-height:148px;
-  }
-  #background .qualifications > div:first-child > .degree + .degree {
-    border-left:0;
-  }
-  #background .qualifications > div:first-child > .degree:first-of-type { background:var(--paper-deep); }
-  #background .qualifications > div:first-child > .degree:nth-of-type(2) { background:var(--acid); }
-  #background .qualifications .degree .university-logo { width:64px; height:64px; }
-  #background .qualifications .degree .degree-badge { top:-18px; right:10px; font-size:.9rem; }
-  html body #background .skills-notebook {
-    display:flex;
-    flex-direction:column;
-    gap:0;
-  }
-  html body #background .skills-notebook > .lang-list { order:1; }
-  html body #background .skills-notebook > h3 { order:2; align-self:flex-start; margin:30px 0 14px; background:var(--ink); color:var(--paper); }
-  html body #background .skills-notebook > h3::after { background:var(--paper); color:var(--ink); }
-  html body #background .skills-notebook > .strengths-title { order:3; margin:28px 0 12px; }
-  html body #background .strength-chips { order:4; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; }
-  html body #background .skills-notebook > .software-skills { order:5; display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin:30px 0 0; padding:0; border-left:0; border-top:1.5px solid var(--ink); }
-  html body #background .skills-notebook .software-skills li,
-  html body #background .skills-notebook .software-skills li:nth-child(n) { grid-template-columns:64px minmax(0,1fr); padding:14px 0; }
-  html body #background .skills-notebook .software-skills li .skill-logo { width:54px; height:54px; }
+#background .tools-directory {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  border-left: 1px solid var(--folio-rule);
+  padding-left: 24px;
 }
-@media (max-width:420px) {
-  #background .qualifications > div:first-child > .degree { grid-template-columns:58px minmax(0,1fr); padding:20px 14px; }
-  #background .qualifications .degree .university-logo { width:52px; height:52px; }
-  #background .qualifications .degree > h4 { font-size:1.35rem; }
-  #background .qualifications .degree .university-lockup p { font-size:.9rem; }
-  html body #background .skills-notebook > .lang-list > span { grid-template-columns:1fr; gap:3px; }
-  html body #background .strength-chips { grid-template-columns:minmax(0,1fr); }
-  html body #background .strength-chips li { width:100%; }
-  html body #background .skills-notebook .software-skills li { grid-template-columns:56px minmax(0,1fr); }
+#background .tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0;
+  list-style: none;
+  padding: 0;
 }
+#background .tools-grid li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+  padding: 14px 16px 20px;
+  border-bottom: 1px solid var(--folio-rule);
+}
+#background .tools-grid li:nth-child(2n) { border-left: 1px solid var(--folio-rule); }
+#background .tools-grid li:nth-last-child(-n + 2) { border-bottom: 0; }
+#background .tools-grid li:nth-child(-n + 2) { padding-top: 4px; }
+#background .tool-mark { display: flex; justify-content: center; align-items: flex-start; padding-top: 4px; }
+#background .tool-mark img { display: block; width: 100%; height: 48px; object-fit: contain; }
+#background .tool-copy h5 {
+  font: 700 clamp(1.3rem, 1.65vw, 1.75rem)/1.2 var(--display);
+  text-transform: uppercase;
+  text-wrap: initial;
+  overflow-wrap: normal;
+}
+#background .credentials-folio .tool-korean { margin-top: 5px; font: 700 clamp(.9rem, 1.2vw, 1.05rem)/1.3 var(--read); }
+#background .credentials-folio .tool-description { margin-top: 5px; font: 400 clamp(1rem, 1.35vw, 1.2rem)/1.35 var(--read); overflow-wrap: break-word; }
+#background .mobile-language-heading, #background .mobile-tools-heading { display: none; }
 
-html body #background .skills-notebook > h3 {
-  background:transparent;
-  padding:0;
+@media (max-width: 1100px) and (min-width: 1001px) {
+  #background .credential { grid-template-columns: 80px minmax(0, 1fr); padding-inline: 14px; gap: 14px; }
+  #background .credential-seal { width: 80px; height: 96px; }
+  #background .skills-directory { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); column-gap: 18px; }
+  #background .tools-directory { padding-left: 14px; }
+  #background .tools-grid li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-inline: 12px; }
 }
-html body #background .skills-notebook > h3 > span {
-  display:inline-block;
-  padding:5px 12px;
-  background:var(--acid);
-  color:var(--ink);
+@media (max-width: 1000px) {
+  #background .credentials-folio { margin-top: 18px; }
+  #background .education-spread { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  #background .education-spread > h3 { margin-bottom: 5px; }
+  #background .credential { grid-template-columns: 90px minmax(0, 1fr); padding: 26px 22px; gap: 18px; }
+  #background .credential--ba { background: var(--paper-deep); }
+  #background .credential--msc { background: var(--acid); border-left: 0; padding-top: 44px; }
+  #background .credential-seal { width: 90px; height: 110px; }
+  #background .credential-copy h4 { font-size: clamp(1.75rem, 5vw, 2.6rem); }
+  #background .credential-copy p { font-size: 1.05rem; }
+  #background .credential .degree-badge { top: -12px; right: 12px; }
+  #background .skills-directory { display: flex; flex-direction: column; gap: 0; margin-top: 36px; }
+  #background .skills-directory > .skills-heading { order: 2; margin: 34px 0 22px; border-bottom: 0; padding-bottom: 0; }
+  #background .skills-heading .folio-highlight { padding: 0; background: none; color: var(--ink); }
+  #background .language-directory { order: 1; }
+  #background .mobile-language-heading, #background .mobile-tools-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+    font: 700 clamp(2rem, 5.5vw, 3rem)/1 var(--display);
+    text-transform: uppercase;
+  }
+  #background .mobile-language-heading [lang="ko"], #background .mobile-tools-heading [lang="ko"] { font: 600 .5em/1.2 var(--read); }
+  #background .language-rows { border-top: 1px solid var(--folio-rule); }
+  #background .language-rows > span { grid-template-columns: 34% minmax(0, 1fr); padding: 15px 8px; font-size: 1.05rem; }
+  #background .language-rows strong { font-size: 1.6rem; }
+  #background .strengths-directory { order: 3; }
+  #background .credentials-folio .expertise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 0; margin-top: 18px; }
+  #background .expertise-list li { display: block; font-size: 1rem; }
+  #background .expertise-list li::before { display: none; }
+  #background .expertise-label { display: block; }
+  #background .expertise-korean { display: block; margin-top: 4px; font-size: .95rem; }
+  #background .tools-directory { order: 4; border-left: 0; border-top: 1px solid var(--folio-rule); padding: 22px 0 0; margin-top: 32px; }
+  #background .tools-grid { grid-template-columns: minmax(0, 1fr); }
+  #background .tools-grid li, #background .tools-grid li:nth-child(n) { border-left: 0; border-bottom: 1px solid var(--folio-rule); padding: 16px 0; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
+  #background .tools-grid li:last-child { border-bottom: 0; }
+  #background .tool-copy h5 { font-size: 1.6rem; }
+  #background .tool-description { font-size: 1rem; }
+  #background .tool-mark { border-right: 1px solid var(--folio-rule); padding-right: 12px; align-self: stretch; }
+}
+@media (max-width: 360px) {
+  #background .credentials-folio .folio-heading { font-size: 3rem; }
+  #background .credential { grid-template-columns: 58px minmax(0, 1fr); padding-inline: 14px; gap: 12px; }
+  #background .credential-seal { width: 58px; height: 80px; }
+  #background .credential-copy h4 { font-size: 1.6rem; }
+  #background .credential-copy p { font-size: 1rem; }
+  #background .credentials-folio .expertise-list { grid-template-columns: minmax(0, 1fr); }
+  #background .tools-grid li, #background .tools-grid li:nth-child(n) { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+  #background .tool-mark { padding-right: 8px; }
+  #background .tool-copy h5 { font-size: 1.45rem; }
 }
