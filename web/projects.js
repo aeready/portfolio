@@ -2,7 +2,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "reading-for-meaning",
     "original": "reading-for-meaning",
-    "number": "02",
+    "number": "01",
     "title": "Reading for Meaning",
     "label": "Teacher training",
     "categories": [
@@ -15,7 +15,7 @@ window.PORTFOLIO_PROJECTS = [
     "audienceLabel": "English educators in Korean schools",
     "format": "Teacher-training presentation & illustrative sample reading materials",
     "context": "Professional learning on EFL reading comprehension",
-    "summary": "A research-informed workshop on supporting EFL comprehension before, during, and after reading.",
+    "summary": "A 32-slide teacher-training resource translating before-, during-, and after-reading research into practical EFL support, with six sample pages.",
     "intro": "A professional-learning presentation translating reading-comprehension research into practical EFL teaching strategies. Six AI-assisted sample pages demonstrate classroom applications.",
     "role": "Teacher-training design, pedagogical research synthesis, instructional examples & AI-assisted sample material development",
     "contribution": "I structured a 32-slide sequence around before-, during-, and after-reading instruction and created six sample pages.",
@@ -256,7 +256,7 @@ window.PORTFOLIO_PROJECTS = [
       "audienceLabel": "한국 학교의 영어 교육자",
       "format": "교사 연수 발표 자료 및 예시 읽기 교재",
       "context": "영어 읽기 이해 지도 전문성 개발",
-      "summary": "읽기 이해 연구를 바탕으로 영어 학습자의 읽기 전·중·후 이해를 지원하는 교사 연수입니다.",
+      "summary": "읽기 전·중·후 전략을 실제 수업에 옮긴 32장 교사 연수 자료와 예시 읽기 자료 6쪽을 담았습니다.",
       "intro": "읽기 이해 연구를 실제 영어 수업 전략으로 풀어낸 교사 연수 자료입니다. AI를 활용한 예시 교재 6쪽으로 수업 적용을 보여 줍니다.",
       "role": "교사 연수 자료 기획, 교육 연구 자료 분석, 수업 사례 설계 및 AI 활용 예시 자료 개발",
       "contribution": "읽기 전·중·후 지도를 32장으로 구성하고, 예시 교재 6쪽을 제작했습니다.",
@@ -447,7 +447,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "epik-music",
-    "number": "03",
+    "number": "02",
     "title": "Music in English Classes",
     "label": "Teacher training",
     "categories": [
@@ -572,7 +572,7 @@ window.PORTFOLIO_PROJECTS = [
       [
         "assets/epik-workshop-full.pdf",
         "Workshop slide deck",
-        "PDF · 89 pages"
+        "PDF · 88 pages"
       ],
       [
         "assets/epik-course-guide.pdf",
@@ -683,7 +683,7 @@ window.PORTFOLIO_PROJECTS = [
       "documents": [
         [
           "워크숍 슬라이드 자료",
-          "PDF · 89쪽"
+          "PDF · 88쪽"
         ],
         [
           "강의 원고",
@@ -692,7 +692,7 @@ window.PORTFOLIO_PROJECTS = [
       ],
       "previewTertiaryAlt": "바람과 소망을 표현하는 팝송에서 음악 활용 지점을 찾습니다.",
       "displayTitle": "영어 수업과 음악",
-      "displayLabel": "교사 연수 · EPIK",
+      "displayLabel": "교사 연수 · 듣기 활동",
       "materialsNote": "PDF는 정적 자료이며 원본에 포함된 오디오와 동영상은 제공되지 않습니다.",
       "evidence": "교사는 교과서 주제를 짧은 듣기 활동으로 바꾸고 직접 만든 슬라이드를 공유합니다."
     },
@@ -701,7 +701,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/music-workshop/wanting-wishing--44b09d6a2c5b.webp",
     "previewTertiaryAlt": "Finding music windows through pop songs about wanting and wishing.",
     "displayTitle": "Music in English Classes",
-    "displayLabel": "Teacher training · EPIK",
+    "displayLabel": "Teacher training · Listening",
     "previewSecondary": "assets/music-workshop/micro-listening--520af0aedaa7.webp",
     "previewIndices": [
       0,
@@ -713,7 +713,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "teacher-development",
-    "number": "04",
+    "number": "03",
     "title": "Beyond Teacher Induction",
     "label": "Teacher development research",
     "categories": [
@@ -922,7 +922,7 @@ window.PORTFOLIO_PROJECTS = [
       "materialsNote": "갤러리와 PDF에 개정된 16장 전체 발표 자료를 담았습니다.",
       "previewTertiaryAlt": "입문 교육, 지속적 CPD, 구조화된 멘토링, 실천 중심 학습, 공정한 접근성에 관한 제언.",
       "displayTitle": "입문 연수 이후의 전문성 개발",
-      "displayLabel": "교육 연구",
+      "displayLabel": "응용 연구 · 교사 전문성 개발",
       "source": "갤러리와 PDF에 16장 전체 발표 자료를 담았습니다."
     },
     "previewCaption": "Research, context & recommendations",
@@ -930,7 +930,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/teacher-development/preview-recommendations--a1e4091e4dda.webp",
     "previewTertiaryAlt": "Recommendations address induction, sustained CPD, structured mentoring, practice-based learning, and equitable access.",
     "displayTitle": "Beyond Teacher Induction",
-    "displayLabel": "Education research",
+    "displayLabel": "Applied research · Teacher development",
     "previewSecondary": "assets/teacher-development/preview-epik-limitations--fe3e79aae444.webp",
     "previewIndices": [
       0,
@@ -941,7 +941,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "usa-camp-workbook",
-    "number": "05",
+    "number": "04",
     "title": "USA Camp",
     "label": "Curriculum design",
     "categories": [
@@ -1224,11 +1224,11 @@ window.PORTFOLIO_PROJECTS = [
         ]
       ],
       "displayTitle": "미국 문화 캠프",
-      "displayLabel": "교육과정 개발",
+    "displayLabel": "학습 자료 · 교육과정 설계",
       "previewTertiaryAlt": "미국 지도, 국기, 국가 상징과 주요 정보를 담은 USA Camp 국가 프로필 페이지."
     },
     "displayTitle": "USA Camp",
-    "displayLabel": "Curriculum development",
+    "displayLabel": "Learning materials · Curriculum design",
     "previewIndices": [
       0,
       5,
