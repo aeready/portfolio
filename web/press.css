@@ -1590,3 +1590,19 @@ html { overflow-x: clip; }
   aspect-ratio: 16 / 9;
 }
 #project-dialog .gallery :is(#open-image, #video-stage)[hidden] { display: none; }
+
+/* Final desktop spread override: keep the six cards as a contained catalogue,
+   after the older full-bleed band rules above. */
+@media (min-width: 1001px) {
+  .project-collection { display: grid !important; grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr) !important; grid-template-rows: repeat(4, minmax(280px, auto)) !important; gap: 0 10px !important; }
+  .project-collection > .project-card,
+  .project-collection > .project-placeholder { box-shadow: none !important; clip-path: none !important; border: 0 !important; margin: 0 !important; }
+  .project-collection > .project-card::before,
+  .project-collection > .project-placeholder::before { inset: 0 !important; }
+  .project-collection > [data-project-card="reading-for-meaning"] { grid-column: 1 !important; grid-row: 1 / span 2 !important; }
+  .project-collection > [data-project-card="epik-music"] { grid-column: 2 !important; grid-row: 1 !important; }
+  .project-collection > [data-project-card="usa-camp-workbook"] { grid-column: 2 !important; grid-row: 2 !important; }
+  .project-collection > [data-project-card="teacher-development"] { grid-column: 1 !important; grid-row: 3 !important; }
+  .project-collection > [data-project-card="korean-office-survival-guide"] { grid-column: 1 !important; grid-row: 4 !important; }
+  .project-collection > .project-placeholder { grid-column: 2 !important; grid-row: 3 / span 2 !important; }
+}
