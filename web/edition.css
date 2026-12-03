@@ -1131,8 +1131,9 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
   #background .background-details { grid-column: 2 !important; grid-row: 2 !important; }
   #background .background-layout > :not(.background-intro):not(.background-details):not(.work-map) { grid-column: 1 / -1 !important; grid-row: auto !important; }
 
-  #background .timeline { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 20px !important; padding: 88px 0 0 !important; }
-  #background .timeline > .tl-track, #background .tl-year { display: none !important; }
+  #background .timeline { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 20px !important; padding: 64px 0 0 !important; }
+  #background .timeline > .tl-track { display: block; }
+  #background .tl-year { display: none !important; }
   #background .tl-wave { display: block; position: absolute; left: 0; right: 0; top: 18px; width: 100%; height: 48px; overflow: visible; pointer-events: none; }
   #background .tl-wave path { fill: none; vector-effect: non-scaling-stroke; }
   #background .tl-wave-base { stroke: var(--ink); stroke-width: 4; opacity: .18; }
@@ -1148,8 +1149,8 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
   /* Badge on the line above each card, in the job's colour (same as its pins). */
   #background .timeline article::before,
   #background .timeline article:nth-of-type(n)::before {
-    top: -52px !important; left: 50% !important; right: auto !important; translate: -50% -50%; rotate: none !important;
-    width: 30px !important; height: 30px !important; border: 3px solid var(--ink) !important; border-radius: 50%; background: var(--c-bg, var(--paper)) !important; box-shadow: 0 0 0 5px var(--paper);
+    top: -28px !important; left: 50% !important; right: auto !important; translate: -50% -50%; rotate: none !important;
+    width: 14px !important; height: 14px !important; border: 2px solid var(--ink) !important; border-radius: 50%; background: var(--paper) !important; box-shadow: 0 0 0 4px var(--paper);
   }
   #background .timeline article::after { content: ''; position: absolute; left: 50%; top: -37px; height: 37px; translate: -50% 0; background: var(--ink); }
   #background .timeline article h3 { font-size: clamp(1.375rem, 1rem + .7vw, 1.75rem) !important; }
@@ -1559,13 +1560,13 @@ html[lang="ko"] #background .degree .degree-badge { font: 700 .9375rem/1 var(--r
 
 #background .timeline article::before,
 #background .timeline article:nth-of-type(n)::before {
-  width: 16px !important; height: 16px !important; border: 0 !important; border-radius: 50%;
-  background: var(--ink) !important; box-shadow: 0 0 0 5px var(--paper) !important; animation: none !important;
+  width: 14px !important; height: 14px !important; border: 2px solid var(--ink) !important; border-radius: 50%;
+  background: var(--paper) !important; box-shadow: 0 0 0 4px var(--paper) !important; animation: none !important;
 }
 #background .timeline article.is-current::before,
 #background .timeline article.is-current:nth-of-type(n)::before {
-  width: 20px !important; height: 20px !important; background: var(--acid) !important;
-  box-shadow: 0 0 0 3px var(--ink), 0 0 0 8px var(--paper) !important;
+  width: 14px !important; height: 14px !important; background: var(--acid) !important;
+  box-shadow: 0 0 0 4px var(--paper) !important;
 }
 @media (min-width: 1001px) {
   #background .timeline article::after { width: 2px !important; opacity: .5; }
@@ -2088,3 +2089,71 @@ html body .zoom-view .zv-nav .zv-next { justify-self: start !important; }
 .ed-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) saturate(.85) contrast(1.02); }
 .ed-portrait figcaption { margin-top: 10px; font: 600 .8125rem/1.4 var(--read); color: var(--ink-70); }
 .ed-portrait figcaption:empty { display: none; }
+
+/* Professional background: straight transit route aligned to the three cards. */
+#background .timeline { --tl-gap:20px; position:relative; }
+
+@media (min-width:1001px) {
+  #background .timeline {
+    --tl-card-width:calc((100% - (2 * var(--tl-gap))) / 3);
+    padding-top:64px;
+  }
+
+  #background .timeline .tl-wave { display:none; }
+
+  #background .timeline > .tl-track {
+    display:block;
+    position:absolute;
+    z-index:0;
+    top:36px;
+    left:calc(var(--tl-card-width) / 2);
+    right:calc(var(--tl-card-width) / 2);
+    width:auto;
+    height:2px;
+    translate:none;
+    border:0;
+    border-radius:0;
+    background:repeating-linear-gradient(to right, var(--ink) 0 7px, transparent 7px 13px);
+    box-shadow:none;
+    pointer-events:none;
+  }
+
+  #background .timeline > .tl-track .tl-fill {
+    display:block;
+    position:absolute;
+    inset:0 auto 0 0;
+    width:50%;
+    height:2px;
+    border:0;
+    border-radius:0;
+    background:var(--ink);
+    box-shadow:none;
+  }
+
+  #background .timeline article { position:relative; z-index:1; }
+
+  html body #background .timeline article:nth-of-type(n)::before {
+    top:-28px;
+    left:50%;
+    translate:-50% -50%;
+    width:14px;
+    height:14px;
+    border:2px solid var(--ink);
+    border-radius:50%;
+    background:var(--paper);
+    box-shadow:0 0 0 4px var(--paper);
+  }
+
+  html body #background .timeline article[data-job="compass"]:nth-of-type(n)::before,
+  html body #background .timeline article.is-current:nth-of-type(n)::before {
+    width:14px;
+    height:14px;
+    background:var(--acid);
+  }
+  html body #background .timeline article:nth-of-type(n)::after { display:none; }
+}
+
+@media (max-width:1000px) {
+  #background .timeline .tl-wave,
+  #background .timeline > .tl-track { display:none; }
+}
