@@ -2406,6 +2406,55 @@ html[lang="ko"] #background .language-rows strong { font: 700 1.25rem/1.3 var(--
 }
 
 @media (max-width: 760px) {
+  #background .skills-directory { margin-top: 14px; }
+  #background .skills-directory > .skills-heading {
+    margin: 12px 0 20px;
+    font-size: clamp(2.7rem, 13vw, 3.35rem);
+  }
+  #background .skills-heading .heading-korean { font-size: .48em; }
+  #background .mobile-language-heading, #background .mobile-tools-heading {
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: clamp(1.7rem, 8vw, 2.15rem);
+  }
+  #background .language-rows > span {
+    grid-template-columns: 31% minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 4px;
+  }
+  #background .language-rows strong { font-size: 1.4rem; }
+  #background .strengths-directory {
+    padding-top: 22px;
+  }
+  #background .directory-subheading { font-size: clamp(1.65rem, 8vw, 2.05rem); }
+  #background .credentials-folio .expertise-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin-top: 14px;
+  }
+  #background .expertise-list li {
+    display: grid;
+    justify-items: start;
+    gap: 3px;
+    font-size: 1rem;
+  }
+  #background .expertise-korean { margin-top: 0; font-size: .9rem; }
+  #background .tools-directory { margin-top: 28px; padding-top: 20px; }
+  #background .tools-grid li, #background .tools-grid li:nth-child(n) {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 0;
+  }
+  #background .tool-mark {
+    align-self: start;
+    border-right: 0;
+    padding: 3px 0 0;
+  }
+  #background .tool-mark img { height: 44px; }
+  #background .tool-copy h5 { font-size: 1.45rem; }
+  #background .credentials-folio .tool-korean { margin-top: 3px; }
+  #background .credentials-folio .tool-description { margin-top: 4px; }
+
   .ed-sheet.is-portrait .ed-sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* One large, uncropped sample per band. The other samples live in the gallery. */
