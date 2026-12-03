@@ -2157,3 +2157,41 @@ html body .zoom-view .zv-nav .zv-next { justify-self: start !important; }
   #background .timeline .tl-wave,
   #background .timeline > .tl-track { display:none; }
 }
+
+/* Career cards: folder tabs in place of the timeline route. */
+html body #background .timeline > .tl-track,
+html body #background .timeline .tl-wave,
+html body #background .timeline article:nth-of-type(n)::before,
+html body #background .timeline article:nth-of-type(n)::after { display:none !important; }
+
+html body #background .timeline article:nth-of-type(n) {
+  margin-top: 30px !important;
+}
+
+html body #background .timeline article .timeline-date {
+  position:absolute !important;
+  top:-30px;
+  left:0;
+  width:90% !important;
+  min-height:30px;
+  padding:7px 16px 5px;
+  margin:0;
+  color:var(--ink) !important;
+  background:var(--acid) !important;
+  clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+html body #background .timeline article[data-job="teacher"] .timeline-date {
+  background:var(--paper-deep) !important;
+  outline:1px solid var(--ink);
+}
+html body #background .timeline article[data-job="gige"] .timeline-date {
+  background:var(--ink) !important;
+  color:var(--paper) !important;
+}
+@media (min-width:1001px) {
+  #background .timeline { padding-top:0 !important; }
+  html body #background .timeline article:nth-of-type(n) { margin-top:30px !important; }
+}
+@media (max-width:1000px) {
+  html body #background .timeline article:nth-of-type(n) { margin-top:38px !important; }
+}
