@@ -154,6 +154,7 @@ dialog.zoom-view, dialog.ed-sheet { width: 100%; max-width: none; height: 100%; 
 dialog.zoom-view::backdrop, dialog.ed-sheet::backdrop { background: transparent; }
 
 /* Empty slots retained for the owner's upcoming portfolio update. */
+/* Deployment package rebuilt from the current source after the editorial pass. */
 
 /* Project detail: keep the gallery below the at-a-glance facts. The viewing-room
    band previously pulled upward by 64px and covered audience/format/role text. */
