@@ -35,8 +35,11 @@
       const img = b.querySelector('img');
       const src = img ? img.getAttribute('src') : '';
       const srcset = img?.getAttribute('srcset') || '';
+      const width = Number(img?.getAttribute('width'));
+      const height = Number(img?.getAttribute('height'));
+      const dimensions = width > 0 && height > 0 ? ` width="${width}" height="${height}"` : '';
       const current = b.getAttribute('aria-pressed') === 'true';
-      return `<li style="--i:${i}"><button type="button" data-go="${i}" aria-label="${esc(b.getAttribute('aria-label') || String(i + 1))}"${current ? ' aria-current="page"' : ''}><img src="${esc(src)}"${srcset ? ` srcset="${esc(srcset)}" sizes="(max-width: 760px) 45vw, 260px"` : ''} alt="" loading="lazy" decoding="async"><span class="ed-sheet-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></button></li>`;
+      return `<li style="--i:${i}"><button type="button" data-go="${i}" aria-label="${esc(b.getAttribute('aria-label') || String(i + 1))}"${current ? ' aria-current="page"' : ''}><img src="${esc(src)}"${srcset ? ` srcset="${esc(srcset)}" sizes="(max-width: 760px) 45vw, 260px"` : ''}${dimensions} alt="" loading="lazy" decoding="async"><span class="ed-sheet-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></button></li>`;
     }).join('');
     const mediaTab = detail.querySelector('#gallery-video') && detail.querySelector('[data-gallery="slides"][aria-pressed="true"]');
     sheet.querySelector('.ed-sheet-title').textContent = (mediaTab ? ui().mediaSheet : ui().sheetTitle) || 'All pages';
@@ -259,8 +262,8 @@
     const setText = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
     const mediaTab = detail.querySelector('#gallery-video') && detail.querySelector('[data-gallery="slides"][aria-pressed="true"]');
     const sheetName = mediaTab ? ui().mediaSheet : ui().sheetOpen;
-    if (b) setText(b.querySelector('.ed-sheet-label'), `${sheetName || 'All pages'} · ${thumbs}`);
-    if (b) { b.querySelector('.ed-sheet-label').dataset.n = String(thumbs); b.setAttribute('aria-label', `${sheetName || 'All pages'} · ${thumbs}`); }
+    if (b) setText(b.querySelector('.ed-sheet-label'), sheetName || 'All pages');
+    if (b) b.setAttribute('aria-label', sheetName || 'All pages');
     const gallery = detail.querySelector('.gallery');
     if (gallery && finePointer.matches && !gallery.querySelector('.ed-loupe-hint')) {
       const hint = el('p', 'ed-loupe-hint'); (gallery.querySelector('.gallery-controls') || gallery).append(hint);

@@ -19,7 +19,8 @@
   // without them (or under reduced motion) the page simply opens and closes.
   const supportsViewTransitions = typeof document.startViewTransition === 'function';
   function withViewTransition(callback, sharedCard = null, direction = '') {
-    if (reduceMotion || !supportsViewTransitions) { callback(); return; }
+    const compact = window.matchMedia?.('(max-width: 760px)').matches;
+    if (reduceMotion || compact || !supportsViewTransitions) { callback(); return; }
     const cardCover = () => sharedCard?.querySelector?.('.artifact-main-frame') || null;
     const pageCover = () => $('#video-stage')?.hidden === false ? $('#video-stage') : $('#open-image');
     const name = (el, value) => { if (el) el.style.viewTransitionName = value; };
@@ -134,8 +135,21 @@
   const currentSlides = () => activeGallery === 'bookSlides' ? activeProject.bookSlides : activeProject.slides;
   function renderThumbnails() {
     const slides = currentSlides();
-    $('#gallery-thumbnails').innerHTML = slides.map((slide, i) => `<button type="button" data-slide="${i}" aria-pressed="${i === slideIndex}" aria-label="${escape(t('sampleLabel', {number:i + 1, source:slide[2]}))}">${previewImage(slide[0], '72px', i < 6)}</button>`).join('');
-    wirePreviewImages($('#gallery-thumbnails'));
+    const strip = $('#gallery-thumbnails');
+    const compact = window.matchMedia?.('(max-width: 760px)').matches;
+    strip.innerHTML = slides.map(([src, , caption], i) => {
+      const small = compact && variants[src]?.outputs[0];
+      const image = small
+        ? `<img src="${escape(small.path)}" width="${small.width}" height="${small.height}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">`
+        : previewImage(src, '72px', i < 6);
+      return `<button type="button" data-slide="${i}" aria-pressed="${i === slideIndex}" aria-label="${escape(t('sampleLabel', {number:i + 1, source:caption}))}">${image}</button>`;
+    }).join('');
+    wirePreviewImages(strip);
+    strip.querySelectorAll?.('img').forEach(img => {
+      const unavailable = () => { img.hidden = true; img.parentElement.classList.add('thumb-unavailable'); };
+      img.addEventListener('error', unavailable, {once:true});
+      if (img.complete && !img.naturalWidth) unavailable();
+    });
     $$('.gallery-tabs button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.gallery === activeGallery)));
   }
   let slideLoadTimer = 0, slideLoadSequence = 0;
@@ -166,14 +180,30 @@
     const img = $('#gallery-image');
     const stage = $('#open-image');
     const video = $('#gallery-video');
+    const status = $('#gallery-media-status');
+    const videoSource = video && activeGallery === 'slides' ? activeProject.videos[slideIndex] : null;
     if (video) {
-      const videoSource = activeGallery === 'slides' ? activeProject.videos[slideIndex] : null;
+      const fallback = $('#gallery-video-fallback');
       stage.hidden = Boolean(videoSource);
       $('#video-stage').hidden = !videoSource;
+      video.hidden = false;
+      if (fallback) fallback.hidden = true;
+      video.onerror = () => {
+        if (!videoSource || !video.error || video.getAttribute('src') !== videoSource || !fallback) return;
+        const poster = fallback.querySelector('img');
+        poster.src = src;
+        poster.alt = caption;
+        poster.hidden = false;
+        poster.onerror = () => { poster.hidden = true; };
+        fallback.querySelector('a').href = videoSource;
+        fallback.hidden = false;
+        video.hidden = true;
+      };
       if (videoSource) {
         video.setAttribute('aria-label', source);
         video.setAttribute('poster', src);
         if (video.getAttribute('src') !== videoSource) video.setAttribute('src', videoSource);
+        else if (video.error) video.onerror();
       } else if (video.getAttribute('src')) {
         video.pause?.();
         video.removeAttribute?.('src');
@@ -183,22 +213,42 @@
     const sequence = ++slideLoadSequence;
     window.clearTimeout(slideLoadTimer);
     stage.classList.remove('is-loading');
+    img.hidden = false;
+    if (status) status.hidden = true;
     const changed = img.getAttribute('src') !== src;
+    const dimensions = variants[src];
+    if (dimensions) { img.width = dimensions.width; img.height = dimensions.height; }
+    const showImageStatus = (key, loading) => {
+      if (!status || videoSource) return;
+      status.textContent = t(key);
+      status.hidden = false;
+      stage.classList.toggle('is-loading', loading);
+    };
     const preloadNext = () => {
       const next = slides[slideIndex + 1];
-      if (next && typeof Image !== 'undefined') { const preload = new Image(); preload.src = next[0]; }
+      if (next && !videoSource && typeof Image !== 'undefined') { const preload = new Image(); preload.src = next[0]; }
     };
     img.onload = () => {
       if (sequence !== slideLoadSequence) return;
       window.clearTimeout(slideLoadTimer);
       stage.classList.remove('is-loading');
+      if (status) status.hidden = true;
       if (img.naturalWidth && img.naturalHeight) { img.width = img.naturalWidth; img.height = img.naturalHeight; }
       preloadNext();
     };
-    img.onerror = () => { if (sequence === slideLoadSequence) { window.clearTimeout(slideLoadTimer); stage.classList.remove('is-loading'); } };
+    img.onerror = () => {
+      if (sequence !== slideLoadSequence) return;
+      window.clearTimeout(slideLoadTimer);
+      img.hidden = true;
+      showImageStatus('imageUnavailable', false);
+    };
     img.src = src; img.alt = caption;
     if (img.complete && img.naturalWidth) preloadNext();
-    else if (changed) slideLoadTimer = window.setTimeout(() => { if (sequence === slideLoadSequence && !img.complete) stage.classList.add('is-loading'); }, 300);
+    else if (!videoSource) slideLoadTimer = window.setTimeout(() => {
+      if (sequence !== slideLoadSequence) return;
+      if (!img.complete) showImageStatus('imageLoading', true);
+      else if (!img.naturalWidth) img.onerror();
+    }, 450);
     if (changed) {
       img.classList.remove('slide-enter');
       void img.offsetWidth;
@@ -286,8 +336,8 @@
         <div class="detail-left">
         <div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">
           ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
-          <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span class="image-enlarge" aria-hidden="true">↗</span></a>
-          ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video></div>` : ''}
+          <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span id="gallery-media-status" class="gallery-media-status" role="status" hidden></span><span class="image-enlarge" aria-hidden="true">↗</span></a>
+          ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video><div id="gallery-video-fallback" class="gallery-video-fallback" hidden><img alt=""><p role="status">${escape(t('videoFallback'))}</p><a target="_blank" rel="noopener noreferrer">${escape(t('openVideo'))}</a></div></div>` : ''}
           <div class="gallery-controls"><span id="slide-count"></span><div><button id="previous-slide" type="button" aria-label="${escape(t('previousSample'))}">←</button><button id="next-slide" type="button" aria-label="${escape(t('nextSample'))}">→</button></div></div>
           <p id="gallery-caption" class="gallery-caption" aria-live="polite"></p>
           <div id="gallery-thumbnails" class="gallery-thumbnails" role="group" aria-label="${escape(t('chooseSample'))}"></div>
@@ -298,12 +348,18 @@
         <div class="detail-story">${renderProjectStory(p)}${p.evidence ? `<section class="story-section evidence-section"><h3>${escape(t('evidence'))}</h3><p>${escape(p.evidence)}</p></section>` : ''}${p.note ? `<p class="detail-callout">${escape(p.note)}</p>` : ''}<section class="story-section detail-context"><h3>${escape(t('projectDetails'))}</h3>${p.caseStudy ? `<p>${escape(p.intro)}</p>` : ''}<div class="detail-facts"><div><strong>${escape(t('audience'))}</strong>${escape(p.audienceLabel)}</div><div><strong>${escape(t('context'))}</strong>${escape(p.context)}</div><div><strong>${escape(t('format'))}</strong>${escape(p.format)}</div></div></section>${p.source ? `<section class="story-section source-note"><h3>${escape(t('sourceScope'))}</h3><p>${escape(p.source)}</p></section>` : ''}</div>
       </div><nav class="detail-footer" aria-label="${escape(t('projectNavigation'))}"><button type="button" data-neighbor="previous">← ${escape(t('previousProject'))}</button><button type="button" data-neighbor="next">${escape(t('nextProject'))} →</button></nav>`;
     renderThumbnails(); renderSlide(); renderDownloadState();
+    const landAtTop = () => {
+      dialog.scrollTop = 0;
+      $('#back-projects').focus({preventScroll:true});
+    };
     if (!wasOpen) {
       const sourceCard = typeof grid.querySelectorAll === 'function' ? [...grid.querySelectorAll('[data-project-card]')].find(card => card.dataset.projectCard === id) || null : null;
-      withViewTransition(() => { dialog.showModal(); document.body.classList.add('modal-open'); }, sourceCard, 'open');
-    }
-    dialog.scrollTop = 0;
-    $('#close-dialog').focus({preventScroll:true});
+      withViewTransition(() => {
+        dialog.showModal();
+        document.body.classList.add('modal-open');
+        landAtTop();
+      }, sourceCard, 'open');
+    } else landAtTop();
     if (updateUrl) {
       const state = {portfolioProject:p.id};
       if (wasOpen) history.replaceState(state, '', `#project/${p.id}`);
@@ -379,14 +435,19 @@
     const neighbor = event.target.closest('[data-neighbor]');
     if (neighbor) { let list = matchedProjects(); if (!list.some(p => p.id === activeProject.id)) list = projects; const i = list.findIndex(p => p.id === activeProject.id); openProject(list[(i + (neighbor.dataset.neighbor === 'next' ? 1 : -1) + list.length) % list.length].id); }
   });
-  let touchStartX = null;
-  dialog.addEventListener('touchstart', event => { if (event.target.closest('#open-image')) touchStartX = event.changedTouches[0]?.screenX ?? null; }, {passive:true});
+  let touchStart = null;
+  dialog.addEventListener('touchstart', event => {
+    touchStart = event.target.closest('#open-image') && event.touches.length === 1 ? event.changedTouches[0] : null;
+  }, {passive:true});
+  dialog.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
   dialog.addEventListener('touchend', event => {
-    if (touchStartX === null || !activeProject) return;
-    const delta = (event.changedTouches[0]?.screenX ?? touchStartX) - touchStartX;
-    touchStartX = null;
-    if (Math.abs(delta) < 45) return;
-    stepSlide(delta < 0 ? 1 : -1);
+    if (!touchStart || !activeProject) return;
+    const end = event.changedTouches[0];
+    const dx = end.screenX - touchStart.screenX;
+    const dy = end.screenY - touchStart.screenY;
+    touchStart = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    stepSlide(dx < 0 ? 1 : -1);
   }, {passive:true});
   dialog.addEventListener('keydown', event => {
     // Arrow keys turn pages from anywhere on the project page, except inside

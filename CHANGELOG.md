@@ -3,6 +3,13 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 3 December 2026 · Phone layout and gallery
+
+- Phone headers use less height, with Contact in the homepage menu and a visible Back to projects label in the project view.
+- Project bands show one large sample on phones. The gallery uses compact tabs, smaller thumbnail requests, and a direct link if a preview fails.
+- Career folder tabs have room for the date and status. Education and Strengths use tighter spacing and a two-column Strengths list at typical phone widths.
+- Revert this update to restore the earlier phone layouts and gallery behavior.
+
 ## 3 December 2026 · Korean Office Survival Guide
 
 - Added the office Korean book as project five, with two videos, a 31-page Chapter 1 preview, both original PDFs, and an importable Anki deck.

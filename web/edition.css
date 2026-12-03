@@ -698,7 +698,7 @@ html[lang="ko"] #background .software-skills li > span:last-child { font: 700 1r
 #background .skill-logo img { height: 24px !important; width: auto !important; max-width: 110px; }
 #background .flourish--graph { display: none !important; }
 @media (max-width: 1000px) {
-  #background .timeline { grid-template-columns: minmax(0, 1fr); padding-left: 40px !important; }
+  #background .timeline { grid-template-columns: minmax(0, 1fr); padding-inline: 0 !important; }
   #background .tl-track { left: 12px; }
   #background .timeline article, #background .timeline article:nth-of-type(even) { grid-column: 1; margin-top: 0 !important; }
   #background .timeline article::before, #background .timeline article:nth-of-type(even)::before { left: -39px; right: auto; }
@@ -724,27 +724,22 @@ html[lang="ko"] #background .software-skills li > span:last-child { font: 700 1r
 .filter-toggle .ft-value { font-size: 1.125rem !important; }
 html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--read) !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 1rem !important; }
 
-/* ---------- Phone project pages: more room for the work (owner, 18 Nov) ----
-   One-row page bar (← · 5/7 · Contact · 한국어 · ×), the gallery sized to
-   the current page (no empty box under landscape slides), a shorter strip,
-   counter + All pages + arrows on one row, and a slimmer project bar. */
+/* Phone project pages: clear Back, media first, one row of gallery controls. */
 @media (max-width: 760px) {
   #project-dialog .dialog-top {
     display: flex !important; grid-template-areas: none !important; align-items: center !important; gap: 6px !important;
-    padding: 6px 12px !important; min-height: 0 !important;
+    padding: 4px 12px !important; min-height: 0 !important;
   }
-  #project-dialog .dialog-top > * { grid-area: auto !important; margin: 0 !important; }
-  #project-dialog .dialog-top .back-projects { min-width: 44px; padding: 0 6px !important; font-size: 1.25rem !important; justify-content: center; }
-  #project-dialog .dialog-top .back-projects [data-i18n="backProjects"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #project-dialog .dialog-top #project-position { margin-right: auto !important; padding: 4px 8px !important; }
+  #project-dialog .dialog-top > * { grid-area: auto !important; }
+  #project-dialog .dialog-top .back-projects { min-width: 44px; padding: 0 6px !important; }
   #project-dialog .dialog-top :is(.dialog-contact, .language-toggle, .close-button) { min-height: 44px !important; height: 44px; padding: 0 10px !important; font-size: .8125rem !important; min-width: 44px; }
 
-  #project-dialog .gallery { padding: 16px 0 12px !important; margin-top: calc(-1 * var(--s5, 48px)) !important; }
+  #project-dialog .gallery { padding: 12px 0 18px !important; margin-top: 0 !important; }
   #project-dialog .gallery-stage { height: auto !important; }
-  #project-dialog #gallery-image { max-height: 48svh !important; }
-  #project-dialog .gallery-thumbnails { margin-top: 14px !important; padding: 18px 2px 6px !important; gap: 10px !important; }
-  #project-dialog .gallery-thumbnails button { height: 60px !important; }
-  #project-dialog .gallery-thumbnails button::before { top: -17px; font-size: .75rem; }
+  #project-dialog #gallery-image { max-height: 56svh !important; }
+  #project-dialog .gallery-thumbnails { margin-top: 8px !important; padding: 4px 1px 8px !important; gap: 8px !important; }
+  #project-dialog .gallery-thumbnails button { height: 48px !important; }
+  #project-dialog .gallery-thumbnails button::before { content: none; }
   #project-dialog .gallery-controls {
     display: flex !important; flex-wrap: wrap; align-items: center !important; gap: 8px !important; margin-top: 10px !important;
   }
@@ -754,9 +749,9 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
   #project-dialog #slide-count .count-source { display: none !important; }
   #project-dialog .gallery-controls > div { order: 3; gap: 6px !important; }
   #project-dialog .gallery-controls > div button { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; }
-  #project-dialog .gallery-controls .ed-sheet-open { order: 2; grid-row: auto; padding: 0 12px; min-height: 44px; }
-  #project-dialog .gallery-controls .ed-sheet-label { font-size: 0; }
-  #project-dialog .gallery-controls .ed-sheet-label::after { content: attr(data-n); font-size: 1rem; }
+  #project-dialog .gallery-controls .ed-sheet-open { order: 2; grid-row: auto; padding: 0 8px; min-height: 44px; }
+  #project-dialog .gallery-controls .ed-sheet-label { font-size: .8125rem; }
+  #project-dialog .gallery-controls .ed-sheet-icon { display: none; }
   #project-dialog .gallery-caption { margin-top: 8px !important; font-size: .9375rem !important; line-height: 1.45 !important; }
   #project-dialog .gallery-tabs { margin-bottom: 12px !important; }
   #project-dialog .gallery-tabs button { min-height: 44px; padding: 8px 10px !important; }
@@ -771,7 +766,6 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
   #project-dialog .dialog-top .dialog-contact { letter-spacing: .02em !important; }
   #project-dialog .detail-role { padding-top: var(--s4, 32px) !important; }
 }
-@media (max-width: 359px) { #project-dialog .dialog-top .dialog-contact { display: none !important; } }
 @media (max-width: 760px) { #project-dialog .dialog-top .back-projects { min-height: 44px !important; max-height: 44px; box-sizing: border-box; border-width: 1.5px !important; } }
 
 /* ---------- Owner, 18 Nov (2): timeline flipped and tucked up ------------
@@ -1146,13 +1140,6 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
   #background .timeline article[data-job="teacher"] { grid-column: 1 !important; }
   #background .timeline article[data-job="gige"] { grid-column: 2 !important; }
   #background .timeline article[data-job="compass"] { grid-column: 3 !important; }
-  /* Badge on the line above each card, in the job's colour (same as its pins). */
-  #background .timeline article::before,
-  #background .timeline article:nth-of-type(n)::before {
-    top: -28px !important; left: 50% !important; right: auto !important; translate: -50% -50%; rotate: none !important;
-    width: 14px !important; height: 14px !important; border: 2px solid var(--ink) !important; border-radius: 50%; background: var(--paper) !important; box-shadow: 0 0 0 4px var(--paper);
-  }
-  #background .timeline article::after { content: ''; position: absolute; left: 50%; top: -37px; height: 37px; translate: -50% 0; background: var(--ink); }
   #background .timeline article h3 { font-size: clamp(1.375rem, 1rem + .7vw, 1.75rem) !important; }
   #background .timeline article p:not(.institution) { font-size: .9375rem !important; line-height: 1.5 !important; }
   #background .timeline-now { top: -14px !important; right: 12px !important; }
@@ -1558,23 +1545,6 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
 }
 html[lang="ko"] #background .degree .degree-badge { font: 700 .9375rem/1 var(--read); text-transform: none; }
 
-#background .timeline article::before,
-#background .timeline article:nth-of-type(n)::before {
-  width: 14px !important; height: 14px !important; border: 2px solid var(--ink) !important; border-radius: 50%;
-  background: var(--paper) !important; box-shadow: 0 0 0 4px var(--paper) !important; animation: none !important;
-}
-#background .timeline article.is-current::before,
-#background .timeline article.is-current:nth-of-type(n)::before {
-  width: 14px !important; height: 14px !important; background: var(--acid) !important;
-  box-shadow: 0 0 0 4px var(--paper) !important;
-}
-@media (min-width: 1001px) {
-  #background .timeline article::after { width: 2px !important; opacity: .5; }
-}
-@media (max-width: 1000px) {
-  #background .timeline article::before,
-  #background .timeline article:nth-of-type(n)::before { top: 36px !important; }
-}
 @media (max-width: 1000px) {
   #background .degree:has(.degree-badge) { padding-top: 34px !important; }
   #background .timeline article.is-current { padding-top: 44px !important; }
@@ -1677,14 +1647,6 @@ html body .project-collection > .project-card.project-card { min-height: 0 !impo
   .project-collection > .project-card > :not(.flourish) { position: relative; z-index: 1; }
 }
 
-/* 7. Phone timeline: one thin line with dots, like desktop. */
-@media (max-width: 1000px) {
-  #background .tl-track { width: 2px !important; background: var(--ink-15) !important; }
-  #background .tl-fill { background: var(--ink) !important; box-shadow: none !important; }
-  #background .timeline article { overflow: visible !important; }
-  #background .timeline article::before, #background .timeline article:nth-of-type(n)::before { left: -35px !important; }
-  #background .timeline article.is-current::before, #background .timeline article.is-current:nth-of-type(n)::before { left: -37px !important; }
-}
 
 /* 8. Stray marks: footer cross sits inside the page; Skills ruled lines stop at the content. */
 html body .site-footer .flourish--footer-cross { right: 16px !important; top: 16px !important; left: auto !important; }
@@ -1775,10 +1737,10 @@ html body #project-dialog #slide-count .count-total { font: 700 1.25rem/1 var(--
 html body #project-dialog .gallery-thumbnails button, html body #project-dialog .gallery-thumbnails button img { opacity: 1 !important; filter: none !important; }
 #project-dialog .gallery-thumbnails button:hover { box-shadow: 0 4px 0 color-mix(in srgb, var(--acid) 60%, transparent); }
 
-/* C5/S5: gallery tabs are text with an underline on phones too, one per line. */
+/* Two equal-width tabs keep the preview above the fold on phones. */
 @media (max-width: 1000px) {
-  html body #project-dialog .gallery-tabs { grid-template-columns: 1fr !important; border: 0 !important; gap: 4px !important; }
-  html body #project-dialog .gallery-tabs button { background: none !important; color: var(--room-ink) !important; border: 0 !important; border-bottom: 2px solid transparent !important; text-align: left !important; padding: 8px 0 !important; white-space: nowrap; width: fit-content; }
+  html body #project-dialog .gallery-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; border: 0 !important; gap: 8px !important; }
+  html body #project-dialog .gallery-tabs button { background: none !important; color: var(--room-ink) !important; border: 0 !important; border-bottom: 2px solid transparent !important; text-align: center !important; padding: 8px 4px !important; white-space: normal; width: 100%; }
   html body #project-dialog .gallery-tabs button[aria-pressed="true"] { border-bottom-color: var(--acid) !important; }
 }
 
@@ -2070,7 +2032,7 @@ html body .zoom-view .zv-nav .zv-next { justify-self: start !important; }
   html body #project-dialog .gallery .gallery-tabs button[aria-pressed="true"] { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink); }
   html body #project-dialog .gallery .gallery-tabs button[aria-pressed="true"] .tab-n { background: var(--acid); color: var(--ink); }
 }
-@media (max-width: 760px) { #project-dialog .gallery-tabs-label { display: none; } #project-dialog .gallery-tabs .tab-sep { display: inline; } #project-dialog .gallery-tabs .tab-n { all: unset; } }
+@media (max-width: 1000px) { #project-dialog .gallery-tabs :is(.gallery-tabs-label, .tab-sep, .tab-n) { display: none; } }
 
 /* Career track on the map: the route draws along its path when the map
    appears (reveal mask), then the dashes keep marching for a few loops. */
@@ -2090,79 +2052,13 @@ html body .zoom-view .zv-nav .zv-next { justify-self: start !important; }
 .ed-portrait figcaption { margin-top: 10px; font: 600 .8125rem/1.4 var(--read); color: var(--ink-70); }
 .ed-portrait figcaption:empty { display: none; }
 
-/* Professional background: straight transit route aligned to the three cards. */
-#background .timeline { --tl-gap:20px; position:relative; }
-
-@media (min-width:1001px) {
-  #background .timeline {
-    --tl-card-width:calc((100% - (2 * var(--tl-gap))) / 3);
-    padding-top:64px;
-  }
-
-  #background .timeline .tl-wave { display:none; }
-
-  #background .timeline > .tl-track {
-    display:block;
-    position:absolute;
-    z-index:0;
-    top:36px;
-    left:calc(var(--tl-card-width) / 2);
-    right:calc(var(--tl-card-width) / 2);
-    width:auto;
-    height:2px;
-    translate:none;
-    border:0;
-    border-radius:0;
-    background:repeating-linear-gradient(to right, var(--ink) 0 7px, transparent 7px 13px);
-    box-shadow:none;
-    pointer-events:none;
-  }
-
-  #background .timeline > .tl-track .tl-fill {
-    display:block;
-    position:absolute;
-    inset:0 auto 0 0;
-    width:50%;
-    height:2px;
-    border:0;
-    border-radius:0;
-    background:var(--ink);
-    box-shadow:none;
-  }
-
-  #background .timeline article { position:relative; z-index:1; }
-
-  html body #background .timeline article:nth-of-type(n)::before {
-    top:-28px;
-    left:50%;
-    translate:-50% -50%;
-    width:14px;
-    height:14px;
-    border:2px solid var(--ink);
-    border-radius:50%;
-    background:var(--paper);
-    box-shadow:0 0 0 4px var(--paper);
-  }
-
-  html body #background .timeline article[data-job="compass"]:nth-of-type(n)::before,
-  html body #background .timeline article.is-current:nth-of-type(n)::before {
-    width:14px;
-    height:14px;
-    background:var(--acid);
-  }
-  html body #background .timeline article:nth-of-type(n)::after { display:none; }
-}
-
-@media (max-width:1000px) {
-  #background .timeline .tl-wave,
-  #background .timeline > .tl-track { display:none; }
-}
-
 /* Career cards: folder tabs in place of the timeline route. */
 html body #background .timeline > .tl-track,
 html body #background .timeline .tl-wave,
 html body #background .timeline article:nth-of-type(n)::before,
-html body #background .timeline article:nth-of-type(n)::after { display:none; }
+html body #background .timeline article:nth-of-type(n)::after { display: none !important; }
+
+#background .career-tab { display: contents; }
 
 html body #background .timeline article:nth-of-type(n) {
   margin-top: 30px;
@@ -2193,7 +2089,38 @@ html body #background .timeline article[data-job="gige"] .timeline-date {
   html body #background .timeline article:nth-of-type(n) { margin-top:30px; }
 }
 @media (max-width:1000px) {
-  html body #background .timeline article:nth-of-type(n) { margin-top:38px; }
+  html body #background .timeline { row-gap: 16px; padding: 0 !important; }
+  html body #background .timeline article:nth-of-type(n) {
+    margin: 0 !important;
+    padding: 0 18px 18px !important;
+  }
+  html body #background .timeline .career-tab {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  html body #background .timeline article:nth-of-type(n) .timeline-date {
+    position: relative;
+    inset: auto;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 0;
+    padding: 6px 18px 6px 9px !important;
+    font-size: .875rem !important;
+  }
+  html body #background .timeline article[data-job="compass"] .timeline-date { background: var(--paper-deep) !important; color: var(--ink) !important; }
+  html body #background .timeline article[data-job="teacher"] .timeline-date { background: var(--paper) !important; }
+  html body #background .timeline article[data-job="gige"] .timeline-date { background: var(--paper-deep) !important; color: var(--ink) !important; }
+  html body #background .timeline article .timeline-now {
+    position: static;
+    margin-top: 5px;
+    padding: 5px 8px;
+    rotate: none;
+    animation: none;
+    font-size: .95rem;
+  }
 }
 
 /* Education and skills: one paper spread, isolated from the former notebook. */
@@ -2397,17 +2324,19 @@ html[lang="ko"] #background .language-rows strong { font: 700 1.25rem/1.3 var(--
 }
 @media (max-width: 1000px) {
   #background .credentials-folio { margin-top: 18px; }
-  #background .education-spread { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  #background .education-spread { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   #background .education-spread > h3 { margin-bottom: 5px; }
-  #background .credential { grid-template-columns: 90px minmax(0, 1fr); padding: 26px 22px; gap: 18px; }
+  #background .credential { grid-template-columns: clamp(52px, 16vw, 84px) minmax(0, 1fr); padding: 16px; gap: 12px; }
   #background .credential--ba { background: var(--paper-deep); }
-  #background .credential--msc { background: var(--acid); border-left: 0; padding-top: 44px; }
-  #background .credential-seal { width: 90px; height: 110px; }
+  #background .credential--msc { background: var(--acid); border-left: 0; padding-top: 30px; }
+  #background .credential-seal { width: 100%; height: auto; }
   #background .credential-copy h4 { font-size: clamp(1.75rem, 5vw, 2.6rem); }
   #background .credential-copy p { font-size: 1.05rem; }
-  #background .credential .degree-badge { top: -12px; right: 12px; }
-  #background .skills-directory { display: flex; flex-direction: column; gap: 0; margin-top: 36px; }
-  #background .skills-directory > .skills-heading { order: 2; margin: 34px 0 22px; border-bottom: 0; padding-bottom: 0; }
+  #background .credential .degree-badge { top: -8px; right: 12px; padding: 5px 8px; rotate: 5deg; font-size: .9rem; }
+  #background .credential .degree-note { margin-top: 6px; padding: 3px 6px; font-size: .875rem; }
+  #background .credential--msc .degree-note { padding-inline: 0; }
+  #background .skills-directory { display: flex; flex-direction: column; gap: 0; margin-top: 26px; }
+  #background .skills-directory > .skills-heading { order: 2; margin: 24px 0 14px; border-bottom: 0; padding-bottom: 0; font-size: clamp(2.75rem, 8vw, 3.5rem); }
   #background .skills-heading .folio-highlight { padding: 0; background: none; color: var(--ink); }
   #background .language-directory { order: 1; }
   #background .mobile-language-heading, #background .mobile-tools-heading {
@@ -2423,11 +2352,11 @@ html[lang="ko"] #background .language-rows strong { font: 700 1.25rem/1.3 var(--
   #background .language-rows > span { grid-template-columns: 34% minmax(0, 1fr); padding: 15px 8px; font-size: 1.05rem; }
   #background .language-rows strong { font-size: 1.6rem; }
   #background .strengths-directory { order: 3; }
-  #background .credentials-folio .expertise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 0; margin-top: 18px; }
-  #background .expertise-list li { display: block; font-size: 1rem; }
+  #background .credentials-folio .expertise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin-top: 12px; }
+  #background .expertise-list li { display: block; font-size: .9375rem; }
   #background .expertise-list li::before { display: none; }
   #background .expertise-label { display: block; }
-  #background .expertise-korean { display: block; margin-top: 4px; font-size: .95rem; }
+  #background .expertise-korean { display: block; margin-top: 2px; font-size: .875rem; }
   #background .tools-directory { order: 4; border-left: 0; border-top: 1px solid var(--folio-rule); padding: 22px 0 0; margin-top: 32px; }
   #background .tools-grid { grid-template-columns: minmax(0, 1fr); }
   #background .tools-grid li, #background .tools-grid li:nth-child(n) { border-left: 0; border-bottom: 1px solid var(--folio-rule); padding: 16px 0; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
@@ -2438,12 +2367,88 @@ html[lang="ko"] #background .language-rows strong { font: 700 1.25rem/1.3 var(--
 }
 @media (max-width: 360px) {
   #background .credentials-folio .folio-heading { font-size: 3rem; }
-  #background .credential { grid-template-columns: 58px minmax(0, 1fr); padding-inline: 14px; gap: 12px; }
-  #background .credential-seal { width: 58px; height: 80px; }
+  #background .credential { padding-inline: 12px; }
   #background .credential-copy h4 { font-size: 1.6rem; }
   #background .credential-copy p { font-size: 1rem; }
-  #background .credentials-folio .expertise-list { grid-template-columns: minmax(0, 1fr); }
   #background .tools-grid li, #background .tools-grid li:nth-child(n) { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
   #background .tool-mark { padding-right: 8px; }
   #background .tool-copy h5 { font-size: 1.45rem; }
+}
+@media (max-width: 335px) {
+  #background .credentials-folio .expertise-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+/* Media messages share the stage, so loading and failure are visible in place. */
+#project-dialog .gallery-media-status {
+  grid-area: 1 / 1;
+  z-index: 3;
+  color: var(--ink);
+  background: var(--paper);
+  max-width: 100%;
+  padding: 12px 16px;
+  text-align: center;
+  font: 600 .875rem/1.45 var(--read);
+}
+#project-dialog #gallery-image { grid-area: 1 / 1; }
+#project-dialog .is-spread > #gallery-image { grid-area: auto; }
+#project-dialog .gallery-video-fallback { width: 100%; text-align: center; font: 500 .9375rem/1.45 var(--read); }
+#project-dialog .gallery-video-fallback img { width: 100%; max-height: 55svh; object-fit: contain; }
+#project-dialog .gallery-video-fallback p { margin-top: 8px; }
+#project-dialog .gallery-video-fallback a { display: inline-grid; place-items: center; min-height: 44px; text-decoration: underline; }
+#project-dialog #gallery-thumbnails button.thumb-unavailable { min-width: 48px; }
+#project-dialog #gallery-thumbnails button.thumb-unavailable::before {
+  content: counter(frame, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  inset: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .ed-sheet.is-portrait .ed-sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* One large, uncropped sample per band. The other samples live in the gallery. */
+  html body .project-collection > .project-card.project-card[data-tone] .artifact-arrangement {
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: clip;
+    padding-block: 0 8px !important;
+  }
+  html body .project-collection > .project-card.project-card[data-tone] .artifact-fixed { display: none !important; }
+  html body .project-collection > .project-card.project-card .artifact-arrangement::before { inset: 12% 0 0; opacity: .4 !important; }
+  .project-collection .project-card .wall-label > div { display: block; }
+  .project-collection .project-card .wall-label dt { margin-bottom: 2px; }
+  .project-collection .project-card .wall-label dd { margin: 0; }
+  .project-collection .project-card .project-copy { display: flex; flex-direction: column; }
+  .project-collection .project-card .project-foot { order: -1; }
+
+  html body #project-dialog .detail-head {
+    gap: 6px;
+    margin-bottom: 0;
+    padding: 14px 0 16px !important;
+  }
+  html body #project-dialog[open] .detail-head > * { animation: none; }
+  html body #project-dialog .detail-head > .detail-number { display: none; }
+  html body #project-dialog .detail-head > .eyebrow { margin-bottom: 0; }
+  html body #project-dialog #project-title {
+    max-width: none;
+    font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
+    line-height: 1.08 !important;
+    margin: 2px 0 !important;
+    text-wrap: pretty;
+  }
+  html body #project-dialog .detail-head > p:last-child { margin-top: 2px; font-size: 1rem !important; line-height: 1.5; }
+  html body #project-dialog .detail-body { padding-inline: 0; }
+  html body #project-dialog .gallery {
+    grid-template-areas: "tabs" "stage" "count" "caption" "strip" !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #project-dialog .gallery > .gallery-tabs { grid-area: tabs !important; }
+  #project-dialog .gallery > .gallery-stage { grid-area: stage !important; }
+  #project-dialog .gallery > .gallery-controls { grid-area: count !important; }
+  #project-dialog .gallery > .gallery-caption { grid-area: caption !important; }
+  #project-dialog .gallery > .gallery-thumbnails { grid-area: strip !important; }
+  #project-dialog .gallery-stage :is(.ed-crop, .ed-spine), #project-dialog .gallery-stage::before { visibility: hidden; }
+  #project-dialog .gallery-stage.is-loading { min-height: 130px; }
+  #project-dialog .gallery-thumbnails { scrollbar-color: auto; }
 }

@@ -93,6 +93,7 @@
   const header = document.querySelector('.site-header');
   const setHeader = () => header && root.style.setProperty('--header-h', `${Math.round(header.getBoundingClientRect().height)}px`);
   setHeader(); window.addEventListener('resize', setHeader, {passive: true});
+  if (header && 'ResizeObserver' in window) new ResizeObserver(setHeader).observe(header);
 
   /* ---------- Phone filters: a single "Filter: …" control ------------------ */
   const tools = document.querySelector('.work-tools');
@@ -228,7 +229,7 @@
     view.addEventListener('close', () => { const back = opener?.isConnected ? opener : document.getElementById('open-image'); if (dlg.open) back?.focus({preventScroll: true}); });
     dlg.addEventListener('click', event => {
       const stage = event.target.closest('#open-image');
-      if (!stage) return; // click opens the large view on every screen (audit F5)
+      if (!stage || !stage.querySelector('img')?.naturalWidth) return;
       event.preventDefault(); opener = stage; sync(); if (!view.open) view.showModal(); view.querySelector('.zv-close').focus();
     }, true);
     view.querySelector('.zv-close').addEventListener('click', close);
