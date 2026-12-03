@@ -7,7 +7,7 @@
   const projectTitleMarkup = value => escape(value)
     .replace(/USA Camp ·/g, 'USA Camp&nbsp;·')
     .replace(/12-period/g, '<span class="nowrap">12-period</span>');
-  const FEATURED = ['adult-communication', 'reading-for-meaning', 'epik-music'];
+  const FEATURED = ['adult-communication', 'reading-for-meaning', 'epik-music', 'korean-office-survival-guide'];
   const TONES = ['lime', 'ink', 'cream'];
   // Display order of the projects (data order in projects.js is not the page order).
   const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
