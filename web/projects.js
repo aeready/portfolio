@@ -188,34 +188,35 @@ window.PORTFOLIO_PROJECTS = [
         "Training slide"
       ]
     ],
+    "bookStartsAsSpread": true,
     "bookSlides": [
       [
-        "assets/reading-book-01--842f369fd2b5.webp",
+        "assets/reading-book-01--29651b537eb6.webp",
         "Being a Bee sample page 1 of 6: Cover.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-02--70f7a98174b4.webp",
+        "assets/reading-book-02--900efbabb163.webp",
         "Being a Bee sample page 2 of 6: Before you read.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-03--674bb9908732.webp",
+        "assets/reading-book-03--b49a7a686adb.webp",
         "Being a Bee sample page 3 of 6: Bees in our world.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-04--9a631bd1b873.webp",
+        "assets/reading-book-04--b21afb5ac78a.webp",
         "Being a Bee sample page 4 of 6: Collecting pollen.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-05--5da4ab08d16a.webp",
+        "assets/reading-book-05--d0fedcadf521.webp",
         "Being a Bee sample page 5 of 6: The queen bee.",
         "AI-assisted sample page"
       ],
       [
-        "assets/reading-book-06--b5df49625189.webp",
+        "assets/reading-book-06--1d0484d51741.webp",
         "Being a Bee sample page 6 of 6: After you read.",
         "AI-assisted sample page"
       ]

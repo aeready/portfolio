@@ -160,7 +160,8 @@
     const first = variants[currentSlides()[0][0]];
     return !!first && first.height > first.width * 1.15;
   }
-  const spreadStart = i => i === 0 ? 0 : (i % 2 ? i : i - 1);
+  const startsWithSpread = () => activeGallery === 'bookSlides' && activeProject?.bookStartsAsSpread;
+  const spreadStart = i => startsWithSpread() ? i - (i % 2) : (i === 0 ? 0 : (i % 2 ? i : i - 1));
   function stepSlide(direction) {
     const last = currentSlides().length - 1;
     const stage = $('#open-image');
@@ -168,7 +169,8 @@
     if (!isSpread()) slideIndex = Math.max(0, Math.min(last, slideIndex + direction));
     else {
       const start = spreadStart(slideIndex);
-      slideIndex = direction > 0 ? Math.min(last, start === 0 ? 1 : start + 2) : (start <= 1 ? 0 : start - 2);
+      if (startsWithSpread()) slideIndex = direction > 0 ? Math.min(last, start + 2) : Math.max(0, start - 2);
+      else slideIndex = direction > 0 ? Math.min(last, start === 0 ? 1 : start + 2) : (start <= 1 ? 0 : start - 2);
     }
     renderSlide();
   }
@@ -256,7 +258,7 @@
     }
     // Second page of a spread (or a blank left page beside the cover).
     const spread = isSpread();
-    const pair = spread && slideIndex > 0 && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
+    const pair = spread && (slideIndex > 0 || startsWithSpread()) && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
     let partner = typeof stage.querySelector === 'function' ? stage.querySelector('#gallery-image-b') : null;
     if (spread && typeof document.createElement === 'function') {
       if (!partner) { partner = document.createElement('img'); partner.id = 'gallery-image-b'; partner.decoding = 'async'; img.after(partner); }
@@ -267,7 +269,7 @@
     } else if (partner) partner.replaceWith();
     // Last page of a booklet alone on the left: the facing page reads "The end!".
     let endPage = typeof stage.querySelector === 'function' ? stage.querySelector('#gallery-end') : null;
-    const showEnd = spread && slideIndex > 0 && !pair;
+    const showEnd = spread && (slideIndex > 0 || startsWithSpread()) && !pair;
     if (showEnd && !endPage && typeof document.createElement === 'function') {
       endPage = document.createElement('span'); endPage.id = 'gallery-end'; endPage.className = 'gallery-end';
       endPage.innerHTML = '<span class="gallery-end-text"></span><span class="gallery-end-mark" aria-hidden="true">AR</span>';
@@ -283,7 +285,7 @@
     }
     stage.classList?.toggle('is-end', showEnd);
     stage.classList?.toggle('is-spread', spread);
-    stage.classList?.toggle('is-cover', spread && slideIndex === 0);
+    stage.classList?.toggle('is-cover', spread && slideIndex === 0 && !startsWithSpread());
     const lastShown = pair ? slideIndex + 1 : slideIndex;
     const label = pair ? `${slideIndex + 1}–${slideIndex + 2}` : `${slideIndex + 1}`;
     $('#gallery-caption').textContent = pair ? `${caption} / ${pair[1]}` : caption;
@@ -533,6 +535,13 @@
   }
   let cameFromProject = location.hash.startsWith('#project/');
   window.addEventListener('hashchange', syncRoute); window.addEventListener('popstate', syncRoute);
+  const mobileExplore = window.matchMedia?.('(max-width: 760px)');
+  const exploreLink = $('#explore-work');
+  const syncExploreTarget = () => {
+    if (exploreLink) exploreLink.href = mobileExplore?.matches ? exploreLink.dataset.mobileHref : '#work';
+  };
+  syncExploreTarget();
+  mobileExplore?.addEventListener?.('change', syncExploreTarget);
   setLanguage(language, false);
   if (location.hash.startsWith('#project/') && !history.state?.portfolioProject) {
     const hash = location.hash, id = hash.slice(9);
