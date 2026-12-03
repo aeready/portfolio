@@ -334,6 +334,7 @@
     const dimensions = variants[mainSample[0]] || {width:1872, height:1053};
     $('#project-detail').innerHTML = `
       <header class="detail-head"><p class="eyebrow">${escape(p.label)}</p><h2 id="project-title">${escape(p.title)}</h2><p>${escape(p.summary)}</p></header>
+      <section class="project-glance" aria-label="${escape(t('projectAtGlance'))}"><h3>${escape(t('projectAtGlance'))}</h3><div class="glance-grid"><div><strong>${escape(t('audience'))}</strong><span>${escape(p.audienceLabel)}</span></div><div><strong>${escape(t('format'))}</strong><span>${escape(p.format)}</span></div><div><strong>${escape(t('contribution'))}</strong><span>${escape(p.role)}</span></div></div></section>
       <div class="detail-body">
         <div class="detail-left">
         <div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">

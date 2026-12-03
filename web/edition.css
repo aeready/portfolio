@@ -2409,6 +2409,48 @@ html[lang="ko"] #background .tools-grid li:nth-child(6) .tool-korean {
   #background .credentials-folio .expertise-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 
+/* Corporate portfolio pass: make the project index scan like a set of case studies. */
+#category-filters .filter-note {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-70, var(--ink));
+  font: 700 .8rem/1.1 var(--label);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#project-dialog .project-glance {
+  width: min(100% - 2rem, 1120px);
+  margin: 0 auto;
+  padding: 22px 0 20px;
+  border-bottom: 1px solid rgb(73 43 81 / .38);
+}
+#project-dialog .project-glance h3 {
+  margin: 0 0 12px;
+  font: 700 .8rem/1 var(--label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#project-dialog .glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#project-dialog .glance-grid div { display: grid; gap: 4px; min-width: 0; }
+#project-dialog .glance-grid strong { font: 700 .75rem/1.1 var(--label); letter-spacing: .04em; text-transform: uppercase; }
+#project-dialog .glance-grid span { font: 400 1rem/1.45 var(--read); }
+@media (max-width: 760px) {
+  #category-filters .filter-note { font-size: .7rem; }
+  #project-dialog .project-glance { width: 100%; padding: 16px 0; }
+  #project-dialog .glance-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  #project-dialog .glance-grid div { grid-template-columns: 7.5rem minmax(0,1fr); align-items: baseline; }
+  #project-dialog .glance-grid span { font-size: .95rem; }
+  .project-card .wall-label dd { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-card > .project-copy > p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #project-dialog .gallery-thumbnails { scroll-snap-type: x proximity; }
+  #project-dialog .gallery-thumbnails button { scroll-snap-align: start; }
+}
+
 /* Media messages share the stage, so loading and failure are visible in place. */
 #project-dialog .gallery-media-status {
   grid-area: 1 / 1;

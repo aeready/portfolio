@@ -715,7 +715,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "teacher-development",
     "number": "04",
     "title": "Beyond Teacher Induction",
-    "label": "Educational research",
+    "label": "Teacher development research",
     "categories": [
       "training"
     ],
@@ -831,7 +831,7 @@ window.PORTFOLIO_PROJECTS = [
     "originalFormat": "pdf",
     "ko": {
       "title": "입문 연수 이후의 전문성 개발",
-      "label": "교육 연구",
+      "label": "교사 전문성 개발 연구",
       "audienceLabel": "교사교육 및 교육 분야 관계자",
       "format": "연구 발표",
       "context": "교육학 석사 과정",

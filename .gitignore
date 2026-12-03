@@ -1,6 +1,7 @@
 storage-data/
 
 dist/
+outputs/
 
 .qa/
 node_modules/
