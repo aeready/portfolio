@@ -1594,7 +1594,7 @@ html { overflow-x: clip; }
 /* Final desktop spread override: keep the six cards as a contained catalogue,
    after the older full-bleed band rules above. */
 @media (min-width: 1001px) {
-  .project-collection { display: grid !important; grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr) !important; grid-template-rows: repeat(4, 320px) !important; gap: 10px !important; padding: 10px !important; background: var(--paper) !important; }
+  .project-collection { display: grid !important; grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr) !important; grid-template-rows: repeat(4, 400px) !important; gap: 10px !important; padding: 10px !important; background: var(--paper) !important; }
   .project-collection > .project-card,
   .project-collection > .project-placeholder { box-shadow: none !important; clip-path: none !important; border: 0 !important; margin: 0 !important; min-height: 0 !important; }
   .project-collection > .project-card.is-featured,
@@ -1624,13 +1624,13 @@ html { overflow-x: clip; }
   .project-collection > .project-card .project-copy > p { display: none !important; }
   .project-collection > .project-card .project-action { display: inline-flex !important; padding: 10px 14px !important; background: var(--band-ink) !important; color: var(--band) !important; box-shadow: none !important; }
   .project-collection > .project-card:nth-child(1), .project-collection > .project-card:nth-child(6) { min-height: 0 !important; }
-  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) { min-height: 320px !important; }
+  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) { min-height: 400px !important; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-heading { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-index { font-size: clamp(2.5rem, 3vw, 4rem) !important; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-title { font-size: clamp(1.5rem, 1.8vw, 2.25rem) !important; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .artifact-arrangement { flex: 1 1 auto !important; }
-  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .artifact-main-frame img { max-height: 190px !important; }
-  .project-collection > .project-card[data-project-card="usa-camp-workbook"] .artifact-main-frame img { max-height: 220px !important; }
+  .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .artifact-main-frame img { max-height: 165px !important; }
+  .project-collection > .project-card[data-project-card="usa-camp-workbook"] .artifact-main-frame img { max-height: 165px !important; }
   .project-collection > .project-placeholder { min-height: 0 !important; padding: clamp(20px, 2.1vw, 36px) !important; }
   .project-collection > .project-card:nth-child(n)::before { background-image: var(--grain-paper) !important; background-size: 320px 320px !important; opacity: .28 !important; }
   .project-collection > [data-project-card="reading-for-meaning"] { grid-column: 1 !important; grid-row: 1 / span 2 !important; }
