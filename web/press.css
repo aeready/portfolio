@@ -1598,13 +1598,13 @@ html { overflow-x: clip; }
   .project-collection > .project-card,
   .project-collection > .project-placeholder { box-shadow: none !important; clip-path: none !important; border: 0 !important; margin: 0 !important; min-height: 0 !important; }
   .project-collection > .project-card.is-featured,
-  .project-collection > .project-card.is-compact { display: flex !important; grid-template-columns: none !important; grid-template-rows: none !important; grid-template-areas: none !important; box-shadow: none !important; clip-path: none !important; }
+  .project-collection > .project-card.is-compact { display: grid !important; grid-template-columns: minmax(0,1fr) !important; grid-template-rows: auto auto auto !important; grid-template-areas: 'head' 'media' 'copy' !important; align-content: start !important; box-shadow: none !important; clip-path: none !important; }
   .project-collection > .project-card::before,
   .project-collection > .project-placeholder::before,
   .project-collection > .project-card:nth-child(n)::before { inset: 0 !important; left: 0 !important; right: 0 !important; width: auto !important; margin: 0 !important; box-shadow: none !important; }
   .project-collection > .project-card { min-height: 320px !important; padding: clamp(20px, 2.1vw, 36px) !important; display: flex !important; flex-direction: column !important; gap: clamp(12px, 1.2vw, 20px) !important; background: var(--band) !important; }
   .project-collection > .project-card .project-heading { flex: 0 0 auto !important; }
-  .project-collection > .project-card .artifact-arrangement { flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; order: 2 !important; background: transparent !important; }
+  .project-collection > .project-card .artifact-arrangement { flex: none !important; width: 100% !important; min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; order: 2 !important; background: transparent !important; }
   html body .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { display: block !important; grid-template-columns: none !important; grid-template-rows: none !important; }
   .project-collection > .project-card .project-cover,
   .project-collection > .project-card .preview-papers,
