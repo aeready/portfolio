@@ -1677,4 +1677,12 @@ html { overflow-x: clip; }
     height: 165px !important;
     min-height: 165px !important;
   }
+  html body #project-grid > article.project-card .artifact-arrangement::before,
+  html body #project-grid > article.project-card .artifact-arrangement::after,
+  html body #project-grid > article.project-card .artifact-main-frame::before,
+  html body #project-grid > article.project-card .artifact-main-frame::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
 }
