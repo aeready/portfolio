@@ -1677,6 +1677,13 @@ html { overflow-x: clip; }
     height: 165px !important;
     min-height: 165px !important;
   }
+  html body #project-grid > article[data-project-card="usa-camp-workbook"] .preview-papers {
+    display: none !important;
+  }
+  html body #project-grid > article[data-project-card="usa-camp-workbook"] .artifact-arrangement {
+    border: 1px solid var(--band-ink) !important;
+    background: var(--paper) url("assets/previews/usa-camp-booklet-01-960--0ee2933b9ab6.webp") center / contain no-repeat !important;
+  }
   html body #project-grid > article.project-card .artifact-arrangement::before,
   html body #project-grid > article.project-card .artifact-arrangement::after,
   html body #project-grid > article.project-card .artifact-main-frame::before,
