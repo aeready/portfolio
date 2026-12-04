@@ -62,7 +62,7 @@ await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.galle
 assert.equal(thumbs().length,32);assert.equal(byId('gallery-image').src,reading.slides[0][0]);
 await byId('close-dialog').emit('click');
 const book=projects.find(p=>p.id==='korean-office-survival-guide');
-assert.equal(window.PortfolioCards.ORDER.at(-2),book.id);
+assert.equal(window.PortfolioCards.ORDER.at(-1),book.id);
 await grid.emit('click',{target:byId('project-link-'+book.id)});
 assert.equal(byId('video-stage').hidden,false);
 assert.equal(byId('open-image').hidden,true);
@@ -129,7 +129,7 @@ for(const p of projects){
 await grid.emit('click',{target:new Element({'data-project':projects[0].id})});await byId('project-dialog').emit('click',{target:byId('next-slide')});const sample=byId('gallery-image').src;
 await byId('dialog-language-toggle').emit('click');assert.equal(document.documentElement.getAttribute('lang'),'en');assert.equal(byId('gallery-image').src,sample);assert.equal(byId('gallery-image').alt,projects[0].slides[1][1]);await byId('close-dialog').emit('click');
 history.pushState(null,'','#project/epik-music');window.events.hashchange();assert(byId('project-dialog').open);assert(byId('project-detail').innerHTML.includes('Music in English Classes'));
-await byId('project-dialog').emit('click',{target:new Element({'data-neighbor':'next'})});assert(location.hash.endsWith('usa-camp-workbook'));
+await byId('project-dialog').emit('click',{target:new Element({'data-neighbor':'next'})});assert(location.hash.endsWith('teacher-development'));
 await byId('close-dialog').emit('click');
 
 await byId('menu-toggle').emit('click');assert.equal(byId('menu-toggle').getAttribute('aria-expanded'),'true');assert(byId('navigation').classList.contains('open'));assert.equal(document.activeElement,navLinks[0]);

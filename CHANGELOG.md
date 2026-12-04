@@ -3,6 +3,13 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 4 December 2026 · Bento: 1 big, 3 small, 1 big (owner)
+
+- Project grid: Reading for Meaning big (aubergine), then Music, Beyond Teacher Induction, USA Camp small (cream), then the Korean Office Survival Guide big (lime). Big cards span the row, cover beside text (`.is-big`, `BIG` in `web/cards.js`).
+- Order changed to match (`ORDER`, `validate.mjs`). Optional fact tiles exist (`FACTS` in `cards.js`, `fact.*` strings, `.bento-fact` CSS) but none are used.
+- Undo: revert this commit.
+Upload: `index.html`, `site.css`, `site--df1d0ebc3454.js` (delete the previous `site--*.js`).
+
 ## 4 December 2026 · Audit round 1: hierarchy-first bento (owner approved the audit)
 
 - **Project grid (desktop):** rank-based bento. Card 1 = feature (8 of 12 columns, cover beside text, summary + Format/Audience shown); every other card = same 4-column template with cover (fixed 16:9 frame, image fitted, not cropped), summary and View. Grid edges line up with the Projects heading. Colour by rank: first card aubergine, second lime, the rest cream (`TONES` in `web/cards.js`). Replaced the whole final desktop block in `web/press.css`.

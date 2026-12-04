@@ -117,6 +117,15 @@ window.PORTFOLIO_LOCALES = {
       "backProjects": "Back to projects"
     },
     "ui": {
+      "fact.trained.num": "250+",
+      "fact.trained.label": "Educators trained at GIGE, plus 30+ incoming English teachers",
+      "fact.trained.go": "Background",
+      "fact.now.num": "Now",
+      "fact.now.label": "ELT teacher training & market research at Compass Publishing",
+      "fact.now.go": "Background",
+      "fact.resume.num": "Résumé",
+      "fact.resume.label": "Experience, education and skills on two pages (PDF)",
+      "fact.resume.go": "Open PDF",
       "placeholder.label": "Next project",
       "placeholder.eyebrow": "Coming soon",
       "placeholder.title": "New work in progress",
@@ -329,6 +338,15 @@ window.PORTFOLIO_LOCALES = {
       "backProjects": "프로젝트 목록으로"
     },
     "ui": {
+      "fact.trained.num": "250+",
+      "fact.trained.label": "경기도국제교육원에서 연수한 교원, 신규 원어민 영어교사 30명 이상",
+      "fact.trained.go": "경력 보기",
+      "fact.now.num": "현재",
+      "fact.now.label": "웅진컴퍼스에서 ELT 교사 연수와 시장 조사 담당",
+      "fact.now.go": "경력 보기",
+      "fact.resume.num": "이력서",
+      "fact.resume.label": "경력, 학력, 역량을 정리한 PDF",
+      "fact.resume.go": "PDF 열기",
       "placeholder.label": "다음 프로젝트",
       "placeholder.eyebrow": "곧 공개",
       "placeholder.title": "새 프로젝트 준비 중",

@@ -1573,8 +1573,9 @@ html { overflow-x: clip; }
 #project-dialog .gallery :is(#open-image, #video-stage)[hidden] { display: none; }
 
 /* Desktop project grid: rank-based bento (4 Dec 2026, owner approved audit).
-   12 columns. Card 1 = feature (8 columns, cover beside the text, facts shown);
-   every other card = standard (4 columns, cover on top). Every card shows its
+   12 columns. Big cards (.is-big: Reading for Meaning, Office guide) span the
+   row, cover beside the text, facts shown; under each, three 4-column tiles
+   (projects, then .bento-fact tiles from cards.js FACTS). Every card shows its
    one-line summary. Cards in a row share one height; covers sit in a fixed 16:10
    frame so no card has dead space. Colour by rank comes from cards.js TONES.
    Undo: restore the previous block from git (commit fbbd0e3). */
@@ -1588,22 +1589,22 @@ html { overflow-x: clip; }
     border: 0 !important; box-shadow: none !important; clip-path: none !important; background: var(--band) !important;
     overflow: hidden !important; isolation: isolate !important;
   }
-  html body #project-grid > article.project-card.project-card:first-child {
-    grid-column: span 8 !important; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+  html body #project-grid > article.project-card.project-card.is-big {
+    grid-column: 1 / -1 !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important;
     grid-template-rows: auto 1fr !important; grid-template-areas: 'media head' 'media copy' !important; column-gap: 32px !important; padding: 32px !important;
   }
   html body #project-grid > article.project-card::before { inset: 0 !important; width: auto !important; margin: 0 !important; box-shadow: none !important; background-image: var(--grain-paper) !important; background-size: 320px 320px !important; opacity: .28 !important; }
   html body #project-grid > article.project-card .project-heading { grid-area: head !important; position: static !important; margin: 0 !important; display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; column-gap: 12px !important; align-items: start !important; }
   html body #project-grid > article.project-card .project-index { font-size: 2.75rem !important; line-height: .9 !important; }
   html body #project-grid > article.project-card .project-title { font-size: clamp(1.6rem, 1.9vw, 2.1rem) !important; line-height: 1 !important; max-width: none !important; }
-  html body #project-grid > article.project-card:first-child .project-index { font-size: 4rem !important; }
-  html body #project-grid > article.project-card:first-child .project-title { font-size: clamp(2.1rem, 2.6vw, 2.9rem) !important; }
+  html body #project-grid > article.project-card.is-big .project-index { font-size: 4rem !important; }
+  html body #project-grid > article.project-card.is-big .project-title { font-size: clamp(2.1rem, 2.6vw, 2.9rem) !important; }
   html body #project-grid > article.project-card .artifact-arrangement {
     grid-area: media !important; position: relative !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important;
     aspect-ratio: 16 / 9 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important;
     translate: none !important; rotate: none !important; transform: none !important; background: var(--paper) !important; align-self: start !important;
   }
-  html body #project-grid > article.project-card:first-child .artifact-arrangement { align-self: center !important; }
+  html body #project-grid > article.project-card.is-big .artifact-arrangement { align-self: center !important; }
   html body #project-grid > article.project-card :is(.project-cover, .preview-papers, .artifact-main-frame, .artifact-main-frame .preview-open) { display: block !important; position: static !important; width: 100% !important; height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
   html body #project-grid > article.project-card .artifact-main-frame img { display: block !important; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; }
   html body #project-grid > article.project-card :is(.artifact-fixed, .preview-papers > :not(.artifact-main-frame), .artifact-arrangement > :not(.project-cover)) { display: none !important; }
@@ -1614,7 +1615,7 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card .project-copy { grid-area: copy !important; position: static !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 14px !important; }
   html body #project-grid > article.project-card .project-copy > p { display: block !important; margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; max-width: 46ch !important; }
   html body #project-grid > article.project-card .project-copy .wall-label { display: none !important; }
-  html body #project-grid > article.project-card:first-child .project-copy .wall-label { display: grid !important; gap: 8px !important; margin: 0 !important; order: 2 !important; }
+  html body #project-grid > article.project-card.is-big .project-copy .wall-label { display: grid !important; gap: 8px !important; margin: 0 !important; order: 2 !important; }
   html body #project-grid > article.project-card .project-foot { margin-top: auto !important; order: 3 !important; }
   html body #project-grid > article.project-card .project-action { display: inline-flex !important; padding: 10px 16px !important; background: var(--band-ink) !important; color: var(--band) !important; box-shadow: none !important; }
 }

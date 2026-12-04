@@ -115,7 +115,7 @@
     if (hydrate && language === 'en' && category === 'all' && grid.querySelectorAll('[data-project-card]').length === visible.length) {
       grid.removeAttribute?.('data-prerendered');
     } else {
-      grid.innerHTML = visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})).join('');
+      grid.innerHTML = (category === 'all' ? window.PortfolioCards.withFacts(visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})), {t}) : visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants}))).join('');
     }
     hydrate = false;
     wirePreviewImages(grid);

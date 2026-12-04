@@ -2670,3 +2670,14 @@ html[lang="ko"] body .hero .hero-proof .hero-now strong { font-family: var(--rea
 html body #background .tools-grid .folio-highlight { background: none !important; box-shadow: none !important; padding-inline: 0 !important; color: var(--ink) !important; }
 /* 4 Dec 2026: filters hidden while there are only five projects (categories overlapped). Delete this rule to bring them back. */
 html body #category-filters { display: none !important; }
+
+/* 4 Dec 2026: bento fact tiles (fill each row of three under a big card). */
+#project-grid > .bento-fact { grid-column: span 4; display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--paper-deep); color: var(--ink); text-decoration: none; border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+#project-grid > .bento-fact .fact-num { font: 700 clamp(3rem, 4vw, 4.5rem)/.9 var(--display); text-transform: uppercase; color: var(--ink); }
+#project-grid > .bento-fact .fact-label { font: 400 1rem/1.5 var(--read); max-width: 32ch; }
+#project-grid > .bento-fact .fact-go { margin-top: auto; font: 700 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 4px; }
+html[lang="ko"] #project-grid > .bento-fact :is(.fact-num, .fact-go) { font-family: var(--read); text-transform: none; }
+#project-grid > .bento-fact:hover { border-style: solid; }
+#project-grid > .bento-fact:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 1000px) { #project-grid > .bento-fact { padding: 20px; } #project-grid > .bento-fact .fact-num { font-size: 2.5rem; } }
+
