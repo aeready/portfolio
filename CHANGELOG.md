@@ -5,10 +5,10 @@ Each entry: what changed, the rule it serves, how to undo it. Nothing here is li
 
 ## 4 December 2026 · Desktop bento grid
 
-- Desktop project grid is now a bento layout, set by position (so it repeats and survives filtering): 1 big purple card on the left, two small cards stacked on the right (lime, cream); the next row is mirrored (small lime and cream on the left, big purple on the right). Card colours now come from `TONES` in `web/cards.js` (ink, lime, cream, lime, cream, ink). Phones are unchanged.
+- Desktop project grid is now a bento layout, set by position (so it repeats and survives filtering): 1 big purple card on the left, two small cards stacked on the right (cream, lime); the next row is mirrored (small cream and lime on the left, big purple on the right). Card colours now come from `TONES` in `web/cards.js` (ink, cream, lime, cream, lime, ink). Phones are unchanged.
 - Replaced Codex's name-based 2-column placement in the final block of `web/press.css`. Known: `lint-source.mjs` already failed on the press.css `!important` budget before this change (814, now 820).
 - Revert the commit to undo.
-Upload: `index.html`, `site.css`, `site--21540ac5115a.js` (delete the old `site--6fe9a1f4e9b0.js`).
+Upload: `index.html`, `site.css`, `site--c9a62d1c3282.js` (delete older `site--*.js`).
 
 ## 3 December 2026 · Phone layout and gallery
 

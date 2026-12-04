@@ -8,8 +8,8 @@
     .replace(/USA Camp ·/g, 'USA Camp&nbsp;·')
     .replace(/12-period/g, '<span class="nowrap">12-period</span>');
   const FEATURED = ['adult-communication', 'reading-for-meaning', 'epik-music', 'korean-office-survival-guide'];
-  // Bento rhythm per group of six: big purple, lime, cream | lime, cream, big purple (see press.css).
-  const TONES = ['ink', 'lime', 'cream', 'lime', 'cream', 'ink'];
+  // Bento rhythm per group of six: big purple, cream, lime | cream, lime, big purple (see press.css).
+  const TONES = ['ink', 'cream', 'lime', 'cream', 'lime', 'ink'];
   // Display order of the projects (data order in projects.js is not the page order).
   const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
   function previewImage(variants, src, sizes, eager = false, pending = true) {
