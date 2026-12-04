@@ -1643,5 +1643,16 @@ html { overflow-x: clip; }
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: auto auto auto !important;
     grid-template-areas: 'head' 'media' 'copy' !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+  }
+  html body #project-grid > article.project-card .preview-papers > :not(.artifact-main-frame),
+  html body #project-grid > article.project-card .artifact-fixed {
+    display: none !important;
+  }
+  html body #project-grid > article.project-card .artifact-arrangement,
+  html body #project-grid > article.project-card .project-cover,
+  html body #project-grid > article.project-card .preview-papers {
+    overflow: hidden !important;
   }
 }
