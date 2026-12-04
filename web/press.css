@@ -1700,3 +1700,22 @@ html { overflow-x: clip; }
     background: none !important;
   }
 }
+
+/* Bento cards, compact like the owner's mockup (4 Dec 2026): small cards are short
+   (title, label under it, wide image, View at the bottom right); the big card's
+   cover fills its width with the title block above and View below. */
+@media (min-width: 1001px) {
+  .project-collection { grid-auto-rows: minmax(250px, auto) !important; }
+  html body #project-grid > article.project-card .project-heading { grid-template-rows: auto auto !important; align-items: start !important; row-gap: 4px !important; }
+  html body #project-grid > article.project-card .project-index { grid-row: 1 / span 2 !important; grid-column: 1 !important; }
+  html body #project-grid > article.project-card .project-title { grid-row: 1 !important; grid-column: 2 !important; }
+  html body #project-grid > article.project-card .project-meta { grid-row: 2 !important; grid-column: 2 !important; background: none !important; color: var(--band-ink) !important; padding: 0 !important; font-size: .75rem !important; letter-spacing: .08em !important; }
+  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) { position: relative !important; padding: 18px 22px 20px !important; gap: 10px !important; min-height: 0 !important; }
+  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) .project-title { font-size: clamp(1.5rem, 2vw, 2.25rem) !important; }
+  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) .project-index { font-size: clamp(2.25rem, 3vw, 3.5rem) !important; }
+  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) .artifact-arrangement { max-height: 190px !important; min-height: 120px !important; }
+  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) .project-copy { position: static !important; align-self: flex-end !important; margin-top: auto !important; }
+  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) .project-action { padding: 8px 14px !important; font-size: 1.125rem !important; }
+  html body #project-grid > article.project-card:is(:nth-child(6n+1), :nth-child(6n)) .artifact-arrangement { margin-top: 4px !important; }
+  html body #project-grid > article.project-card .band-extra { display: none !important; }
+}
