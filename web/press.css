@@ -1655,4 +1655,26 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card .preview-papers {
     overflow: hidden !important;
   }
+  html body #project-grid > article.project-card .project-heading {
+    grid-area: head !important;
+    position: static !important;
+    margin: 0 !important;
+  }
+  html body #project-grid > article.project-card .artifact-arrangement {
+    grid-area: media !important;
+    position: static !important;
+    margin: 0 !important;
+    translate: none !important;
+    rotate: none !important;
+    transform: none !important;
+  }
+  html body #project-grid > article.project-card .project-copy {
+    grid-area: copy !important;
+    position: static !important;
+    margin: 0 !important;
+  }
+  html body #project-grid > article.project-card:not([data-project-card="reading-for-meaning"]) .artifact-arrangement {
+    height: 165px !important;
+    min-height: 165px !important;
+  }
 }
