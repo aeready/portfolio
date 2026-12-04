@@ -3,6 +3,11 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 4 December 2026 · Heading tweaks
+
+- Skills heading: lime highlight removed. Professional Background: one line with a rule underneath, like Education and Skills (desktop). Hero name (desktop, English): sized so its right edge meets the end of the Projects rule at every width. One block at the end of `web/edition.css`.
+- Revert by deleting the block "Owner tweaks, 4 Dec 2026".
+
 ## 4 December 2026 · Desktop bento grid
 
 - Desktop project grid is now a bento layout, set by position (so it repeats and survives filtering): 1 big purple card on the left, two small cards stacked on the right (cream, lime); the next row is mirrored (small cream and lime on the left, big purple on the right). Card colours now come from `TONES` in `web/cards.js` (ink, cream, lime, cream, lime, ink). Phones are unchanged.

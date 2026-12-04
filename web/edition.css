@@ -2623,3 +2623,17 @@ html[lang="ko"] #background .tools-grid li:nth-child(6) .tool-korean {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Owner tweaks, 4 Dec 2026 ----------------------------------------
+   1. Skills heading: no lime highlight (all widths).
+   2. Professional background: one line, with a rule under it like Education and Skills (desktop).
+   3. Hero name: sized so its right edge lines up with the end of the Projects rule (desktop, English).
+   Undo: delete this block. */
+#background .skills-heading .folio-highlight { padding: 0; background: none; color: var(--ink); }
+@media (min-width: 1001px) {
+  #background .background-heading { padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+  #background .background-heading h2 { max-width: none; white-space: nowrap; margin-bottom: 0; }
+  html:not([lang="ko"]) #home.hero--poster { --name-fs: calc((100vw - 2 * var(--edge)) / 5.08); }
+  html:not([lang="ko"]) #home.hero--poster .hero-art .hero-name { font-size: var(--name-fs) !important; }
+  html:not([lang="ko"]) #home.hero--poster .hero-copy { padding-top: calc(var(--name-fs) * .55 + var(--s4, 32px)) !important; }
+}
