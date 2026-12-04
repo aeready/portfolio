@@ -1639,4 +1639,9 @@ html { overflow-x: clip; }
   .project-collection > [data-project-card="teacher-development"] { grid-column: 1 !important; grid-row: 3 !important; }
   .project-collection > [data-project-card="korean-office-survival-guide"] { grid-column: 1 !important; grid-row: 4 !important; }
   .project-collection > .project-placeholder { grid-column: 2 !important; grid-row: 3 / span 2 !important; }
+  html body #project-grid > article.project-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    grid-template-areas: 'head' 'media' 'copy' !important;
+  }
 }
