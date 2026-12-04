@@ -1599,6 +1599,8 @@ html { overflow-x: clip; }
   .project-collection > .project-placeholder { box-shadow: none !important; clip-path: none !important; border: 0 !important; margin: 0 !important; min-height: 0 !important; }
   .project-collection > .project-card.is-featured,
   .project-collection > .project-card.is-compact { display: grid !important; grid-template-columns: minmax(0,1fr) !important; grid-template-rows: auto auto auto !important; grid-template-areas: 'head' 'media' 'copy' !important; align-content: start !important; box-shadow: none !important; clip-path: none !important; }
+  html body .project-collection > .project-card.project-card.is-featured,
+  html body .project-collection > .project-card.project-card.is-compact { grid-template-columns: minmax(0,1fr) !important; grid-template-areas: 'head' 'media' 'copy' !important; }
   .project-collection > .project-card::before,
   .project-collection > .project-placeholder::before,
   .project-collection > .project-card:nth-child(n)::before { inset: 0 !important; left: 0 !important; right: 0 !important; width: auto !important; margin: 0 !important; box-shadow: none !important; }
