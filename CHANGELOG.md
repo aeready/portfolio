@@ -6,6 +6,7 @@ Each entry: what changed, the rule it serves, how to undo it. Nothing here is li
 ## 4 December 2026 · Bento: 1 big, 3 small, 1 big (owner)
 
 - Project grid: Reading for Meaning big (aubergine), then Music, Beyond Teacher Induction, USA Camp small (cream), then the Korean Office Survival Guide big (lime). Big cards span the row, cover beside text (`.is-big`, `BIG` in `web/cards.js`).
+- Second big card (lime) is mirrored: cover on the right (CSS variables `--big-cols`, `--big-areas` in press.css).
 - Order changed to match (`ORDER`, `validate.mjs`). Optional fact tiles exist (`FACTS` in `cards.js`, `fact.*` strings, `.bento-fact` CSS) but none are used.
 - Undo: revert this commit.
 Upload: `index.html`, `site.css`, `site--df1d0ebc3454.js` (delete the previous `site--*.js`).
