@@ -1606,6 +1606,8 @@ html { overflow-x: clip; }
   .project-collection > .project-card .project-heading { flex: 0 0 auto !important; }
   .project-collection > .project-card .artifact-arrangement { flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; order: 2 !important; background: transparent !important; }
   html body .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { display: block !important; grid-template-columns: none !important; grid-template-rows: none !important; }
+  .project-collection > .project-card .artifact-arrangement::before,
+  .project-collection > .project-card .artifact-arrangement::after { content: none !important; display: none !important; }
   .project-collection > .project-card .preview-papers { width: 100% !important; height: auto !important; }
   .project-collection > .project-card .artifact-main-frame,
   .project-collection > .project-card .artifact-main-frame .preview-open,
