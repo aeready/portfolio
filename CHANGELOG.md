@@ -3,6 +3,13 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 4 December 2026 · Desktop bento grid
+
+- Desktop project grid is now a bento layout, set by position (so it repeats and survives filtering): 1 big purple card on the left, two small cards stacked on the right (lime, cream); the next row is mirrored (small lime and cream on the left, big purple on the right). Card colours now come from `TONES` in `web/cards.js` (ink, lime, cream, lime, cream, ink). Phones are unchanged.
+- Replaced Codex's name-based 2-column placement in the final block of `web/press.css`. Known: `lint-source.mjs` already failed on the press.css `!important` budget before this change (814, now 820).
+- Revert the commit to undo.
+Upload: `index.html`, `site.css`, `site--21540ac5115a.js` (delete the old `site--6fe9a1f4e9b0.js`).
+
 ## 3 December 2026 · Phone layout and gallery
 
 - Phone headers use less height, with Contact in the homepage menu and a visible Back to projects label in the project view.
