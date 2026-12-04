@@ -3,6 +3,21 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 4 December 2026 · Audit round 1: hierarchy-first bento (owner approved the audit)
+
+- **Project grid (desktop):** rank-based bento. Card 1 = feature (8 of 12 columns, cover beside text, summary + Format/Audience shown); every other card = same 4-column template with cover (fixed 16:9 frame, image fitted, not cropped), summary and View. Grid edges line up with the Projects heading. Colour by rank: first card aubergine, second lime, the rest cream (`TONES` in `web/cards.js`). Replaced the whole final desktop block in `web/press.css`.
+- **"Coming soon" placeholder removed** (`app.js`, `build-html.mjs`) and all its CSS deleted.
+- **Project order:** Reading for Meaning, Music, USA Camp, Korean Office Survival Guide, Beyond Teacher Induction (`ORDER` in `cards.js`; `validate.mjs` updated).
+- **Filters hidden** while there are five projects (one rule at the end of `edition.css`; delete it to bring them back).
+- **Project pages:** sub-gallery tabs are now deliverable tiles (thumbnail, name, count; active = filled). The four cabinet cards are all open, as a 2×2 grid (stack on phones), My role in aubergine, rest cream (`edition.js` buildCabinet). Project-files cards stack name/format over the links (fixes names breaking one letter per line).
+- **Hero:** new intro copy (names GIGE and Compass), stat "15+ schools visited" → "30+ incoming English teachers trained", new "Now: Compass Publishing" line, "US citizen" chip removed, shorter collage (desktop min(34vh, 320px); phones 4 / 2.4).
+- **Background/Skills:** desktop timeline newest first (Compass column 1, slightly wider); date tabs on one line; Strengths chips all lime; tool names plain.
+- **Copy:** Projects intro; Reading for Meaning summary and role (EN).
+- **Korean font rebuilt** (five syllables were already missing: 긴눈옮응품; now none).
+- `!important`: 2,093 → 2,049 overall; press.css budget locked at 784 (was over its 656 cap before this round).
+- Undo: revert this commit. Overrides owner decisions on project order, card colour cycle, oldest-first timeline, cabinet accordion and Skills chip colours, at the owner's word (4 Dec).
+Upload: `index.html`, `site.css`, `site--6e3ebe3efc77.js` (delete `site--21540ac5115a.js`), and the three new `assets/fonts/NotoSans-Korean-site*--*.woff2` (delete the old three).
+
 ## 4 December 2026 · Desktop bento grid
 
 - Desktop project grid is now a bento layout, set by position (so it repeats and survives filtering): 1 big purple card on the left, two small cards stacked on the right (lime, cream); the next row is mirrored (small lime and cream on the left, big purple on the right). Card colours now come from `TONES` in `web/cards.js` (ink, lime, cream, lime, cream, ink). Phones are unchanged.

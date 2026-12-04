@@ -8,10 +8,10 @@
     .replace(/USA Camp ·/g, 'USA Camp&nbsp;·')
     .replace(/12-period/g, '<span class="nowrap">12-period</span>');
   const FEATURED = ['adult-communication', 'reading-for-meaning', 'epik-music', 'korean-office-survival-guide'];
-  // Bento rhythm per group of six: big purple, lime, cream | lime, cream, big purple (see press.css).
-  const TONES = ['ink', 'lime', 'cream', 'lime', 'cream', 'ink'];
+  // Colour by rank (4 Dec 2026, owner): first card = feature (aubergine), second = the one lime accent, rest cream.
+  const TONES = ['ink', 'lime', 'cream', 'cream', 'cream', 'cream'];
   // Display order of the projects (data order in projects.js is not the page order).
-  const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
+  const ORDER = ['reading-for-meaning', 'epik-music', 'usa-camp-workbook', 'korean-office-survival-guide', 'teacher-development'];
   function previewImage(variants, src, sizes, eager = false, pending = true) {
     const cls = pending ? 'preview-image image-pending' : 'preview-image';
     const asset = variants[src];

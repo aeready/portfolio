@@ -40,10 +40,10 @@ html[lang="ko"] #project-dialog .detail-facts strong { font-family: var(--read);
 #project-dialog .document-card .document-format { margin: 0 !important; }
 #project-dialog .document-card .document-actions { flex-direction: row !important; align-items: center !important; gap: 4px 28px !important; font-size: .875rem !important; }
 @media (max-width: 520px) {
-  #project-dialog .document-card { flex-direction: column; align-items: flex-start !important; }
+  #project-dialog .document-card { flex-direction: column; align-items: flex-start; }
   #project-dialog .document-card .document-actions { gap: 0 24px !important; }
 }
-#project-dialog .original-material[hidden] { display: none !important; }
+#project-dialog .original-material[hidden] { display: none; }
 
 /* Hero role: two set lines ("Teacher trainer & / curriculum designer"),
    never a third line with one word on it. */
@@ -56,8 +56,8 @@ html[lang="ko"] #project-dialog .detail-facts strong { font-family: var(--read);
 /* "My background": a complete outlined box. An old rule (press.css "Phase 0")
    removed its bottom border, leaving an open-bottomed box beside the solid
    primary button. Same height, same 1.5 px ink outline on all four sides. */
-#home .hero-actions > a.text-link { border: 1.5px solid var(--ink) !important; background: var(--paper) !important; }
-@media (hover: hover) { #home .hero-actions > a.text-link:hover { background: var(--acid) !important; } }
+#home .hero-actions > a.text-link { border: 1.5px solid var(--ink); background: var(--paper) !important; }
+@media (hover: hover) { #home .hero-actions > a.text-link:hover { background: var(--acid); } }
 #project-dialog .document-card .document-label { justify-content: flex-start !important; flex-wrap: wrap; }
 @media (max-width: 520px) {
   #project-dialog .document-card { padding: 18px 20px !important; gap: 8px !important; }
@@ -333,7 +333,7 @@ html[lang="ko"] #project-dialog .gallery-controls .ed-sheet-open { font-size: .8
 /* Gallery tabs (Reading: presentation / sample booklet; Music: slides /
    course guide). Phones: a compact two-column switch instead of two
    wrapped, centred headings. Desktop: a row of two tabs. */
-#project-dialog .gallery-tabs { display: grid !important; grid-template-columns: repeat(2, max-content); gap: 0 28px; justify-content: start; }
+#project-dialog .gallery-tabs { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 28px; justify-content: start; }
 #project-dialog .gallery-tabs button {
   font: 700 .8125rem/1.25 var(--label) !important; letter-spacing: .06em !important; text-transform: uppercase; text-align: left !important;
   padding: 10px 0 !important; border-bottom: 2px solid transparent !important; opacity: .72;
@@ -342,14 +342,14 @@ html[lang="ko"] #project-dialog .gallery-tabs button { font-family: var(--read) 
 #project-dialog .gallery-tabs button[aria-pressed="true"] { opacity: 1; border-bottom-color: var(--acid) !important; }
 @media (max-width: 760px) {
   #project-dialog .gallery-tabs { grid-template-columns: 1fr 1fr; gap: 0; width: 100%; border: 1.5px solid color-mix(in srgb, var(--room-ink, #F3EBDD) 55%, transparent); }
-  #project-dialog .gallery-tabs button { border: 0 !important; display: flex; align-items: center; }
+  #project-dialog .gallery-tabs button { border: 0; display: flex; align-items: center; }
   #project-dialog .gallery-tabs button + button { border-left: 1.5px solid color-mix(in srgb, var(--room-ink, #F3EBDD) 55%, transparent) !important; }
-  #project-dialog .gallery-tabs button[aria-pressed="true"] { background: var(--acid) !important; color: var(--ink) !important; }
+  #project-dialog .gallery-tabs button[aria-pressed="true"] { background: var(--acid) !important; color: var(--ink); }
 }
 @media (max-width: 760px) {
   #project-dialog .gallery-tabs button { font: 700 .875rem/1.3 var(--read) !important; letter-spacing: 0 !important; text-transform: none !important; }
 }
-@media (max-width: 760px) { #project-dialog .gallery-tabs { padding: 0 !important; } }
+@media (max-width: 760px) { #project-dialog .gallery-tabs { padding: 0; } }
 
 /* ==========================================================================
    Owner's review round (18 Nov 2026)
@@ -448,7 +448,7 @@ html[lang="ko"] :is(.hero-actions > a, .contact-actions > .button, .empty-state 
 html[lang="ko"] :is(.hero .hero-actions > a, .project-collection .project-card .project-action) { font-size: 1.0625rem !important; }
 
 /* Hero: "Explore work" is the lime block from the menu; "My background" an outlined box. */
-.hero .hero-actions > .button.primary { background: var(--acid) !important; color: var(--ink) !important; border-color: var(--ink) !important; box-shadow: 4px 4px 0 var(--ink) !important; }
+.hero .hero-actions > .button.primary { background: var(--acid) !important; color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink) !important; }
 @media (hover: hover) {
   .hero .hero-actions > .button.primary:hover { background: var(--acid) !important; translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink) !important; }
   #home .hero-actions > a.text-link.text-link:hover { translate: -2px -2px; }
@@ -456,11 +456,11 @@ html[lang="ko"] :is(.hero .hero-actions > a, .project-collection .project-card .
 
 /* Contact: a numbered list like the menu. Rows ruled in ink on the lime;
    the email row is the solid block. */
-.contact-section .contact-actions { counter-reset: act; display: grid !important; gap: 0 !important; }
+.contact-section .contact-actions { counter-reset: act; display: grid; gap: 0 !important; }
 .contact-section .contact-actions > .button {
   counter-increment: act; display: flex !important; align-items: baseline !important; justify-content: flex-start !important; gap: 14px !important;
   min-height: 72px !important; padding: 14px 0 !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important;
-  background: transparent !important; color: var(--ink) !important; box-shadow: none !important;
+  background: transparent !important; color: var(--ink); box-shadow: none;
   font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem) !important; text-align: left;
 }
 .contact-section .contact-actions > .button::before { content: counter(act, decimal-leading-zero); font: 700 .75rem/1 var(--label); letter-spacing: .06em; transform: translateY(-.9em); flex: none; }
@@ -468,7 +468,7 @@ html[lang="ko"] :is(.hero .hero-actions > a, .project-collection .project-card .
 .contact-section .contact-actions > .button .linkedin-mark { width: .8em !important; height: auto; align-self: center; }
 html[lang="ko"] .contact-section .contact-actions > .button { font-size: clamp(1.375rem, 1rem + 1.2vw, 1.875rem) !important; }
 @media (hover: hover) {
-  .contact-section .contact-actions > .button.outline:hover { background: var(--ink) !important; color: var(--acid) !important; padding-inline: 20px !important; }
+  .contact-section .contact-actions > .button.outline:hover { background: var(--ink); color: var(--acid) !important; padding-inline: 20px !important; }
   .contact-section .contact-actions > .button.primary:hover { translate: -2px -2px; box-shadow: 5px 5px 0 var(--paper) !important; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -519,7 +519,7 @@ html[lang="ko"] .contact-section h2 { font-size: clamp(2.5rem, 1.2rem + 3.4vw, 4
     grid-template-areas: 'head media' 'copy media' !important;
   }
   .project-collection > .project-card.project-card[data-tone] .project-heading {
-    flex-direction: column !important; align-items: flex-start !important; align-self: end !important; gap: 10px !important;
+    flex-direction: column !important; align-items: flex-start !important; align-self: end !important; gap: 10px;
   }
   .project-collection > .project-card.project-card[data-tone] .project-copy { align-self: start !important; }
   .project-collection > .project-card.project-card[data-tone] .project-index { font-size: clamp(3.5rem, 1.5rem + 3.4vw, 5.5rem) !important; }
@@ -580,12 +580,12 @@ html[lang="ko"] .ed-file-title { font-family: var(--read); text-transform: none;
 .ed-file-body > * > * { grid-column: auto !important; max-width: 62ch !important; }
 .ed-file-body .ed-file-hidden-head { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #project-dialog .ed-file-body :is(p, li, dd, div) { color: var(--f-text) !important; }
-#project-dialog .ed-file-body :is(strong, li::before) { color: var(--f-ink) !important; }
+#project-dialog .ed-file-body :is(strong, li::before) { color: var(--f-ink); }
 #project-dialog .ed-file[data-tone="ink"] .ed-file-body ul > li::before { color: var(--acid) !important; }
 #project-dialog .ed-file-body .detail-facts { grid-template-columns: 1fr !important; gap: 14px !important; max-width: 62ch !important; }
 #project-dialog .ed-file-body .detail-facts > div { border-top-color: var(--f-ink) !important; }
 #project-dialog .ed-file-body .detail-facts strong { color: var(--f-ink) !important; }
-#project-dialog .ed-file-body .case-facts { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; list-style: none; }
+#project-dialog .ed-file-body .case-facts { display: grid; grid-template-columns: 1fr !important; gap: 0 !important; list-style: none; }
 #project-dialog .ed-file-body .case-facts li { border-top: 1.5px solid var(--f-ink) !important; padding: 12px 0 !important; color: var(--f-text) !important; }
 #project-dialog .ed-file-body .detail-callout { margin-top: 18px !important; }
 #project-dialog .ed-file-body ul:not(.case-facts) { padding-left: 1.2em !important; }
@@ -610,7 +610,7 @@ html[lang="ko"] .ed-file-title { font-family: var(--read); text-transform: none;
 }
 /* Cabinet: shield it from the old rail rules (grid columns, 62ch measure,
    baseline alignment, row rules). */
-#project-dialog .detail-story > .ed-cabinet { align-items: stretch !important; max-width: none !important; width: 100% !important; }
+#project-dialog .detail-story > .ed-cabinet { align-items: stretch; max-width: none !important; width: 100% !important; }
 #project-dialog .detail-story .ed-cabinet > .ed-file.ed-file { max-width: none !important; grid-column: auto !important; padding: 0 !important; margin: 0 !important; display: flex !important; }
 #project-dialog .ed-cabinet .ed-file-tab, #project-dialog .ed-cabinet .ed-file-body { max-width: none !important; grid-column: auto !important; }
 #project-dialog .ed-file-body > *, #project-dialog .ed-file-body .story-section, #project-dialog .ed-file-body .evidence-section { border: 0 !important; padding: 0 !important; }
@@ -635,8 +635,8 @@ html[lang="ko"] .ed-file-title { font-family: var(--read); text-transform: none;
    lime as you scroll through it. Big outlined years drift behind the cards;
    skills are tiles that drift slightly at different speeds (edition.js,
    [data-par]). Reduced motion: everything still, line fully drawn. */
-#background .background-layout { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; gap: var(--s5, 48px) !important; }
-#background .background-layout > * { grid-column: 1 !important; grid-row: auto !important; }
+#background .background-layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none !important; gap: var(--s5, 48px) !important; }
+#background .background-layout > * { grid-column: 1; grid-row: auto !important; }
 #background .background-details { max-width: none !important; width: 100%; }
 #background .timeline { position: relative; display: grid !important; grid-template-columns: 1fr 1fr; column-gap: clamp(56px, 7vw, 120px); row-gap: 0; padding: 24px 0 40px !important; border: 0 !important; }
 #background .tl-track { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; translate: -50% 0; background: var(--ink); }
@@ -698,7 +698,7 @@ html[lang="ko"] #background .software-skills li > span:last-child { font: 700 1r
 #background .skill-logo img { height: 24px !important; width: auto !important; max-width: 110px; }
 #background .flourish--graph { display: none !important; }
 @media (max-width: 1000px) {
-  #background .timeline { grid-template-columns: minmax(0, 1fr); padding-inline: 0 !important; }
+  #background .timeline { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
   #background .tl-track { left: 12px; }
   #background .timeline article, #background .timeline article:nth-of-type(even) { grid-column: 1; margin-top: 0 !important; }
   #background .timeline article::before, #background .timeline article:nth-of-type(even)::before { left: -39px; right: auto; }
@@ -728,7 +728,7 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
 @media (max-width: 760px) {
   #project-dialog .dialog-top {
     display: flex !important; grid-template-areas: none !important; align-items: center !important; gap: 6px !important;
-    padding: 4px 12px !important; min-height: 0 !important;
+    padding: 4px 12px !important; min-height: 0;
   }
   #project-dialog .dialog-top > * { grid-area: auto !important; }
   #project-dialog .dialog-top .back-projects { min-width: 44px; padding: 0 6px !important; }
@@ -752,7 +752,7 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
   #project-dialog .gallery-controls .ed-sheet-open { order: 2; grid-row: auto; padding: 0 8px; min-height: 44px; }
   #project-dialog .gallery-controls .ed-sheet-label { font-size: .8125rem; }
   #project-dialog .gallery-controls .ed-sheet-icon { display: none; }
-  #project-dialog .gallery-caption { margin-top: 8px !important; font-size: .9375rem !important; line-height: 1.45 !important; }
+  #project-dialog .gallery-caption { margin-top: 8px !important; font-size: .9375rem; line-height: 1.45 !important; }
   #project-dialog .gallery-tabs { margin-bottom: 12px !important; }
   #project-dialog .gallery-tabs button { min-height: 44px; padding: 8px 10px !important; }
   #project-dialog .detail-footer button { min-height: 48px !important; font-size: 1.0625rem !important; }
@@ -806,7 +806,7 @@ html[lang="ko"] .ed-file:not(.is-open) .ed-file-title { rotate: none !important;
   #project-dialog .gallery.gallery > .gallery-stage .ed-crop { display: none; }
   #project-dialog .gallery.gallery > .gallery-stage::before { display: none; }
   #project-dialog .gallery.gallery > .gallery-controls {
-    grid-area: ctrl !important; margin: 18px 0 0 !important; display: flex !important; flex-wrap: nowrap; align-items: center !important; gap: 12px !important;
+    grid-area: ctrl !important; margin: 18px 0 0 !important; display: flex !important; flex-wrap: nowrap; align-items: center !important; gap: 12px;
   }
   #project-dialog .gallery.gallery > .gallery-controls #slide-count { order: 1; flex-basis: auto; white-space: nowrap; }
   #project-dialog .gallery.gallery > .gallery-controls #slide-count .count-source { display: none; }
@@ -896,10 +896,10 @@ html[lang="ko"] .ed-file:not(.is-open) .ed-file-title { word-spacing: -.45em; le
   #background .software-skills li { transition: translate 260ms var(--ease-press), box-shadow 260ms var(--ease-press); }
   #background .software-skills li:hover { translate: 0 -6px !important; box-shadow: 6px 6px 0 var(--ink); }
 }
-@media (max-width: 1000px) { #background .software-skills { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #background .software-skills li { min-height: 220px !important; } }
+@media (max-width: 1000px) { #background .software-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } #background .software-skills li { min-height: 220px !important; } }
 @media (max-width: 640px) { #background .qualifications > div:first-child { grid-template-columns: 1fr; } #background .qualifications > div:first-child > * { grid-column: 1 !important; grid-row: auto !important; } }
 @media (min-width: 1001px) {
-  .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { column-gap: 16px !important; }
+  .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { column-gap: 16px; }
   .project-collection > .project-card.project-card[data-tone] :is(.artifact-fixed, .artifact-fixed.artifact-tertiary),
   .project-collection > .project-card.project-card[data-tone]:nth-child(even) :is(.artifact-fixed, .artifact-fixed.artifact-tertiary) { width: 100% !important; margin: 0 !important; }
   .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { grid-template-columns: minmax(0, 1fr) minmax(0, .36fr) !important; }
@@ -924,7 +924,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
   #project-dialog .project-materials { grid-template-columns: minmax(0, 1fr) !important; row-gap: 10px !important; padding-top: var(--s4, 32px) !important; }
   #project-dialog .project-materials > * { grid-column: 1 !important; grid-row: auto !important; }
   #project-dialog .project-materials > h3 { order: 0; }
-  #project-dialog .project-materials .file-scope { background: none !important; padding: 0 !important; font-weight: 400 !important; opacity: .8; }
+  #project-dialog .project-materials .file-scope { background: none; padding: 0 !important; font-weight: 400 !important; opacity: .8; }
   #project-dialog .detail-footer {
     display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px !important; align-items: stretch !important;
     margin: var(--s4, 32px) 0 var(--s5, 48px) !important; padding: 0 !important; border: 0 !important; overflow: visible !important;
@@ -937,7 +937,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
   #project-dialog .detail-footer > button:hover { background: var(--acid) !important; translate: 0 -3px; }
   #project-dialog .detail-footer .ed-next-button {
     grid-template-columns: minmax(0, 1fr) 150px !important; grid-template-areas: 'text sheet'; justify-items: start !important;
-    background: var(--ink) !important; color: var(--paper) !important; padding: 20px 24px !important;
+    background: var(--ink) !important; color: var(--paper); padding: 20px 24px !important;
   }
   #project-dialog .detail-footer .ed-next-button:hover { background: #3a2241 !important; }
   #project-dialog .ed-next-kicker, #project-dialog .ed-next-title { grid-area: text; color: var(--paper) !important; text-align: left; justify-self: start; }
@@ -1000,7 +1000,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
    index.html and restore the plain locale strings (see CHANGELOG). */
 #background .qualifications { row-gap: clamp(40px, 5vw, 64px) !important; }
 #background .qualifications h3 { margin: 0 0 20px !important; }
-#background .qualifications > div:first-child { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 24px !important; }
+#background .qualifications > div:first-child { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px !important; }
 #background .qualifications > div:first-child > h3 { grid-column: 1 / -1 !important; grid-row: auto !important; margin-bottom: 0 !important; }
 #background .degree {
   display: grid !important; grid-template-columns: 76px minmax(0, 1fr); grid-template-areas: 'seal title' 'seal body'; align-items: center; column-gap: 20px; row-gap: 6px;
@@ -1041,7 +1041,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
 @media (max-width: 1100px) {
   #background .software-skills { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   #background .software-skills li { grid-template-columns: 96px minmax(0, 1fr) !important; grid-template-rows: auto 1fr !important; column-gap: 16px !important; row-gap: 4px !important; padding: 14px !important; }
-  #background .software-skills li .skill-logo { grid-row: 1 / 3 !important; height: 64px !important; margin: 0 !important; padding: 10px !important; align-self: center !important; }
+  #background .software-skills li .skill-logo { grid-row: 1 / 3 !important; height: 64px !important; margin: 0 !important; padding: 10px; align-self: center !important; }
   #background .software-skills li .skill-logo img.square-logo { height: 30px !important; }
   #background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { grid-column: 2 !important; grid-row: 1 !important; align-self: end; }
   #background .software-skills li .skill-desc { grid-column: 2 !important; grid-row: 2 !important; }
@@ -1068,7 +1068,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
    the torn circle is gone. Undo: delete these lines. */
 #contact::after { content: none !important; display: none !important; }
 #contact::before {
-  inset: -40px calc(var(--edge, 24px) + 34%) auto auto !important; width: min(22vw, 220px) !important; opacity: 1 !important; z-index: 2 !important;
+  inset: -40px calc(var(--edge, 24px) + 34%) auto auto !important; width: min(22vw, 220px) !important; opacity: 1; z-index: 2 !important;
 }
 @media (max-width: 760px) { #contact::before { inset: -28px 16px auto auto !important; width: 40vw !important; } }
 /* Logo tiles: even visual weight (square marks larger, wide wordmarks capped). */
@@ -1125,7 +1125,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
   #background .background-details { grid-column: 2 !important; grid-row: 2 !important; }
   #background .background-layout > :not(.background-intro):not(.background-details):not(.work-map) { grid-column: 1 / -1 !important; grid-row: auto !important; }
 
-  #background .timeline { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: auto !important; column-gap: 20px !important; padding: 64px 0 0 !important; }
+  #background .timeline { display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; column-gap: 20px; padding: 64px 0 0; }
   #background .timeline > .tl-track { display: block; }
   #background .tl-year { display: none !important; }
   #background .tl-wave { display: block; position: absolute; left: 0; right: 0; top: 18px; width: 100%; height: 48px; overflow: visible; pointer-events: none; }
@@ -1137,9 +1137,9 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
     grid-row: 1 !important; margin: 0 !important; rotate: none !important; translate: none; overflow: visible !important;
     padding: 22px 22px 26px !important; align-self: stretch;
   }
-  #background .timeline article[data-job="teacher"] { grid-column: 1 !important; }
+  #background .timeline article[data-job="teacher"] { grid-column: 3; } /* 4 Dec 2026: newest first (was teacher 1, compass 3) */
   #background .timeline article[data-job="gige"] { grid-column: 2 !important; }
-  #background .timeline article[data-job="compass"] { grid-column: 3 !important; }
+  #background .timeline article[data-job="compass"] { grid-column: 1 !important; }
   #background .timeline article h3 { font-size: clamp(1.375rem, 1rem + .7vw, 1.75rem) !important; }
   #background .timeline article p:not(.institution) { font-size: .9375rem !important; line-height: 1.5 !important; }
   #background .timeline-now { top: -14px !important; right: 12px !important; }
@@ -1490,9 +1490,9 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
 /* Colours back (owner liked them), still borderless and straight. */
 #background .skills-notebook .software-skills li:nth-child(n) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { justify-self: start !important; padding: 4px 10px !important; background: var(--acid) !important; }
 #background .skills-notebook .software-skills li:nth-child(3n+2) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background: var(--ink) !important; color: var(--paper) !important; }
-#background .skills-notebook .software-skills li:nth-child(3n) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background: var(--paper-deep) !important; }
+#background .skills-notebook .software-skills li:nth-child(3n) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background: var(--paper-deep); }
 #background .skills-notebook .software-skills li > span.skill-alt, #background .skills-notebook .software-skills li .skill-desc { padding-top: 4px !important; }
-#background .strength-chips li:nth-child(n) { border: 0 !important; background: var(--paper-deep) !important; }
+#background .strength-chips li:nth-child(n) { border: 0 !important; background: var(--paper-deep); }
 #background .strength-chips li:nth-child(even) { background: var(--acid) !important; }
 #background .strength-chips li:nth-child(3n) { background: var(--ink) !important; color: var(--paper) !important; }
 #background .strength-chips li:nth-child(3n) span { color: var(--paper); opacity: .8; }
@@ -1531,7 +1531,7 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
   .work-map.map-on .map-ring { animation-duration: 3.6s; }
   .work-map.map-on .map-route { animation-duration: 2.6s; }
 }
-#background .degree .degree-note { display: inline-block !important; width: fit-content !important; max-width: 100%; padding: 2px 8px !important; font-size: .8125rem !important; white-space: nowrap; }
+#background .degree .degree-note { display: inline-block; width: fit-content !important; max-width: 100%; padding: 2px 8px !important; font-size: .8125rem !important; white-space: nowrap; }
 
 /* ---------- "In progress" badge + new timeline dots (owner, 17 Nov) ----------
    The MSc's status sits in a corner badge like Compass's NOW, so it can't be
@@ -1753,6 +1753,11 @@ html[lang="ko"] #project-dialog .ed-file-subhead { font-family: var(--read) !imp
 
 /* C7: file cards — format tag under the title; the note is small grey text everywhere. */
 html body #project-dialog .document-card .document-format { display: block !important; width: fit-content; margin: 8px 0 0 !important; }
+/* 4 Dec 2026: file cards stack (name + format on top, links underneath) so the
+   name never gets squeezed to one letter per line beside the links. */
+html body #project-dialog .document-links .document-card { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start !important; gap: 20px; }
+html body #project-dialog .document-links .document-card .document-label { display: block; min-width: 0; width: 100%; }
+html body #project-dialog .document-links .document-card .document-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
 html body #project-dialog .file-scope { background: none !important; padding: 0 !important; font: 400 .8125rem/1.5 var(--read) !important; color: var(--ink-70) !important; }
 
 /* F11: Previous matches Next (cream card with the neighbour's name and cover). */
@@ -1792,7 +1797,7 @@ html body #project-dialog .ed-prev-button .ed-next-title { color: var(--ink) !im
 .contact-section .linkedin-mark { filter: grayscale(1) brightness(.55) sepia(1) hue-rotate(235deg) saturate(2.2) brightness(.7); }
 
 /* U5: small labels at full ink so they read on lime and cream. */
-.project-card dt, .project-card dl dt, .site-footer small, #project-dialog .gallery-thumbnails::before { opacity: 1 !important; color: inherit !important; }
+.project-card dt, .project-card dl dt, .site-footer small, #project-dialog .gallery-thumbnails::before { opacity: 1 !important; color: inherit; }
 .project-card dl dt { color: var(--band-ink, var(--ink)) !important; }
 
 /* U6: education cards: equal width. 22 Nov: they span the full content width,
@@ -1905,7 +1910,8 @@ html body .project-collection > .project-card.project-card:is(:hover, :focus-vis
 
 /* H7 */
 @media (min-width: 1001px) {
-  html body #home.hero--poster .hero-art { height: min(52vh, 560px) !important; }
+  /* 4 Dec 2026: shorter collage band so the work comes up sooner (was min(52vh, 560px)). */
+  html body #home.hero--poster .hero-art { height: min(34vh, 320px); min-height: 0 !important; }
 }
 
 /* M10 */
@@ -2623,3 +2629,44 @@ html[lang="ko"] #background .tools-grid li:nth-child(6) .tool-korean {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 4 Dec 2026: the four project cards (My role, Brief, Design choices, What it
+   includes) are all open, as a 2×2 bento on desktop and a stack on phones.
+   Replaces the one-open-at-a-time cabinet with vertical spines. */
+#project-dialog .detail-story > .ed-cabinet.ed-cabinet { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; min-height: 0; align-items: stretch !important; }
+#project-dialog .ed-cabinet > .ed-file.is-open { flex-direction: column; min-width: 0; }
+#project-dialog .ed-cabinet .ed-file-tab { display: flex; flex-direction: row; align-items: baseline; gap: 12px; margin: 0; padding: 24px clamp(20px, 2.4vw, 32px) 12px; cursor: default; color: var(--f-ink) !important; }
+#project-dialog .ed-cabinet .ed-file-tab .ed-file-title { color: inherit !important; }
+#project-dialog .ed-cabinet .ed-file.is-open .ed-file-title { font-size: clamp(1.5rem, 1rem + 1vw, 2rem); }
+@media (max-width: 760px) { #project-dialog .detail-story > .ed-cabinet.ed-cabinet { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; } }
+
+/* 4 Dec 2026: sub-galleries as deliverable tiles (thumbnail, name, count) instead
+   of small tabs, so both sets of work are visible and the current one is obvious. */
+html body #project-dialog .gallery.gallery > .gallery-tabs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; width: 100%; max-width: 760px; margin: 0 auto 20px; padding: 0 !important; border: 0 !important; }
+html body #project-dialog .gallery-tabs .gallery-tabs-label { grid-column: 1 / -1; text-align: start; }
+html body #project-dialog .gallery-tabs button { display: grid !important; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; min-height: 0; padding: 10px !important; background: var(--paper-deep) !important; color: var(--ink) !important; border: 1.5px solid var(--ink) !important; text-align: start; opacity: 1 !important; }
+html body #project-dialog .gallery-tabs button[aria-pressed="true"] { background: var(--ink) !important; color: var(--paper) !important; }
+html body #project-dialog .gallery-tabs .tab-thumb { grid-row: 1 / span 2; width: 112px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--paper); }
+html body #project-dialog .gallery-tabs .tab-name { align-self: end; white-space: normal; }
+html body #project-dialog .gallery-tabs .tab-sep { display: none; }
+html body #project-dialog .gallery-tabs .tab-n { align-self: start; justify-self: start; }
+@media (max-width: 760px) {
+  html body #project-dialog .gallery-tabs button { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 6px; }
+  html body #project-dialog .gallery-tabs .tab-thumb { grid-row: auto; width: 100%; }
+  html body #project-dialog .gallery.gallery > .gallery-tabs > button { background: var(--paper-deep) !important; color: var(--ink) !important; border: 1.5px solid var(--paper-deep); }
+  html body #project-dialog .gallery.gallery > .gallery-tabs > button[aria-pressed="true"] { background: var(--acid) !important; color: var(--ink) !important; border-color: var(--acid); }
+  html body #project-dialog .gallery.gallery > .gallery-tabs .tab-n { display: inline-block !important; }
+  html body #project-dialog .gallery.gallery > .gallery-tabs .tab-name { font-size: .9375rem !important; line-height: 1.15; }
+}
+
+/* 4 Dec 2026: current role under the hero stats (the strongest single fact for the pivot). */
+html body .hero .hero-proof .hero-now { grid-column: 1 / -1; display: block; margin-top: 4px; padding-top: 12px; border-top: 1.5px solid var(--ink); font: 600 1rem/1.4 var(--read); }
+html body .hero .hero-proof .hero-now strong { display: inline-block; margin-right: 8px; padding: 2px 8px; background: var(--acid); color: var(--ink); font: 700 .875rem/1.4 var(--display); text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; }
+html[lang="ko"] body .hero .hero-proof .hero-now strong { font-family: var(--read); text-transform: none; }
+
+/* 4 Dec 2026: date tabs stay on one line. */
+#background .timeline .timeline-date { white-space: nowrap; }
+/* 4 Dec 2026: tool names are plain text; only Strengths keep the lime chip. */
+html body #background .tools-grid .folio-highlight { background: none !important; box-shadow: none !important; padding-inline: 0 !important; color: var(--ink) !important; }
+/* 4 Dec 2026: filters hidden while there are only five projects (categories overlapped). Delete this rule to bring them back. */
+html body #category-filters { display: none !important; }

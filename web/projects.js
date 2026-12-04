@@ -15,9 +15,9 @@ window.PORTFOLIO_PROJECTS = [
     "audienceLabel": "English educators in Korean schools",
     "format": "Teacher-training presentation & illustrative sample reading materials",
     "context": "Professional learning on EFL reading comprehension",
-    "summary": "A 32-slide teacher-training resource translating before-, during-, and after-reading research into practical EFL support, with six sample pages.",
+    "summary": "A 32-slide teacher workshop on before-, during- and after-reading strategies, plus six classroom-ready sample pages.",
     "intro": "A professional-learning presentation translating reading-comprehension research into practical EFL teaching strategies. Six AI-assisted sample pages demonstrate classroom applications.",
-    "role": "Teacher-training design, pedagogical research synthesis, instructional examples & AI-assisted sample material development",
+    "role": "Designed the workshop, summarised the research, wrote the examples and created the sample pages (AI-assisted illustrations)",
     "contribution": "I structured a 32-slide sequence around before-, during-, and after-reading instruction and created six sample pages.",
     "decisions": [
       "Connect research to practical teacher moves across lesson phases.",

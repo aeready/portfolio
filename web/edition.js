@@ -173,21 +173,21 @@
     [later.evidence, later.callout, later.credit, later.source].forEach(n => put(3, n));
     const items = buckets.filter(b => b.nodes.length && b.title);
     if (items.length < 2) return;
-    const tones = ['lime', 'ink', 'cream'];
+    const tones = ['ink', 'cream', 'cream', 'cream']; // 4 Dec 2026: colour by rank
     const id = ++cabinetSeq;
     const cab = el('div', 'ed-cabinet');
     cab.setAttribute('role', 'group');
     cab.setAttribute('aria-label', (detail.querySelector('#project-title')?.textContent || '').trim());
     items.forEach((item, i) => {
       const card = el('section', 'ed-file');
-      card.dataset.tone = tones[i % 3];
+      card.dataset.tone = tones[i % 4];
       card.style.setProperty('--i', i);
-      const head = el('button', 'ed-file-tab');
-      head.type = 'button'; head.id = `ed-file-${id}-${i}`;
-      head.setAttribute('aria-controls', `ed-body-${id}-${i}`);
-      head.innerHTML = `<span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(root.lang === 'ko' ? item.title.replace(/ /g, '\u2009') : item.title)}</span><span class="ed-file-plus" aria-hidden="true"></span>`;
+      // 4 Dec 2026: every card is open (a 2×2 grid on desktop), so the title is a heading, not a toggle.
+      const head = el('h3', 'ed-file-tab');
+      head.id = `ed-file-${id}-${i}`;
+      head.innerHTML = `<span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(item.title)}</span>`;
       const body = el('div', 'ed-file-body');
-      body.id = `ed-body-${id}-${i}`; body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', head.id);
+      body.id = `ed-body-${id}-${i}`;
       item.nodes.forEach(n => {
         n.querySelectorAll(':scope > h3, :scope > h4').forEach(h => h.classList.add(h.textContent.trim() === item.title ? 'ed-file-hidden-head' : 'ed-file-subhead'));
         body.append(n);
@@ -202,27 +202,7 @@
     if (mats && story.parentElement) story.after(mats);
     [...story.children].forEach(c => { if (c !== cab && !c.children.length && !c.textContent.trim()) c.remove(); });
     story.querySelectorAll(':scope > .case-study').forEach(c => { if (!c.querySelector('.case-facts, .case-block')) c.remove(); });
-    const open = idx => cab.querySelectorAll('.ed-file').forEach((card, i) => {
-      const on = i === idx;
-      card.classList.toggle('is-open', on);
-      card.querySelector('.ed-file-tab').setAttribute('aria-expanded', String(on));
-      card.querySelector('.ed-file-body').hidden = !on;
-    });
-    open(0);
-    cab.addEventListener('click', event => {
-      const tab = event.target.closest('.ed-file-tab'); if (!tab) return;
-      const cards = [...cab.querySelectorAll('.ed-file')];
-      const i = cards.indexOf(tab.closest('.ed-file'));
-      if (cards[i].classList.contains('is-open') && !desktop.matches) { cards[i].classList.remove('is-open'); tab.setAttribute('aria-expanded', 'false'); cards[i].querySelector('.ed-file-body').hidden = true; return; }
-      open(i);
-      if (!desktop.matches) requestAnimationFrame(() => { const top = tab.getBoundingClientRect().top - dialog.getBoundingClientRect().top + dialog.scrollTop - (dialog.querySelector('.dialog-top')?.offsetHeight || 72) - 8; dialog.scrollTo({top, behavior: reduced.matches ? 'auto' : 'smooth'}); });
-    });
-    cab.addEventListener('keydown', event => {
-      if (!/^Arrow(Left|Right|Up|Down)$/.test(event.key) || !event.target.closest('.ed-file-tab')) return;
-      event.preventDefault(); event.stopPropagation();
-      const tabs = [...cab.querySelectorAll('.ed-file-tab')]; const i = tabs.indexOf(event.target.closest('.ed-file-tab'));
-      tabs[(i + (/Right|Down/.test(event.key) ? 1 : -1) + tabs.length) % tabs.length].focus();
-    });
+    cab.querySelectorAll('.ed-file').forEach(card => card.classList.add('is-open'));
     // Deal the cards in once, when the cabinet comes into view.
     if (!reduced.matches && 'IntersectionObserver' in window) {
       cab.classList.add('is-waiting');

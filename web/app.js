@@ -4,7 +4,7 @@
   const variants = window.PORTFOLIO_PREVIEWS || {};
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
-  const {escape, projectTitleMarkup, ORDER, renderPlaceholder} = window.PortfolioCards;
+  const {escape, projectTitleMarkup, ORDER} = window.PortfolioCards;
   let language = 'en';
   try { if (localStorage.getItem('portfolio-language') === 'ko') language = 'ko'; } catch {}
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
@@ -115,10 +115,8 @@
     if (hydrate && language === 'en' && category === 'all' && grid.querySelectorAll('[data-project-card]').length === visible.length) {
       grid.removeAttribute?.('data-prerendered');
     } else {
-      grid.innerHTML = visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})).join('') + (category === 'all' ? renderPlaceholder(visible.length, {t}) : '');
+      grid.innerHTML = visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})).join('');
     }
-    const hasPlaceholder = grid.querySelectorAll?.('[data-placeholder]')?.length > 0;
-    if (category === 'all' && !hasPlaceholder) grid.innerHTML += renderPlaceholder(visible.length, {t});
     hydrate = false;
     wirePreviewImages(grid);
     grid.setAttribute('aria-busy', 'false');
@@ -340,7 +338,7 @@
       <div class="detail-body">
         <div class="detail-left">
         <div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">
-          ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
+          ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><img class="tab-thumb" src="${escape(p.slides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><img class="tab-thumb" src="${escape(p.bookSlides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
           <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span id="gallery-media-status" class="gallery-media-status" role="status" hidden></span><span class="image-enlarge" aria-hidden="true">↗</span></a>
           ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video><div id="gallery-video-fallback" class="gallery-video-fallback" hidden><img alt=""><p role="status">${escape(t('videoFallback'))}</p><a target="_blank" rel="noopener noreferrer">${escape(t('openVideo'))}</a></div></div>` : ''}
           <div class="gallery-controls"><span id="slide-count"></span><div><button id="previous-slide" type="button" aria-label="${escape(t('previousSample'))}">←</button><button id="next-slide" type="button" aria-label="${escape(t('nextSample'))}">→</button></div></div>

@@ -831,7 +831,7 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
   #home.hero--poster .hero-copy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'role role' 'intro proof' 'location location' 'actions actions'; }
 }
 @media (max-width: 760px) {
-  #home.hero--poster .hero-art { height: auto; aspect-ratio: 4 / 3.6 !important; } /* 22 Nov: phone collage has no empty paper below the book */
+  #home.hero--poster .hero-art { height: auto; aspect-ratio: 4 / 2.4 !important; } /* 22 Nov: phone collage has no empty paper below the book; 4 Dec: shorter (was 4 / 3.6) */
   #home.hero--poster .hero-art .hero-image { object-position: 50% 28%; }
   #home.hero--poster .hero-art .hero-name { left: 16px !important; font-size: clamp(3.25rem, 16.5vw, 5.5rem) !important; }
   #home.hero--poster .hero-art-note { left: 16px !important; right: 16px; top: 16px !important; }
@@ -1433,23 +1433,11 @@ html { overflow-x: clip; }
   .project-collection > .project-card:nth-child(4) { grid-column: 1; grid-row: 3; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > .project-card:nth-child(5) { grid-column: 1; grid-row: 4; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > .project-card:nth-child(6) { grid-column: 2; grid-row: 3 / span 2; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: var(--acid); --tag-ink: var(--ink); }
-  .project-collection > [data-project-card="reading-for-meaning"] { grid-column: 1 !important; grid-row: 1 / span 2 !important; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
-  .project-collection > [data-project-card="epik-music"] { grid-column: 2 !important; grid-row: 1 !important; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: transparent; --tag-ink: var(--paper); }
-  .project-collection > [data-project-card="usa-camp-workbook"] { grid-column: 2 !important; grid-row: 2 !important; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
-  .project-collection > [data-project-card="teacher-development"] { grid-column: 1 !important; grid-row: 3 !important; --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
-  .project-collection > [data-project-card="korean-office-survival-guide"] { grid-column: 1 !important; grid-row: 4 !important; --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
-  .project-collection > .project-placeholder { grid-column: 2; grid-row: 3 / span 2; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: var(--acid); --tag-ink: var(--ink); }
-  .project-collection > .project-placeholder { min-width: 0; margin: 0 !important; padding: clamp(24px, 2.6vw, 44px) clamp(20px, 2.4vw, 40px) !important; clip-path: none !important; box-shadow: none !important; display: flex !important; flex-direction: column; align-items: stretch; gap: clamp(14px, 1.4vw, 24px); background: var(--band) !important; color: var(--band-text); }
-  .project-collection > .project-placeholder::before { content: '' !important; position: absolute; inset: 0 !important; z-index: 0; background: var(--grain-ink), var(--mottle-ink); background-size: 320px 320px, 512px 512px; pointer-events: none; }
-  .project-collection > .project-placeholder > * { position: relative; z-index: 2; }
-  .project-collection > .project-placeholder .project-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: start; margin: 0; }
-  .project-collection > .project-placeholder .project-index { grid-row: 1 / span 3; font-size: clamp(3rem, 4.5vw, 6rem); color: transparent; -webkit-text-stroke: 1.5px var(--band-ink); }
-  .project-collection > .project-placeholder .project-meta, .project-collection > .project-placeholder .project-title { grid-column: 2; }
-  .project-collection > .project-placeholder .project-meta { margin: 0; background: var(--tag-bg); color: var(--tag-ink); }
-  .project-collection > .project-placeholder .project-title { margin: 0; color: var(--band-ink); font-size: clamp(1.75rem, 2.35vw, 3.5rem); line-height: .95; }
-  .project-collection > .project-placeholder .placeholder-mark { order: 2; display: grid; place-items: center; flex: 1; min-height: 120px; border: 2px dashed var(--band-ink); color: var(--band-ink); font: 400 clamp(4rem, 7vw, 8rem)/1 var(--display); }
-  .project-collection > .project-placeholder .project-copy { order: 3; padding: 0; }
-  .project-collection > .project-placeholder .project-copy p { color: var(--band-text); font-size: 1rem; }
+  .project-collection > [data-project-card="reading-for-meaning"] { --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > [data-project-card="epik-music"] { --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: transparent; --tag-ink: var(--paper); }
+  .project-collection > [data-project-card="usa-camp-workbook"] { --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > [data-project-card="teacher-development"] { --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
+  .project-collection > [data-project-card="korean-office-survival-guide"] { --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > .project-card .project-heading,
   .project-collection > .project-card .project-copy,
   .project-collection > .project-card .artifact-arrangement { grid-area: auto !important; }
@@ -1470,18 +1458,11 @@ html { overflow-x: clip; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-index { font-size: clamp(2.5rem, 3vw, 4rem); }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .project-title { font-size: clamp(1.35rem, 1.7vw, 2.2rem) !important; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .artifact-arrangement { margin-top: auto; }
-  .project-card--placeholder .placeholder-mark { order: 2; display: grid; place-items: center; flex: 1; min-height: 120px; border: 2px dashed currentColor; color: var(--band-ink); font: 400 clamp(4rem, 7vw, 8rem)/1 var(--display); }
-  .project-card--placeholder .placeholder-mark span { transform: rotate(-4deg); }
-  .project-card--placeholder .project-copy { order: 3; }
-  .project-card--placeholder .project-copy > p { display: block; color: var(--band-text); font-size: 1rem; }
 }
 
 /* Phones deliberately keep the original one-band rhythm, including slot 06. */
 @media (max-width: 1000px) {
   .project-collection { display: block !important; }
-  .project-placeholder { min-height: 420px; position: relative; display: flex; flex-direction: column; padding: var(--s6) 0 var(--s7); border-top: 6px solid var(--ink); background: var(--band, var(--ink)); color: var(--band-text, var(--paper)); }
-  .project-placeholder .project-heading { position: relative; z-index: 1; }
-  .project-card--placeholder .placeholder-mark { display: grid; place-items: center; min-height: 180px; margin: var(--s3) 0; border: 2px dashed currentColor; color: var(--band-ink, var(--ink)); font: 400 6rem/1 var(--display); }
 }
 
 /* ==========================================================================
@@ -1591,112 +1572,49 @@ html { overflow-x: clip; }
 }
 #project-dialog .gallery :is(#open-image, #video-stage)[hidden] { display: none; }
 
-/* Final desktop layout: a two-row bento catalogue (4 Dec 2026, owner).
-   Per group of six cards, by position (so filtering keeps the pattern):
-     1 big purple (left, two rows tall) · 2 lime + 3 cream (small, stacked, right)
-     4 lime + 5 cream (small, stacked, left) · 6 big purple (right, two rows tall)
-   12-column grid: big = 7 columns, small = 5. Colours come from data-tone
-   (cards.js TONES: ink, lime, cream). Undo: restore the previous block from git. */
+/* Desktop project grid: rank-based bento (4 Dec 2026, owner approved audit).
+   12 columns. Card 1 = feature (8 columns, cover beside the text, facts shown);
+   every other card = standard (4 columns, cover on top). Every card shows its
+   one-line summary. Cards in a row share one height; covers sit in a fixed 16:10
+   frame so no card has dead space. Colour by rank comes from cards.js TONES.
+   Undo: restore the previous block from git (commit fbbd0e3). */
 @media (min-width: 1001px) {
-  .project-collection { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: minmax(300px, auto) !important; grid-auto-flow: dense !important; gap: 14px !important; padding: 14px !important; background: var(--paper) !important; }
-  .project-collection > .project-card,
-  .project-collection > .project-placeholder { box-shadow: none !important; clip-path: none !important; border: 0 !important; margin: 0 !important; min-height: 0 !important; }
-  .project-collection > .project-card.is-featured,
-  .project-collection > .project-card.is-compact { display: grid !important; grid-template-columns: minmax(0,1fr) !important; grid-template-rows: auto auto auto !important; grid-template-areas: 'head' 'media' 'copy' !important; align-content: start !important; box-shadow: none !important; clip-path: none !important; }
-  html body .project-collection > .project-card.project-card.is-featured,
-  html body .project-collection > .project-card.project-card.is-compact { grid-template-columns: minmax(0,1fr) !important; grid-template-areas: 'head' 'media' 'copy' !important; }
-  .project-collection > .project-card::before,
-  .project-collection > .project-placeholder::before,
-  .project-collection > .project-card:nth-child(n)::before { inset: 0 !important; left: 0 !important; right: 0 !important; width: auto !important; margin: 0 !important; box-shadow: none !important; }
-  .project-collection > .project-card { min-height: 320px !important; padding: clamp(20px, 2.1vw, 36px) !important; display: flex !important; flex-direction: column !important; gap: clamp(12px, 1.2vw, 20px) !important; background: var(--band) !important; }
-  .project-collection > .project-card .project-heading { flex: 0 0 auto !important; }
-  .project-collection > .project-card .artifact-arrangement { flex: none !important; width: 100% !important; min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; order: 2 !important; background: transparent !important; }
-  html body .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { display: block !important; grid-template-columns: none !important; grid-template-rows: none !important; }
-  .project-collection > .project-card .project-cover,
-  .project-collection > .project-card .preview-papers,
-  .project-collection > .project-card .artifact-main-frame,
-  .project-collection > .project-card .artifact-main-frame .preview-open { display: block !important; position: static !important; width: 100% !important; height: auto !important; min-height: 0 !important; }
-  .project-collection > .project-card .artifact-arrangement::before,
-  .project-collection > .project-card .artifact-arrangement::after { content: none !important; display: none !important; }
-  .project-collection > .project-card .preview-papers { width: 100% !important; height: auto !important; }
-  .project-collection > .project-card .artifact-main-frame,
-  .project-collection > .project-card .artifact-main-frame .preview-open,
-  .project-collection > .project-card .artifact-main-frame img { display: block !important; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; }
-  .project-collection > .project-card .artifact-fixed { display: none !important; }
-  .project-collection > .project-card .project-copy { flex: 0 0 auto !important; order: 3 !important; }
-  .project-collection > .project-card .project-copy .wall-label,
-  .project-collection > .project-card .project-copy > p { display: none !important; }
-  .project-collection > .project-card .project-action { display: inline-flex !important; padding: 10px 14px !important; background: var(--band-ink) !important; color: var(--band) !important; box-shadow: none !important; }
-  .project-collection > .project-card .project-heading { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; }
-  .project-collection > .project-card .project-index { font-size: clamp(2.5rem, 3vw, 4rem) !important; }
-  .project-collection > .project-card .project-title { font-size: clamp(1.5rem, 1.8vw, 2.25rem) !important; max-width: none !important; }
-  .project-collection > .project-card:is(:nth-child(6n+1), :nth-child(6n)) .project-index { font-size: clamp(3.5rem, 5vw, 6rem) !important; }
-  .project-collection > .project-card:is(:nth-child(6n+1), :nth-child(6n)) .project-title { font-size: clamp(2.25rem, 3.4vw, 4.25rem) !important; }
-  .project-collection > .project-placeholder { min-height: 0 !important; padding: clamp(20px, 2.1vw, 36px) !important; }
-  .project-collection > .project-card:nth-child(n)::before { background-image: var(--grain-paper) !important; background-size: 320px 320px !important; opacity: .28 !important; }
-  .project-collection > :nth-child(6n+1) { grid-column: 1 / span 7 !important; grid-row: span 2 !important; }
-  .project-collection > :is(:nth-child(6n+2), :nth-child(6n+3)) { grid-column: 8 / span 5 !important; grid-row: span 1 !important; }
-  .project-collection > :is(:nth-child(6n+4), :nth-child(6n+5)) { grid-column: 1 / span 5 !important; grid-row: span 1 !important; }
-  .project-collection > :nth-child(6n) { grid-column: 6 / span 7 !important; grid-row: span 2 !important; }
-  html body #project-grid > article.project-card {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto auto auto !important;
-    grid-template-areas: 'head' 'media' 'copy' !important;
-    overflow: hidden !important;
-    isolation: isolate !important;
+  html body #project-grid.project-collection { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; grid-auto-flow: row !important; gap: 16px !important; padding: 0 !important; background: none !important; }
+  html body #project-grid > article.project-card.project-card {
+    grid-column: span 4 !important; grid-row: auto !important;
+    display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr !important;
+    grid-template-areas: 'head' 'media' 'copy' !important; align-content: stretch !important; gap: 18px !important;
+    min-height: 0 !important; margin: 0 !important; padding: 28px !important;
+    border: 0 !important; box-shadow: none !important; clip-path: none !important; background: var(--band) !important;
+    overflow: hidden !important; isolation: isolate !important;
   }
-  html body #project-grid > article.project-card .preview-papers > :not(.artifact-main-frame),
-  html body #project-grid > article.project-card .artifact-fixed {
-    display: none !important;
+  html body #project-grid > article.project-card.project-card:first-child {
+    grid-column: span 8 !important; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto 1fr !important; grid-template-areas: 'media head' 'media copy' !important; column-gap: 32px !important; padding: 32px !important;
   }
-  html body #project-grid > article.project-card .artifact-arrangement,
-  html body #project-grid > article.project-card .project-cover,
-  html body #project-grid > article.project-card .preview-papers {
-    overflow: hidden !important;
-  }
-  html body #project-grid > article.project-card .project-heading {
-    grid-area: head !important;
-    position: static !important;
-    margin: 0 !important;
-  }
+  html body #project-grid > article.project-card::before { inset: 0 !important; width: auto !important; margin: 0 !important; box-shadow: none !important; background-image: var(--grain-paper) !important; background-size: 320px 320px !important; opacity: .28 !important; }
+  html body #project-grid > article.project-card .project-heading { grid-area: head !important; position: static !important; margin: 0 !important; display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; column-gap: 12px !important; align-items: start !important; }
+  html body #project-grid > article.project-card .project-index { font-size: 2.75rem !important; line-height: .9 !important; }
+  html body #project-grid > article.project-card .project-title { font-size: clamp(1.6rem, 1.9vw, 2.1rem) !important; line-height: 1 !important; max-width: none !important; }
+  html body #project-grid > article.project-card:first-child .project-index { font-size: 4rem !important; }
+  html body #project-grid > article.project-card:first-child .project-title { font-size: clamp(2.1rem, 2.6vw, 2.9rem) !important; }
   html body #project-grid > article.project-card .artifact-arrangement {
-    grid-area: media !important;
-    position: static !important;
-    margin: 0 !important;
-    translate: none !important;
-    rotate: none !important;
-    transform: none !important;
+    grid-area: media !important; position: relative !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+    aspect-ratio: 16 / 9 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important;
+    translate: none !important; rotate: none !important; transform: none !important; background: var(--paper) !important; align-self: start !important;
   }
-  html body #project-grid > article.project-card .project-copy {
-    grid-area: copy !important;
-    position: static !important;
-    margin: 0 !important;
-  }
-  html body #project-grid > article.project-card:is(:nth-child(6n+1), :nth-child(6n)) .artifact-arrangement {
-    align-self: start !important; height: auto !important; min-height: 0 !important;
-  }
-  html body #project-grid > article.project-card:is(:nth-child(6n+1), :nth-child(6n)) .project-cover { width: 100% !important; }
-  html body #project-grid > article.project-card:is(:nth-child(6n+1), :nth-child(6n)) { justify-content: flex-start !important; align-content: start !important; }
-  html body #project-grid > article.project-card:is(:nth-child(6n+1), :nth-child(6n)) { grid-template-rows: auto minmax(0, 1fr) auto !important; align-content: stretch !important; }
-  html body #project-grid > article.project-card:not(:nth-child(6n+1)):not(:nth-child(6n)) .artifact-arrangement {
-    height: auto !important;
-    min-height: 165px !important;
-    max-height: 225px !important;
-  }
-  html body #project-grid > article[data-project-card="usa-camp-workbook"] .artifact-arrangement { height: 165px !important; }
-  html body #project-grid > article[data-project-card="usa-camp-workbook"] .preview-papers {
-    display: none !important;
-  }
-  html body #project-grid > article[data-project-card="usa-camp-workbook"] .artifact-arrangement {
-    border: 1px solid var(--band-ink) !important;
-    background: var(--paper) url("assets/previews/usa-camp-booklet-01-960--0ee2933b9ab6.webp") center / contain no-repeat !important;
-  }
-  html body #project-grid > article.project-card .artifact-arrangement::before,
-  html body #project-grid > article.project-card .artifact-arrangement::after,
-  html body #project-grid > article.project-card .artifact-main-frame::before,
-  html body #project-grid > article.project-card .artifact-main-frame::after {
-    content: none !important;
-    display: none !important;
-    background: none !important;
-  }
+  html body #project-grid > article.project-card:first-child .artifact-arrangement { align-self: center !important; }
+  html body #project-grid > article.project-card :is(.project-cover, .preview-papers, .artifact-main-frame, .artifact-main-frame .preview-open) { display: block !important; position: static !important; width: 100% !important; height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
+  html body #project-grid > article.project-card .artifact-main-frame img { display: block !important; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; }
+  html body #project-grid > article.project-card :is(.artifact-fixed, .preview-papers > :not(.artifact-main-frame), .artifact-arrangement > :not(.project-cover)) { display: none !important; }
+  html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::before,
+  html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::after { content: none !important; display: none !important; }
+  html body #project-grid > article[data-project-card="usa-camp-workbook"] .preview-papers { display: none !important; }
+  html body #project-grid > article[data-project-card="usa-camp-workbook"] .artifact-arrangement { background: var(--paper) url("assets/previews/usa-camp-booklet-01-960--0ee2933b9ab6.webp") center / contain no-repeat !important; }
+  html body #project-grid > article.project-card .project-copy { grid-area: copy !important; position: static !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 14px !important; }
+  html body #project-grid > article.project-card .project-copy > p { display: block !important; margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; max-width: 46ch !important; }
+  html body #project-grid > article.project-card .project-copy .wall-label { display: none !important; }
+  html body #project-grid > article.project-card:first-child .project-copy .wall-label { display: grid !important; gap: 8px !important; margin: 0 !important; order: 2 !important; }
+  html body #project-grid > article.project-card .project-foot { margin-top: auto !important; order: 3 !important; }
+  html body #project-grid > article.project-card .project-action { display: inline-flex !important; padding: 10px 16px !important; background: var(--band-ink) !important; color: var(--band) !important; box-shadow: none !important; }
 }
