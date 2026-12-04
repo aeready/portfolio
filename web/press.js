@@ -32,9 +32,8 @@
     const card = cardFor(currentId);
     const head = detail?.querySelector('.detail-head');
     if (!card || !head) return;
-    const cards = [...grid.querySelectorAll('.project-card')];
-    const index = cards.indexOf(card);
-    dialog.dataset.band = ['2', '3', '1'][index % 3]; // lime, aubergine, cream: same cycle as the bands
+    // 4 Dec 2026: the page band takes the card's own colour (data-tone), so the page is visibly the card you opened.
+    dialog.dataset.band = ({lime: '2', ink: '3', cream: '1'})[card.dataset.tone] || '1';
     dialog.style.setProperty('--orn', getComputedStyle(card).getPropertyValue('--orn'));
     if (!head.querySelector('.detail-number')) {
       const number = document.createElement('span');
@@ -250,7 +249,7 @@
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-in'); io.unobserve(entry.target);
-    }), {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+    }), {threshold: 0, rootMargin: '0px 0px 25% 0px'}); // 4 Dec 2026: start a quarter-screen early so nothing is caught blank
     const arm = scope => (scope.matches?.(selector) ? [scope] : [...scope.querySelectorAll(selector)]).forEach(el => {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv');
@@ -259,6 +258,8 @@
     root.classList.add('rv-on');
     // Keyboard users never land on an element that is still waiting to print.
     document.addEventListener('focusin', e => e.target.closest?.('.rv:not(.is-in)')?.classList.add('is-in'));
+    // Printing (and "save as PDF") shows everything.
+    window.addEventListener('beforeprint', () => document.querySelectorAll('.rv:not(.is-in)').forEach(el => el.classList.add('is-in')));
     arm(document);
     const grid2 = document.querySelector('#project-grid');
     if (grid2) new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => n.nodeType === 1 && arm(n)))).observe(grid2, {childList: true});

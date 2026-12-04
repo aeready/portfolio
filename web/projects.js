@@ -4,7 +4,7 @@ window.PORTFOLIO_PROJECTS = [
     "original": "reading-for-meaning",
     "number": "01",
     "title": "Reading for Meaning",
-    "label": "Teacher training",
+    "label": "Teacher training · Reading",
     "categories": [
       "training",
       "curriculum"
@@ -243,7 +243,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/reading-slide-03-optimized--1d241aacfafe.jpg",
     "previewTertiaryAlt": "Training presentation, slide 3 of 32.",
     "displayTitle": "Reading for Meaning",
-    "displayLabel": "Teacher training · Reading comprehension",
+    "displayLabel": "Teacher training · Reading",
     "previewCaption": "Reading comprehension training for EFL educators",
     "previewIndices": [
       0,
@@ -252,7 +252,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "ko": {
       "title": "의미를 찾는 읽기",
-      "label": "교사 연수",
+      "label": "교사 연수 · 읽기",
       "audienceLabel": "한국 학교의 영어 교육자",
       "format": "교사 연수 발표 자료 및 예시 읽기 교재",
       "context": "영어 읽기 이해 지도 전문성 개발",
@@ -270,7 +270,7 @@ window.PORTFOLIO_PROJECTS = [
       "previewCaption": "영어 교육자를 위한 읽기 이해 연수",
       "previewTertiaryAlt": "읽기 이해 지도 연수 슬라이드 3/32.",
       "displayTitle": "의미를 찾는 읽기",
-      "displayLabel": "교사 연수 · 읽기 이해",
+      "displayLabel": "교사 연수 · 읽기",
       "slides": [
         [
           "읽기 이해 지도 연수 슬라이드 1/32.",
@@ -449,7 +449,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "epik-music",
     "number": "02",
     "title": "Music in English Classes",
-    "label": "Teacher training",
+    "label": "Teacher training · Listening",
     "categories": [
       "training"
     ],
@@ -584,7 +584,7 @@ window.PORTFOLIO_PROJECTS = [
     "original": "epik-music",
     "ko": {
       "title": "영어 수업과 음악",
-      "label": "교사 연수",
+      "label": "교사 연수 · 듣기",
       "audienceLabel": "한국 학교에서 근무하는 영어 교사",
       "format": "워크숍 슬라이드 및 강의 원고",
       "context": "EPIK 교사 연수",
@@ -692,7 +692,7 @@ window.PORTFOLIO_PROJECTS = [
       ],
       "previewTertiaryAlt": "바람과 소망을 표현하는 팝송에서 음악 활용 지점을 찾습니다.",
       "displayTitle": "영어 수업과 음악",
-      "displayLabel": "교사 연수 · 듣기 활동",
+      "displayLabel": "교사 연수 · 듣기",
       "materialsNote": "PDF는 정적 자료이며 원본에 포함된 오디오와 동영상은 제공되지 않습니다.",
       "evidence": "교사는 교과서 주제를 짧은 듣기 활동으로 바꾸고 직접 만든 슬라이드를 공유합니다."
     },
@@ -715,7 +715,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "teacher-development",
     "number": "03",
     "title": "Beyond Teacher Induction",
-    "label": "Teacher development research",
+    "label": "Research · Teacher development",
     "categories": [
       "training"
     ],
@@ -831,7 +831,7 @@ window.PORTFOLIO_PROJECTS = [
     "originalFormat": "pdf",
     "ko": {
       "title": "입문 연수 이후의 전문성 개발",
-      "label": "교사 전문성 개발 연구",
+      "label": "연구 · 교사 전문성 개발",
       "audienceLabel": "교사교육 및 교육 분야 관계자",
       "format": "연구 발표",
       "context": "교육학 석사 과정",
@@ -922,7 +922,7 @@ window.PORTFOLIO_PROJECTS = [
       "materialsNote": "갤러리와 PDF에 개정된 16장 전체 발표 자료를 담았습니다.",
       "previewTertiaryAlt": "입문 교육, 지속적 CPD, 구조화된 멘토링, 실천 중심 학습, 공정한 접근성에 관한 제언.",
       "displayTitle": "입문 연수 이후의 전문성 개발",
-      "displayLabel": "응용 연구 · 교사 전문성 개발",
+      "displayLabel": "연구 · 교사 전문성 개발",
       "source": "갤러리와 PDF에 16장 전체 발표 자료를 담았습니다."
     },
     "previewCaption": "Research, context & recommendations",
@@ -930,7 +930,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/teacher-development/preview-recommendations--a1e4091e4dda.webp",
     "previewTertiaryAlt": "Recommendations address induction, sustained CPD, structured mentoring, practice-based learning, and equitable access.",
     "displayTitle": "Beyond Teacher Induction",
-    "displayLabel": "Applied research · Teacher development",
+    "displayLabel": "Research · Teacher development",
     "previewSecondary": "assets/teacher-development/preview-epik-limitations--fe3e79aae444.webp",
     "previewIndices": [
       0,
@@ -943,7 +943,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "usa-camp-workbook",
     "number": "04",
     "title": "USA Camp",
-    "label": "Curriculum design",
+    "label": "Learning materials · Camp curriculum",
     "categories": [
       "curriculum"
     ],
@@ -1100,9 +1100,9 @@ window.PORTFOLIO_PROJECTS = [
     "originalFormat": "pdf",
     "ko": {
       "title": "미국 문화 캠프",
-      "label": "교육과정 설계",
-      "audienceLabel": "영어 수준이 높은 중학교 1·2학년 대상; 실제 수업 인원 14명",
-      "format": "3일간 45분 수업 12차시; 16쪽 미니북, 발표 자료 및 활동",
+      "label": "학습 자료 · 캠프 교육과정",
+      "audienceLabel": "영어 수준이 높은 중학교 1·2학년 대상, 실제 수업 인원 14명",
+      "format": "3일간 45분 수업 12차시, 16쪽 미니북, 발표 자료 및 활동",
       "context": "미국의 음식과 학교생활을 주제로 한 중학교 여름 캠프",
       "summary": "미국의 음식과 학교생활을 말하기, 제작 활동과 when절 학습으로 연결한 12차시 교육과정입니다.",
       "intro": "영어 수준이 높은 중학교 1·2학년 학생 14명을 대상으로 진행한 3일간의 미국 문화 캠프입니다. 음식, 학교생활, 발표와 when절 학습을 연결했습니다.",
@@ -1224,11 +1224,11 @@ window.PORTFOLIO_PROJECTS = [
         ]
       ],
       "displayTitle": "미국 문화 캠프",
-    "displayLabel": "학습 자료 · 교육과정 설계",
+      "displayLabel": "학습 자료 · 캠프 교육과정",
       "previewTertiaryAlt": "미국 지도, 국기, 국가 상징과 주요 정보를 담은 USA Camp 국가 프로필 페이지."
     },
     "displayTitle": "USA Camp",
-    "displayLabel": "Learning materials · Curriculum design",
+    "displayLabel": "Learning materials · Camp curriculum",
     "previewIndices": [
       0,
       5,
@@ -1241,8 +1241,8 @@ window.PORTFOLIO_PROJECTS = [
     "number": "05",
     "title": "첫 출근 했습니다! — Korean Office Survival Guide",
     "displayTitle": "Korean Office Survival Guide",
-    "label": "Curriculum · Business Korean",
-    "displayLabel": "Curriculum · Business Korean",
+    "label": "Learning materials · Self-study book",
+    "displayLabel": "Learning materials · Self-study book",
     "categories": [
       "curriculum"
     ],
@@ -1252,7 +1252,7 @@ window.PORTFOLIO_PROJECTS = [
     "audienceLabel": "Adults learning Korean for the workplace",
     "format": "381-page self-study book, flashcards and Anki deck",
     "context": "Business Korean and workplace communication",
-    "summary": "A self-study guide to using Korean at work, from getting titles right to writing messages and navigating meetings.",
+    "summary": "A 381-page self-study book for Korean at work, written end to end by me: syllabus, dialogues, exercises, flashcards and an Anki deck.",
     "intro": "I built a self-study book for adults who already speak some Korean and are starting work in a Korean office. Readers follow a new hire at a fictional company and practice choosing what to say, write and ask in everyday workplace situations.",
     "role": "Author and curriculum designer",
     "contribution": "I structured the book around common workplace situations and paired the dialogues and practice tasks with printable flashcards and an Anki deck.",
@@ -1488,12 +1488,12 @@ window.PORTFOLIO_PROJECTS = [
     "ko": {
       "title": "첫 출근 했습니다! — Korean Office Survival Guide",
       "displayTitle": "첫 출근 했습니다!",
-      "label": "교육과정 · 비즈니스 한국어",
-      "displayLabel": "교육과정 · 비즈니스 한국어",
+      "label": "학습 자료 · 자습서",
+      "displayLabel": "학습 자료 · 자습서",
       "audienceLabel": "직장에서 쓸 한국어를 배우는 성인 학습자",
       "format": "381쪽 독학 교재, 단어 카드 및 Anki 덱",
       "context": "비즈니스 한국어와 직장 내 의사소통",
-      "summary": "직급과 호칭부터 메시지 작성과 회의까지, 직장에서 쓰는 한국어를 혼자 공부할 수 있는 교재입니다.",
+      "summary": "직장 한국어를 위한 381쪽 자습서로, 교육과정부터 대화문, 연습 문제, 플래시카드와 Anki 덱까지 직접 만들었습니다.",
       "intro": "한국어를 어느 정도 할 수 있고 한국 회사에서 처음 일하는 성인 학습자를 위한 독학 교재를 만들었습니다. 가상의 회사에 입사한 인물을 따라가며 일상적인 업무 상황에서 무엇을 말하고, 쓰고, 질문할지 연습할 수 있습니다.",
       "role": "교재 집필 및 교육과정 설계",
       "contribution": "자주 마주하는 직장 상황을 중심으로 교재를 구성하고, 대화문과 연습 문제에 인쇄용 단어 카드와 Anki 덱을 함께 제작했습니다.",

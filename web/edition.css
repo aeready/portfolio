@@ -448,7 +448,7 @@ html[lang="ko"] :is(.hero-actions > a, .contact-actions > .button, .empty-state 
 html[lang="ko"] :is(.hero .hero-actions > a, .project-collection .project-card .project-action) { font-size: 1.0625rem !important; }
 
 /* Hero: "Explore work" is the lime block from the menu; "My background" an outlined box. */
-.hero .hero-actions > .button.primary { background: var(--acid) !important; color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink) !important; }
+.hero .hero-actions > .button.primary { background: var(--acid); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 @media (hover: hover) {
   .hero .hero-actions > .button.primary:hover { background: var(--acid) !important; translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink) !important; }
   #home .hero-actions > a.text-link.text-link:hover { translate: -2px -2px; }
@@ -610,7 +610,7 @@ html[lang="ko"] .ed-file-title { font-family: var(--read); text-transform: none;
 }
 /* Cabinet: shield it from the old rail rules (grid columns, 62ch measure,
    baseline alignment, row rules). */
-#project-dialog .detail-story > .ed-cabinet { align-items: stretch; max-width: none !important; width: 100% !important; }
+#project-dialog .detail-story > .ed-cabinet { align-items: stretch; max-width: none !important; width: 100%; }
 #project-dialog .detail-story .ed-cabinet > .ed-file.ed-file { max-width: none !important; grid-column: auto !important; padding: 0 !important; margin: 0 !important; display: flex !important; }
 #project-dialog .ed-cabinet .ed-file-tab, #project-dialog .ed-cabinet .ed-file-body { max-width: none !important; grid-column: auto !important; }
 #project-dialog .ed-file-body > *, #project-dialog .ed-file-body .story-section, #project-dialog .ed-file-body .evidence-section { border: 0 !important; padding: 0 !important; }
@@ -816,7 +816,7 @@ html[lang="ko"] .ed-file:not(.is-open) .ed-file-title { rotate: none !important;
   #project-dialog .gallery.gallery { position: relative; }
   #project-dialog .gallery.gallery > .gallery-controls > div { display: contents; }
   #project-dialog .gallery.gallery > .gallery-controls > div > button { position: absolute; grid-area: stage; top: 50%; translate: 0 -50%; z-index: 3; background: var(--acid) !important; color: var(--ink); border-color: transparent; }
-  #project-dialog .gallery.gallery > .gallery-controls > div > button:disabled { background: var(--paper) !important; }
+  #project-dialog .gallery.gallery > .gallery-controls > div > button:disabled { background: var(--acid) !important; opacity: .35; } /* 4 Dec: same button, dimmed (was a faint paper glyph) */
   #project-dialog .gallery.gallery > .gallery-controls > div > #previous-slide { left: 0; }
   #project-dialog .gallery.gallery > .gallery-controls > div > #next-slide { right: 0; }
   #project-dialog .gallery.gallery > .gallery-stage { max-width: calc(100% - 152px); }
@@ -1000,7 +1000,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
    index.html and restore the plain locale strings (see CHANGELOG). */
 #background .qualifications { row-gap: clamp(40px, 5vw, 64px) !important; }
 #background .qualifications h3 { margin: 0 0 20px !important; }
-#background .qualifications > div:first-child { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px !important; }
+#background .qualifications > div:first-child { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
 #background .qualifications > div:first-child > h3 { grid-column: 1 / -1 !important; grid-row: auto !important; margin-bottom: 0 !important; }
 #background .degree {
   display: grid !important; grid-template-columns: 76px minmax(0, 1fr); grid-template-areas: 'seal title' 'seal body'; align-items: center; column-gap: 20px; row-gap: 6px;
@@ -1068,7 +1068,7 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
    the torn circle is gone. Undo: delete these lines. */
 #contact::after { content: none !important; display: none !important; }
 #contact::before {
-  inset: -40px calc(var(--edge, 24px) + 34%) auto auto !important; width: min(22vw, 220px) !important; opacity: 1; z-index: 2 !important;
+  inset: -40px calc(var(--edge, 24px) + 34%) auto auto !important; width: min(22vw, 220px); opacity: 1; z-index: 2;
 }
 @media (max-width: 760px) { #contact::before { inset: -28px 16px auto auto !important; width: 40vw !important; } }
 /* Logo tiles: even visual weight (square marks larger, wide wordmarks capped). */
@@ -1664,7 +1664,7 @@ html body .contact-section .contact-actions > .button.primary:hover { translate:
 :is(#work, #background) h2, #work .section-heading h2, .contact-section h2, #background h2 { text-shadow: none !important; }
 
 /* Opinion items accepted: Contact sits beside 한국어 on desktop; dates in the reading face. */
-@media (min-width: 1001px) {
+@media (min-width: 761px) { /* 4 Dec 2026: tablet too (was 1001px) */
   .site-header .nav-contact { display: none !important; }
   .site-header .header-contact { display: inline-flex !important; }
 }
@@ -1676,7 +1676,7 @@ html body .contact-section .contact-actions > .button.primary:hover { translate:
 #project-dialog .detail-head .project-meta, #project-dialog [class*="tag"] {
   font-family: var(--read) !important; font-weight: 700 !important; letter-spacing: .04em !important;
 }
-@media (min-width: 1001px) {
+@media (min-width: 761px) { /* 4 Dec 2026: tablet too */
   html body .site-header .header-contact {
     align-items: center; justify-content: center; min-height: 44px; padding: 0 16px !important; order: 1;
     font: 600 .8125rem/1 var(--mono, "Zine Mono", monospace) !important; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
@@ -2451,8 +2451,6 @@ html[lang="ko"] #background .tools-grid li:nth-child(6) .tool-korean {
   #project-dialog .glance-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
   #project-dialog .glance-grid div { grid-template-columns: 7.5rem minmax(0,1fr); align-items: baseline; }
   #project-dialog .glance-grid span { font-size: .95rem; }
-  .project-card .wall-label dd { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .project-card > .project-copy > p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   #project-dialog .gallery-thumbnails { scroll-snap-type: x proximity; }
   #project-dialog .gallery-thumbnails button { scroll-snap-align: start; }
 }
@@ -2669,15 +2667,34 @@ html[lang="ko"] body .hero .hero-proof .hero-now strong { font-family: var(--rea
 /* 4 Dec 2026: tool names are plain text; only Strengths keep the lime chip. */
 html body #background .tools-grid .folio-highlight { background: none !important; box-shadow: none !important; padding-inline: 0 !important; color: var(--ink) !important; }
 /* 4 Dec 2026: filters hidden while there are only five projects (categories overlapped). Delete this rule to bring them back. */
-html body #category-filters { display: none !important; }
+html body #work .work-tools { display: none !important; }
 
-/* 4 Dec 2026: bento fact tiles (fill each row of three under a big card). */
-#project-grid > .bento-fact { grid-column: span 4; display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--paper-deep); color: var(--ink); text-decoration: none; border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
-#project-grid > .bento-fact .fact-num { font: 700 clamp(3rem, 4vw, 4.5rem)/.9 var(--display); text-transform: uppercase; color: var(--ink); }
-#project-grid > .bento-fact .fact-label { font: 400 1rem/1.5 var(--read); max-width: 32ch; }
-#project-grid > .bento-fact .fact-go { margin-top: auto; font: 700 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 4px; }
-html[lang="ko"] #project-grid > .bento-fact :is(.fact-num, .fact-go) { font-family: var(--read); text-transform: none; }
-#project-grid > .bento-fact:hover { border-style: solid; }
-#project-grid > .bento-fact:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-@media (max-width: 1000px) { #project-grid > .bento-fact { padding: 20px; } #project-grid > .bento-fact .fact-num { font-size: 2.5rem; } }
 
+/* 4 Dec 2026 (audit C5/F5/F6): project-page section labels in the title face,
+   At a glance columns aligned to the top, and phones skip At a glance (the
+   My role and Project brief cards below carry the same facts) so the work
+   comes straight after the title. */
+#project-dialog :is(.project-glance > h3, .project-materials > h3) { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+#project-dialog .gallery-tabs .gallery-tabs-label { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: .02em; text-transform: uppercase; }
+html[lang="ko"] #project-dialog :is(.project-glance > h3, .project-materials > h3, .gallery-tabs .gallery-tabs-label) { font-family: var(--read); text-transform: none; }
+#project-dialog .glance-grid { align-items: start; }
+#project-dialog .glance-grid > div { align-content: start; }
+@media (max-width: 760px) { #project-dialog .project-glance { display: none; } }
+
+/* 4 Dec 2026 (audit C4): one section-heading style. Skills loses its lime box;
+   Professional background on one line with a rule, like Education and Skills.
+   (Ported from claude/tender-hypatia-wyildv.) */
+#background .skills-heading .folio-highlight { padding: 0; background: none; color: var(--ink); box-shadow: none; }
+@media (min-width: 1001px) {
+  #background .background-heading { padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+  #background .background-heading h2 { max-width: none; white-space: nowrap; margin-bottom: 0; }
+}
+html body #project-dialog .gallery.gallery > .gallery-tabs .gallery-tabs-label { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: .02em; text-transform: uppercase; }
+
+/* 4 Dec 2026 (audit V2/V3): Contact is a cream band under a purple rule, with
+   lime kept for the Email row; less empty space below; no seam decorations. */
+html body #contact.contact-section { background: var(--paper-deep) !important; border-top: 3px solid var(--ink); padding-bottom: 72px !important; }
+html body #contact .contact-actions > .button.outline:not(:hover) { background: transparent !important; }
+#background::after { display: none; }
+#contact::before, #contact::after, .flourish--footer-cross, .flourish--moon { display: none !important; }
+@media (min-width: 761px) and (max-width: 1000px) { html body #home.hero--poster .hero-art { height: min(34vh, 320px) !important; min-height: 0 !important; } }

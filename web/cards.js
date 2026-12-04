@@ -13,8 +13,6 @@
   // Display order of the projects (data order in projects.js is not the page order).
   const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
   const BIG = [0, 4]; // 1 big, 3 small, 1 big
-  // Fact tiles fill each row of three under a big card: [after position, kind].
-  const FACTS = []; // none while 1 big + 3 small + 1 big fills the grid; e.g. [[2, 'trained']] adds a fact tile after position 2
   function previewImage(variants, src, sizes, eager = false, pending = true) {
     const cls = pending ? 'preview-image image-pending' : 'preview-image';
     const asset = variants[src];
@@ -44,18 +42,7 @@
     }).join('');
     return `<article id="explore-${escape(p.id)}" class="project-card ${featured ? 'is-featured' : 'is-compact'}${BIG.includes(position) ? ' is-big' : ''}" data-tone="${TONES[position % 6]}" data-project="${escape(p.id)}" data-project-card="${escape(p.id)}"><header class="project-heading"><span class="project-index" aria-hidden="true">${String(position + 1).padStart(2, '0')}</span><p class="project-meta">${escape(p.displayLabel)}</p><h3 class="project-title"><a id="project-link-${escape(p.id)}" href="#project/${escape(p.id)}" data-project="${escape(p.id)}" aria-controls="project-dialog" aria-haspopup="dialog">${projectTitleMarkup(p.displayTitle)}</a></h3></header><div class="artifact-arrangement"><div class="project-cover"><div class="preview-papers">${previewButtons}</div></div>${bandExtras(p)}</div><div class="project-copy"><dl class="wall-label"><div><dt>${escape(t('format'))}</dt><dd>${escape(p.format)}</dd></div><div><dt>${escape(t('audience'))}</dt><dd>${escape(p.audienceLabel)}</dd></div></dl><p>${escape(p.summary)}</p><div class="project-foot"><span class="project-action" aria-hidden="true">${escape(t('explore'))} <span>→</span></span></div></div></article>`;
   }
-  function renderPlaceholder(position, {t}) {
-    return `<article class="project-placeholder project-card--placeholder" data-placeholder="true" data-tone="${TONES[position % 6]}" aria-label="${escape(t('placeholder.label'))}"><header class="project-heading"><span class="project-index" aria-hidden="true">${String(position + 1).padStart(2, '0')}</span><p class="project-meta">${escape(t('placeholder.eyebrow'))}</p><h3 class="project-title">${escape(t('placeholder.title'))}</h3></header><div class="placeholder-mark" aria-hidden="true"><span>+</span></div><div class="project-copy"><p>${escape(t('placeholder.body'))}</p></div></article>`;
-  }
-  function renderFact(kind, {t}) {
-    const href = kind === 'resume' ? 'assets/anna-ready-cv.pdf' : '#background';
-    const ext = kind === 'resume' ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `<a class="bento-fact" data-fact="${kind}" href="${href}"${ext}><strong class="fact-num">${escape(t('fact.' + kind + '.num'))}</strong><span class="fact-label">${escape(t('fact.' + kind + '.label'))}</span><span class="fact-go">${escape(t('fact.' + kind + '.go'))} <span aria-hidden="true">${kind === 'resume' ? '↗' : '→'}</span></span></a>`;
-  }
-  function withFacts(cards, {t}) {
-    const out = [];
-    cards.forEach((html, i) => { out.push(html); FACTS.filter(f => f[0] === i).forEach(f => out.push(renderFact(f[1], {t}))); });
-    return out;
-  }
-  window.PortfolioCards = {withFacts, renderFact, BIG, FACTS, escape, projectTitleMarkup, previewImage, renderCard, renderPlaceholder, FEATURED, TONES, ORDER};
+  // Kept as a no-op hook for build-html.mjs and app.js (fact tiles were removed 4 Dec 2026).
+  const withFacts = cards => cards;
+  window.PortfolioCards = {withFacts, BIG, escape, projectTitleMarkup, previewImage, renderCard, FEATURED, TONES, ORDER};
 })();

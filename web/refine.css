@@ -374,7 +374,7 @@ html[lang="ko"] #home .hero-art .hero-name { font-family: 'Zine Condensed', 'Por
 /* ---------- Tablet tidy ---------------------------------------------------- */
 @media (min-width: 761px) and (max-width: 1000px) {
   .site-header nav { gap: 16px; font-size: .6875rem; letter-spacing: .05em; }
-  .site-header nav a[href$=".pdf"] { display: none; } /* résumé stays in Contact */
+  /* 4 Dec 2026: Résumé stays in the header at tablet widths too (was hidden). */
   .flourish--cross { display: none; }
   .hero .location { justify-items: start; justify-content: start; }
   .hero .location > span { justify-content: flex-start; }

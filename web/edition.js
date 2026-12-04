@@ -21,7 +21,7 @@
   // top layer, makes everything behind it inert, closes it on Escape and restores focus.
   const sheet = el('dialog', 'ed-sheet');
   sheet.setAttribute('aria-labelledby', 'ed-sheet-title');
-  sheet.innerHTML = '<div class="ed-sheet-bar"><h2 class="ed-sheet-title" id="ed-sheet-title"></h2><button type="button" class="ed-sheet-close" aria-label="Close all pages"><span aria-hidden="true">×</span></button></div><ol class="ed-sheet-grid"></ol>';
+  sheet.innerHTML = '<div class="ed-sheet-bar"><h2 class="ed-sheet-title" id="ed-sheet-title">All pages</h2><button type="button" class="ed-sheet-close" aria-label="Close all pages"><span aria-hidden="true">×</span></button></div><ol class="ed-sheet-grid"></ol>';
   document.body.append(sheet);
   let sheetOpener = null;
   const openSheet = opener => {

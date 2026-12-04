@@ -3,6 +3,23 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+## 4 December 2026 · Audit round 2: cohesion, function, visual (owner: "apply all")
+
+- **One card system at every width** (`press.css` grid block no longer desktop-only). Tablet: same bento. Phones: big cards stacked; the three small ones are compact rows (thumbnail, label, title, View). No riso ornaments behind cards. Full summaries (line clamps removed).
+- **Filter hidden on phones too** (`.work-tools`).
+- **Categories:** three, same on card and page: Teacher training / Learning materials / Research (`projects.js` label + displayLabel, EN/KO). Office guide summary says what it proves for ELT work.
+- **Project pages:** title band takes the card's colour (`press.js`, from `data-tone`); "Contribution" → "My role" / "담당 역할"; At a glance aligned and hidden on phones (work comes first); section labels in the title face; previous arrow is the same button, dimmed.
+- **Headings:** Skills without the lime box; Professional background on one line with a rule (ported from `claude/tender-hypatia-wyildv`).
+- **Contact:** cream band under a purple rule, Email row lime only, less bottom padding; moon, footer cross and Background grid decorations hidden.
+- **Header:** tablet matches desktop (Résumé visible, Contact button on the right; `refine.css`, `edition.css`). Collage shortened on tablets too.
+- **Copy:** hero intro no longer repeats 250+; "Mar–Dec 2026"; Korean semicolons → commas.
+- **Function:** scroll-in fade starts a quarter screen early and never blanks on print; the All pages sheet heading has text.
+- **Removed:** placeholder and fact-tile code and strings.
+- `!important`: 2,254 at the start of the day → 2,229 (correction: the 2,093 → 2,049 figure in round 1 was miscounted). 14 no-op ones dropped, proved by a computed-style fingerprint. press.css budget set to 803.
+- Not done (need the owner): Result lines per project (K2), USA Camp brief/design text (K3), Korean native-speaker check (K4), real-phone/live check, single new stylesheet (X1, a project in itself), removing edition.js observers (X3, belongs with X1), choosing between this branch and `claude/tender-hypatia-wyildv` (X2).
+- Undo: revert this commit.
+Upload: `index.html`, `site.css`, `site--d971a7a267c8.js` (delete other `site--*.js`), plus round 1's three Korean fonts if not yet uploaded.
+
 ## 4 December 2026 · Bento: 1 big, 3 small, 1 big (owner)
 
 - Project grid: Reading for Meaning big (aubergine), then Music, Beyond Teacher Induction, USA Camp small (cream), then the Korean Office Survival Guide big (lime). Big cards span the row, cover beside text (`.is-big`, `BIG` in `web/cards.js`).
