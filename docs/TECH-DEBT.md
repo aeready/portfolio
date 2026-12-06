@@ -1,0 +1,36 @@
+# Technical Debt
+
+## Debt Ledger
+Found in the 2026-12-06 audit of the live site; the live script matches `main`. Priority: P1 fix next, P2 soon, P3 when nearby.
+
+| # | Item | Location | Type | Risk | Effort | Priority | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | On two-page spreads, clicking the right page opens the left page full screen, and full-screen next jumps from page 2 to 4 | `web/press.js` zoom view (`sync`, click handler) | bug | High: visitors can't enlarge right-hand pages | S | P1 | open; pinned in `viewer-characterization.cjs` |
+| 2 | Ctrl, Command and Shift clicks on a slide are intercepted, and its label says "new tab" | `web/press.js` zoom click handler, label in `web/locales.js` | bug | Medium | S | P1 | open; pinned |
+| 3 | `teacher-development-final.pdf` is 74 MB; other PDFs 13 to 21 MB | `web/assets/downloads/` (stored in R2) | speed | Medium on phone data. Originals must not be replaced under the same label (AGENTS.md) | M | P2 | open; needs owner decision |
+| 4 | No test for the project page layout built by `edition.js` | `web/edition.js` | test gap | Medium | M | P2 | open; in Characterization Backlog |
+| 5 | `edition.js` rearranges the project window after `app.js` draws it, using MutationObservers | `web/edition.js`, `web/app.js` | structure | Medium: renaming a style name silently breaks layout | L | P3 | open; Phase 4 |
+| 6 | Six stacked CSS layers, about 2,100 `!important` (limits in `scripts/css-budget.json`) | `web/*.css` | structure | Medium | L | P3 | open; Phase 3 needs a screenshot baseline first |
+| 7 | Timeline progress and menu highlight are each set by two scripts with different rules | `web/press.js`, `web/edition.js`, `web/app.js` | duplication | Low | S | P3 | open |
+| 8 | Large-original download is switched off for all five projects, but its code and records remain | `web/downloads.js`, `web/originals.js`, `web/app.js` | dead code | Low | S | P3 | open; confirm the owner won't turn it back on |
+| 9 | Project filter bar is hidden at every size; its buttons and code still run | `web/index.html`, `web/app.js`, `web/press.js`, CSS | dead code | Low | M | P3 | open; confirm with owner ("Apps coming soon") |
+| 10 | Arrow keys don't change pages in the full-screen view | `web/press.js` | accessibility | Low | S | P3 | open |
+| 11 | Leftovers: `press-intro` code, `withFacts`, `adult-communication` in `FEATURED` | `web/press.js`, `web/cards.js` | dead code | Low | S | P3 | open |
+| 12 | Cloudflare's injected script is blocked by the security policy (console error on every visit) | Cloudflare settings, not the repo | config | Low | S | P3 | open; owner action |
+| 13 | No CI; checks run by hand | repo | process | Medium | M | P3 | open |
+| 14 | `validate.mjs` failed on Windows (path built wrongly) | `scripts/validate.mjs` | tooling | Medium | S | P1 | done 2026-12-06, commit b9c0cc9 |
+| 15 | Public repository holds the CV PDF with contact details | GitHub settings | privacy | Medium | S | P2 | open; already an owner decision in CLAUDE.md |
+
+## Smell Inventory
+| Smell | Location | Refactoring | Status |
+|---|---|---|---|
+| | | | Filled from Phase 2 on |
+
+## Sprout / Wrap Register
+Code added beside legacy (to fold back in later). Empty so far.
+
+## Debt Budget & Broken-Windows Policy
+Set in Phase 6.
+
+## Adopted Conventions
+Set in Phase 2. Project rules that already apply are in `CLAUDE.md` and `AGENTS.md`: both languages for every visible change, no publishing, branch unless the owner says push, every new `!important` paid for by removing one.

@@ -28,7 +28,7 @@ Started 2026-12-06. Project: annaready.kr, an education portfolio site. Reposito
 ## Phase Status
 | Phase | Skill | Status | Artifact | Date |
 |---|---|---|---|---|
-| 1 — Build the safety net | working-with-legacy-code | in-progress | TESTING.md + TECH-DEBT.md (GATE) | 2026-12-06 |
+| 1 — Build the safety net | working-with-legacy-code | done (viewer: `app.js`, `press.js` full-screen view) | TESTING.md + TECH-DEBT.md (GATE) | 2026-12-06 |
 | 2 — Make the code readable | clean-code | pending | TECH-DEBT.md | |
 | 3 — Apply named refactorings | refactoring-patterns | pending | TECH-DEBT.md | |
 | 4 — Reduce complexity | software-design-philosophy | pending | TECH-DEBT.md | |
@@ -46,6 +46,9 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | Intake | Run all phases as deep as possible | Owner's choice |
 | 2026-12-06 | Intake | Start Phase 1 with the projects and viewer code | Next planned change and worst failure if broken |
 | 2026-12-06 | Intake | Work on branch `quality/phase1-safety-net`, nothing on `main` | Owner's choice; matches CLAUDE.md |
+| 2026-12-06 | 1 | Download `esbuild` and `playwright-core` with npm; use the installed Chrome | Owner's choice; no browser download |
+| 2026-12-06 | 1 | Pin known bugs as `PINNED BUG` and ledger them; fix each in its own commit | Callers may depend on the quirk; keeps structure and behavior changes apart |
+| 2026-12-06 | 1 | `edition.js` stays off-limits until pinned | Gate rule: no phase touches code absent from the Safety Net Map |
 
 ## Findings from the 2026-12-06 audit of the live site
 Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Phase 1.
@@ -65,6 +68,9 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 ## Next Actions
 - [x] Find the GitHub repository (agent, 2026-12-06)
 - [x] Get the source on this computer and install Git (agent, 2026-12-06)
-- [ ] Sign off the Phase 1 plan: characterize `press.js` zoom view first, pin the current wrong behavior, then fix finding 1 in its own commit (owner)
-- [ ] Draft docs/TESTING.md and docs/TECH-DEBT.md for sign-off (agent)
+- [x] Pin the `press.js` zoom view in `scripts/qa/viewer-characterization.cjs` (agent, 2026-12-06)
+- [x] Write docs/TESTING.md and docs/TECH-DEBT.md (agent, 2026-12-06)
+- [ ] Choose the fix for ledger rows 1 and 2 (A one page at a time, B both pages, C new tab on desktop spreads), then fix in its own commit and update the `PINNED BUG` lines (owner, then agent)
+- [ ] Pin `edition.js` before any phase touches it (agent)
+- [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
