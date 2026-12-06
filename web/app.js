@@ -421,18 +421,24 @@
       $('#back-projects').focus({preventScroll:true});
     };
     if (!wasOpen) {
-      const sourceCard = typeof grid.querySelectorAll === 'function' ? [...grid.querySelectorAll('[data-project-card]')].find(card => card.dataset.projectCard === id) || null : null;
       withViewTransition(() => {
         dialog.showModal();
         document.body.classList.add('modal-open');
         landAtTop();
-      }, sourceCard, 'open');
+      }, projectCard(id), 'open');
     } else landAtTop();
-    if (updateUrl) {
-      const state = {portfolioProject:p.id};
-      if (wasOpen) history.replaceState(state, '', `#project/${p.id}`);
-      else history.pushState(state, '', `#project/${p.id}`);
-    }
+    if (updateUrl) recordProjectInHistory(p.id, wasOpen);
+  }
+  // The card on the project list for this project, or null.
+  function projectCard(id) {
+    if (typeof grid.querySelectorAll !== 'function') return null;
+    return [...grid.querySelectorAll('[data-project-card]')].find(card => card.dataset.projectCard === id) || null;
+  }
+  // Puts the open project in the address and the browser history: replaces the entry when switching projects, adds one when first opening.
+  function recordProjectInHistory(id, wasOpen) {
+    const state = {portfolioProject: id};
+    if (wasOpen) history.replaceState(state, '', `#project/${id}`);
+    else history.pushState(state, '', `#project/${id}`);
   }
   function closeProject() {
     if (!dialog.open) return;
@@ -592,7 +598,7 @@
       if (closingProject) return;
       closingProject = true;
       const done = () => { closingProject = false; };
-      const card = activeProject && typeof grid.querySelectorAll === 'function' ? [...grid.querySelectorAll('[data-project-card]')].find(c => c.dataset.projectCard === activeProject.id) || null : null;
+      const card = activeProject ? projectCard(activeProject.id) : null;
       const transition = withViewTransition(() => { dialog.close(); document.body.classList.remove('modal-open'); window.scrollTo({top:listScrollY, behavior:'instant'}); }, card, 'close');
       if (transition?.updateCallbackDone) transition.updateCallbackDone.then(done, done); else done();
     }
