@@ -49,6 +49,7 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | 1 | Download `esbuild` and `playwright-core` with npm; use the installed Chrome | Owner's choice; no browser download |
 | 2026-12-06 | 1 | Pin known bugs as `PINNED BUG` and ledger them; fix each in its own commit | Callers may depend on the quirk; keeps structure and behavior changes apart |
 | 2026-12-06 | 1 | `edition.js` stays off-limits until pinned | Gate rule: no phase touches code absent from the Safety Net Map |
+| 2026-12-06 | 1 | `edition.js` pinned (decorations and page-level parts); motion details and Korean runs stay in the backlog | Gate rule: later phases may touch only what the Safety Net Map lists as pinned |
 | 2026-12-06 | 1 | Full-screen view shows both pages of a spread (option B) | Owner's choice; no text change, so no translation needed |
 | 2026-12-06 | 1 | `core.autocrlf false` in this clone | Windows line endings made the build checks report stale files |
 
@@ -74,6 +75,8 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [x] Write docs/TESTING.md and docs/TECH-DEBT.md (agent, 2026-12-06)
 - [x] Fix ledger rows 1 and 2: owner chose B (both pages); fixed in commits 2574245 and c87e47a, test updated (agent, 2026-12-06)
 - [ ] Owner: decide the slide label wording ("new tab") in English and Korean, and whether to add `.gitattributes` for line endings (ledger rows 2 and 17)
-- [ ] Pin `edition.js` before any phase touches it (agent)
+- [x] Pin `edition.js` before any phase touches it: two browser tests, 2026-12-06 (agent)
+- [ ] Owner: decide on bugs 18 and 19 (ledger): the covered "All previews" button needs a layout fix; releasing the loupe opens full screen (owner, then agent)
+- [ ] Phase 2 (readability) on the pinned code: `app.js`, `press.js` full-screen view, `edition.js` (agent, next phase)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)

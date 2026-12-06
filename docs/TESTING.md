@@ -13,16 +13,19 @@ Three layers, fastest first.
 |---|---|---|---|
 | `web/app.js` (projects, gallery, language, history) | Project order and count; every slide in both languages; filters; language switch keeps position; deep link, Back and Forward; mobile menu; email reveal and copy | `scripts/validate.mjs`, `scripts/validate-locales.mjs` | Swipe, video errors, spread layout by screen width, view transitions |
 | `web/press.js` full-screen view | Spread: cover alone, both pages shown, next and previous by spread, arrow key (pinned: does nothing), zoom toggle, Escape. Single page: open, next, Escape, focus return. Ctrl+click opens a new tab. Phone tap-to-zoom | `scripts/qa/viewer-characterization.cjs` | Zoom pan position, Korean labels, hint text |
-| `web/edition.js` (project page layout, "All pages" sheet, magnifier, neighbor labels, section index) | Nothing | none | All of it |
+| `web/edition.js`: project page decorations | Four-card cabinet on all five projects; Previous/Next at first, middle and last; running foot (wide vs narrow); English-Korean-English while open, no duplicates; "All pages" sheet (open, pick, current page, Escape, portrait books, video project); loupe hold and release; phone run | `scripts/qa/edition-characterization.cjs` | Sheet and loupe in Korean; loupe on the second page of a spread; Korean text of the folio on narrow screens |
+| `web/edition.js`: page-level parts | Tab title and its reset; focus on the project title; "02 / 05"; progress line; download sizes; thumbnail strip arrow keys; missing-project note; hero counters; menu ink bar and highlight; timeline progress; map pins, rings and route; card cover proportions | `scripts/qa/edition-page-characterization.cjs` | Scroll parallax offsets, card tilt on hover, the travelling light on the timeline line, map lighting on hover and on the phone swipe row, reduced-motion paths, phone and Korean runs of these |
+| `web/edition.js`: section index | Pinned as never built (dead code) | `scripts/qa/edition-characterization.cjs` | None; delete rather than test |
 | `web/downloads.js` | The switched-off original-file download code | `scripts/validate-downloads.mjs` | None while the feature stays off |
 | `web/projects.js`, `web/locales.js` | English and Korean strings paired; originals records | `scripts/validate-locales.mjs` | Wording itself |
 | `worker/index.js` | File routing and content types | `scripts/validate-worker.mjs` | Not run on 2026-12-06 (needs `build-worker.mjs`) |
 | CSS | `!important` limits; `site.css` matches its sources | `scripts/lint-source.mjs`, `scripts/build-css.mjs --check` | Visual comparison not yet captured |
 
 ## Characterization Backlog
-- [ ] `edition.js` project page layout: sections, sheet, section index (risk: high, it rebuilds the project window; priority: P2)
+- [x] `edition.js` project page layout, sheet, loupe, folio, Previous/Next, tab title, counters, timeline, map (done 2026-12-06; `edition.js` is now open to later phases for what the map lists as pinned)
+- [ ] `edition.js` motion: parallax offsets, card tilt, timeline light, map lighting, reduced motion (risk: low; priority: P3)
+- [ ] Korean runs of the sheet, loupe and page-level checks (risk: medium; priority: P2)
 - [ ] Korean mode inside the full-screen view (risk: medium; priority: P2)
-- [ ] Timeline progress and menu highlight (two scripts each) (risk: low; priority: P3)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before any CSS cleanup (risk: high for Phase 3; priority: P2)
 - [ ] Run `validate-worker.mjs` once and record the result (risk: low; priority: P3)
 
@@ -37,5 +40,7 @@ node scripts/validate-locales.mjs && node scripts/validate-downloads.mjs
 node scripts/build-css.mjs --check && node scripts/build-js.mjs --check && node scripts/build-html.mjs --check
 node scripts/lint-source.mjs
 node scripts/qa/viewer-characterization.cjs
+node scripts/qa/edition-characterization.cjs
+node scripts/qa/edition-page-characterization.cjs
 ```
 Also from CLAUDE.md when relevant: `scripts/build-worker.mjs` then `validate-worker.mjs`, `check-korean-font.py` (needs Python), `scripts/qa/audit-sizes.cjs`.
