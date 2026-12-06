@@ -6,7 +6,8 @@
     "build": "node scripts/build-css.mjs && node scripts/build-js.mjs && node scripts/build-html.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
