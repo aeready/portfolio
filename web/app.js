@@ -356,6 +356,41 @@
       <div class="case-block case-credit"><h4>${escape(t('caseCredits'))}</h4><p>${escape(c.credits)}</p></div>
     </section>`;
   }
+  // Title block of a project page.
+  function projectHeadHtml(p) {
+    return `<header class="detail-head"><p class="eyebrow">${escape(p.label)}</p><h2 id="project-title">${escape(p.title)}</h2><p>${escape(p.summary)}</p></header>`;
+  }
+  // The "at a glance" strip: audience, format, contribution.
+  function projectGlanceHtml(p) {
+    return `<section class="project-glance" aria-label="${escape(t('projectAtGlance'))}"><h3>${escape(t('projectAtGlance'))}</h3><div class="glance-grid"><div><strong>${escape(t('audience'))}</strong><span>${escape(p.audienceLabel)}</span></div><div><strong>${escape(t('format'))}</strong><span>${escape(p.format)}</span></div><div><strong>${escape(t('contribution'))}</strong><span>${escape(p.role)}</span></div></div></section>`;
+  }
+  // The gallery: tabs for projects with a book, the picture, the video, controls, caption and thumbnails.
+  function galleryHtml(p, mainSample, dimensions) {
+    return `<div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">
+      ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><img class="tab-thumb" src="${escape(p.slides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><img class="tab-thumb" src="${escape(p.bookSlides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
+      <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span id="gallery-media-status" class="gallery-media-status" role="status" hidden></span><span class="image-enlarge" aria-hidden="true">↗</span></a>
+      ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video><div id="gallery-video-fallback" class="gallery-video-fallback" hidden><img alt=""><p role="status">${escape(t('videoFallback'))}</p><a target="_blank" rel="noopener noreferrer">${escape(t('openVideo'))}</a></div></div>` : ''}
+      <div class="gallery-controls"><span id="slide-count"></span><div><button id="previous-slide" type="button" aria-label="${escape(t('previousSample'))}">←</button><button id="next-slide" type="button" aria-label="${escape(t('nextSample'))}">→</button></div></div>
+      <p id="gallery-caption" class="gallery-caption" aria-live="polite"></p>
+      <div id="gallery-thumbnails" class="gallery-thumbnails" role="group" aria-label="${escape(t('chooseSample'))}"></div>
+    </div>`;
+  }
+  // Downloadable files and the note about which files exist.
+  function materialsHtml(p, file) {
+    return `<section class="project-materials"><h3>${escape(t('materials'))}</h3><p class="file-scope">${escape(p.materialsNote || (file.available !== false ? t('sourceAvailable') : p.documents.length ? t('editableUnavailable') : p.originalFormat === 'pdf' ? t('workbookUnavailable') : t('noFullFile')))}</p><div class="document-links">${p.documents.map((doc, i) => {const external=doc[0].startsWith('https://');return external ? `<a class="button ${i === 0 ? 'primary' : 'outline'}" href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-action">${escape(doc[1])} <span aria-hidden="true">↗</span></span><span class="sr-only">${escape(t('newTab'))}</span></a>` : `<div class="document-card ${i === 0 ? 'primary' : 'outline'}"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-actions">${doc[2] === 'APKG' ? '' : `<a href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer">${escape(t('viewInNewTab'))} <span aria-hidden="true">↗</span><span class="sr-only">${escape(t('newTab'))}</span></a>`}<a href="${escape(doc[0])}" download>${escape(t('downloadFile'))} <span aria-hidden="true">↓</span></a></span></div>`}).join('')}</div>${file.available === false ? '' : `<div class="original-material"><button id="download-original" class="text-link" type="button" data-original="${escape(p.original)}">${escape(t(p.originalFormat === 'pdf' ? 'downloadOriginalPdf' : 'downloadOriginal'))} <span aria-hidden="true">↓</span></button><p class="download-meta">${escape(t('largeDownload', {size:(file.bytes / 1000000).toFixed(1)}))}</p><p id="download-status" class="download-status" role="status" aria-live="polite"></p></div>`}</section>`;
+  }
+  // My contribution.
+  function roleHtml(p) {
+    return `<section class="detail-role"><h3>${escape(t('myContribution'))}</h3><p><strong>${escape(p.role)}</strong></p><p>${escape(p.contribution)}</p></section>`;
+  }
+  // The story sections: brief, design choices, evidence, details, source.
+  function storyHtml(p) {
+    return `<div class="detail-story">${renderProjectStory(p)}${p.evidence ? `<section class="story-section evidence-section"><h3>${escape(t('evidence'))}</h3><p>${escape(p.evidence)}</p></section>` : ''}${p.note ? `<p class="detail-callout">${escape(p.note)}</p>` : ''}<section class="story-section detail-context"><h3>${escape(t('projectDetails'))}</h3>${p.caseStudy ? `<p>${escape(p.intro)}</p>` : ''}<div class="detail-facts"><div><strong>${escape(t('audience'))}</strong>${escape(p.audienceLabel)}</div><div><strong>${escape(t('context'))}</strong>${escape(p.context)}</div><div><strong>${escape(t('format'))}</strong>${escape(p.format)}</div></div></section>${p.source ? `<section class="story-section source-note"><h3>${escape(t('sourceScope'))}</h3><p>${escape(p.source)}</p></section>` : ''}</div>`;
+  }
+  // Closes the page body and adds the Previous / Next buttons.
+  function projectFooterHtml() {
+    return `</div><nav class="detail-footer" aria-label="${escape(t('projectNavigation'))}"><button type="button" data-neighbor="previous">← ${escape(t('previousProject'))}</button><button type="button" data-neighbor="next">${escape(t('nextProject'))} →</button></nav>`;
+  }
   function openProject(id, updateUrl = true, keepSlide = 0) {
     const p = projects.find(item => item.id === id); if (!p) return;
     const wasOpen = dialog.open;
@@ -370,23 +405,16 @@
     const mainSample = gallerySamples[slideIndex];
     const dimensions = variants[mainSample[0]] || {width:1872, height:1053};
     $('#project-detail').innerHTML = `
-      <header class="detail-head"><p class="eyebrow">${escape(p.label)}</p><h2 id="project-title">${escape(p.title)}</h2><p>${escape(p.summary)}</p></header>
-      <section class="project-glance" aria-label="${escape(t('projectAtGlance'))}"><h3>${escape(t('projectAtGlance'))}</h3><div class="glance-grid"><div><strong>${escape(t('audience'))}</strong><span>${escape(p.audienceLabel)}</span></div><div><strong>${escape(t('format'))}</strong><span>${escape(p.format)}</span></div><div><strong>${escape(t('contribution'))}</strong><span>${escape(p.role)}</span></div></div></section>
+      ${projectHeadHtml(p)}
+      ${projectGlanceHtml(p)}
       <div class="detail-body">
         <div class="detail-left">
-        <div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">
-          ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><img class="tab-thumb" src="${escape(p.slides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><img class="tab-thumb" src="${escape(p.bookSlides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
-          <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span id="gallery-media-status" class="gallery-media-status" role="status" hidden></span><span class="image-enlarge" aria-hidden="true">↗</span></a>
-          ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video><div id="gallery-video-fallback" class="gallery-video-fallback" hidden><img alt=""><p role="status">${escape(t('videoFallback'))}</p><a target="_blank" rel="noopener noreferrer">${escape(t('openVideo'))}</a></div></div>` : ''}
-          <div class="gallery-controls"><span id="slide-count"></span><div><button id="previous-slide" type="button" aria-label="${escape(t('previousSample'))}">←</button><button id="next-slide" type="button" aria-label="${escape(t('nextSample'))}">→</button></div></div>
-          <p id="gallery-caption" class="gallery-caption" aria-live="polite"></p>
-          <div id="gallery-thumbnails" class="gallery-thumbnails" role="group" aria-label="${escape(t('chooseSample'))}"></div>
+        ${galleryHtml(p, mainSample, dimensions)}
+        ${materialsHtml(p, file)}
         </div>
-        <section class="project-materials"><h3>${escape(t('materials'))}</h3><p class="file-scope">${escape(p.materialsNote || (file.available !== false ? t('sourceAvailable') : p.documents.length ? t('editableUnavailable') : p.originalFormat === 'pdf' ? t('workbookUnavailable') : t('noFullFile')))}</p><div class="document-links">${p.documents.map((doc, i) => {const external=doc[0].startsWith('https://');return external ? `<a class="button ${i === 0 ? 'primary' : 'outline'}" href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-action">${escape(doc[1])} <span aria-hidden="true">↗</span></span><span class="sr-only">${escape(t('newTab'))}</span></a>` : `<div class="document-card ${i === 0 ? 'primary' : 'outline'}"><span class="document-label">${escape(doc[1])}${doc[2] ? `<span class="document-format">${escape(doc[2])}</span>` : ''}</span><span class="document-actions">${doc[2] === 'APKG' ? '' : `<a href="${escape(doc[0])}" target="_blank" rel="noopener noreferrer">${escape(t('viewInNewTab'))} <span aria-hidden="true">↗</span><span class="sr-only">${escape(t('newTab'))}</span></a>`}<a href="${escape(doc[0])}" download>${escape(t('downloadFile'))} <span aria-hidden="true">↓</span></a></span></div>`}).join('')}</div>${file.available === false ? '' : `<div class="original-material"><button id="download-original" class="text-link" type="button" data-original="${escape(p.original)}">${escape(t(p.originalFormat === 'pdf' ? 'downloadOriginalPdf' : 'downloadOriginal'))} <span aria-hidden="true">↓</span></button><p class="download-meta">${escape(t('largeDownload', {size:(file.bytes / 1000000).toFixed(1)}))}</p><p id="download-status" class="download-status" role="status" aria-live="polite"></p></div>`}</section>
-        </div>
-        <section class="detail-role"><h3>${escape(t('myContribution'))}</h3><p><strong>${escape(p.role)}</strong></p><p>${escape(p.contribution)}</p></section>
-        <div class="detail-story">${renderProjectStory(p)}${p.evidence ? `<section class="story-section evidence-section"><h3>${escape(t('evidence'))}</h3><p>${escape(p.evidence)}</p></section>` : ''}${p.note ? `<p class="detail-callout">${escape(p.note)}</p>` : ''}<section class="story-section detail-context"><h3>${escape(t('projectDetails'))}</h3>${p.caseStudy ? `<p>${escape(p.intro)}</p>` : ''}<div class="detail-facts"><div><strong>${escape(t('audience'))}</strong>${escape(p.audienceLabel)}</div><div><strong>${escape(t('context'))}</strong>${escape(p.context)}</div><div><strong>${escape(t('format'))}</strong>${escape(p.format)}</div></div></section>${p.source ? `<section class="story-section source-note"><h3>${escape(t('sourceScope'))}</h3><p>${escape(p.source)}</p></section>` : ''}</div>
-      </div><nav class="detail-footer" aria-label="${escape(t('projectNavigation'))}"><button type="button" data-neighbor="previous">← ${escape(t('previousProject'))}</button><button type="button" data-neighbor="next">${escape(t('nextProject'))} →</button></nav>`;
+        ${roleHtml(p)}
+        ${storyHtml(p)}
+      ${projectFooterHtml()}`;
     renderThumbnails(); renderSlide(); renderDownloadState();
     const landAtTop = () => {
       dialog.scrollTop = 0;
