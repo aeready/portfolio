@@ -4,9 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Long functions split; 116 unused CSS rules removed (no visible change)
+- Code only. The gallery drawing function (123 lines) is now 18 lines calling five named steps; the project page's one huge text template is seven named pieces; the project page's file cabinet builder is three steps. Style rules for features that no longer exist (the old skills tiles and notebook, the section index, the opening sequence) are deleted: `site.css` is 15 KB smaller (355.9 KB to 340.3 KB) and 130 `!important` marks are gone. The live Skills section styles were kept.
+- Checked with 71 before-and-after screenshots (home page at five widths in English and Korean, all five project pages, 40 gallery states, the 404 page): all the same, within 0.2% run-to-run noise.
+- Files to upload (this and the earlier entries today, all together): `site.css`, `site--2c2130ed594e.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert the "Extract Method…" commits and "Remove 116 CSS rules…", then `npm run build`.
+
 ## 6 Dec 2026 — Readability cleanup of the scripts (no visible change)
 - Code only: widths and timings got names, about 120 lines of unused code went (an old opening sequence, a section index that was never shown, a caption tidier for a list the page doesn't have), two repeated snippets became helpers, and stale comments were reworded. The site looks and behaves the same; the page's card markup is identical.
-- Files to upload (all of this round's changes together): `site.css`, `site--5da81f35217c.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Files to upload: see the newest entry above (the script file name changed again).
 - Undo: revert the commits "Name the magic numbers…", "Delete dead code…", "Share two repeated expressions…" and "Fix stale comments…", then `npm run build`.
 
 ## 6 Dec 2026 — Video no longer covers "All previews"; letting go of the loupe no longer opens full screen

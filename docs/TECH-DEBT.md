@@ -27,7 +27,7 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 20 | The section index (`buildIndex`, `.ed-index`) is never called, so it never appears. About 40 lines of script plus CSS | `web/edition.js`, `web/edition.css` | dead code | Low | S | P3 | script done 2026-12-06, commit 0d6b1fc; CSS is row 24 |
 | 21 | Choosing a page in "All pages" tries to focus the slide, but the sheet's close handler then puts focus back on the button | `web/edition.js` (`sheet` click handler) | bug | Low | S | P3 | open; pinned |
 | 22 | `tidySkills` hides duplicate tool captions, but the page has no `.software-skills` list | `web/edition.js` | dead code | Low | S | P3 | done 2026-12-06, commit 0d6b1fc |
-| 24 | CSS rules for removed features that can never match: `.ed-index`, `.press-intro*`, `.skill-alt` / `.software-skills` | `web/edition.css`, `web/press.css`, `web/style.css` | dead code | Low | M | P3 | open; remove after a `visual-regression.cjs` baseline (CLAUDE.md) |
+| 24 | CSS rules for removed features that can never match: `.ed-index`, `.press-intro*`, `.skill-alt` / `.software-skills` | `web/edition.css`, `web/press.css`, `web/style.css` | dead code | Low | M | P3 | done 2026-12-06, commit b6a11cc: 116 rules and 130 `!important` removed, `site.css` 15 KB smaller; 71 screenshots SAME. Note: `.skills-directory` and `.skills-heading` are live and were kept |
 | 25 | Fake-page guards: 13 `typeof x === 'function'` checks in `app.js` exist only so `validate.mjs`'s fake DOM can run the file | `web/app.js`, `scripts/validate.mjs` | test-induced noise | Low | M | P3 | open; Phase 3 or 4 |
 | 26 | `press.js` keeps a fourth copy of the "open project id" lookup (`projectId`) and `edition.js` defines `openProjectId` twice, one per scope. A shared place needs a new file | `web/press.js`, `web/edition.js` | duplication | Low | S | P3 | open; Phase 4 |
 | 23 | `edition.js` is about 725 lines holding nine unrelated jobs (project decorations, counters, menu bar, timeline, map, tab titles, focus, sizes, progress) | `web/edition.js` | structure | Medium | L | P3 | open; Phase 4, now covered by tests |
@@ -35,15 +35,15 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 ## Smell Inventory
 | Smell | Location | Refactoring | Status |
 |---|---|---|---|
-| Long function: `renderSlide`, 123 lines (video, image loading, spread partner, end page, counter, thumbnails state) | `web/app.js` | Extract Method, one step per job | ticketed, Phase 3 |
-| Long function: `openProject`, 50 lines, mostly one template literal with lines up to 1,500 characters | `web/app.js` | Extract Method per section (gallery, materials, story) | ticketed, Phase 3 |
-| Long function: `buildCabinet`, 71 lines | `web/edition.js` | Extract Method (sort sections into files, build cards) | ticketed, Phase 3 |
+| Long function: `renderSlide`, 123 lines (video, image loading, spread partner, end page, counter, thumbnails state) | `web/app.js` | Extract Method, one step per job | done 2026-12-06 (commits a9fb32c, 1d0e13b, 76ca9e1, 7787f4e): now 18 lines, calling `syncVideoStage` (34), `loadSlideImage` (46), `renderFacingPage`, `renderEndPage`, `renderSlideControls`. `loadSlideImage` is still long; its slow-load and error handling could be split further (P3) |
+| Long function: `openProject`, 50 lines, mostly one template literal with lines up to 1,500 characters | `web/app.js` | Extract Method per section (gallery, materials, story) | done 2026-12-06, commits 9a63434 and 64a4718: the template is `projectHeadHtml`, `projectGlanceHtml`, `galleryHtml`, `materialsHtml`, `roleHtml`, `storyHtml`, `projectFooterHtml`; `projectCard` and `recordProjectInHistory` extracted. `openProject` is now 38 lines of setup and orchestration |
+| Long function: `buildCabinet`, 71 lines | `web/edition.js` | Extract Method (sort sections into files, build cards) | done 2026-12-06, commit 2618b53: `buildCabinet` is 7 lines calling `sortSectionsIntoFiles` (31), `buildFileCards`, `placeCabinet` |
 | Fake-page guards (ledger 25) | `web/app.js` | Remove guards after enriching the fake page or retiring it | ticketed, Phase 3 |
 | Magic numbers (widths, timings, sizes) | `web/app.js`, `web/press.js`, `web/edition.js` | Replace Magic Number with Symbolic Constant | done, commit b56b7d7. Tuning numbers for motion (map ring delays, mask size) left as they are |
 | Dead code: section index, caption tidier, opening sequence, `withFacts`, unused variables | `web/edition.js`, `web/press.js`, `web/cards.js` | Remove Dead Code | done, commit 0d6b1fc |
 | Duplicated expressions (animation replay ×3, open project id ×3) | `web/app.js`, `web/edition.js` | Extract Method | done, commit 9e4cd9c. A fourth copy remains (ledger 26) |
 | Dated and audit-tagged comments, one comment wrong about phones | all four scripts | Delete journal comments; reword | done, commit a2a9ec5 |
-| Dead CSS selectors (ledger 24) | CSS | Remove Dead Code, with screenshot proof | ticketed, Phase 3 |
+| Dead CSS selectors (ledger 24) | CSS | Remove Dead Code, with screenshot proof | done 2026-12-06, commit b6a11cc |
 | One-letter names `t`, `p`, `c`, `i` in short callbacks | all | none | accepted: `t` is the translation function (see conventions); the others are short-scope callbacks |
 
 ## Sprout / Wrap Register

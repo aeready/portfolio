@@ -18,20 +18,22 @@ Three layers, fastest first.
 | `web/downloads.js` | The switched-off original-file download code | `scripts/validate-downloads.mjs` | None while the feature stays off |
 | `web/projects.js`, `web/locales.js` | English and Korean strings paired; originals records | `scripts/validate-locales.mjs` | Wording itself |
 | `worker/index.js` | File routing and content types | `scripts/validate-worker.mjs` | Not run on 2026-12-06 (needs `build-worker.mjs`) |
-| CSS | `!important` limits; `site.css` matches its sources | `scripts/lint-source.mjs`, `scripts/build-css.mjs --check` | Visual comparison not yet captured |
+| CSS and overall look | `!important` limits; `site.css` matches its sources; 71 screenshots (home page at five widths in both languages, the five project pages at phone and desktop width, 40 gallery states, the 404 page) | `scripts/lint-source.mjs`, `scripts/build-css.mjs --check`, `scripts/qa/visual-regression.cjs` | Hover and focus states; real phones; Safari and Firefox |
 
 ## Characterization Backlog
 - [x] `edition.js` project page layout, sheet, loupe, folio, Previous/Next, tab title, counters, timeline, map (done 2026-12-06; `edition.js` is now open to later phases for what the map lists as pinned)
 - [ ] `edition.js` motion: parallax offsets, card tilt, timeline light, map lighting, reduced motion (risk: low; priority: P3)
 - [ ] Korean runs of the sheet, loupe and page-level checks (risk: medium; priority: P2)
 - [ ] Korean mode inside the full-screen view (risk: medium; priority: P2)
-- [ ] Capture a screenshot baseline with `visual-regression.cjs` before any CSS cleanup (risk: high for Phase 3; priority: P2)
+- [x] Screenshot baseline with `visual-regression.cjs` (done 2026-12-06, used for all of Phase 3)
 - [ ] Run `validate-worker.mjs` once and record the result (risk: low; priority: P3)
 
 ## CI Gates
 On Windows, run `git config core.autocrlf false` once in the clone, then re-checkout files, or the build `--check` steps report stale files (TECH-DEBT #17). Since 2026-12-06 the build scripts really run on Windows; before that their `--check` modes silently did nothing.
 
-No CI exists. Run by hand, in this order, before handing changes to the owner:
+No CI exists. One command runs everything below: `npm run check` (add `-- --quick` to skip the browser tests). It does not rebuild: run `npm run build` first after editing scripts or CSS. For structure-only changes also compare screenshots: `node scripts/qa/visual-regression.cjs capture .qa/before` on the old code, `capture .qa/after` on the new, then `compare .qa/before .qa/after` (71 screenshots; SAME means no visible change).
+
+The individual commands, in order, before handing changes to the owner:
 ```
 npm run build
 node scripts/validate.mjs && PORTFOLIO_TEST_DIRECT_ENTRY=1 node scripts/validate.mjs

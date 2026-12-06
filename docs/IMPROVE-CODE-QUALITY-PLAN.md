@@ -30,7 +30,7 @@ Started 2026-12-06. Project: annaready.kr, an education portfolio site. Reposito
 |---|---|---|---|---|
 | 1 — Build the safety net | working-with-legacy-code | done (viewer: `app.js`, `press.js` full-screen view) | TESTING.md + TECH-DEBT.md (GATE) | 2026-12-06 |
 | 2 — Make the code readable | clean-code | done (`app.js`, `press.js`, `edition.js`, `cards.js`) | TECH-DEBT.md | 2026-12-06 |
-| 3 — Apply named refactorings | refactoring-patterns | pending | TECH-DEBT.md | |
+| 3 — Apply named refactorings | refactoring-patterns | done (`renderSlide`, `openProject`, `buildCabinet`, dead CSS) | TECH-DEBT.md | 2026-12-06 |
 | 4 — Reduce complexity | software-design-philosophy | pending | TECH-DEBT.md | |
 | 5 — Draw the architecture boundary | clean-architecture | pending | ARCHITECTURE.md | |
 | 6 — Lock in the habits | pragmatic-programmer | pending | TECH-DEBT.md | |
@@ -54,6 +54,8 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | 1 | `core.autocrlf false` in this clone | Windows line endings made the build checks report stale files |
 | 2026-12-06 | 2 | Apply four cleanups now (named numbers, dead code, shared helpers, stale comments); long-function splits wait for Phase 3 | Owner's choice; big splits are named refactorings with their own tests |
 | 2026-12-06 | 2 | Adopt the written readability rules in TECH-DEBT.md; no script enforces them | Owner's choice; keeps checks quiet while code is still being cleaned |
+| 2026-12-06 | 3 | Scope: split the three long functions and remove dead CSS; no feature to prepare for | Owner's choice |
+| 2026-12-06 | 3 | Screenshot comparison treats under 0.2% changed pixels as run-to-run noise | Same Chrome gives tiny differences in lazy-loaded images; real layout changes move far more |
 
 ## Findings from the 2026-12-06 audit of the live site
 Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Phase 1.
@@ -80,6 +82,7 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [x] Pin `edition.js` before any phase touches it: two browser tests, 2026-12-06 (agent)
 - [x] Fix bugs 18 and 19 (ledger): video no longer covers "All previews"; loupe release no longer opens full screen (agent, 2026-12-06, commit 4b7c12b)
 - [x] Phase 2 (readability): named constants, dead code deleted, shared helpers, comments reworded (agent, 2026-12-06, commits b56b7d7, 0d6b1fc, 9e4cd9c, a2a9ec5)
-- [ ] Phase 3 (named refactorings): split `renderSlide`, `openProject`, `buildCabinet`; capture a screenshot baseline first for the dead CSS (ledger 24) (agent, next phase)
+- [x] Phase 3 (named refactorings): `renderSlide` 123 to 18 lines, `openProject` 50 to 38 with the template in seven pieces, `buildCabinet` 71 to 7, 116 dead CSS rules removed; 12 commits, each green (agent, 2026-12-06)
+- [ ] Phase 4 (deeper modules): `edition.js` still holds nine jobs (ledger 23); fake-page guards (ledger 25); shared project-id lookup (ledger 26) (agent, next phase)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
