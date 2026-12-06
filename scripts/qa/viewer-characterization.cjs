@@ -122,11 +122,16 @@ async function openProject(browserContext, base, id, errors) {
     // 2. Ctrl+click on a slide (label says "new tab").
     {
       const page = await openProject(desktop, base, 'epik-music', errors);
-      const before = desktop.pages().length;
-      await page.click('#open-image', { modifiers: ['Control'] });
+      // Ctrl+click keeps the browser's own behavior: the image opens in a new tab, no full-screen view.
+      const [tab] = await Promise.all([desktop.waitForEvent('page'), page.click('#open-image', { modifiers: ['Control'] })]);
+      assert.match(tab.url(), /assets\/.+\.webp/, 'Ctrl+click opens the slide image in a new tab');
+      assert.equal(await page.evaluate(() => !!document.querySelector('.zoom-view')?.open), false, 'Ctrl+click does not open the full-screen view');
+      await tab.close();
+      // A plain click still opens the full-screen view.
+      await page.click('#open-image');
       await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
-      assert.equal(desktop.pages().length, before, 'PINNED BUG 2: Ctrl+click opens the full-screen view, not a new tab');
-      assert.match(await page.getAttribute('#open-image', 'aria-label'), /new tab/, 'PINNED BUG 2: the label still promises a new tab');
+      // PINNED: the label says "new tab" although a plain click opens the full-screen view (wording is the owner's call, TECH-DEBT #2).
+      assert.match(await page.getAttribute('#open-image', 'aria-label'), /new tab/, 'PINNED: the label still says "new tab"');
       results.push('Ctrl+click and label');
       await page.close();
     }

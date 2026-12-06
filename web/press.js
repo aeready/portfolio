@@ -236,6 +236,7 @@
     dlg.addEventListener('click', event => {
       const stage = event.target.closest('#open-image');
       if (!stage || !stage.querySelector('img')?.naturalWidth) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return; // keep the browser's own "open in new tab / window"
       event.preventDefault(); opener = stage; sync(); if (!view.open) view.showModal(); view.querySelector('.zv-close').focus();
     }, true);
     view.querySelector('.zv-close').addEventListener('click', close);

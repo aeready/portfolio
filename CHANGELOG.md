@@ -4,10 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Ctrl+click on a slide opens it in a new tab
+- Ctrl, Command or Shift plus click on a project slide now does what the browser normally does (opens the image in a new tab or window). Before, the full-screen view opened instead and the browser shortcut was blocked. A plain click still opens the full-screen view. The slide's label still says "new tab"; the wording is left for the owner to decide.
+- Files to upload: `site.css`, `site--0862e75e669f.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert the commit "Let Ctrl, Command and Shift clicks on a slide open a new tab", rebuild with `npm run build`.
+
 ## 6 Dec 2026 — Full-screen view shows both pages of a spread (owner: option B)
 - On desktop booklets (Reading for Meaning, Korean Office Survival Guide, USA Camp), clicking a page now opens the whole spread full screen, both pages side by side. Before, clicking the right page opened only the left page, and Next jumped from pages 2–3 to 4–5 without ever showing page 3 on its own. Next and Previous move one spread at a time, as in the page itself. Click either page to zoom; the pair zooms together.
 - Covers and single pages (and phones, which show one page at a time) look and work as before. No text changed, so nothing to translate.
-- Files to upload: `site.css`, `site--6d5c17b11aef.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Files to upload: see the Ctrl+click entry above (the script file name changed again).
 - Undo: revert the commit "Full-screen view shows both pages of a two-page spread", rebuild with `npm run build`.
 
 ## 6 Dec 2026 — Riso layer back on desktop (owner)
