@@ -10,7 +10,7 @@
   const dialog = document.querySelector('#project-dialog');
   const detail = document.querySelector('#project-detail');
   if (!dialog || !detail || !window.matchMedia) return;
-  const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
+  const {ui, openProjectId} = window.PortfolioSite;
   const wide = window.matchMedia('(min-width: 1100px)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,8 +19,6 @@
   const LOUPE_HOLD_MS = 220;              // press and hold this long to start magnifying
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  // The id of the open project: from the page history, or from the address when a link opened it directly.
-  const openProjectId = () => history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
 
   /* ---------- Contact sheet: every page of the gallery at once ---------- */
   // A top-level modal <dialog> (sibling of #project-dialog, not nested in it): the browser stacks it in the
@@ -298,7 +296,7 @@
   if (!section || !window.matchMedia) return;
   const timeline = section.querySelector('.timeline');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const DESKTOP_MIN_WIDTH = 1001; // same breakpoint as the CSS
+  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
   const items = [...section.querySelectorAll('[data-par]')];
   let frame = 0;
   const update = () => {
@@ -336,7 +334,7 @@
   /* One ink bar under the main navigation: it slides to the link you point
      at and rests under the section you are reading (desktop). */
   const nav = document.querySelector('.site-header nav');
-  const hover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1001px)');
+  const hover = window.matchMedia(`(hover: hover) and (pointer: fine) and ${window.PortfolioSite.DESKTOP_QUERY}`);
   if (nav && hover.matches) {
     const links = [...nav.querySelectorAll('a:not(.nav-contact)')];
     if (links.length) {
@@ -429,7 +427,7 @@
     card.addEventListener('focusout', () => light(''));
   });
   // On phones the cards are a swipe row; the card in view lights its pins.
-  const phone = window.matchMedia?.('(max-width: 760px)');
+  const phone = window.matchMedia?.(window.PortfolioSite.PHONE_QUERY);
   if (phone && 'IntersectionObserver' in window && timeline) {
     const swipe = new IntersectionObserver(entries => {
       if (!phone.matches) return;
@@ -449,7 +447,7 @@
   const map = section?.querySelector('.work-map');
   if (!timeline || !window.matchMedia || !window.requestAnimationFrame) return;
   section.classList.add('tl-motion');
-  const DESKTOP_MIN_WIDTH = 1001; // same breakpoint as the CSS
+  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
   const order = ['teacher', 'gige', 'compass'];
   const keys = ['pyeongchang', 'gangneung', 'seongnam', 'seoul'];
   if (map) {
@@ -564,7 +562,7 @@
 
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const DESKTOP_MIN_WIDTH = 1001; // same breakpoint as the CSS
+  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
   timeline.querySelectorAll(':scope > article').forEach(card => {
     card.addEventListener('pointermove', e => {
       if (!fine.matches || still.matches || innerWidth < DESKTOP_MIN_WIDTH) return;
@@ -580,7 +578,7 @@
    missing projects. Undo: delete this block. */
 (() => {
   const root = document.documentElement;
-  const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
+  const {ui} = window.PortfolioSite;
   const dialog = document.getElementById('project-dialog');
   const detail = document.getElementById('project-detail');
   const baseTitle = document.title;
@@ -659,7 +657,7 @@
   const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dialog = document.getElementById('project-dialog');
   const detail = document.getElementById('project-detail');
-  const openProjectId = () => history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
+  const {openProjectId} = window.PortfolioSite;
 
   // "03 / 07" between Previous and Next, and a thin ink progress line.
   const syncPosition = () => {

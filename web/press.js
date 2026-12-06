@@ -4,9 +4,8 @@
   'use strict';
   const root = document.documentElement;
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
-  // Gallery sizing. The desktop width matches the breakpoint in the CSS.
-  const DESKTOP_MIN_WIDTH = 1001;
-  const PORTRAIT_RATIO = 1.15;            // a page taller than 1.15 × its width counts as portrait (a booklet)
+  const {DESKTOP_MIN_WIDTH, PORTRAIT_RATIO, openProjectId, ui} = window.PortfolioSite;
+  // Gallery sizing.
   const STAGE_MIN_HEIGHT_PX = 320, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 28;
   const PHONE_STAGE_SHARE = .52;          // on phones the gallery takes about half the screen height
 
@@ -15,11 +14,10 @@
   const detail = document.querySelector('#project-detail');
   const grid = document.querySelector('#project-grid');
   let currentId = null, goContact = false;
-  const projectId = () => history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : null);
   const cardFor = id => id ? document.getElementById('explore-' + id) : null;
   function decorate() {
     if (!dialog?.open) return;
-    currentId = projectId() || currentId;
+    currentId = openProjectId() || currentId;
     const card = cardFor(currentId);
     const head = detail?.querySelector('.detail-head');
     if (!card || !head) return;
@@ -89,7 +87,6 @@
   const tools = document.querySelector('.work-tools');
   const filters = document.querySelector('#category-filters');
   if (tools && filters) {
-    const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
     const toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'filter-toggle';
     toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'category-filters');
@@ -190,7 +187,6 @@
   /* ---------- Full-screen view: tap or click the page to enlarge and zoom --- */
   const dlg = document.querySelector('#project-dialog');
   if (dlg && window.matchMedia) {
-    const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
     // Top-level modal <dialog> (not nested in #project-dialog): native top layer, inert background,
     // Escape and focus restoration. Icon-only buttons get aria-labels (localized in sync()).
     const view = document.createElement('dialog');

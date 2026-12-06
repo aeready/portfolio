@@ -10,9 +10,8 @@
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
   const dialog = $('#project-dialog'), grid = $('#project-grid');
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
-  // Layout and timing values. The widths match the breakpoints in the CSS.
-  const DESKTOP_QUERY = '(min-width: 1001px)', PHONE_QUERY = '(max-width: 760px)';
-  const PORTRAIT_RATIO = 1.15;            // a page taller than 1.15 × its width counts as portrait (a booklet)
+  // Breakpoints and the portrait rule come from site-core.js; the timings below belong to this file.
+  const {DESKTOP_QUERY, PHONE_QUERY, PORTRAIT_RATIO} = window.PortfolioSite;
   const SLIDE_LOADING_DELAY_MS = 450;    // a slide slower than this shows "Loading…"
   const LANGUAGE_SWITCH_ANIMATION_MS = 240; // length of the language button's switch animation
   const COPIED_MESSAGE_MS = 3000;         // how long "Copied!" stays after copying the email address
