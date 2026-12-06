@@ -4,9 +4,14 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — English page text comes from one place (small wording fix before the script loads)
+- The English words in `index.html` were a second copy of `locales.js`, and 17 of 75 had drifted: before the script finished loading (and for visitors without scripts or search engines) the menu said "Selected projects", the intro and some career lines read differently, then the script swapped in the `locales.js` wording. `index.html` is now generated from `locales.js`, so first paint, no-script and after-load all show the same words. After load nothing changes. `npm run check` fails if someone edits those words in `index.html` by hand: change them in `locales.js`, then `npm run build`.
+- Files to upload (this and the earlier entries today, all together): `site.css`, `site--37eff96942d5.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert "Generate the English text in index.html…", then `npm run build`.
+
 ## 6 Dec 2026 — Viewer rules separated from the page; storage and clipboard wrapped (no visible change)
 - Code only. The rules for moving through slides and spreads, switching projects, filtering, Korean text and swipes are now pure functions in a new `viewer-rules.js`, checked by 14 quick tests that need no browser (`scripts/test-rules.mjs`, part of `npm run check`). `app.js` keeps the state and the drawing and calls them. The browser's storage and clipboard are used only through three small functions in `site-core.js`. New `docs/ARCHITECTURE.md` records the layers and decisions. 71 before-and-after screenshots are the same.
-- Files to upload (this and the earlier entries today, all together): `site.css`, `site--37eff96942d5.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Files to upload: see the newest entry above.
 - Undo: revert "Wrap browser storage…" and "Extract the viewer rules…", then `npm run build`.
 
 ## 6 Dec 2026 — Scripts regrouped by what they touch (no visible change)

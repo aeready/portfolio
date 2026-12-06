@@ -32,6 +32,12 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 25 | Fake-page guards: 13 `typeof x === 'function'` checks in `app.js` exist only so `validate.mjs`'s fake DOM can run the file | `web/app.js`, `scripts/validate.mjs` | test-induced noise | Low | M | P3 | open; Phase 3 or 4 |
 | 26 | `press.js` keeps a fourth copy of the "open project id" lookup (`projectId`) and `edition.js` defines `openProjectId` twice, one per scope. A shared place needs a new file | `web/press.js`, `web/edition.js` | duplication | Low | S | P3 | done 2026-12-06, commit 3968c58: `site-core.js` owns the rule; every copy replaced |
 | 27 | `project-page.js` rearranges what `app.js` draws, through 20 MutationObservers, so class names in `app.js`'s markup are a hidden contract between two files (same root as row 5) | `web/app.js`, `web/project-page.js` | design | Medium | L | P3 | open; deferred by owner decision in Phase 4. Fix: `app.js` draws the finished page (cabinet, sheet button) directly; needs `validate.mjs` expectations and the browser tests updated together |
+| 28 | 93 unused files in `web/assets` (4.8 MB, mostly old preview images and `learning-collage.svg`) belong to removed projects. Deleting them also means listing them in `worker/retired-assets.json` so the live site answers 410 | `web/assets/`, `worker/retired-assets.json` | dead assets | Low | S | P3 | open; owner decision (nothing deleted) |
+| 29 | Old material committed to a public repository: `archive/` (35 MB), `claude-code/` (22 MB), `design/` (50 MB, screenshots and drafts) | repo root | clutter | Low | S | P3 | open; owner decision; tied to row 15 (repository visibility) |
+| 30 | The share-card text in `index.html` (`og:description`, "250+ educators reached") repeats claims that also live in `locales.js`; social previews need static tags, so the copy stays, but it can drift | `web/index.html` head, `web/locales.js` | duplication (imposed) | Low | S | P3 | open; fix: generate the tags from `locales.js` in `build-html.mjs`, like the page text |
+| 31 | Breakpoints and spacing numbers are repeated across about 6 CSS files and `site-core.js` (a stylesheet cannot read JS) | `web/*.css`, `web/site-core.js` | duplication (imposed) | Low | M | P3 | accepted; `site-core.js` says to change both together |
+| 32 | English page text was held in both `index.html` and `locales.js`; 17 of 75 had drifted (menu said "Selected projects", then "Projects" after load) | `web/index.html`, `web/locales.js`, `scripts/build-html.mjs` | duplication (inadvertent) | Medium: wording differed for no-script visitors and first paint | S | P2 | done 2026-12-06, commit 6d77104: generated from `locales.js`; `build-html --check` fails on a hand edit |
+| 33 | `CLAUDE.md` recorded the last push and what was not yet uploaded (facts Git and the changelog already hold) and a `.bak` file that does not exist | `CLAUDE.md` | stale documentation | Low | S | P3 | done 2026-12-06, commit b3dc83b |
 | 23 | `edition.js` is about 725 lines holding nine unrelated jobs (project decorations, counters, menu bar, timeline, map, tab titles, focus, sizes, progress) | `web/edition.js` | structure | Medium | L | P3 | done 2026-12-06, commit 616f3e9: regrouped by what it touches (see Smell Inventory) |
 
 ## Smell Inventory
@@ -68,7 +74,14 @@ Phase 5 (architecture) findings, 2026-12-06. Details in `docs/ARCHITECTURE.md`.
 Code added beside legacy (to fold back in later). Empty so far.
 
 ## Debt Budget & Broken-Windows Policy
-Set in Phase 6.
+Adopted 2026-12-06 (Phase 6; owner chose "one nearby fix per round").
+
+- **Budget:** every round of changes also fixes one open ledger item near the code it touches (the cheapest one in the same file or area). Note it in the changelog entry.
+- **Broken windows:** any hack, workaround or unfinished piece gets a ledger row the same day (item, location, type, risk, effort, priority). A `TODO`, `FIXME` or `HACK` comment is allowed only if it names its row, for example `// debt #31`. A scan on 2026-12-06 found none in `web`, `scripts` or `worker`; recheck at the start of a round with `Select-String -Path web\*.js,scripts\*.mjs,worker\*.js -Pattern 'TODO|FIXME|HACK'`.
+- **Board up what you cannot fix now:** hide or disable it, or stub it with a comment that names the ledger row; never leave it silently broken.
+- **One source for each fact.** If the same words, numbers or rules appear in two files, one must be generated from the other, with a check that fails when they drift. Precedent: the English page text is generated from `locales.js` by `build-html.mjs`. Duplication the tools force on us (CSS breakpoints, share-card tags) is ledgered as "imposed".
+- **Keep vendors behind one owned place:** hosting details in `worker/` and the build, browser storage and clipboard in `site-core.js`.
+- **Undo notes:** every changelog entry says how to undo it and which files to upload, so a bad release can be rolled back by re-uploading the previous files.
 
 ## Adopted Conventions
 Project rules that already apply are in `CLAUDE.md` and `AGENTS.md`: both languages for every visible change, no publishing, branch unless the owner says push, every new `!important` paid for by removing one.
@@ -81,5 +94,6 @@ Readability rules adopted 2026-12-06 (Phase 2; owner approved; written rules onl
 - **No new fake-page guards** (`typeof x === 'function'`) in site code; if a test needs them, fix the test.
 - **Names:** `t` means the translation function everywhere. Other short names only in short callbacks.
 - **Dead code is deleted, not commented out**; Git remembers it.
+- **One source for each fact; touch a file, fix one thing nearby** (Phase 6; details under Debt Budget & Broken-Windows Policy).
 - **Every script file starts with a header** saying what knowledge it owns, what it needs, and what it promises to the rest of the site (design intent). Rules shared by more than one file live in `site-core.js`, not copied. Adopted in Phase 4, 2026-12-06.
 - Phase 2 score for `app.js`, `press.js`, `edition.js`: about 5/10 before, about 6.5/10 after. The remaining gaps are the three long functions and the template string, each in the Smell Inventory with a fix.
