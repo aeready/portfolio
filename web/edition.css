@@ -2605,18 +2605,4 @@ html body #home.hero--poster .hero-name { text-shadow: .022em .022em 0 rgb(243 2
     content: ''; position: absolute; right: 2%; top: -18px; width: 200px; height: 130px; pointer-events: none;
     background: url('assets/riso/lib/tape-x--4361c7a31c87.webp') center / contain no-repeat; rotate: 8deg;
   }
-  #background .skills-directory { position: relative; isolation: isolate; }
-  #background .skills-directory::before {
-    content: ''; position: absolute; z-index: -1; left: -70px; top: -50px; width: 360px; height: 220px; pointer-events: none;
-    background: url('assets/riso/halftone-fade.webp') left top / contain no-repeat; opacity: .3; mix-blend-mode: multiply;
-  }
-  #background .skills-directory::after {
-    content: ''; position: absolute; right: -40px; top: -30px; width: 120px; height: 120px; pointer-events: none;
-    background: url('assets/riso/target-plum.webp') center / contain no-repeat;
-  }
-  html body #contact .contact-links { position: relative; }
-  html body #contact .contact-links::before {
-    content: ''; position: absolute; right: -30px; top: -150px; width: 200px; height: 150px; pointer-events: none;
-    background: url('assets/riso/overprint-circles.webp') center / contain no-repeat; mix-blend-mode: multiply;
-  }
 }

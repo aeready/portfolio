@@ -1,0 +1,96 @@
+/* sections.css — Skills and Contact, 2027 pass (7 Dec 2026, desktop only).
+   Skills: languages and strengths on one aubergine card, six tool tiles beside it; the whole block
+   fits one screen and is about 130 px shorter than before. Contact: the lime band is about 180 px shorter.
+   Phones and windows under 1001 px keep the older layout. Loads after stage.css, before fixes.css.
+   Undo: remove 'sections.css' from ORDER in scripts/build-css.mjs and `npm run build`. */
+
+@media (min-width: 1001px) {
+  /* ---------- Skills ---------- */
+  html body #background.background-section { padding-bottom: 56px; }   /* was 128 px of empty paper above Contact */
+  html body #background .skills-directory {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px; row-gap: 0; margin-top: 24px;
+  }
+  html body #background .credentials-folio .skills-heading { padding-bottom: 18px; }
+
+  /* Left card: Languages above Strengths, one aubergine block. */
+  html body #background .skills-directory .language-directory {
+    padding: 26px 28px 10px; background: var(--ink); color: var(--paper); border-radius: 16px 16px 0 0;
+  }
+  html body #background .skills-directory .strengths-directory {
+    padding: 14px 28px 28px; background: var(--ink); color: var(--paper); border-radius: 0 0 16px 16px;
+  }
+  html body #background .skills-directory .language-rows { gap: 20px; }
+  html body #background .skills-directory .language-rows > span {
+    position: relative; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: baseline;
+    padding: 0; border: 0; color: var(--paper); font: 500 1rem/1.3 var(--read);
+  }
+  html body #background .skills-directory .language-rows strong { color: var(--paper); font: 700 1.875rem/1 var(--display); }
+  html[lang="ko"] body #background .skills-directory .language-rows strong { font: 700 1.5rem/1.2 var(--read); }
+  /* A five-step meter under each language: native = 5 of 5, professional working proficiency = 3 of 5 (the usual 0-5 scale). */
+  #background .skills-directory .language-rows > span:nth-child(1) { --lv: 5; }
+  #background .skills-directory .language-rows > span:nth-child(2) { --lv: 3; }
+  #background .skills-directory .language-rows > span::before,
+  #background .skills-directory .language-rows > span::after {
+    content: ''; grid-area: 2 / 1 / 3 / -1; height: 8px; border-radius: 2px; pointer-events: none;
+  }
+  #background .skills-directory .language-rows > span::after {
+    background: repeating-linear-gradient(90deg, rgb(243 235 221 / .22) 0 calc(20% - 4px), transparent calc(20% - 4px) 20%);
+  }
+  #background .skills-directory .language-rows > span::before {
+    z-index: 1; width: calc(var(--lv) * 20%); transform-origin: left center;
+    background: repeating-linear-gradient(90deg, var(--acid) 0 calc(100% / var(--lv) - 4px), transparent calc(100% / var(--lv) - 4px) calc(100% / var(--lv)));
+  }
+
+  /* Strengths: lime pills. */
+  html body #background .skills-directory .directory-subheading { color: rgb(243 235 221 / .78); font-size: .9375rem; }
+  html body #background .skills-directory .expertise-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; }
+  html body #background .skills-directory .expertise-list li { display: block; padding: 0; font: 700 .9375rem/1.2 var(--read); }
+  html body #background .skills-directory .expertise-list li::before { display: none; }
+  html[lang="en"] body #background .skills-directory .expertise-list .folio-highlight,
+  html[lang="ko"] body #background .skills-directory .expertise-list li .expertise-korean {
+    display: inline-block; padding: 8px 14px; border-radius: 999px; background-color: var(--acid); color: var(--ink);
+  }
+  html[lang="ko"] body #background .skills-directory .expertise-list li .expertise-korean { font-size: .9375rem; font-weight: 700; }
+
+  /* Right: six equal tiles; a tile's description slides in over its logo on hover, focus or tap. */
+  html body #background .skills-directory .tools-directory { grid-column: 2; grid-row: 2 / 4; border-left: 0; padding-left: 0; }
+  html body #background .skills-directory .tools-grid { height: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; margin: 0; }
+  html body #background .skills-directory .tools-grid > li {
+    position: relative; overflow: hidden; min-height: 156px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 0;
+    padding: 18px 18px 16px !important; border: 0 !important; border-radius: 16px; background: var(--paper-deep);
+    transition: translate 460ms var(--spring), background-color 200ms var(--ease-out);
+  }
+  html body #background .skills-directory .tools-grid > li:is(:hover, :focus-within) { translate: 0 -4px; background: color-mix(in srgb, var(--acid) 55%, var(--paper)); }
+  html body #background .skills-directory .tools-grid > li:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  html body #background .skills-directory .tools-grid .tool-mark { width: 56px; height: 56px; padding: 0; transition: opacity 200ms var(--ease-out), scale 460ms var(--spring); }
+  html body #background .skills-directory .tools-grid .tool-mark img { width: 56px; height: 56px; }
+  html body #background .skills-directory .tools-grid > li:is(:hover, :focus-within) .tool-mark { opacity: 0; scale: .8; }
+  #background .skills-directory .tools-grid .tool-copy { display: contents; }
+  html body #background .skills-directory .tools-grid h5 { margin: 0; font-size: 1.375rem; line-height: 1.1; }
+  html body #background .skills-directory .tools-grid .tool-description {
+    position: absolute; inset: 16px 18px auto; margin: 0; font: 500 .9375rem/1.35 var(--read);
+    opacity: 0; translate: 0 14px; pointer-events: none;
+    transition: opacity 220ms var(--ease-out), translate 460ms var(--spring);
+  }
+  html body #background .skills-directory .tools-grid > li:is(:hover, :focus-within) .tool-description { opacity: 1; translate: 0 0; }
+  html body #background .skills-directory .tools-grid .tool-korean { margin: 0; }
+
+  /* The riso pieces behind Skills and on the Contact seam are gone (owner: too much). */
+
+  /* ---------- Contact ---------- */
+  html body #contact.contact-section { padding-block: 52px 48px !important; align-items: center; }
+  html body #contact.contact-section > div:first-of-type { padding-bottom: 0; }
+  html body #contact .contact-actions > .button { min-height: 60px !important; padding-block: 6px !important; }
+}
+
+/* Motion: meters fill and tiles rise as the block scrolls in (no JS; content is never hidden without support). */
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #background .skills-directory .language-rows > span::before { animation: sec-fill linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    #background .skills-directory .language-rows > span:nth-child(2)::before { animation-range: entry 20% cover 50%; }
+    @keyframes sec-fill { from { transform: scaleX(0); } }
+  }
+}

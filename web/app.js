@@ -94,6 +94,17 @@
         });
       });
     }, {rootMargin:'-20% 0px -65% 0px', threshold:0});
+    // At the very foot of the page the last section is current, even when it is too short to reach the reading band
+    // above (the Contact band is about 300 px tall on desktop).
+    let footTick = 0;
+    window.addEventListener('scroll', () => {
+      if (footTick) return;
+      footTick = requestAnimationFrame(() => {
+        footTick = 0;
+        if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
+        navLinksForSections().forEach(link => { if (link.hash === '#contact') link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
+      });
+    }, {passive: true});
   }
   function navLinksForSections() { return $$('#navigation a[href^="#"]'); }
   const t = (key, vars = {}) => {
