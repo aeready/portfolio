@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pixel regression for CSS and structure-only work. Captures deterministic screenshots (reduced motion = static),
+// Pixel regression for CSS and structure-only work. Captures deterministic screenshots (frozen: window.__PORTFOLIO_STATIC__ and animations off),
 // then compares two captures byte for byte. Starts its own server and drives the installed Google Chrome
 // (needs `npm install` for playwright-core). Same Chrome and same machine for both captures.
 //
@@ -61,6 +61,7 @@ async function capture(out) {
   for (const lang of ['en', 'ko']) {
     for (const w of WIDTHS) {
       const ctx = await browser.newContext({ viewport: { width: w, height: w < 800 ? 800 : 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+      await ctx.addInitScript(() => { window.__PORTFOLIO_STATIC__ = true; document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'; document.head.append(s); }); });
       await ctx.addInitScript(l => { try { localStorage.setItem('portfolio-language', l); } catch (e) { /* storage blocked */ } }, lang);
       const page = await ctx.newPage();
       await page.goto(`${base}/`, { waitUntil: 'load' });
@@ -82,6 +83,7 @@ async function capture(out) {
     }
   }
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+      await ctx.addInitScript(() => { window.__PORTFOLIO_STATIC__ = true; document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'; document.head.append(s); }); });
   const page = await ctx.newPage();
   await page.goto(`${base}/404.html`);
   await page.waitForTimeout(800);

@@ -15,7 +15,7 @@
   let language = window.PortfolioSite.savedLanguage();
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
   const dialog = $('#project-dialog'), grid = $('#project-grid');
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  const reduceMotion = window.__PORTFOLIO_STATIC__ === true;
   // Breakpoints come from site-core.js and the viewer's rules from viewer-rules.js; the timings below belong to this file.
   const {DESKTOP_QUERY, PHONE_QUERY, saveLanguage, copyText} = window.PortfolioSite;
   const {projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection} = window.PortfolioRules;

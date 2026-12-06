@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  const reduceMotion = window.__PORTFOLIO_STATIC__ === true;
   const {ui} = window.PortfolioSite;
 
   /* ---------- Header height for the phone menu sheet ---------------------- */
@@ -146,7 +146,7 @@
   const section = document.getElementById('background');
   if (!section || !window.matchMedia) return;
   const timeline = section.querySelector('.timeline');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const still = {matches: window.__PORTFOLIO_STATIC__ === true};
   const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
   const items = [...section.querySelectorAll('[data-par]')];
   let frame = 0;
@@ -178,7 +178,7 @@
 (() => {
   'use strict';
   if (!window.matchMedia) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = {matches: window.__PORTFOLIO_STATIC__ === true};
   const COUNT_UP_MS = 1100;             // how long the hero figures take to count up
   const COUNT_UP_START_DELAY_MS = 500;  // wait this long after the figures scroll into view
 
@@ -315,7 +315,7 @@
     const vh = innerHeight;
     const r = timeline.getBoundingClientRect();
     const p = Math.max(0, Math.min(1, (vh * .85 - r.top) / Math.max(1, r.height * .6)));
-    if (innerWidth >= DESKTOP_MIN_WIDTH && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.style.setProperty('--tl-p', p.toFixed(3));
+    if (innerWidth >= DESKTOP_MIN_WIDTH && !(window.__PORTFOLIO_STATIC__ === true)) timeline.style.setProperty('--tl-p', p.toFixed(3));
     timeline.querySelectorAll(':scope > article').forEach(card => {
       const on = p > (order.indexOf(card.dataset.job) * 2 + 1) / 6 - .12;
       if (card.classList.contains('tl-on') !== on && on) card.classList.add('tl-on');
@@ -412,7 +412,7 @@
   }
 
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const still = {matches: window.__PORTFOLIO_STATIC__ === true};
   const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
   timeline.querySelectorAll(':scope > article').forEach(card => {
     card.addEventListener('pointermove', e => {

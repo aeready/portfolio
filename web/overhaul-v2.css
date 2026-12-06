@@ -426,15 +426,6 @@ dialog::backdrop { background: rgba(55,36,60,.82); backdrop-filter: none; }
 .timeline.is-drawn article:nth-child(3) { animation-delay: 120ms; }
 dialog[open]::backdrop { animation: backdrop-enter 220ms ease-out both; }
 @keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-  .will-reveal, .will-reveal.is-revealed, .timeline.is-drawn article { opacity: 1; transform: none; }
-  .button:hover:not(:disabled), .button:active:not(:disabled), .language-toggle:hover, .language-toggle:active,
-  .menu-toggle:hover, .menu-toggle:active, .close-button:hover, .close-button:active,
-  .back-projects:hover, .back-projects:active, .gallery-controls button:hover:not(:disabled),
-  .gallery-controls button:active:not(:disabled), .filter-group button:hover, .filter-group button:active { transform: none; }
-}
 
 /* Responsive editorial stack */
 @media (max-width: 1000px) {

@@ -4,7 +4,7 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 
 ## Site-wide (17 Nov)
 - No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges and the small project covers (±1.5°, 6 Dec). Only the hero name has a text shadow.
-- Keep the dotted frames, riso decorations and cloudy texture. Two inks only; fine riso pieces only; Noto Sans body; reduced motion fully static.
+- Keep the dotted frames, riso decorations and cloudy texture. Two inks only; fine riso pieces only; Noto Sans body; motion for everyone: the owner removed reduced-motion support on 7 Dec 2026 ("i want motion and fluidity and fun"); the site no longer reads the visitor's setting. Springs and bounce are welcome.
 - Monospace only for tiny index labels (FORMAT/AUDIENCE moved to sans sentence case, 6 Dec). No special cursor. No "fonts and inks" colophon. Tagline ribbon and folio bar removed.
 - Fonts: "Zine Condensed" = Open Sans Condensed Bold, "Zine Mono" = Noto Sans Mono. Favicon = AR outlines in that face (`favicon-ar-v3.svg` + PNGs).
 - Buttons: title face (condensed caps; Korean: reading face), like the phone menu. View moves only when itself hovered. Contact: lime band, Email as a solid purple bar, no 01/02/03 numbers (6 Dec).

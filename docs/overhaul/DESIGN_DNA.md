@@ -52,7 +52,7 @@ In the asset bank, unused (58 transparent PNGs in `claude-code/riso-assets/`): t
 
 ## Motion
 
-One press: a control slides into its own offset shadow, 90 ms, `cubic-bezier(.2,.7,.3,1)`. Sections rise and fade on first view. All of it is off under reduced motion.
+One press: a control slides into its own offset shadow, 90 ms, `cubic-bezier(.2,.7,.3,1)`. Sections rise and fade on first view. It plays for everyone: the site does not read the reduced-motion setting (owner decision, 7 Dec 2026).
 
 ## Voice
 

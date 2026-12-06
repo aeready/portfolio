@@ -287,10 +287,6 @@ dialog[open] { animation: dialog-in 160ms ease-out both; }
 .gallery-thumbnails button { opacity: .6; transition: opacity 120ms ease, border-color 120ms ease !important; }
 .gallery-thumbnails button:hover, .gallery-thumbnails button[aria-pressed="true"] { opacity: 1; }
 .gallery-thumbnails button[aria-pressed="true"] { border-bottom-color: var(--ink); }
-@media (prefers-reduced-motion: reduce) {
-  .project-card:hover .artifact-arrangement { transform: none; }
-  dialog[open] { animation: none; }
-}
 
 /* ---------- Tablet ------------------------------------------------------ */
 @media (max-width: 1000px) {
@@ -581,6 +577,3 @@ html[lang="ko"] .project-collection .project-card .project-action { font-size: .
   transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--btn-shadow);
 }
 .project-collection .project-card:has(:focus-visible) .project-action { outline: 3px solid var(--btn-shadow); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  .project-collection .project-card:hover .project-action { transform: none; }
-}

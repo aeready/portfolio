@@ -19,7 +19,7 @@
 | The language switch: remembers the choice, never auto-redirects, keeps gallery position | Works well today. |
 | Single contact section holding résumé, LinkedIn and email | Existing rule in `AGENTS.md`. |
 | Security headers in the Worker; owner-only access | Already strong; not to be loosened. |
-| Reduced-motion support | Accessibility. |
+| ~~Reduced-motion support~~ | Removed on purpose by the owner, 7 Dec 2026. |
 | No analytics, no portrait | Anna's decisions, 15 Nov. |
 
 ## Decided, and now changing

@@ -8,7 +8,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  const reduceMotion = window.__PORTFOLIO_STATIC__ === true;
   const {DESKTOP_MIN_WIDTH, openProjectId, ui} = window.PortfolioSite;
   const {PORTRAIT_RATIO} = window.PortfolioRules;
   // Gallery sizing.
@@ -206,7 +206,7 @@
   const {ui, openProjectId} = window.PortfolioSite;
   const wide = window.matchMedia('(min-width: 1100px)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = {matches: window.__PORTFOLIO_STATIC__ === true};
   const LOUPE_ZOOM = 2.6;                 // the magnifier shows the page this many times larger
   const LOUPE_FALLBACK_SIZE_PX = 240;     // used until the magnifier has been measured
   const LOUPE_HOLD_MS = 220;              // press and hold this long to start magnifying
@@ -607,7 +607,7 @@
    rests. Reduced motion: none of it runs, values are shown as printed. */
 (() => {
   const root = document.documentElement;
-  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const still = window.__PORTFOLIO_STATIC__ === true;
   const dialog = document.getElementById('project-dialog');
   const detail = document.getElementById('project-detail');
   const {openProjectId} = window.PortfolioSite;

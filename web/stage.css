@@ -107,7 +107,7 @@ html body #project-dialog .project-glance { display: none; }
 
   /* The gallery: [tabs · caption · controls] / work / thumbnails. */
   html body #project-dialog .gallery.gallery {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: max-content minmax(0, 1fr) max-content !important;
     grid-template-areas: "tabs cap ctrl" "stage stage stage" "strip strip strip" !important;
     gap: 10px 20px !important;
     margin-block: calc(-1 * var(--s6, 64px)) 0 !important; padding-block: 14px 12px !important;
@@ -135,7 +135,7 @@ html body #project-dialog .project-glance { display: none; }
   html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed][aria-pressed="true"] .tab-n { background: var(--acid) !important; color: var(--ink) !important; }
 
   /* Caption: one quiet line between the tabs and the controls. */
-  html body #project-dialog .gallery > .gallery-caption { margin: 0; padding-inline: 18px; max-width: none !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9375rem; text-align: center; opacity: .85; }
+  html body #project-dialog .gallery > .gallery-caption { margin: 0; padding-inline: 18px; justify-self: stretch !important; width: auto !important; max-width: none !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9375rem; text-align: center; opacity: .85; }
 
   /* Thumbnails: a slim strip. */
   html body #project-dialog .gallery-thumbnails { width: 100%; max-width: none; justify-self: stretch; padding: 4px 2px 6px !important; margin: 0; gap: 10px !important; }
@@ -227,10 +227,3 @@ html body #project-dialog .project-glance { display: none; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html body #project-dialog .ed-cabinet.is-tabbed .ed-file-body,
-  .ed-cabinet.is-tabbed .ed-file-toggle,
-  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed] { transition: none; }
-  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body,
-  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body > * { @starting-style { opacity: 1; transform: none; translate: none; } }
-}

@@ -37,7 +37,6 @@ html[lang=ko] h3{font-family:var(--sans);font-weight:700;letter-spacing:0;line-h
 @media(max-width:480px){
  body{padding:8px}.wrap{padding-inline:22px}.site-header{padding:10px 22px;gap:8px}.site-header:after{left:22px;right:22px}.identity img{width:50px}.language-toggle{min-width:88px;padding-inline:10px;font-size:13px}.menu-toggle{padding-inline:10px}.hero-name{width:calc(100% + 16px);max-width:400px}.hero .role{font-size:22px}.training-rows{padding-left:40px}.training-rows h3{font-size:20px}.qualifications{display:block;padding:28px 24px}.qualifications>div+div{margin-top:24px;padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}.contact-section{width:calc(100% - 40px);padding:28px 22px}.contact-actions{display:grid;grid-template-columns:1fr;gap:12px}.contact-actions .button{width:100%}.email-link{font-size:14px;gap:8px}.detail-head{padding-inline:20px}.detail-body{padding-inline:16px}.dialog-top .language-toggle:before{font-size:15px}.gallery-controls button{width:48px;height:48px}.detail-footer{margin-inline:20px}.document-format{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{body{padding:0;background:white}main,.site-header{background:white;border:0}.site-header nav,
 .header-tools,
 .hero-actions,
@@ -56,7 +55,6 @@ dialog{display:none!important}.wrap{padding-inline:24px}.hero{gap:24px;padding:2
 .button.outline{background-image:linear-gradient(to bottom,#ffffff,transparent 48%)}
 @keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
 @keyframes slide-enter{from{opacity:.68;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop,.gallery-stage img.slide-enter{animation:none!important}}
 
 /* Keep the handmade artwork; let interface controls feel crisp and current. */
 .button,.language-toggle{border-radius:var(--radius-sm);background-image:none;box-shadow:0 2px 7px #2f333019,0 1px 2px #2f333014}
@@ -143,13 +141,6 @@ html[lang=ko] .role{font-family:var(--sans);letter-spacing:0}
  .contact-section{width:calc(100% - 36px);padding-inline:18px}
  .qualifications{padding-inline:18px} .detail-head h2{font-size:26px}.gallery-controls{gap:6px}.gallery-controls>div{gap:6px}
 }
-@media(prefers-reduced-motion:reduce){
- .button,
-.gallery-controls button,
-.gallery-thumbnails button{transition:none}
- .button:hover:not(:disabled),.gallery-controls button:hover:not(:disabled){transform:none}
- dialog[open],dialog[open]::backdrop,.gallery-stage img.slide-enter{animation:none}
-}
 
 /* Stage B: paper paste-down reveals and scroll-triggered counters. */
 html.motion-ready .will-reveal{
@@ -163,14 +154,8 @@ html.motion-ready .will-reveal:focus-within{
  opacity:1;
  transform:translateY(0);
 }
-@media(prefers-reduced-motion:reduce){
- html.motion-ready .will-reveal{opacity:1;transform:none;transition:none}
-}
 ::view-transition-old(root),
 ::view-transition-new(root){animation-duration:380ms;animation-timing-function:var(--motion-ease)}
-@media(prefers-reduced-motion:reduce){
- ::view-transition-old(root),::view-transition-new(root){animation:none!important}
-}
 
 /* Stage D: sticky paper header, active-section marker, hand-drawn timeline, and fluid type. */
 .site-header{
@@ -227,10 +212,6 @@ html[lang="ko"] .language-toggle::before{transform:rotate(180deg)}
  .timeline::before{left:5px}
  .timeline article{margin-left:18px;padding:16px}
  .timeline article::before{left:-20px}
-}
-@media(prefers-reduced-motion:reduce){
- .site-header nav a::after,.language-toggle::before,.timeline::before{transition:none!important}
- .timeline::before{transform:scaleY(1)}
 }
 .case-days li{border-left-color:#8195ac}
 .gallery-tabs{margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
@@ -304,7 +285,6 @@ html[lang=ko] .detail-head h2{word-break:keep-all;overflow-wrap:anywhere}
  .site-header nav{background:var(--surface);box-shadow:0 10px 20px #203c3514}
  .project-brief{margin-bottom:22px;padding-bottom:20px}
 }
-@media(prefers-reduced-motion:reduce){.site-header nav a{transition:none}}
 
 /* Stage A — shared motion tokens, paper lift, and tactile controls. */
 :root{
@@ -373,44 +353,11 @@ html[lang=ko] .detail-head h2{word-break:keep-all;overflow-wrap:anywhere}
 
 /* Keep the established focus ring and make every motion path reduced-motion safe. */
 dialog[open],dialog[open]::backdrop,.gallery-stage img.slide-enter{animation-duration:var(--motion-fast)}
-@media(prefers-reduced-motion:reduce){
- .button,
-.language-toggle,
-.menu-toggle,
-.gallery-controls button,
-.gallery-thumbnails button,
-.gallery-tabs button,
-.filter-group button,
-.site-header nav a,
-.skill-logo img,
-#copy-status,
-#copy-status::before,
-.hero-actions .button>span[aria-hidden="true"],
-.contact-actions .button>span[aria-hidden="true"]{transition:none!important}
- .button:hover:not(:disabled),
-.button:active:not(:disabled),
-.language-toggle:hover,
-.language-toggle:active,
-.menu-toggle:hover,
-.menu-toggle:active,
-.gallery-controls button:hover:not(:disabled),
-.gallery-controls button:active:not(:disabled),
-.hero-actions .button:hover>span[aria-hidden="true"],
-.contact-actions .button:hover>span[aria-hidden="true"],
-.software-skills li:hover .skill-logo img,
-.software-skills li:focus-within .skill-logo img,
-#copy-status,
-#copy-status:not(:empty){transform:none!important}
-}
 
 /* Final motion guard: every transition is limited to transform and opacity. */
 *{transition-property:transform,opacity!important;transition-duration:var(--motion-base)!important;transition-timing-function:var(--motion-ease)!important}
 dialog[open],dialog[open]::backdrop,.gallery-stage img.slide-enter,::view-transition-old(root),::view-transition-new(root),::view-transition-group(project-detail){animation-duration:320ms!important;animation-timing-function:var(--motion-ease)!important}
 ::view-transition-group(project-detail){animation-duration:480ms!important;animation-timing-function:var(--motion-ease)!important}
-@media(prefers-reduced-motion:reduce){
- *{transition:none!important}
- ::view-transition-group(project-detail){animation:none!important}
-}
 
 /* A single hero image keeps the collage letterforms crisp instead of double printed. */
 .filter-group{position:relative}
@@ -757,14 +704,10 @@ html[lang="ko"] .project-title{
 @media(max-width:380px){
  :root{--project-card-padding:18px 16px 22px;--project-title-size:24px;--project-copy-size:15px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media all {
  .project-card.will-reveal{transform:translateY(12px)}
  .project-card.will-reveal.is-revealed,.project-card.will-reveal:focus-within{transform:translateY(0)}
  .project-card .artifact-main-frame,.project-card .artifact-fixed,.project-card .preview-open{transition:transform var(--motion-base) var(--motion-ease),opacity var(--motion-base) var(--motion-ease)}
-}
-@media(prefers-reduced-motion:reduce){
- .project-card.will-reveal,.project-card.will-reveal.is-revealed{transform:none}
- .project-card .artifact-main-frame,.project-card .artifact-fixed,.project-card .preview-open{transition:none}
 }
 
 /* Requested section alignment and hero art fit. */
@@ -861,7 +804,6 @@ html[lang="ko"] .timeline-date{letter-spacing:0}
 
 @media(hover:hover){.button:hover:not(:disabled){filter:brightness(.96)}}
 .button:active:not(:disabled),.gallery-controls button:active:not(:disabled){transform:scale(.97);transition:transform 80ms var(--ease-out)}
-@media(prefers-reduced-motion:reduce){.button:active:not(:disabled){transform:none}}
 /* Calm project grid: one paper treatment across all cards. */
 .project-card{--main-tilt:0deg;--fixed-tilt:0deg;--extra-tilt:0deg;margin-bottom:0}
 .project-card::before,.project-card::after{content:none!important}
@@ -885,21 +827,17 @@ html[lang="ko"] .timeline-date{letter-spacing:0}
  @keyframes header-border-fade{from{opacity:0}to{opacity:1}}
  .site-header::after{animation:header-border-fade 1s linear both;animation-timeline:scroll(root block);animation-range:0px 80px}
 }
-@media(prefers-reduced-motion:reduce){.site-header::after{animation:none}}
 .preview-open,.gallery-thumbnails button{background:#e8eee8}
 .gallery-stage.is-loading{overflow:hidden;background:#e8eee8}
 .gallery-stage.is-loading img{opacity:0}
 .gallery-stage.is-loading::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff88,transparent);animation:skeleton-sweep 400ms var(--motion-ease) 1 both}
 @keyframes skeleton-sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-@media(prefers-reduced-motion:reduce){.preview-image{transition:none}.preview-image.image-pending{filter:none}.gallery-stage.is-loading::after{animation:none;opacity:0}}
 .button{position:relative;isolation:isolate;overflow:hidden}
 .button::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--press-x,50%) var(--press-y,50%),#ffffff70,transparent 65%);opacity:0;transition:opacity 300ms var(--motion-ease)}
 .button.is-pressed::after{opacity:1}
-@media(prefers-reduced-motion:reduce){.button::after{display:none}}
 @media(hover:none){.project-card:hover .preview-open{box-shadow:var(--shadow-soft)}.project-card:hover .preview-open img{filter:grayscale(.2) sepia(.06)}}
 @media(max-width:760px){dialog{width:100%;height:100dvh;max-height:none;border-radius:0}}
 .site-footer{padding-block:var(--space-8)}
-@media(prefers-reduced-motion:reduce){.project-card .artifact-fixed{transform:none!important}.button{transition:none!important}}
 @media(hover:hover){.site-header .language-toggle:hover,.dialog-top .language-toggle:hover{background:#e7eee7;color:var(--brand)}}
 
 /* Final interaction and hero alignment polish. */
@@ -940,4 +878,3 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr}.hero-art{min-height:clamp(340px,55vw,500px)}.hero-copy{padding:clamp(24px,4vw,44px)}.hero .location{font-size:11px}.project-collection{gap:0 26px}}
 @media(max-width:760px){.hero{display:flex;flex-direction:column;gap:20px;padding:24px 20px 16px}.hero-art{width:calc(100% - 7px);min-height:clamp(310px,95vw,480px);margin-right:7px}.hero-name{font-size:clamp(58px,15vw,92px)}.hero-copy{padding:22px 6px 26px;border-block:1px solid var(--aubergine);gap:14px}.hero .role{font-size:clamp(32px,9vw,44px)}.hero .intro{font-size:15px;line-height:1.75}.hero .location{flex-direction:row;gap:9px 13px;font-size:11px}.hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero .hero-actions .button{width:auto;min-height:48px;font-size:12px}.section-ribbon{padding:12px 13px}.work-section,.background-section{padding-block:52px}.section-heading{display:block;margin-bottom:25px}.section-heading>p{margin-top:14px}.project-collection{grid-template-columns:1fr;gap:0}.project-card{padding:23px 0 30px}.project-title{font-size:clamp(28px,8vw,36px)}.project-card .project-cover{padding:8px}.project-copy>p{font-size:14px}.contact-section{grid-template-columns:1fr;gap:25px;padding:50px 24px}.contact-section h2{max-width:100%;font-size:clamp(54px,14vw,76px)}.contact-actions{display:flex;flex-direction:column;align-items:stretch}.contact-actions .button{width:100%;justify-content:center}html[lang=ko] h2{font-size:clamp(30px,8vw,42px)}html[lang=ko] .hero .role{font-size:clamp(28px,8vw,38px);line-height:1.25}body.menu-open{overflow:hidden}.site-header nav.open{padding:18px 22px 24px;background:var(--cream);border-bottom:1px solid var(--aubergine)}.site-header nav.open a{min-height:48px}}
 @media(max-width:360px){.wrap{padding-inline:18px}.hero{padding-inline:18px}.hero .hero-actions{display:grid;grid-template-columns:1fr}.hero .hero-actions .button{width:100%}.hero .location{font-size:10px;gap:8px}.project-card .project-foot .button{font-size:12px;padding-inline:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-card,.button{transition:none!important}.project-card:hover,.button:hover{transform:none!important}}

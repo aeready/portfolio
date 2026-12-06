@@ -109,7 +109,7 @@ html[lang="ko"] .site-footer .footer-links a { letter-spacing: 0; font-family: v
 /* The outlined numeral fills with its band's ink on hover or focus. This is
    feedback, so it also happens under reduced motion, just without the fade. */
 .project-collection .project-card:is(:hover, :focus-visible) .project-index { color: var(--band-ink, var(--ink)); }
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   /* The outlined numeral fills with its band's ink when the card is pointed
      at or focused: clear feedback that reads as a second ink pass. */
   .project-collection .project-card .project-index {
@@ -122,12 +122,6 @@ html[lang="ko"] .site-footer .footer-links a { letter-spacing: 0; font-family: v
 
   /* Header Contact presses into place like every other control. */
   .header-contact { transition: transform 90ms var(--ease-press); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-collection .project-card .project-index,
-  .site-footer .footer-links a,
-  .header-contact { transition: none !important; }
-  .header-contact:active { transform: none; }
 }
 
 /* Footer ornament keeps 16 px clear of text: it sits at the top-right corner. */

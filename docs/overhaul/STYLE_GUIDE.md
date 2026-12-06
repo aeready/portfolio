@@ -99,7 +99,7 @@ Always decorative (`aria-hidden`), never over a work sample, never within 16 px 
 | Link underline thickening | 150 ms | footer |
 | Plate lift on card hover | 160 ms | |
 
-One curve: `cubic-bezier(.2, .7, .3, 1)`. No bounce, parallax or scroll effects. Under `prefers-reduced-motion`, transitions are off and final states show at once.
+Curves (7 Dec 2026): `cubic-bezier(.2, .7, .3, 1)` for presses; `--ease-out` and the `--spring` overshoot (in `stage.css`) for things that settle. Bounce and scroll-driven motion are welcome. The site ignores `prefers-reduced-motion` on purpose (owner decision); the QA scripts freeze pages with `window.__PORTFOLIO_STATIC__`.
 
 ## 8. Adding a project (content model)
 

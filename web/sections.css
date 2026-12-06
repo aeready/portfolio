@@ -87,7 +87,7 @@
 }
 
 /* Motion: meters fill and tiles rise as the block scrolls in (no JS; content is never hidden without support). */
-@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1001px) {
   @supports (animation-timeline: view()) {
     #background .skills-directory .language-rows > span::before { animation: sec-fill linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
     #background .skills-directory .language-rows > span:nth-child(2)::before { animation-range: entry 20% cover 50%; }
