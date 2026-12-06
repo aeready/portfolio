@@ -1,0 +1,70 @@
+# Improve Code Quality Plan
+
+## Context
+Started 2026-12-06. Project: annaready.kr, an education portfolio site. Repository: https://github.com/aeready/portfolio (public). Local copy: `Documents\annaready-portfolio`, work branch `quality/phase1-safety-net`.
+
+### Intake
+| Question | Answer |
+|---|---|
+| What it does / worst failure | Portfolio shown to employers. Worst failure: the project viewer breaks (projects don't open or slides don't show). |
+| Next change / starting module | Projects and viewer (`web/app.js`, plus the add-ons in `web/press.js` and `web/edition.js`). |
+| Existing tests | Yes. `scripts/validate.mjs` runs `web/app.js` in a fake page. Also `validate-locales`, `validate-downloads`, `validate-worker`, `lint-source`, `build-css --check`. All pass on 2026-12-06. No CI. |
+| Stack | Plain HTML, CSS and JavaScript, built with esbuild (`npm run build`). A small Worker (`worker/index.js`) serves files from the OpenAI Sites host. No framework or database. |
+| Production / load | Live and public; traffic unknown, expected low. |
+| Outbound dependencies | None at runtime beyond its own files. Build tooling: esbuild, Python scripts for fonts and previews. |
+| How much of the journey | All phases, as deep as possible. |
+
+### Project rules to respect (from CLAUDE.md)
+- Push to `main` only when the owner says so; use a branch otherwise.
+- The owner uploads and publishes the site; we don't publish.
+- Run `npm run build` after editing `web/*.js` or CSS, then the checks listed in CLAUDE.md.
+- Explain changes in plain language, with before and after screenshots for visual changes.
+
+### Source status (2026-12-06)
+- The live site's script (`site--0c6eea567ddc.js`) is the same hash as the one in `web/`, so `main` matches what is live.
+- `validate.mjs` failed on Windows (it built `C:\C:\...`). Fixed in its own commit.
+- `validate.mjs` loads only `app.js`. It does not load `press.js`, `edition.js` or `downloads.js`.
+
+## Phase Status
+| Phase | Skill | Status | Artifact | Date |
+|---|---|---|---|---|
+| 1 — Build the safety net | working-with-legacy-code | in-progress | TESTING.md + TECH-DEBT.md (GATE) | 2026-12-06 |
+| 2 — Make the code readable | clean-code | pending | TECH-DEBT.md | |
+| 3 — Apply named refactorings | refactoring-patterns | pending | TECH-DEBT.md | |
+| 4 — Reduce complexity | software-design-philosophy | pending | TECH-DEBT.md | |
+| 5 — Draw the architecture boundary | clean-architecture | pending | ARCHITECTURE.md | |
+| 6 — Lock in the habits | pragmatic-programmer | pending | TECH-DEBT.md | |
+| 7 — Make it survive production | release-it | pending | RELIABILITY.md | |
+| 8 — Size for real load | system-design | pending | ARCHITECTURE.md + RELIABILITY.md | |
+| 9 — Get the data layer right | ddia-systems | pending | ARCHITECTURE.md | |
+| Optional — Domain language | domain-driven-design | pending | ARCHITECTURE.md | |
+Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reason> · skipped: <reason>
+
+## Key Decisions
+| Date | Phase | Decision | Rationale |
+|---|---|---|---|
+| 2026-12-06 | Intake | Run all phases as deep as possible | Owner's choice |
+| 2026-12-06 | Intake | Start Phase 1 with the projects and viewer code | Next planned change and worst failure if broken |
+| 2026-12-06 | Intake | Work on branch `quality/phase1-safety-net`, nothing on `main` | Owner's choice; matches CLAUDE.md |
+
+## Findings from the 2026-12-06 audit of the live site
+Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Phase 1.
+1. Full-screen view skips right-hand pages on two-page spreads (`press.js` zoom view). Bug.
+2. Ctrl+click on a slide is blocked, and its label says "new tab". Bug.
+3. `teacher-development-final.pdf` is 74 MB.
+4. No test covers `press.js` or `edition.js`.
+5. `edition.js` rebuilds the project window with MutationObservers.
+6. CSS: six layers, about 2,100 `!important` (budget file exists in `scripts/css-budget.json`).
+7. Timeline progress and menu highlight are each controlled by two scripts.
+8. Large-original download feature is switched off for every project.
+9. Project filter bar is hidden at all sizes; its code still runs.
+10. Arrow keys do nothing in full-screen view.
+11. Leftover code (`press-intro`, `withFacts`, `adult-communication`).
+12. Cloudflare's injected script is blocked by the security policy (console error).
+
+## Next Actions
+- [x] Find the GitHub repository (agent, 2026-12-06)
+- [x] Get the source on this computer and install Git (agent, 2026-12-06)
+- [ ] Sign off the Phase 1 plan: characterize `press.js` zoom view first, pin the current wrong behavior, then fix finding 1 in its own commit (owner)
+- [ ] Draft docs/TESTING.md and docs/TECH-DEBT.md for sign-off (agent)
+- [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
