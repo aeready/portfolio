@@ -1,9 +1,196 @@
-/* edition.js — the editorial layer. Progressive enhancement only; the site
-   works without it. Undo: remove the tag.
-   Project page: "All pages" sheet, crop marks + spine, loupe, file cabinet,
-   running foot, Previous / Next sheets. Then, on the whole page: hero
-   counters, main-menu ink bar, career timeline and map, tab title and focus,
-   position and progress, download sizes. */
+/* project-page.js — what makes a project page more than app.js's markup.
+   Owns: the page's band colour and number, the run-in stamp on return, the "All pages" sheet, the
+   loupe, the four-card file cabinet, the running foot, Previous / Next sheets, the full-screen
+   view, gallery sizing and shadow, the tab title, focus on the title, thumbnail arrow keys, the
+   "02 / 05" position, the progress line, download sizes, and the "project isn't here" note.
+   Needs: app.js has drawn #project-detail (this file decorates what app.js draws).
+   Promises: progressive enhancement only; the site works without it. Undo: remove the tag. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  const {DESKTOP_MIN_WIDTH, PORTRAIT_RATIO, openProjectId, ui} = window.PortfolioSite;
+  // Gallery sizing.
+  const STAGE_MIN_HEIGHT_PX = 320, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 28;
+  const PHONE_STAGE_SHARE = .52;          // on phones the gallery takes about half the screen height
+
+  /* ---------- Project pages: carry the band's colour, number and riso piece */
+  const dialog = document.querySelector('#project-dialog');
+  const detail = document.querySelector('#project-detail');
+  const grid = document.querySelector('#project-grid');
+  let currentId = null, goContact = false;
+  const cardFor = id => id ? document.getElementById('explore-' + id) : null;
+  function decorate() {
+    if (!dialog?.open) return;
+    currentId = openProjectId() || currentId;
+    const card = cardFor(currentId);
+    const head = detail?.querySelector('.detail-head');
+    if (!card || !head) return;
+    // The page band takes the card's own colour (data-tone), so the page is visibly the card you opened.
+    dialog.dataset.band = ({lime: '2', ink: '3', cream: '1'})[card.dataset.tone] || '1';
+    dialog.style.setProperty('--orn', getComputedStyle(card).getPropertyValue('--orn'));
+    if (!head.querySelector('.detail-number')) {
+      const number = document.createElement('span');
+      number.className = 'detail-number'; number.setAttribute('aria-hidden', 'true');
+      number.textContent = card.querySelector('.project-index')?.textContent || '';
+      head.prepend(number);
+    }
+  }
+  if (dialog && detail && grid) {
+    new MutationObserver(decorate).observe(detail, {childList: true});
+    new MutationObserver(() => { if (dialog.open) decorate(); }).observe(dialog, {attributes: true, attributeFilter: ['open']});
+    // Direct links open the page before the bands exist: decorate again once they do.
+    new MutationObserver(() => { if (dialog.open) decorate(); }).observe(grid, {childList: true});
+    window.addEventListener('load', () => { if (dialog.open) decorate(); });
+
+    /* Contact from a project page: close the page, then land on Contact. */
+    dialog.querySelector('.dialog-contact')?.addEventListener('click', event => {
+      event.preventDefault();
+      goContact = true;
+      document.querySelector('#close-dialog')?.click();
+    });
+
+    /* Back on the main page: re-print the band you came from. */
+    dialog.addEventListener('close', () => {
+      const id = currentId; currentId = null;
+      if (goContact) {
+        goContact = false;
+        window.setTimeout(() => {
+          document.querySelector('#contact')?.scrollIntoView({behavior: 'instant', block: 'start'});
+          document.querySelector('#contact-email')?.focus({preventScroll: true});
+        }, reduceMotion ? 0 : 640);
+        return;
+      }
+      if (reduceMotion) return;
+      window.setTimeout(() => {
+        const card = cardFor(id);
+        if (!card) return;
+        card.querySelectorAll('.return-stamp, .return-sweep').forEach(el => el.remove());
+        const numeral = card.querySelector('.project-index');
+        const box = card.getBoundingClientRect(), n = numeral?.getBoundingClientRect();
+        const stamp = document.createElement('span'), sweep = document.createElement('span');
+        stamp.className = 'return-stamp'; sweep.className = 'return-sweep';
+        stamp.setAttribute('aria-hidden', 'true'); sweep.setAttribute('aria-hidden', 'true');
+        if (n) {
+          stamp.style.left = `${n.left - box.left}px`; stamp.style.top = `${n.top - box.top}px`;
+          sweep.style.top = `${n.top - box.top + n.height * .62}px`;
+        }
+        card.append(sweep, stamp);
+        card.classList.remove('is-returning'); void card.offsetWidth; card.classList.add('is-returning');
+        window.setTimeout(() => { card.classList.remove('is-returning'); stamp.remove(); sweep.remove(); }, 1700);
+      }, 560);
+    });
+  }
+
+  /* ---------- Gallery: the halftone shadow follows the current print ------- */
+  const fitShadow = img => {
+    const stage = img?.parentElement;
+    if (!stage || !img.isConnected) return;
+    // Layout box (offset*), not getBoundingClientRect: pages turn with a 3D
+    // transform, and measuring mid-turn put the gutter shadow in the wrong
+    // place for half a second.
+    const pages = [...stage.querySelectorAll('img, .gallery-end:not([hidden])')].filter(i => !i.classList.contains('is-blank') && getComputedStyle(i).visibility !== 'hidden' && i.offsetWidth).map(i => ({left: i.offsetLeft, top: i.offsetTop, right: i.offsetLeft + i.offsetWidth, bottom: i.offsetTop + i.offsetHeight}));
+    if (!pages.length) return;
+    const a = {left: Math.min(...pages.map(r => r.left)), top: Math.min(...pages.map(r => r.top)), width: Math.max(...pages.map(r => r.right)) - Math.min(...pages.map(r => r.left)), height: Math.max(...pages.map(r => r.bottom)) - Math.min(...pages.map(r => r.top))};
+    const b = {left: 0, top: 0};
+    stage.style.setProperty('--sx', `${a.left - b.left}px`); stage.style.setProperty('--sy', `${a.top - b.top}px`);
+    stage.style.setProperty('--sw', `${a.width}px`); stage.style.setProperty('--sh', `${a.height}px`);
+  };
+  const sizeWatch = 'ResizeObserver' in window ? new ResizeObserver(entries => entries.forEach(e => fitShadow(e.target))) : null;
+  document.addEventListener('load', event => {
+    const img = event.target;
+    if (img?.id !== 'gallery-image' && img?.id !== 'gallery-image-b') return;
+    sizeWatch?.observe(img);
+    requestAnimationFrame(() => requestAnimationFrame(() => fitShadow(document.getElementById('gallery-image'))));
+  }, true);
+
+  /* ---------- Gallery height fitted to the project's tallest slide -------- */
+  const fitStage = () => {
+    const stage = document.querySelector('#project-dialog .gallery-stage:not([hidden])');
+    const ratios = [...document.querySelectorAll('#project-dialog .gallery-thumbnails img')].map(i =>
+      i.naturalWidth ? i.naturalHeight / i.naturalWidth : (+i.getAttribute('height') || 0) / (+i.getAttribute('width') || 1)).filter(r => r > 0);
+    if (!stage || !ratios.length) return;
+    const tallest = Math.max(...ratios);
+    // Desktop: the page fits the screen below its own top edge (as first opened),
+    // so a booklet spread is fully visible without scrolling.
+    const scroller = stage.closest('dialog') && stage.closest('dialog').scrollHeight > stage.closest('dialog').clientHeight ? stage.closest('dialog') : document.scrollingElement;
+    const stageTop = stage.getBoundingClientRect().top + (scroller ? scroller.scrollTop : 0);
+    // Leave room for the control bar when it sits under the work (desktop redesign).
+    const ctrl = stage.parentElement?.querySelector('.gallery-controls');
+    const below = ctrl && ctrl.getBoundingClientRect().top > stage.getBoundingClientRect().top + 40 ? ctrl.getBoundingClientRect().height + 18 : 0;
+    const isDesktop = window.innerWidth >= DESKTOP_MIN_WIDTH;
+    const cap = isDesktop ? Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - below) : window.innerHeight * PHONE_STAGE_SHARE;
+    const spread = isDesktop && tallest > PORTRAIT_RATIO;
+    const h = Math.min(cap, STAGE_MAX_HEIGHT_PX, stage.getBoundingClientRect().width * tallest / (spread ? 2 : 1));
+    if (h > 0) stage.style.setProperty('--stage-h', `${Math.round(h)}px`);
+  };
+  const galleryHost = document.querySelector('#project-detail');
+  if (galleryHost) {
+    new MutationObserver(() => requestAnimationFrame(fitStage)).observe(galleryHost, {childList: true, subtree: true});
+    new MutationObserver(() => { const go = () => fitShadow(document.getElementById('gallery-image')); requestAnimationFrame(go); clearTimeout(window.__fitT); window.__fitT = setTimeout(go, 650); }).observe(galleryHost, {subtree: true, attributes: true, attributeFilter: ['class', 'src']});
+  }
+  window.addEventListener('resize', fitStage, {passive: true});
+  document.addEventListener('load', e => { if (e.target?.closest?.('#project-dialog .gallery-thumbnails')) fitStage(); }, true);
+
+  /* ---------- Full-screen view: tap or click the page to enlarge and zoom --- */
+  const dlg = document.querySelector('#project-dialog');
+  if (dlg && window.matchMedia) {
+    // Top-level modal <dialog> (not nested in #project-dialog): native top layer, inert background,
+    // Escape and focus restoration. Icon-only buttons get aria-labels (localized in sync()).
+    const view = document.createElement('dialog');
+    view.className = 'zoom-view';
+    view.setAttribute('aria-label', 'Full-screen view');
+    view.innerHTML = '<div class="zv-bar"><span class="zv-hint"></span><button type="button" class="zv-close" aria-label="Close full-screen view"><span aria-hidden="true">×</span></button></div><div class="zv-scroll"><img alt=""></div><div class="zv-nav"><button type="button" class="zv-prev" aria-label="Previous sample"><span aria-hidden="true">←</span></button><span class="zv-count"></span><button type="button" class="zv-next" aria-label="Next sample"><span aria-hidden="true">→</span></button></div>';
+    document.body.append(view);
+    const big = view.querySelector('img');
+    // Second page: only present while the open gallery shows a two-page spread (desktop booklets).
+    const bigRight = document.createElement('img');
+    bigRight.alt = '';
+    const sync = () => {
+      const src = document.getElementById('gallery-image');
+      if (!src) return;
+      big.src = src.currentSrc || src.src; big.alt = src.alt;
+      const right = document.getElementById('gallery-image-b');
+      const spread = !!right && !right.classList.contains('is-blank');
+      if (spread) { bigRight.src = right.currentSrc || right.src; bigRight.alt = right.alt; big.after(bigRight); } else bigRight.remove();
+      view.classList.toggle('is-spread', spread);
+      view.querySelector('.zv-count').textContent = ((document.getElementById('slide-count')?.textContent || '').match(/^\s*[\d–]+\s*\/\s*\d+/) || [''])[0];
+      view.querySelector('.zv-prev').disabled = !!document.getElementById('previous-slide')?.disabled;
+      view.querySelector('.zv-next').disabled = !!document.getElementById('next-slide')?.disabled;
+      view.querySelector('.zv-hint').textContent = ((window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && ui().zoomHintMouse) || ui().zoomHint || '');
+      view.setAttribute('aria-label', ui().zoomLabel || 'Full-screen view');
+      view.querySelector('.zv-close').setAttribute('aria-label', ui().zoomClose || 'Close full-screen view');
+      view.querySelector('.zv-prev').setAttribute('aria-label', ui().previousSample || 'Previous sample');
+      view.querySelector('.zv-next').setAttribute('aria-label', ui().nextSample || 'Next sample');
+      view.classList.remove('is-zoomed');
+    };
+    let opener = null;
+    const close = () => { if (view.open) view.close(); };
+    // Focus returns to the exact trigger inside #project-dialog, which stays open.
+    view.addEventListener('close', () => { const back = opener?.isConnected ? opener : document.getElementById('open-image'); if (dlg.open) back?.focus({preventScroll: true}); });
+    dlg.addEventListener('click', event => {
+      const stage = event.target.closest('#open-image');
+      if (!stage || !stage.querySelector('img')?.naturalWidth) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return; // keep the browser's own "open in new tab / window"
+      event.preventDefault(); opener = stage; sync(); if (!view.open) view.showModal(); view.querySelector('.zv-close').focus();
+    }, true);
+    view.querySelector('.zv-close').addEventListener('click', close);
+    view.querySelector('.zv-prev').addEventListener('click', () => { document.getElementById('previous-slide')?.click(); requestAnimationFrame(sync); });
+    view.querySelector('.zv-next').addEventListener('click', () => { document.getElementById('next-slide')?.click(); requestAnimationFrame(sync); });
+    // Width of all pages shown, so a click on either page of a spread zooms to the spot clicked.
+    const pagesWidth = () => big.clientWidth + (bigRight.isConnected ? bigRight.clientWidth : 0);
+    const toggleZoom = event => {
+      const scroller = view.querySelector('.zv-scroll');
+      const fx = (event.offsetX + (event.currentTarget === bigRight ? big.clientWidth : 0)) / pagesWidth(), fy = event.offsetY / big.clientHeight;
+      view.classList.toggle('is-zoomed');
+      requestAnimationFrame(() => { scroller.scrollLeft = fx * pagesWidth() - scroller.clientWidth / 2; scroller.scrollTop = fy * big.clientHeight - scroller.clientHeight / 2; });
+    };
+    big.addEventListener('click', toggleZoom);
+    bigRight.addEventListener('click', toggleZoom);
+    dlg.addEventListener('close', close);
+  }
+})();
+
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -99,7 +286,7 @@
   window.addEventListener('click', event => { if (swallowClick && event.target.closest?.('#open-image')) { event.preventDefault(); event.stopImmediatePropagation(); swallowClick = false; } }, true);
 
   /* ---------- File cabinet: the project's sections as coloured cards ----
-     Owner's request (18 Nov): instead of a long rail, the sections stand
+     Instead of a long rail, the sections stand
      side by side like files in a cabinet (desktop) or drawers (phones).
      One is open at a time; the rest show their number and title. The
      existing section nodes are moved, not copied, so app.js stays the
@@ -277,305 +464,8 @@
   if (dialog.open) decorate();
 })();
 
-/* Card covers keep their own proportions before they load (CSS sets the height). */
-(() => {
-  const grid = document.querySelector('.project-collection');
-  if (!grid) return;
-  const fit = () => grid.querySelectorAll('.artifact-main-frame img[width][height]').forEach(img => {
-    const w = +img.getAttribute('width'), h = +img.getAttribute('height');
-    img.style.setProperty('--ar', `${w} / ${h}`); img.closest('.artifact-main-frame')?.style.setProperty('--arn', String(w / h));
-  });
-  fit(); new MutationObserver(fit).observe(grid, {childList: true});
-})();
-
-/* ---------- Background: parallax and the timeline line ------------------
-   Position-driven (not a timed animation), so nothing can stop half-done;
-   reduced motion turns it off and draws the line in full. */
-(() => {
-  const section = document.getElementById('background');
-  if (!section || !window.matchMedia) return;
-  const timeline = section.querySelector('.timeline');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
-  const items = [...section.querySelectorAll('[data-par]')];
-  let frame = 0;
-  const update = () => {
-    frame = 0;
-    const vh = innerHeight;
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      const p = still.matches ? 1 : Math.max(0, Math.min(1, (vh * .6 - r.top) / r.height));
-      timeline.style.setProperty('--tl-p', p.toFixed(3));
-    }
-    if (still.matches) { items.forEach(el => { el.style.translate = ''; }); return; }
-    const narrow = innerWidth < DESKTOP_MIN_WIDTH;
-    items.forEach(el => {
-      if (narrow && el.classList.contains('tl-year')) { el.style.translate = ''; return; }
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      const offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.par || 0);
-      el.style.translate = `0 ${offset.toFixed(1)}px`;
-    });
-  };
-  const ask = () => { if (!frame) frame = requestAnimationFrame(update); };
-  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
-  still.addEventListener?.('change', ask);
-  update();
-})();
-
-/* ---------- Motion: menu ink bar and hero counters -------------------------- */
-(() => {
-  'use strict';
-  if (!window.matchMedia) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const COUNT_UP_MS = 1100;             // how long the hero figures take to count up
-  const COUNT_UP_START_DELAY_MS = 500;  // wait this long after the figures scroll into view
-
-  /* One ink bar under the main navigation: it slides to the link you point
-     at and rests under the section you are reading (desktop). */
-  const nav = document.querySelector('.site-header nav');
-  const hover = window.matchMedia(`(hover: hover) and (pointer: fine) and ${window.PortfolioSite.DESKTOP_QUERY}`);
-  if (nav && hover.matches) {
-    const links = [...nav.querySelectorAll('a:not(.nav-contact)')];
-    if (links.length) {
-      const bar = document.createElement('span'); bar.className = 'ed-navbar'; bar.setAttribute('aria-hidden', 'true');
-      nav.append(bar); nav.classList.add('has-bar');
-      let resting = null;
-      const place = a => {
-        if (!a) { bar.style.opacity = '0'; return; }
-        const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
-        bar.style.opacity = '1'; bar.style.translate = `${r.left - n.left}px 0`; bar.style.width = `${r.width}px`;
-      };
-      links.forEach(a => { a.addEventListener('pointerenter', () => place(a)); a.addEventListener('focus', () => place(a)); });
-      nav.addEventListener('pointerleave', () => place(resting));
-      nav.addEventListener('focusout', () => setTimeout(() => { if (!nav.contains(document.activeElement)) place(resting); }));
-      if ('IntersectionObserver' in window) {
-        const map = new Map(links.filter(a => /^#[\w-]+$/.test(a.getAttribute('href') || '')).map(a => [document.querySelector(a.getAttribute('href')), a]).filter(([t]) => t));
-        const seen = new Map();
-        const io = new IntersectionObserver(entries => {
-          entries.forEach(e => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
-          let best = null, ratio = 0;
-          map.forEach((a, t) => { const v = seen.get(t) || 0; if (v > ratio) { ratio = v; best = a; } });
-          links.forEach(a => a === best ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
-          resting = best;
-          if (!nav.matches(':hover') && !nav.contains(document.activeElement)) place(resting);
-        }, {rootMargin: '-35% 0px -55% 0px', threshold: [0, .01, .5, 1]});
-        map.forEach((a, t) => io.observe(t));
-      }
-      window.addEventListener('resize', () => place(resting));
-      document.fonts?.ready.then(() => place(resting));
-    }
-  }
-
-  /* 250+ / 15+ count up once when the hero first shows; the lime plate
-     registers as the count lands. Screen readers get the final figure only. */
-  const figures = [...document.querySelectorAll('.hero-proof strong')];
-  if (figures.length && !reduced.matches && 'IntersectionObserver' in window) {
-    const run = strong => {
-      const final = strong.textContent; const m = final.match(/^(\D*)(\d+)(.*)$/);
-      if (!m || strong.dataset.counted) return;
-      strong.dataset.counted = '1';
-      const target = +m[2], sr = document.createElement('span');
-      sr.className = 'sr-only'; sr.textContent = final; strong.after(sr); strong.setAttribute('aria-hidden', 'true');
-      strong.classList.add('ed-counting');
-      const t0 = performance.now(), dur = COUNT_UP_MS;
-      const tick = now => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        strong.textContent = m[1] + Math.round(target * e) + (k === 1 ? m[3] : '');
-        if (k < 1) requestAnimationFrame(tick);
-        else { strong.textContent = final; strong.removeAttribute('aria-hidden'); sr.replaceWith(); strong.classList.remove('ed-counting'); strong.classList.add('ed-counted'); }
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), COUNT_UP_START_DELAY_MS); } }), {threshold: .6});
-    figures.forEach(f => io.observe(f));
-  }
-})();
-
-/* ---------- Background: winding line + map pins (owner, 18 Nov, review 4) --
-   Gives each job a data-job (matches the map pins' colours), draws a wavy
-   line through the timeline (desktop shows it left to right, oldest first;
-   it draws in as you scroll via --tl-p), and lights a job's pins while its
-   card is hovered or focused. Undo: delete this block. */
-(() => {
-  const section = document.getElementById('background');
-  const timeline = section?.querySelector('.timeline');
-  if (!timeline || !document.createElementNS) return;
-  const jobs = ['compass', 'gige', 'teacher'];
-  const cards = [...timeline.querySelectorAll(':scope > article')];
-  cards.forEach((card, i) => { if (jobs[i] && card.dataset.job !== jobs[i]) card.dataset.job = jobs[i]; });
-  if (!timeline.querySelector('.tl-wave')) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'tl-wave'); svg.setAttribute('viewBox', '0 0 300 40'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
-    // Crosses the middle at x = 50, 150, 250: the centre of each column, where the badges sit.
-    const d = 'M0 20C12 -2 38 -2 50 20S88 42 100 20S138 -2 150 20S188 42 200 20S238 -2 250 20S288 42 300 20';
-    for (const cls of ['tl-wave-base', 'tl-wave-ink']) {
-      const path = document.createElementNS(ns, 'path');
-      path.setAttribute('class', cls); path.setAttribute('d', d); path.setAttribute('pathLength', '1'); path.setAttribute('vector-effect', 'non-scaling-stroke');
-      svg.appendChild(path);
-    }
-    timeline.prepend(svg);
-  }
-  const map = section.querySelector('.work-map');
-  if (!map) return;
-  const light = job => { if (map.dataset.lit !== (job || '')) map.dataset.lit = job || ''; };
-  cards.forEach(card => {
-    card.addEventListener('mouseenter', () => light(card.dataset.job));
-    card.addEventListener('mouseleave', () => light(''));
-    card.addEventListener('focusin', () => light(card.dataset.job));
-    card.addEventListener('focusout', () => light(''));
-  });
-  // On phones the cards are a swipe row; the card in view lights its pins.
-  const phone = window.matchMedia?.(window.PortfolioSite.PHONE_QUERY);
-  if (phone && 'IntersectionObserver' in window && timeline) {
-    const swipe = new IntersectionObserver(entries => {
-      if (!phone.matches) return;
-      entries.forEach(e => { if (e.isIntersecting) light(e.target.dataset.job); });
-    }, {root: timeline, threshold: .6});
-    cards.forEach(card => swipe.observe(card));
-  }
-})();
-
-/* ---------- Background: motion for the map and the left-to-right timeline --
-   Cards rise in as the wavy line reaches them (oldest first); pins drop in
-   the order I worked there. Position-driven, so it never stops half-done;
-   reduced motion: everything shown at once (CSS). */
-(() => {
-  const section = document.getElementById('background');
-  const timeline = section?.querySelector('.timeline');
-  const map = section?.querySelector('.work-map');
-  if (!timeline || !window.matchMedia || !window.requestAnimationFrame) return;
-  section.classList.add('tl-motion');
-  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
-  const order = ['teacher', 'gige', 'compass'];
-  const keys = ['pyeongchang', 'gangneung', 'seongnam', 'seoul'];
-  if (map) {
-    [...map.querySelectorAll('.map-pin')].forEach(pin => {
-      const label = pin.nextElementSibling;
-      const i = keys.indexOf(label?.dataset?.key);
-      pin.style.setProperty('--i', String(i < 0 ? 4 : i));
-    });
-    map.querySelector('.map-home')?.style.setProperty('--i', '4');
-  }
-  let frame = 0;
-  const update = () => {
-    frame = 0;
-    const vh = innerHeight;
-    const r = timeline.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (vh * .85 - r.top) / Math.max(1, r.height * .6)));
-    if (innerWidth >= DESKTOP_MIN_WIDTH && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.style.setProperty('--tl-p', p.toFixed(3));
-    timeline.querySelectorAll(':scope > article').forEach(card => {
-      const on = p > (order.indexOf(card.dataset.job) * 2 + 1) / 6 - .12;
-      if (card.classList.contains('tl-on') !== on && on) card.classList.add('tl-on');
-    });
-    if (map && !map.classList.contains('map-on') && map.getBoundingClientRect().top < vh * .8) map.classList.add('map-on');
-  };
-  const ask = () => { if (!frame) frame = requestAnimationFrame(update); };
-  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
-  update();
-})();
-
-/* ---------- Background: live layer (owner: "more futuristic and dynamic") --
-   - The wavy line is rebuilt in real pixels (so dashes behave) and a lime
-     light travels along it, oldest job to newest, on a loop.
-   - Map: radar rings pulse out of each pin; the route keeps flowing.
-   - Cards tilt toward the mouse.
-   Reduced motion: the CSS turns all of it off. Undo: delete this block. */
-(() => {
-  const section = document.getElementById('background');
-  const timeline = section?.querySelector('.timeline');
-  const wave = timeline?.querySelector('.tl-wave');
-  if (!wave || !window.matchMedia) return;
-  const ns = 'http://www.w3.org/2000/svg';
-  ['tl-wave-comet-ink', 'tl-wave-comet'].forEach(cls => {
-    if (wave.querySelector('.' + cls)) return;
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('class', cls); path.setAttribute('pathLength', '1');
-    wave.appendChild(path);
-  });
-  const build = () => {
-    const w = Math.round(timeline.clientWidth);
-    if (!w) return;
-    const cards = [...timeline.querySelectorAll(':scope > article')];
-    const centres = cards.map(c => c.offsetLeft + c.offsetWidth / 2).sort((a, b) => a - b);
-    const xs = [0, ...centres, w], h = 48, mid = 24, amp = 20;
-    let d = `M0 ${mid}`;
-    for (let i = 1; i < xs.length; i++) {
-      const a = xs[i - 1], b = xs[i], dx = b - a, y = mid + (i % 2 ? -amp : amp) * 1.3;
-      d += `C${(a + dx * .25).toFixed(1)} ${y} ${(b - dx * .25).toFixed(1)} ${y} ${b} ${mid}`;
-    }
-    wave.setAttribute('viewBox', `0 0 ${w} ${h}`); wave.setAttribute('preserveAspectRatio', 'none');
-    wave.querySelectorAll('path').forEach(p => { p.setAttribute('d', d); p.removeAttribute('vector-effect'); });
-  };
-  build();
-  addEventListener('resize', () => requestAnimationFrame(build));
-  if (document.fonts?.ready) document.fonts.ready.then(build);
-
-  const map = section.querySelector('.work-map svg');
-  if (map && !map.querySelector('.map-ring')) {
-    const pins = [...map.querySelectorAll('.map-pin')];
-    pins.forEach((pin, i) => {
-      const m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(pin.getAttribute('transform') || '');
-      if (!m) return;
-      for (let k = 0; k < 2; k++) {
-        const ring = document.createElementNS(ns, 'circle');
-        ring.setAttribute('class', 'map-ring'); ring.setAttribute('cx', m[1]); ring.setAttribute('cy', m[2]); ring.setAttribute('r', '10');
-        ring.dataset.job = pin.dataset.job;
-        ring.style.setProperty('--d', `${(i * .45 + k * 1.2).toFixed(2)}s`);
-        pin.parentNode.insertBefore(ring, map.querySelector('.map-route').nextSibling);
-      }
-    });
-  }
-
-  // Suwon label on two lines, "(home!)" / "(우리 집!)" under the name, so it
-  // does not run into Seongnam (owner, 22 Nov). The i18n layer rewrites the
-  // text on every language switch, so split again whenever it is plain text.
-  const home = map && map.querySelector('.map-label--home');
-  if (home) {
-    const split = () => {
-      const node = home.firstChild;
-      if (!node || node.nodeType !== 3) return;
-      const m = /^(.*?)\s*(\(.*\))$/.exec(node.textContent);
-      if (!m) return;
-      const first = document.createElementNS(ns, 'tspan'), second = document.createElementNS(ns, 'tspan');
-      first.setAttribute('x', home.getAttribute('x')); first.textContent = m[1];
-      second.setAttribute('x', home.getAttribute('x')); second.setAttribute('dy', '1.05em'); second.textContent = m[2];
-      home.replaceChildren(first, second);
-    };
-    split();
-    new MutationObserver(split).observe(home, {childList: true});
-  }
-
-  // Career track (22 Nov, owner missed it): the dashed route is revealed along
-  // its own path, oldest job first, when the map scrolls into view. A solid
-  // twin of the path drives an SVG mask over the dashes.
-  const route = map && map.querySelector('.map-route');
-  if (route && !map.querySelector('#map-route-mask')) {
-    const defs = document.createElementNS(ns, 'defs'), mask = document.createElementNS(ns, 'mask'), twin = document.createElementNS(ns, 'path');
-    mask.setAttribute('id', 'map-route-mask'); mask.setAttribute('maskUnits', 'userSpaceOnUse');
-    ['x', 'y'].forEach(k => mask.setAttribute(k, '-1000')); ['width', 'height'].forEach(k => mask.setAttribute(k, '3000'));
-    twin.setAttribute('class', 'map-route-reveal'); twin.setAttribute('d', route.getAttribute('d')); twin.setAttribute('pathLength', '1');
-    mask.appendChild(twin); defs.appendChild(mask); map.insertBefore(defs, route);
-    route.setAttribute('mask', 'url(#map-route-mask)');
-  }
-
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
-  timeline.querySelectorAll(':scope > article').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      if (!fine.matches || still.matches || innerWidth < DESKTOP_MIN_WIDTH) return;
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); card.style.setProperty('--ty', (-y * 8).toFixed(2) + 'deg');
-    });
-    card.addEventListener('pointerleave', () => { card.style.removeProperty('--tx'); card.style.removeProperty('--ty'); });
-  });
-})();
-
-/* ---------- Audit round (17 Nov): tab titles, focus, tool names, thumbnails,
-   missing projects. Undo: delete this block. */
+/* ---------- Tab title, focus on the title, thumbnail arrow keys, missing projects.
+   Undo: delete this block. */
 (() => {
   const root = document.documentElement;
   const {ui} = window.PortfolioSite;
@@ -585,7 +475,7 @@
   const NOTE_FADE_AFTER_MS = 5200, NOTE_REMOVE_AFTER_MS = 6000; // the "project isn't here" note fades, then goes
   const SCROLL_TO_LIST_DELAY_MS = 50;                           // lets the note appear before the page scrolls
 
-  // B2: the browser tab names the open project. F3: focus lands on the title, not Close.
+  // The browser tab names the open project. Focus lands on the title, not Close.
   const onProject = () => {
     if (!dialog?.open) return;
     const title = (detail?.querySelector('#project-title')?.textContent || '').trim();
@@ -610,7 +500,7 @@
     if (document.readyState === 'complete') setTimeout(focusTitle, 150); else window.addEventListener('load', () => setTimeout(focusTitle, 150));
   }
 
-  // S10: the thumbnail strip is one Tab stop; arrow keys move along it.
+  // The thumbnail strip is one Tab stop; arrow keys move along it.
   const rove = () => {
     const strip = detail?.querySelector('#gallery-thumbnails'); if (!strip) return;
     const btns = [...strip.querySelectorAll('button')]; if (!btns.length) return;
@@ -629,7 +519,7 @@
   };
   if (detail) new MutationObserver(rove).observe(detail, {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed', 'class']});
 
-  // S9: a link to a project that doesn't exist says so instead of failing silently.
+  // A link to a project that doesn't exist says so instead of failing silently.
   const missing = () => {
     const flagged = document.documentElement.dataset.missingProject;
     if (!flagged && !location.hash.startsWith('#project/')) return;
@@ -649,7 +539,7 @@
   window.addEventListener('hashchange', () => { if (document.documentElement.dataset.missingProject) missing(); });
 })();
 
-/* ---------- 21 Nov polish: position, progress, return tint, ink motion ----
+/* ---------- Position "03 / 07", progress line, download sizes ---------------
    One motion vocabulary ("ink settling"): short, eased, plays once, then
    rests. Reduced motion: none of it runs, values are shown as printed. */
 (() => {

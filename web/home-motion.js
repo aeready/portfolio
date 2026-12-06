@@ -1,0 +1,426 @@
+/* home-motion.js — the home page's motion and small controls.
+   Owns: scroll-in reveals, in-page link landing, the phone menu's header height, the phone filter
+   toggle, card ornaments and varnish, card cover proportions, the Background section (parallax,
+   timeline, map, pins), the main-menu ink bar and the hero counters.
+   Needs: the home page markup in index.html and the project cards app.js draws.
+   Promises: progressive enhancement only; the site works without it (reduced motion turns the
+   motion off). Undo: remove the tag. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  const {ui} = window.PortfolioSite;
+
+  /* ---------- Header height for the phone menu sheet ---------------------- */
+  const header = document.querySelector('.site-header');
+  const setHeader = () => header && root.style.setProperty('--header-h', `${Math.round(header.getBoundingClientRect().height)}px`);
+  setHeader(); window.addEventListener('resize', setHeader, {passive: true});
+  if (header && 'ResizeObserver' in window) new ResizeObserver(setHeader).observe(header);
+
+  /* ---------- Phone filters: a single "Filter: …" control ------------------ */
+  const tools = document.querySelector('.work-tools');
+  const filters = document.querySelector('#category-filters');
+  if (tools && filters) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'filter-toggle';
+    toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'category-filters');
+    tools.prepend(toggle); tools.classList.add('has-toggle');
+    const label = () => {
+      const active = filters.querySelector('[aria-pressed="true"]');
+      const span = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
+      toggle.replaceChildren(span('ft-label', ui().filterBy || 'Filter'), span('ft-value', `${active?.textContent.trim() || ''} ${active?.dataset.count || ''}`.trim()), span('ft-caret', '▾'));
+      toggle.lastChild.setAttribute('aria-hidden', 'true');
+    };
+    const setOpen = open => { tools.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    filters.addEventListener('click', event => { if (event.target.closest('button[data-filter]')) { setOpen(false); toggle.focus({preventScroll: true}); } });
+    new MutationObserver(label).observe(filters, {subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'data-count'], childList: true, characterData: true});
+    new MutationObserver(label).observe(root, {attributes: true, attributeFilter: ['lang']});
+    label();
+  }
+
+  /* ---------- Band ornaments keep 16 px clear of the work ----
+     Each band's riso piece is placed by CSS; here it is measured against the
+     images it sits beside and nudged up (then outward) until clear. */
+  const clearOrnaments = () => {
+    document.querySelectorAll('.project-collection > .project-card').forEach(card => {
+      card.style.removeProperty('--orn-dx'); card.style.removeProperty('--orn-dy');
+      const s = getComputedStyle(card, '::after');
+      if (s.content === 'none' || s.display === 'none' || s.backgroundImage === 'none') return;
+      const c = card.getBoundingClientRect();
+      const o = {l: c.left + parseFloat(s.left), t: c.top + parseFloat(s.top), w: parseFloat(s.width), h: parseFloat(s.height)};
+      if (!(o.w > 0 && o.h > 0) || Number.isNaN(o.l) || Number.isNaN(o.t)) return;
+      const imgs = [...card.querySelectorAll('.artifact-arrangement img')].map(i => i.getBoundingClientRect()).filter(r => r.width && r.height);
+      if (!imgs.length) return;
+      const gap = 16;
+      const hits = (dx, dy) => imgs.some(r => o.l + dx < r.right + gap && o.l + dx + o.w > r.left - gap && o.t + dy < r.bottom + gap && o.t + dy + o.h > r.top - gap);
+      if (!hits(0, 0)) return;
+      const side = o.l + o.w / 2 < c.left + c.width / 2 ? -1 : 1;
+      for (let step = 4; step <= o.h * .75; step += 4) if (!hits(0, -step)) { card.style.setProperty('--orn-dy', `${-step}px`); return; }
+      for (let step = 4; step <= o.w; step += 4) if (!hits(side * step, -o.h * .4)) { card.style.setProperty('--orn-dx', `${side * step}px`); card.style.setProperty('--orn-dy', `${Math.round(-o.h * .4)}px`); return; }
+    });
+  };
+  let ornTimer = 0;
+  const queueOrnaments = () => { clearTimeout(ornTimer); ornTimer = setTimeout(clearOrnaments, 120); };
+  window.addEventListener('resize', queueOrnaments, {passive: true});
+  window.addEventListener('load', queueOrnaments);
+  document.addEventListener('load', e => { if (e.target?.closest?.('.project-collection')) queueOrnaments(); }, true);
+  const collection = document.querySelector('.project-collection, #project-grid');
+  if (collection) new MutationObserver(queueOrnaments).observe(collection, {childList: true});
+
+  /* ---------- Motion v2: print each element once when it arrives ---------- */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const selector = '.project-card, #work .section-heading, .work-tools, .section-ribbon, .background-intro, .timeline article, .qualifications, .contact-section > div, .contact-links';
+    const io = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in'); io.unobserve(entry.target);
+    }), {threshold: 0, rootMargin: '0px 0px 25% 0px'}); // start a quarter-screen early so nothing is caught blank
+    const arm = scope => (scope.matches?.(selector) ? [scope] : [...scope.querySelectorAll(selector)]).forEach(el => {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      io.observe(el);
+    });
+    root.classList.add('rv-on');
+    // Keyboard users never land on an element that is still waiting to print.
+    document.addEventListener('focusin', e => e.target.closest?.('.rv:not(.is-in)')?.classList.add('is-in'));
+    // Printing (and "save as PDF") shows everything.
+    window.addEventListener('beforeprint', () => document.querySelectorAll('.rv:not(.is-in)').forEach(el => el.classList.add('is-in')));
+    arm(document);
+    const grid2 = document.querySelector('#project-grid');
+    if (grid2) new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => n.nodeType === 1 && arm(n)))).observe(grid2, {childList: true});
+    // Safety: anything still waiting after 4 s (e.g. a print-preview) is shown.
+    window.setTimeout(() => document.querySelectorAll('.rv:not(.is-in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 4000);
+    window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('is-in')));
+  }
+
+  /* ---------- In-page links land where they say ------------------------
+     Lazy images load during a smooth scroll and push the target down, so
+     the jump falls short. After the scroll settles, correct it once. */
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    const hash = link?.getAttribute('href');
+    if (!hash || hash === '#' || hash.startsWith('#project/')) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    let settled = 0;
+    const land = () => {
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const off = target.getBoundingClientRect().top - pad;
+      if (hash === '#home' ? window.scrollY > 2 : Math.abs(off) > 4) {
+        if (hash === '#home') window.scrollTo({top: 0, behavior: 'instant'});
+        else window.scrollTo({top: window.scrollY + off, behavior: 'instant'});
+      }
+    };
+    const onEnd = () => { if (settled++) return; window.removeEventListener('scrollend', onEnd); land(); window.setTimeout(land, 250); };
+    window.addEventListener('scrollend', onEnd);
+    window.setTimeout(onEnd, 1600);
+  });
+
+  /* ---------- Spot varnish follows the pointer across covers (desktop) ---- */
+  if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches && !reduceMotion) {
+    document.addEventListener('pointermove', event => {
+      const frame = event.target.closest?.('.project-card .artifact-main-frame, #project-dialog .gallery-stage, .hero-art');
+      if (!frame) return;
+      const r = frame.getBoundingClientRect();
+      const t = (event.clientX - r.left) / r.width;              // 0 at left, 1 at right
+      frame.style.setProperty('--gx', `${130 - t * 160}%`);      // light travels with the pointer
+    }, {passive: true});
+  }
+})();
+
+/* Card covers keep their own proportions before they load (CSS sets the height). */
+(() => {
+  const grid = document.querySelector('.project-collection');
+  if (!grid) return;
+  const fit = () => grid.querySelectorAll('.artifact-main-frame img[width][height]').forEach(img => {
+    const w = +img.getAttribute('width'), h = +img.getAttribute('height');
+    img.style.setProperty('--ar', `${w} / ${h}`); img.closest('.artifact-main-frame')?.style.setProperty('--arn', String(w / h));
+  });
+  fit(); new MutationObserver(fit).observe(grid, {childList: true});
+})();
+
+/* ---------- Background: parallax and the timeline line ------------------
+   Position-driven (not a timed animation), so nothing can stop half-done;
+   reduced motion turns it off and draws the line in full. */
+(() => {
+  const section = document.getElementById('background');
+  if (!section || !window.matchMedia) return;
+  const timeline = section.querySelector('.timeline');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
+  const items = [...section.querySelectorAll('[data-par]')];
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const vh = innerHeight;
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const p = still.matches ? 1 : Math.max(0, Math.min(1, (vh * .6 - r.top) / r.height));
+      timeline.style.setProperty('--tl-p', p.toFixed(3));
+    }
+    if (still.matches) { items.forEach(el => { el.style.translate = ''; }); return; }
+    const narrow = innerWidth < DESKTOP_MIN_WIDTH;
+    items.forEach(el => {
+      if (narrow && el.classList.contains('tl-year')) { el.style.translate = ''; return; }
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.par || 0);
+      el.style.translate = `0 ${offset.toFixed(1)}px`;
+    });
+  };
+  const ask = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+  still.addEventListener?.('change', ask);
+  update();
+})();
+
+/* ---------- Motion: menu ink bar and hero counters -------------------------- */
+(() => {
+  'use strict';
+  if (!window.matchMedia) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const COUNT_UP_MS = 1100;             // how long the hero figures take to count up
+  const COUNT_UP_START_DELAY_MS = 500;  // wait this long after the figures scroll into view
+
+  /* One ink bar under the main navigation: it slides to the link you point
+     at and rests under the section you are reading (desktop). */
+  const nav = document.querySelector('.site-header nav');
+  const hover = window.matchMedia(`(hover: hover) and (pointer: fine) and ${window.PortfolioSite.DESKTOP_QUERY}`);
+  if (nav && hover.matches) {
+    const links = [...nav.querySelectorAll('a:not(.nav-contact)')];
+    if (links.length) {
+      const bar = document.createElement('span'); bar.className = 'ed-navbar'; bar.setAttribute('aria-hidden', 'true');
+      nav.append(bar); nav.classList.add('has-bar');
+      let resting = null;
+      const place = a => {
+        if (!a) { bar.style.opacity = '0'; return; }
+        const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+        bar.style.opacity = '1'; bar.style.translate = `${r.left - n.left}px 0`; bar.style.width = `${r.width}px`;
+      };
+      links.forEach(a => { a.addEventListener('pointerenter', () => place(a)); a.addEventListener('focus', () => place(a)); });
+      nav.addEventListener('pointerleave', () => place(resting));
+      nav.addEventListener('focusout', () => setTimeout(() => { if (!nav.contains(document.activeElement)) place(resting); }));
+      if ('IntersectionObserver' in window) {
+        const map = new Map(links.filter(a => /^#[\w-]+$/.test(a.getAttribute('href') || '')).map(a => [document.querySelector(a.getAttribute('href')), a]).filter(([t]) => t));
+        const seen = new Map();
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(e => seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0));
+          let best = null, ratio = 0;
+          map.forEach((a, t) => { const v = seen.get(t) || 0; if (v > ratio) { ratio = v; best = a; } });
+          links.forEach(a => a === best ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+          resting = best;
+          if (!nav.matches(':hover') && !nav.contains(document.activeElement)) place(resting);
+        }, {rootMargin: '-35% 0px -55% 0px', threshold: [0, .01, .5, 1]});
+        map.forEach((a, t) => io.observe(t));
+      }
+      window.addEventListener('resize', () => place(resting));
+      document.fonts?.ready.then(() => place(resting));
+    }
+  }
+
+  /* 250+ / 15+ count up once when the hero first shows; the lime plate
+     registers as the count lands. Screen readers get the final figure only. */
+  const figures = [...document.querySelectorAll('.hero-proof strong')];
+  if (figures.length && !reduced.matches && 'IntersectionObserver' in window) {
+    const run = strong => {
+      const final = strong.textContent; const m = final.match(/^(\D*)(\d+)(.*)$/);
+      if (!m || strong.dataset.counted) return;
+      strong.dataset.counted = '1';
+      const target = +m[2], sr = document.createElement('span');
+      sr.className = 'sr-only'; sr.textContent = final; strong.after(sr); strong.setAttribute('aria-hidden', 'true');
+      strong.classList.add('ed-counting');
+      const t0 = performance.now(), dur = COUNT_UP_MS;
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        strong.textContent = m[1] + Math.round(target * e) + (k === 1 ? m[3] : '');
+        if (k < 1) requestAnimationFrame(tick);
+        else { strong.textContent = final; strong.removeAttribute('aria-hidden'); sr.replaceWith(); strong.classList.remove('ed-counting'); strong.classList.add('ed-counted'); }
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), COUNT_UP_START_DELAY_MS); } }), {threshold: .6});
+    figures.forEach(f => io.observe(f));
+  }
+})();
+
+/* ---------- Background: winding line + map pins --
+   Gives each job a data-job (matches the map pins' colours), draws a wavy
+   line through the timeline (desktop shows it left to right, oldest first;
+   it draws in as you scroll via --tl-p), and lights a job's pins while its
+   card is hovered or focused. Undo: delete this block. */
+(() => {
+  const section = document.getElementById('background');
+  const timeline = section?.querySelector('.timeline');
+  if (!timeline || !document.createElementNS) return;
+  const jobs = ['compass', 'gige', 'teacher'];
+  const cards = [...timeline.querySelectorAll(':scope > article')];
+  cards.forEach((card, i) => { if (jobs[i] && card.dataset.job !== jobs[i]) card.dataset.job = jobs[i]; });
+  if (!timeline.querySelector('.tl-wave')) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'tl-wave'); svg.setAttribute('viewBox', '0 0 300 40'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    // Crosses the middle at x = 50, 150, 250: the centre of each column, where the badges sit.
+    const d = 'M0 20C12 -2 38 -2 50 20S88 42 100 20S138 -2 150 20S188 42 200 20S238 -2 250 20S288 42 300 20';
+    for (const cls of ['tl-wave-base', 'tl-wave-ink']) {
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('class', cls); path.setAttribute('d', d); path.setAttribute('pathLength', '1'); path.setAttribute('vector-effect', 'non-scaling-stroke');
+      svg.appendChild(path);
+    }
+    timeline.prepend(svg);
+  }
+  const map = section.querySelector('.work-map');
+  if (!map) return;
+  const light = job => { if (map.dataset.lit !== (job || '')) map.dataset.lit = job || ''; };
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => light(card.dataset.job));
+    card.addEventListener('mouseleave', () => light(''));
+    card.addEventListener('focusin', () => light(card.dataset.job));
+    card.addEventListener('focusout', () => light(''));
+  });
+  // On phones the cards are a swipe row; the card in view lights its pins.
+  const phone = window.matchMedia?.(window.PortfolioSite.PHONE_QUERY);
+  if (phone && 'IntersectionObserver' in window && timeline) {
+    const swipe = new IntersectionObserver(entries => {
+      if (!phone.matches) return;
+      entries.forEach(e => { if (e.isIntersecting) light(e.target.dataset.job); });
+    }, {root: timeline, threshold: .6});
+    cards.forEach(card => swipe.observe(card));
+  }
+})();
+
+/* ---------- Background: motion for the map and the left-to-right timeline --
+   Cards rise in as the wavy line reaches them (oldest first); pins drop in
+   the order I worked there. Position-driven, so it never stops half-done;
+   reduced motion: everything shown at once (CSS). */
+(() => {
+  const section = document.getElementById('background');
+  const timeline = section?.querySelector('.timeline');
+  const map = section?.querySelector('.work-map');
+  if (!timeline || !window.matchMedia || !window.requestAnimationFrame) return;
+  section.classList.add('tl-motion');
+  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
+  const order = ['teacher', 'gige', 'compass'];
+  const keys = ['pyeongchang', 'gangneung', 'seongnam', 'seoul'];
+  if (map) {
+    [...map.querySelectorAll('.map-pin')].forEach(pin => {
+      const label = pin.nextElementSibling;
+      const i = keys.indexOf(label?.dataset?.key);
+      pin.style.setProperty('--i', String(i < 0 ? 4 : i));
+    });
+    map.querySelector('.map-home')?.style.setProperty('--i', '4');
+  }
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const vh = innerHeight;
+    const r = timeline.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (vh * .85 - r.top) / Math.max(1, r.height * .6)));
+    if (innerWidth >= DESKTOP_MIN_WIDTH && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.style.setProperty('--tl-p', p.toFixed(3));
+    timeline.querySelectorAll(':scope > article').forEach(card => {
+      const on = p > (order.indexOf(card.dataset.job) * 2 + 1) / 6 - .12;
+      if (card.classList.contains('tl-on') !== on && on) card.classList.add('tl-on');
+    });
+    if (map && !map.classList.contains('map-on') && map.getBoundingClientRect().top < vh * .8) map.classList.add('map-on');
+  };
+  const ask = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+  update();
+})();
+
+/* ---------- Background: live layer --
+   - The wavy line is rebuilt in real pixels (so dashes behave) and a lime
+     light travels along it, oldest job to newest, on a loop.
+   - Map: radar rings pulse out of each pin; the route keeps flowing.
+   - Cards tilt toward the mouse.
+   Reduced motion: the CSS turns all of it off. Undo: delete this block. */
+(() => {
+  const section = document.getElementById('background');
+  const timeline = section?.querySelector('.timeline');
+  const wave = timeline?.querySelector('.tl-wave');
+  if (!wave || !window.matchMedia) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  ['tl-wave-comet-ink', 'tl-wave-comet'].forEach(cls => {
+    if (wave.querySelector('.' + cls)) return;
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('class', cls); path.setAttribute('pathLength', '1');
+    wave.appendChild(path);
+  });
+  const build = () => {
+    const w = Math.round(timeline.clientWidth);
+    if (!w) return;
+    const cards = [...timeline.querySelectorAll(':scope > article')];
+    const centres = cards.map(c => c.offsetLeft + c.offsetWidth / 2).sort((a, b) => a - b);
+    const xs = [0, ...centres, w], h = 48, mid = 24, amp = 20;
+    let d = `M0 ${mid}`;
+    for (let i = 1; i < xs.length; i++) {
+      const a = xs[i - 1], b = xs[i], dx = b - a, y = mid + (i % 2 ? -amp : amp) * 1.3;
+      d += `C${(a + dx * .25).toFixed(1)} ${y} ${(b - dx * .25).toFixed(1)} ${y} ${b} ${mid}`;
+    }
+    wave.setAttribute('viewBox', `0 0 ${w} ${h}`); wave.setAttribute('preserveAspectRatio', 'none');
+    wave.querySelectorAll('path').forEach(p => { p.setAttribute('d', d); p.removeAttribute('vector-effect'); });
+  };
+  build();
+  addEventListener('resize', () => requestAnimationFrame(build));
+  if (document.fonts?.ready) document.fonts.ready.then(build);
+
+  const map = section.querySelector('.work-map svg');
+  if (map && !map.querySelector('.map-ring')) {
+    const pins = [...map.querySelectorAll('.map-pin')];
+    pins.forEach((pin, i) => {
+      const m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(pin.getAttribute('transform') || '');
+      if (!m) return;
+      for (let k = 0; k < 2; k++) {
+        const ring = document.createElementNS(ns, 'circle');
+        ring.setAttribute('class', 'map-ring'); ring.setAttribute('cx', m[1]); ring.setAttribute('cy', m[2]); ring.setAttribute('r', '10');
+        ring.dataset.job = pin.dataset.job;
+        ring.style.setProperty('--d', `${(i * .45 + k * 1.2).toFixed(2)}s`);
+        pin.parentNode.insertBefore(ring, map.querySelector('.map-route').nextSibling);
+      }
+    });
+  }
+
+  // Suwon label on two lines, "(home!)" / "(우리 집!)" under the name, so it
+  // does not run into Seongnam. The i18n layer rewrites the
+  // text on every language switch, so split again whenever it is plain text.
+  const home = map && map.querySelector('.map-label--home');
+  if (home) {
+    const split = () => {
+      const node = home.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      const m = /^(.*?)\s*(\(.*\))$/.exec(node.textContent);
+      if (!m) return;
+      const first = document.createElementNS(ns, 'tspan'), second = document.createElementNS(ns, 'tspan');
+      first.setAttribute('x', home.getAttribute('x')); first.textContent = m[1];
+      second.setAttribute('x', home.getAttribute('x')); second.setAttribute('dy', '1.05em'); second.textContent = m[2];
+      home.replaceChildren(first, second);
+    };
+    split();
+    new MutationObserver(split).observe(home, {childList: true});
+  }
+
+  // Career track: the dashed route is revealed along
+  // its own path, oldest job first, when the map scrolls into view. A solid
+  // twin of the path drives an SVG mask over the dashes.
+  const route = map && map.querySelector('.map-route');
+  if (route && !map.querySelector('#map-route-mask')) {
+    const defs = document.createElementNS(ns, 'defs'), mask = document.createElementNS(ns, 'mask'), twin = document.createElementNS(ns, 'path');
+    mask.setAttribute('id', 'map-route-mask'); mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    ['x', 'y'].forEach(k => mask.setAttribute(k, '-1000')); ['width', 'height'].forEach(k => mask.setAttribute(k, '3000'));
+    twin.setAttribute('class', 'map-route-reveal'); twin.setAttribute('d', route.getAttribute('d')); twin.setAttribute('pathLength', '1');
+    mask.appendChild(twin); defs.appendChild(mask); map.insertBefore(defs, route);
+    route.setAttribute('mask', 'url(#map-route-mask)');
+  }
+
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const {DESKTOP_MIN_WIDTH} = window.PortfolioSite;
+  timeline.querySelectorAll(':scope > article').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (!fine.matches || still.matches || innerWidth < DESKTOP_MIN_WIDTH) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); card.style.setProperty('--ty', (-y * 8).toFixed(2) + 'deg');
+    });
+    card.addEventListener('pointerleave', () => { card.style.removeProperty('--tx'); card.style.removeProperty('--ty'); });
+  });
+})();
