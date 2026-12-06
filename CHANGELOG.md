@@ -4,6 +4,12 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Full-screen view shows both pages of a spread (owner: option B)
+- On desktop booklets (Reading for Meaning, Korean Office Survival Guide, USA Camp), clicking a page now opens the whole spread full screen, both pages side by side. Before, clicking the right page opened only the left page, and Next jumped from pages 2–3 to 4–5 without ever showing page 3 on its own. Next and Previous move one spread at a time, as in the page itself. Click either page to zoom; the pair zooms together.
+- Covers and single pages (and phones, which show one page at a time) look and work as before. No text changed, so nothing to translate.
+- Files to upload: `site.css`, `site--6d5c17b11aef.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert the commit "Full-screen view shows both pages of a two-page spread", rebuild with `npm run build`.
+
 ## 6 Dec 2026 — Riso layer back on desktop (owner)
 - Project cards bleed one riso piece each off a corner (moon overprint, tape X, quarter target, bullseye, plum/cream circles); halftone dots on the lime card; pieces drift slightly on scroll. Desktop only (min-width 1001px).
 - Halftone shading + colour bars around the Projects heading; tape X by Background, halftone + target by Skills, overprint circles on Contact.

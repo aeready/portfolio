@@ -1896,8 +1896,13 @@ html body #project-dialog .ed-file-body > .detail-role > p:first-of-type strong 
 }
 
 /* M5 */
-html body .zoom-view:not(.is-zoomed) .zv-scroll img { width: auto !important; max-width: 100% !important; max-height: calc(100dvh - 150px) !important; }
+html body .zoom-view:not(.is-zoomed) .zv-scroll img { width: auto !important; max-width: var(--zv-page-max, 100%) !important; max-height: calc(100dvh - 150px) !important; }
 html body .zoom-view.is-zoomed .zv-scroll img { max-height: none !important; }
+/* Two-page spread: both pages side by side (Dec 2026, TECH-DEBT #1). Each page is half the width; zoomed, each is 115% so the pair is 230% like a single page. */
+.zoom-view.is-spread { --zv-page-max: 50%; }
+.zoom-view.is-spread .zv-scroll { display: flex; align-items: center; justify-content: safe center; }
+.zoom-view.is-spread.is-zoomed .zv-scroll { align-items: flex-start; }
+.zoom-view.is-spread.is-zoomed .zv-scroll img { width: 115%; flex: none; }
 html body .zoom-view :is(.zv-close, .zv-nav button) { border: 0 !important; background: var(--paper) !important; color: var(--ink) !important; min-width: 48px; }
 html body .zoom-view .zv-nav button:disabled { opacity: .35 !important; }
 @media (hover: hover) { html body .zoom-view :is(.zv-close, .zv-nav button):not(:disabled):hover { background: var(--acid) !important; } }

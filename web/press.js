@@ -208,10 +208,17 @@
     view.innerHTML = '<div class="zv-bar"><span class="zv-hint"></span><button type="button" class="zv-close" aria-label="Close full-screen view"><span aria-hidden="true">×</span></button></div><div class="zv-scroll"><img alt=""></div><div class="zv-nav"><button type="button" class="zv-prev" aria-label="Previous sample"><span aria-hidden="true">←</span></button><span class="zv-count"></span><button type="button" class="zv-next" aria-label="Next sample"><span aria-hidden="true">→</span></button></div>';
     document.body.append(view);
     const big = view.querySelector('img');
+    // Second page: only present while the open gallery shows a two-page spread (desktop booklets).
+    const bigRight = document.createElement('img');
+    bigRight.alt = '';
     const sync = () => {
       const src = document.getElementById('gallery-image');
       if (!src) return;
       big.src = src.currentSrc || src.src; big.alt = src.alt;
+      const right = document.getElementById('gallery-image-b');
+      const spread = !!right && !right.classList.contains('is-blank');
+      if (spread) { bigRight.src = right.currentSrc || right.src; bigRight.alt = right.alt; big.after(bigRight); } else bigRight.remove();
+      view.classList.toggle('is-spread', spread);
       view.querySelector('.zv-count').textContent = ((document.getElementById('slide-count')?.textContent || '').match(/^\s*[\d–]+\s*\/\s*\d+/) || [''])[0];
       view.querySelector('.zv-prev').disabled = !!document.getElementById('previous-slide')?.disabled;
       view.querySelector('.zv-next').disabled = !!document.getElementById('next-slide')?.disabled;
@@ -234,12 +241,16 @@
     view.querySelector('.zv-close').addEventListener('click', close);
     view.querySelector('.zv-prev').addEventListener('click', () => { document.getElementById('previous-slide')?.click(); requestAnimationFrame(sync); });
     view.querySelector('.zv-next').addEventListener('click', () => { document.getElementById('next-slide')?.click(); requestAnimationFrame(sync); });
-    big.addEventListener('click', event => {
+    // Width of all pages shown, so a click on either page of a spread zooms to the spot clicked.
+    const pagesWidth = () => big.clientWidth + (bigRight.isConnected ? bigRight.clientWidth : 0);
+    const toggleZoom = event => {
       const scroller = view.querySelector('.zv-scroll');
-      const fx = event.offsetX / big.clientWidth, fy = event.offsetY / big.clientHeight;
+      const fx = (event.offsetX + (event.currentTarget === bigRight ? big.clientWidth : 0)) / pagesWidth(), fy = event.offsetY / big.clientHeight;
       view.classList.toggle('is-zoomed');
-      requestAnimationFrame(() => { scroller.scrollLeft = fx * big.clientWidth - scroller.clientWidth / 2; scroller.scrollTop = fy * big.clientHeight - scroller.clientHeight / 2; });
-    });
+      requestAnimationFrame(() => { scroller.scrollLeft = fx * pagesWidth() - scroller.clientWidth / 2; scroller.scrollTop = fy * big.clientHeight - scroller.clientHeight / 2; });
+    };
+    big.addEventListener('click', toggleZoom);
+    bigRight.addEventListener('click', toggleZoom);
     dlg.addEventListener('close', close);
   }
 

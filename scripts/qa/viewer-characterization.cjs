@@ -40,6 +40,7 @@ const pageNumber = src => Number((/page-(\d+)--/.exec(src) || [])[1]);
 const zoomState = page => page.evaluate(() => ({
   open: !!document.querySelector('.zoom-view')?.open,
   src: document.querySelector('.zoom-view img')?.getAttribute('src') || '',
+  srcs: [...document.querySelectorAll('.zoom-view .zv-scroll img')].map(img => img.getAttribute('src') || ''),
   count: document.querySelector('.zv-count')?.textContent || '',
   zoomed: !!document.querySelector('.zoom-view')?.classList.contains('is-zoomed'),
 }));
@@ -69,33 +70,48 @@ async function openProject(browserContext, base, id, errors) {
       await page.click('[data-gallery="bookSlides"]');
       await page.waitForSelector('#open-image.is-spread');
       assert.equal(await countNow(page), '1', 'book starts on the cover');
+      // The cover stands alone: one picture in full screen.
+      await page.click('#gallery-image');
+      await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
+      let cover = await zoomState(page);
+      assert.deepEqual(cover.srcs.map(pageNumber), [1], 'the cover opens alone');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('.zoom-view')?.open);
       await page.click('#next-slide');
       await page.waitForFunction(() => document.querySelector('#slide-count .count-now')?.textContent === '2–3');
       assert.equal(pageNumber(await page.getAttribute('#gallery-image', 'src')), 2, 'left page is 2');
       assert.equal(pageNumber(await page.getAttribute('#gallery-image-b', 'src')), 3, 'right page is 3');
 
-      // Click the RIGHT page (page 3).
+      // Click the RIGHT page (page 3): full screen shows the whole spread, pages 2 and 3.
       await page.click('#gallery-image-b');
       await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
       let z = await zoomState(page);
       assert.equal(z.count, '2–3 / 31');
-      assert.equal(pageNumber(z.src), 2, 'PINNED BUG 1: clicking the right page (3) opens the left page (2) full screen');
+      assert.deepEqual(z.srcs.map(pageNumber), [2, 3], 'full screen shows both pages of the spread');
 
-      // Full-screen "next".
+      // Full-screen "next" moves to the next spread, so page 3 is no longer skipped.
       await page.click('.zv-next');
       await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('4–5'));
       z = await zoomState(page);
-      assert.equal(pageNumber(z.src), 4, 'PINNED BUG 1: full-screen next jumps from page 2 straight to page 4; page 3 is never shown');
+      assert.deepEqual(z.srcs.map(pageNumber), [4, 5], 'next shows pages 4 and 5');
+      await page.click('.zv-prev');
+      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('2–3'));
+      z = await zoomState(page);
+      assert.deepEqual(z.srcs.map(pageNumber), [2, 3], 'previous returns to pages 2 and 3');
+      await page.click('.zv-next');
+      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('4–5'));
 
-      // Keyboard: arrows do nothing in the full-screen view.
+      // Keyboard: arrows do nothing in the full-screen view (TECH-DEBT #10).
       await page.keyboard.press('ArrowRight');
       await page.waitForTimeout(300);
       z = await zoomState(page);
-      assert.equal(pageNumber(z.src), 4, 'PINNED: the arrow key does not change page in full-screen view');
+      assert.deepEqual(z.srcs.map(pageNumber), [4, 5], 'PINNED: the arrow key does not change page in full-screen view');
 
-      // Click the picture: toggles zoom. Escape closes only the full-screen view.
-      await page.click('.zoom-view img');
-      assert.equal((await zoomState(page)).zoomed, true, 'clicking the full-screen picture zooms in');
+      // Click the right picture: toggles zoom, both pages stay shown. Escape closes only the full-screen view.
+      await page.click('.zoom-view .zv-scroll img:nth-of-type(2)');
+      z = await zoomState(page);
+      assert.equal(z.zoomed, true, 'clicking a full-screen page zooms in');
+      assert.equal(z.srcs.length, 2, 'both pages stay while zoomed');
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.zoom-view')?.open);
       assert.equal(await page.evaluate(() => document.querySelector('#project-dialog').open), true, 'Escape closes only the full-screen view');
