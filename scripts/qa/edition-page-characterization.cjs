@@ -44,7 +44,6 @@ const goTo = async (page, selector, expected) => {
         routeMask: !!document.querySelector('#map-route-mask'),
         homeLabelLines: document.querySelector('.map-label--home')?.children.length,
         cover: (() => { const i = document.querySelector('.project-collection .artifact-main-frame img[width][height]'); return { ar: i.style.getPropertyValue('--ar'), arn: Number(i.closest('.artifact-main-frame').style.getPropertyValue('--arn')), w: +i.getAttribute('width'), h: +i.getAttribute('height') }; })(),
-        skillsList: document.querySelectorAll('.software-skills li').length,
       }));
       assert.equal(home.navBar, true, 'ink bar under the main menu on desktop');
       assert.deepEqual(home.jobs, ['compass', 'gige', 'teacher']);
@@ -55,7 +54,6 @@ const goTo = async (page, selector, expected) => {
       assert.equal(home.homeLabelLines, 2, 'the Suwon label is split in two lines');
       assert.equal(home.cover.ar, `${home.cover.w} / ${home.cover.h}`, 'card covers keep their proportions before loading');
       assert.ok(Math.abs(home.cover.arn - home.cover.w / home.cover.h) < 1e-9);
-      assert.equal(home.skillsList, 0, 'PINNED: no ".software-skills" list exists, so the caption-tidying code (tidySkills) never has work to do (TECH-DEBT #22)');
 
       // Reading position: menu highlight and timeline progress follow the scroll.
       await goTo(page, '#work', ['#work']);

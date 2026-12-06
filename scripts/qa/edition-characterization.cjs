@@ -222,15 +222,14 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       results.push('loupe: hold, follow, release, and closing the project');
     }
 
-    // 7. Thumb index: built nowhere.
+    // 7. The section index was never built; its code and empty element are gone (TECH-DEBT #20, removed).
     {
       const ctx = await desktop();
       const page = await openProject(ctx, base, 'epik-music', errors);
       await page.waitForSelector('.ed-cabinet');
-      const idx = await page.evaluate(() => ({ hidden: document.querySelector('.ed-index').hidden, children: document.querySelector('.ed-index').children.length }));
-      assert.deepEqual(idx, { hidden: true, children: 0 }, 'PINNED: buildIndex() is never called, so the section index never appears (TECH-DEBT #20)');
+      assert.equal(await page.evaluate(() => document.querySelector('.ed-index')), null, 'no section index element');
       await ctx.close();
-      results.push('thumb index stays empty (dead code pinned)');
+      results.push('no leftover section index element');
     }
 
     // 8. Phone (Galaxy S9+): cabinet and sheet yes; foot and loupe hint no.

@@ -9,7 +9,6 @@
   const detail = document.querySelector('#project-detail');
   if (!dialog || !detail || !window.matchMedia) return;
   const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
-  const desktop = window.matchMedia('(min-width: 1001px)');
   const wide = window.matchMedia('(min-width: 1100px)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -96,45 +95,6 @@
   // A hold that showed the loupe must not also open the image full screen or in a new tab. Listening on
   // window (capture) runs this before press.js's full-screen handler on the dialog (TECH-DEBT #19).
   window.addEventListener('click', event => { if (swallowClick && event.target.closest?.('#open-image')) { event.preventDefault(); event.stopImmediatePropagation(); swallowClick = false; } }, true);
-
-  /* ---------- Thumb index: section tabs on the page edge (wide desktop) -- */
-  const index = el('nav', 'ed-index'); index.hidden = true;
-  dialog.append(index);
-  let watcher = null;
-  const buildIndex = () => {
-    watcher?.disconnect();
-    const sections = [];
-    const gallery = detail.querySelector('.gallery');
-    if (gallery) sections.push([gallery, (detail.querySelector('#project-title')?.textContent || '').trim()]);
-    detail.querySelectorAll(':scope .detail-role, :scope .detail-story > *, :scope .project-materials').forEach(sec => {
-      const h = sec.querySelector(':scope > h3, :scope > h4');
-      const text = (h?.textContent || sec.getAttribute('aria-label') || '').trim();
-      if (text) sections.push([sec, text]);
-    });
-    index.setAttribute('aria-label', ui().pageIndex || 'Sections');
-    index.innerHTML = '<ol>' + sections.map(([, text], i) => `<li><a href="#" data-sec="${i}"><span class="ed-index-num">${String(i + 1).padStart(2, '0')}</span><span class="ed-index-label">${esc(text)}</span></a></li>`).join('') + '</ol>';
-    index.hidden = !wide.matches || sections.length < 3;
-    index.onclick = event => {
-      const a = event.target.closest('[data-sec]'); if (!a) return;
-      event.preventDefault();
-      const target = sections[+a.dataset.sec][0];
-      const top = target.getBoundingClientRect().top - dialog.getBoundingClientRect().top + dialog.scrollTop - (dialog.querySelector('.dialog-top')?.offsetHeight || 72) - 16;
-      dialog.scrollTo({top, behavior: reduced.matches ? 'auto' : 'smooth'});
-      const focusable = target.querySelector('h3, h4') || target;
-      focusable.setAttribute('tabindex', '-1'); focusable.focus({preventScroll: true});
-    };
-    if ('IntersectionObserver' in window) {
-      const links = [...index.querySelectorAll('a')];
-      const seen = new Map();
-      watcher = new IntersectionObserver(entries => {
-        entries.forEach(e => seen.set(e.target, e.isIntersecting ? e.intersectionRect.height : 0));
-        let best = -1, bestH = 0;
-        sections.forEach(([sec], i) => { const h = seen.get(sec) || 0; if (h > bestH) { bestH = h; best = i; } });
-        links.forEach((a, i) => { if (i === best) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-      }, {root: dialog, threshold: [0, .1, .25, .5, .75, 1]});
-      sections.forEach(([sec]) => watcher.observe(sec));
-    }
-  };
 
   /* ---------- File cabinet: the project's sections as coloured cards ----
      Owner's request (18 Nov): instead of a long rail, the sections stand
@@ -299,7 +259,7 @@
     if (detail.querySelector('.detail-story') && !detail.querySelector('.ed-cabinet') && !pending) pending = requestAnimationFrame(() => { pending = 0; decorate(); });
   }).observe(detail, {childList: true, subtree: true});
   new MutationObserver(() => { if (dialog.open) requestAnimationFrame(decorate); }).observe(root, {attributes: true, attributeFilter: ['lang']});
-  dialog.addEventListener('close', () => { index.hidden = true; folio.hidden = true; watcher?.disconnect(); stopLoupe(); });
+  dialog.addEventListener('close', () => { folio.hidden = true; stopLoupe(); });
   if (dialog.open) decorate();
 })();
 
@@ -354,7 +314,8 @@
   'use strict';
   if (!window.matchMedia) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const COUNT_UP_MS = 1100; // how long the hero figures take to count up
+  const COUNT_UP_MS = 1100;             // how long the hero figures take to count up
+  const COUNT_UP_START_DELAY_MS = 500;  // wait this long after the figures scroll into view
 
   /* One ink bar under the main navigation: it slides to the link you point
      at and rests under the section you are reading (desktop). */
@@ -412,8 +373,7 @@
       };
       requestAnimationFrame(tick);
     };
-    const intro = document.documentElement.classList.contains('press-intro') ? 1400 : 500;
-    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), intro); } }), {threshold: .6});
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), COUNT_UP_START_DELAY_MS); } }), {threshold: .6});
     figures.forEach(f => io.observe(f));
   }
 })();
@@ -635,18 +595,6 @@
     const focusTitle = () => { if (!dialog.open) return; onProject(); const h = detail.querySelector('#project-title'); const a = document.activeElement; if (h && (!a || a === document.body || a === dialog || a.closest('.dialog-top'))) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); } };
     if (document.readyState === 'complete') setTimeout(focusTitle, 150); else window.addEventListener('load', () => setTimeout(focusTitle, 150));
   }
-
-  // B5: hide a tool's caption when it only repeats the name (e.g. "Canva" / "Canva").
-  const tidySkills = () => document.querySelectorAll('.software-skills li').forEach(li => {
-    const name = (li.querySelector('span[data-i18n^="skills."]:not(.skill-alt):not(.skill-desc)')?.textContent || '').trim().toLowerCase();
-    const alt = li.querySelector('.skill-alt'); if (!alt) return;
-    const a = alt.textContent.trim().toLowerCase();
-    const dup = !!a && name.startsWith(a);
-    if (alt.hidden !== dup) alt.hidden = dup;
-  });
-  tidySkills();
-  new MutationObserver(tidySkills).observe(root, {attributes: true, attributeFilter: ['lang']});
-  setTimeout(tidySkills, 300);
 
   // S10: the thumbnail strip is one Tab stop; arrow keys move along it.
   const rove = () => {

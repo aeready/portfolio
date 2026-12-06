@@ -25,7 +25,7 @@ function cards() {
   const t = (key, vars = {}) => { if (ui[key] === undefined) throw Error('Missing translation: ' + key); return ui[key].replace(/\{(\w+)\}/g, (_, n) => String(vars[n] ?? '')); };
   const projects = [...window.PORTFOLIO_PROJECTS].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   if (projects.length !== ORDER.length) throw Error('ORDER in cards.js does not match projects.js');
-  return window.PortfolioCards.withFacts(projects.map((p, i) => renderCard(p, i, {t, variants: window.PORTFOLIO_PREVIEWS, pending: false})), {t}).map(h => '      ' + h).join('\n');
+  return projects.map((p, i) => renderCard(p, i, {t, variants: window.PORTFOLIO_PREVIEWS, pending: false})).map(h => '      ' + h).join('\n');
 }
 function scripts() {
   const bundle = readdirSync(web).find(f => /^site--[a-f0-9]{12}\.js$/.test(f));

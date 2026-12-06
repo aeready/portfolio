@@ -10,20 +10,6 @@
   const STAGE_MIN_HEIGHT_PX = 320, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 28;
   const PHONE_STAGE_SHARE = .52;          // on phones the gallery takes about half the screen height
 
-  /* ---------- Opening sequence: tap or key skips; removed when done ------ */
-  const sheet = document.querySelector('.press-intro-sheet');
-  if (sheet) {
-    const finish = () => { root.classList.remove('press-intro'); sheet.remove(); };
-    if (!root.classList.contains('press-intro')) sheet.remove();
-    else {
-      const skip = () => { sheet.classList.add('is-skipped'); };
-      sheet.addEventListener('pointerdown', skip, {once: true});
-      window.addEventListener('keydown', skip, {once: true});
-      sheet.addEventListener('animationend', event => { if (event.target === sheet) finish(); });
-      window.setTimeout(finish, 2200); // safety net
-    }
-  }
-
   /* ---------- Project pages: carry the band's colour, number and riso piece */
   const dialog = document.querySelector('#project-dialog');
   const detail = document.querySelector('#project-detail');
@@ -204,7 +190,6 @@
   /* ---------- Phones: tap the page to view it full screen and zoom -------- */
   const dlg = document.querySelector('#project-dialog');
   if (dlg && window.matchMedia) {
-    const phone = window.matchMedia('(max-width: 760px)');
     const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
     // Top-level modal <dialog> (not nested in #project-dialog): native top layer, inert background,
     // Escape and focus restoration. Icon-only buttons get aria-labels (localized in sync()).
