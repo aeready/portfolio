@@ -1272,19 +1272,14 @@ window.PORTFOLIO_PROJECTS = [
     "previewCaption": "Cover, a sample spread and the companion flashcards.",
     "previewIndices": [
       0,
-      3,
-      4
+      2,
+      3
     ],
     "galleryLabels": [
       "Book & videos",
       "Read Chapter 1"
     ],
     "slides": [
-      [
-        "assets/office-guide/hands-holding-book--bd257517e70b.webp",
-        "Hands holding the book.",
-        "Book in hand"
-      ],
       [
         "assets/office-guide/rotating-book--3971bb3a849b.webp",
         "A rotating view of the book and its spine.",
@@ -1307,7 +1302,6 @@ window.PORTFOLIO_PROJECTS = [
       ]
     ],
     "videos": [
-      "assets/office-guide/hands-holding-book--dde66a4bb925.mp4",
       "assets/office-guide/rotating-book--6a0835ace802.mp4"
     ],
     "bookSlides": [
@@ -1513,10 +1507,6 @@ window.PORTFOLIO_PROJECTS = [
         "제1과 읽기"
       ],
       "slides": [
-        [
-          "책을 손에 든 모습입니다.",
-          "책을 손에 든 모습"
-        ],
         [
           "책이 회전하며 표지와 책등을 보여 줍니다.",
           "회전하는 책 모형"

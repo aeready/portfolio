@@ -177,9 +177,10 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       assert.deepEqual(fit, { insideStage: true, clearOfButton: true }, 'the video does not cover the "All previews" button');
       await page.click('.ed-sheet-open'); // a real mouse click: Playwright refuses if anything covers the button
       const s = await sheet(page);
-      assert.deepEqual({ title: s.title, items: s.items, portrait: s.portrait }, { title: 'All previews', items: 5, portrait: false });
+      assert.deepEqual({ title: s.title, items: s.items, portrait: s.portrait }, { title: 'All previews', items: 4, portrait: false });
       await page.click('.ed-sheet-grid li:nth-child(2) button');
-      assert.match(await page.getAttribute('#gallery-video', 'src'), /rotating-book/, 'choosing the second preview plays the second video');
+      // 7 Dec 2026: the first slide is the rotating-book video; the other three are pictures.
+      assert.equal(await page.evaluate(() => document.querySelector('#video-stage').hidden), true, 'choosing the second preview shows a picture, not a video');
       assert.equal(await countNow(page), '2');
       await page.click('[data-gallery="bookSlides"]');
       await page.waitForFunction(() => document.querySelector('.ed-sheet-label')?.textContent === 'All pages');

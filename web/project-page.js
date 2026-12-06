@@ -13,8 +13,7 @@
   const {PORTRAIT_RATIO} = window.PortfolioRules;
   // Gallery sizing.
   const STAGE_MIN_HEIGHT_PX = 240, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 16;
-  const STAGE_ROW_GAP_PX = 12, STAGE_DOCK_PX = 72;   // gap between gallery rows; height of the folder-tab dock (keep in step with stage.css)
-  const PHONE_STAGE_SHARE = .52;          // on phones the gallery takes about half the screen height
+  const STAGE_ROW_GAP_PX = 12, STAGE_DOCK_PX = 72, STAGE_DOCK_PHONE_PX = 64, STAGE_PHONE_EXTRA_GAP_PX = 52;   // gap between gallery rows; height of the folder-tab dock, desktop and phone (keep in step with stage.css)
 
   /* ---------- Project pages: carry the band's colour, number and riso piece */
   const dialog = document.querySelector('#project-dialog');
@@ -121,11 +120,11 @@
     const ctrl = stage.parentElement?.querySelector('.gallery-controls');
     const below = ctrl && ctrl.getBoundingClientRect().top > stage.getBoundingClientRect().top + 40 ? ctrl.getBoundingClientRect().height + 18 : 0;
     const isDesktop = window.innerWidth >= DESKTOP_MIN_WIDTH;
-    // The thumbnail strip under the work and the folder-tab dock at the foot share the first screen with it.
+    // The thumbnail strip under the work and the folder-tab dock at the foot share the first screen with it, at every width.
     const strip = stage.parentElement?.querySelector('.gallery-thumbnails');
-    const stripH = isDesktop && strip && strip.getBoundingClientRect().top > stage.getBoundingClientRect().top ? strip.getBoundingClientRect().height + STAGE_ROW_GAP_PX : 0;
-    const dockH = isDesktop && document.querySelector('#project-dialog .ed-cabinet.is-tabbed') ? STAGE_DOCK_PX : 0;
-    const cap = isDesktop ? Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - below - stripH - dockH) : window.innerHeight * PHONE_STAGE_SHARE;
+    const stripH = strip && strip.getBoundingClientRect().top > stage.getBoundingClientRect().top ? strip.getBoundingClientRect().height + STAGE_ROW_GAP_PX : 0;
+    const dockH = document.querySelector('#project-dialog .ed-cabinet.is-tabbed') ? (isDesktop ? STAGE_DOCK_PX : STAGE_DOCK_PHONE_PX) : 0;
+    const cap = Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - (isDesktop ? 0 : STAGE_PHONE_EXTRA_GAP_PX) - below - stripH - dockH);
     const spread = isDesktop && tallest > PORTRAIT_RATIO;
     const h = Math.min(cap, STAGE_MAX_HEIGHT_PX, stage.getBoundingClientRect().width * tallest / (spread ? 2 : 1));
     if (h > 0) stage.style.setProperty('--stage-h', `${Math.round(h)}px`);
@@ -343,13 +342,12 @@
       const card = el('section', 'ed-file');
       card.dataset.tone = tones[i % 4];
       card.style.setProperty('--i', i);
-      // On a phone every card is open, so the title is a plain heading; on desktop the heading holds a button
-      // (a folder tab) that opens the card's sheet over the work (see "Folder tabs" below).
+      // The heading holds a button (a folder tab) that opens the card's sheet over the work (see "Folder tabs" below).
       const head = el('h3', 'ed-file-tab');
       head.id = `ed-file-${id}-${i}`;
       const body = el('div', 'ed-file-body');
       body.id = `ed-body-${id}-${i}`;
-      head.innerHTML = `<button type="button" class="ed-file-toggle" aria-controls="${body.id}" disabled><span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(item.title)}</span></button>`;
+      head.innerHTML = `<button type="button" class="ed-file-toggle" aria-controls="${body.id}"><span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(item.title)}</span></button>`;
       item.nodes.forEach(n => {
         n.querySelectorAll(':scope > h3, :scope > h4').forEach(h => h.classList.add(h.textContent.trim() === item.title ? 'ed-file-hidden-head' : 'ed-file-subhead'));
         body.append(n);
@@ -359,11 +357,10 @@
     });
     return cab;
   };
-  /* ---------- Folder tabs (desktop): the files are tabs along the foot of the work -----
+  /* ---------- Folder tabs: the files are tabs along the foot of the work (every width) -----
      Closed, only four tab labels show, so the gallery keeps the screen. A tab opens its sheet over the
-     lower part of the work (stage.css draws it); the same tab, Escape, or a click on the work closes it.
-     Phones keep every card open: setTabbed(cab, false) disables the buttons. */
-  const tabWide = window.matchMedia(`(min-width: ${window.PortfolioSite.DESKTOP_MIN_WIDTH}px)`);   // the same breakpoint as stage.css
+     lower part of the work (stage.css draws it); the same tab, Escape, a click on the work, or (touch) a
+     swipe down on the sheet closes it. */
   const tabCards = cab => [...cab.querySelectorAll(':scope > .ed-file')];
   const openTab = (cab, index, focus) => {
     tabCards(cab).forEach((card, i) => {
@@ -376,27 +373,16 @@
     if (focus && index >= 0) tabCards(cab)[index].querySelector('.ed-file-toggle')?.focus();
   };
   const activeTab = cab => tabCards(cab).findIndex(card => card.classList.contains('is-active'));
-  function setTabbed(cab, tabbed) {
-    cab.classList.toggle('is-tabbed', tabbed);
-    tabCards(cab).forEach(card => {
-      const button = card.querySelector('.ed-file-toggle');
-      if (!button) return;
-      button.disabled = !tabbed;
-      if (tabbed) button.setAttribute('aria-expanded', String(card.classList.contains('is-active')));
-      else { button.removeAttribute('aria-expanded'); card.classList.remove('is-active'); }
-    });
-    if (!tabbed) { cab.classList.remove('has-sheet'); dialog.classList.remove('has-sheet'); }
-  }
   // One delegated handler for every cabinet: clicks, arrow keys between tabs, Escape.
   detail.addEventListener('click', event => {
     const button = event.target.closest?.('.ed-file-toggle');
-    if (!button || button.disabled) return;
+    if (!button) return;
     const cab = button.closest('.ed-cabinet'), i = tabCards(cab).indexOf(button.closest('.ed-file'));
     openTab(cab, activeTab(cab) === i ? -1 : i);
   });
   detail.addEventListener('keydown', event => {
     const button = event.target.closest?.('.ed-file-toggle');
-    if (!button || button.disabled) return;
+    if (!button) return;
     const cab = button.closest('.ed-cabinet'), cards = tabCards(cab);
     const next = window.PortfolioRules.stepTab(cards.indexOf(button.closest('.ed-file')), event.key, cards.length);
     if (next === null) return;
@@ -419,7 +405,19 @@
     event.preventDefault(); event.stopPropagation();   // the click only puts the sheet away; it does not also open the full-screen view
     openTab(cab, -1);
   }, true);
-  tabWide.addEventListener?.('change', () => detail.querySelectorAll('.ed-cabinet').forEach(cab => setTabbed(cab, tabWide.matches)));
+  // Touch: a swipe down on the open sheet (when it is scrolled to its top) puts it away.
+  let sheetTouchY = null;
+  detail.addEventListener('touchstart', event => {
+    sheetTouchY = event.touches.length === 1 && event.target.closest?.('.ed-file.is-active .ed-file-body') ? event.touches[0].clientY : null;
+  }, {passive: true});
+  detail.addEventListener('touchmove', event => {
+    if (sheetTouchY === null) return;
+    const body = event.target.closest?.('.ed-file-body');
+    if (!window.PortfolioRules.sheetDismissed(event.touches[0].clientY - sheetTouchY, body ? body.scrollTop : 0)) return;
+    sheetTouchY = null;
+    const cab = detail.querySelector('.ed-cabinet.has-sheet');
+    if (cab) openTab(cab, -1);
+  }, {passive: true});
 
   // Puts the cabinet at the top of the story and tidies what is left behind.
   const placeCabinet = (story, cab) => {
@@ -431,13 +429,7 @@
     [...story.children].forEach(c => { if (c !== cab && !c.children.length && !c.textContent.trim()) c.remove(); });
     story.querySelectorAll(':scope > .case-study').forEach(c => { if (!c.querySelector('.case-facts, .case-block')) c.remove(); });
     cab.querySelectorAll('.ed-file').forEach(card => card.classList.add('is-open'));
-    setTabbed(cab, tabWide.matches);
-    // Phones: deal the cards in once, when the cabinet comes into view.
-    if (!cab.classList.contains('is-tabbed') && !reduced.matches && 'IntersectionObserver' in window) {
-      cab.classList.add('is-waiting');
-      const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { cab.classList.remove('is-waiting'); cab.classList.add('is-dealt'); io.disconnect(); } }, {root: dialog, threshold: .15});
-      io.observe(cab);
-    }
+    cab.classList.add('is-tabbed');
   };
   const buildCabinet = () => {
     const story = detail.querySelector('.detail-story');

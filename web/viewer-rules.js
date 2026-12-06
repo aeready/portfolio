@@ -8,6 +8,7 @@
    open) and the drawing; this file decides. Tested without a browser by scripts/test-rules.mjs. */
 (() => {
   'use strict';
+  const SHEET_DISMISS_PX = 64;            // a downward drag this long dismisses a folder sheet
   const PORTRAIT_RATIO = 1.15;            // a page taller than 1.15 × its width counts as portrait (a booklet)
   const SWIPE_MIN_DISTANCE_PX = 45;       // a swipe must travel at least this far…
   const SWIPE_SIDEWAYS_BIAS = 1.4;        // …and be this many times more sideways than vertical
@@ -88,5 +89,8 @@
     return null;
   };
 
-  window.PortfolioRules = Object.freeze({PORTRAIT_RATIO, stepTab, projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection});
+  // Whether a downward drag of dy pixels on a folder sheet, whose own scroll is at scrollTop, should put the sheet away.
+  const sheetDismissed = (dy, scrollTop) => dy >= SHEET_DISMISS_PX && scrollTop <= 0;
+
+  window.PortfolioRules = Object.freeze({PORTRAIT_RATIO, stepTab, sheetDismissed, projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection});
 })();

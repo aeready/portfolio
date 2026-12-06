@@ -54,7 +54,7 @@ for(const file of ['style.css','overhaul-v2.css',bundleName,'robots.txt','sitema
 }
 console.log('Compressed and shared embedded assets serve byte-exact content and HEAD metadata.');
 
-const videoFile = fs.readdirSync('web/assets/office-guide').find(name => /^hands-holding-book--.+\.mp4$/.test(name));
+const videoFile = fs.readdirSync('web/assets/office-guide').find(name => /^rotating-book--.+\.mp4$/.test(name));
 const videoUrl = 'https://test/assets/office-guide/' + videoFile;
 const videoBytes = fs.readFileSync('web/assets/office-guide/' + videoFile);
 const videoHead = await built.fetch(new Request(videoUrl,{method:'HEAD'}),{});
@@ -126,8 +126,9 @@ console.log('R2 failure, timeout, upload failure and health check behavior passe
   const realAtob = globalThis.atob;
   globalThis.atob = text => { atobCalls++; return realAtob(text); };
   try {
-    const videoTwoFile = fs.readdirSync('web/assets/office-guide').find(name => /^rotating-book--.+\.mp4$/.test(name));
-    const videoTwoBytes = fs.readFileSync('web/assets/office-guide/' + videoTwoFile);
+    // A second embedded file of about 1 MB: together with the video it is over the 2 MB limit used below.
+    const videoTwoFile = 'being-a-bee-sample.pdf';
+    const videoTwoBytes = fs.readFileSync('web/assets/' + videoTwoFile);
     const once = async (url, expected, env = {}) => { const r = await built.fetch(new Request(url), env); assert.deepEqual(Buffer.from(await r.arrayBuffer()), expected); };
     await once(videoUrl, videoBytes);
     atobCalls = 0;
@@ -137,7 +138,7 @@ console.log('R2 failure, timeout, upload failure and health check behavior passe
     assert.equal(atobCalls, 0, 'repeat requests and range requests reuse the decoded copy');
     // With a 2 MB limit the second video pushes the first out, so asking for the first again decodes it again.
     const tight = {DECODED_LIMIT_BYTES: String(2 * 1024 * 1024)};
-    await once('https://test/assets/office-guide/' + videoTwoFile, videoTwoBytes, tight);
+    await once('https://test/assets/' + videoTwoFile, videoTwoBytes, tight);
     await once(videoUrl, videoBytes, tight);
     assert.ok(atobCalls >= 2, 'the oldest copy was dropped once the limit was passed (decodes: ' + atobCalls + ')');
   } finally { globalThis.atob = realAtob; }

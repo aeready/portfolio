@@ -171,4 +171,11 @@ test('folder tabs: arrows stop at the ends, Home and End jump, other keys are ig
   assert.equal(rules.stepTab(0, 'ArrowRight', 0), null, 'no tabs');
 });
 
+test('folder sheet: a long downward drag at the top of the sheet dismisses it', () => {
+  assert.equal(rules.sheetDismissed(64, 0), true);
+  assert.equal(rules.sheetDismissed(63, 0), false, 'too short');
+  assert.equal(rules.sheetDismissed(120, 40), false, 'the sheet is scrolled: the drag scrolls it back instead');
+  assert.equal(rules.sheetDismissed(-80, 0), false, 'upward drags never dismiss');
+});
+
 console.log(JSON.stringify({status: 'passed', tests: checks.length, checks}));

@@ -2469,20 +2469,6 @@ window.PORTFOLIO_PREVIEWS = {
       }
     ]
   },
-  "assets/office-guide/hands-holding-book--bd257517e70b.webp": {
-    "original": "assets/office-guide/hands-holding-book--bd257517e70b.webp",
-    "width": 1280,
-    "height": 720,
-    "bytes": 93744,
-    "outputs": [
-      {
-        "path": "assets/office-guide/hands-holding-book-160--4d7153b95846.webp",
-        "width": 160,
-        "height": 90,
-        "bytes": 4438
-      }
-    ]
-  },
   "assets/office-guide/rotating-book--3971bb3a849b.webp": {
     "original": "assets/office-guide/rotating-book--3971bb3a849b.webp",
     "width": 1280,
