@@ -8,3 +8,8 @@ node_modules/
 
 /web/assets/downloads/korean-office-survival-guide.pdf
 /web/assets/downloads/korean-office-flashcards.pdf
+
+# Makeover round 1: keep QA screenshots and drafts out of the repo
+/*.png
+*.bak
+.qa/

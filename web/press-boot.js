@@ -1,17 +1,6 @@
-/* Opening sequence gate (Manifesto R6). Runs before first paint so the page
-   never flashes before the sheet. Once per browser session; never under
-   reduced motion; never on a direct link to a project. */
-(function () {
-  try {
-    var root = document.documentElement;
-    root.classList.add('js');
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (location.hash.indexOf('#project/') === 0) return;
-    if (sessionStorage.getItem('press-intro-seen')) return;
-    sessionStorage.setItem('press-intro-seen', '1');
-    root.classList.add('press-intro');
-  } catch (e) { /* storage blocked: no sequence */ }
-})();
+/* Opening sequence removed 6 Dec 2026 (makeover round 1): the hero itself is the entrance.
+   Undo: restore the press-intro gate from git history. */
+document.documentElement.classList.add('js');
 
 /* Korean font on demand: English visitors never download it for layout. When Korean is already chosen
    (saved) we preload it at once; otherwise app.js calls warmKo() when the language button is approached. */

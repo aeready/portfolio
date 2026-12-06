@@ -19,8 +19,7 @@
   // without them (or under reduced motion) the page simply opens and closes.
   const supportsViewTransitions = typeof document.startViewTransition === 'function';
   function withViewTransition(callback, sharedCard = null, direction = '') {
-    const compact = window.matchMedia?.('(max-width: 760px)').matches;
-    if (reduceMotion || compact || !supportsViewTransitions) { callback(); return; }
+    if (reduceMotion || !supportsViewTransitions) { callback(); return; }
     const cardCover = () => sharedCard?.querySelector?.('.artifact-main-frame') || null;
     const pageCover = () => $('#video-stage')?.hidden === false ? $('#video-stage') : $('#open-image');
     const name = (el, value) => { if (el) el.style.viewTransitionName = value; };
