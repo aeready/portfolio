@@ -12,13 +12,12 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const {escape, projectTitleMarkup, ORDER} = window.PortfolioCards;
-  let language = 'en';
-  try { if (localStorage.getItem('portfolio-language') === 'ko') language = 'ko'; } catch {}
+  let language = window.PortfolioSite.savedLanguage();
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
   const dialog = $('#project-dialog'), grid = $('#project-grid');
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
   // Breakpoints come from site-core.js and the viewer's rules from viewer-rules.js; the timings below belong to this file.
-  const {DESKTOP_QUERY, PHONE_QUERY} = window.PortfolioSite;
+  const {DESKTOP_QUERY, PHONE_QUERY, saveLanguage, copyText} = window.PortfolioSite;
   const {projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection} = window.PortfolioRules;
   const SLIDE_LOADING_DELAY_MS = 450;    // a slide slower than this shows "Loading…"
   const LANGUAGE_SWITCH_ANIMATION_MS = 240; // length of the language button's switch animation
@@ -445,7 +444,7 @@
     }
     $('#copy-status').textContent = ''; $('#copy-status').classList.remove('is-copied'); renderProjects();
     if (oldId && dialog.open) { activeGallery = oldGallery; openProject(oldId, false, oldSlide); dialog.scrollTop = scroll; }
-    if (persist) try { localStorage.setItem('portfolio-language', language); } catch {}
+    if (persist) saveLanguage(language);
   }
   if (revealObserver) {
     prepareReveals();
@@ -563,8 +562,7 @@
     window.clearTimeout(copyStatusTimer);
     status.classList.remove('is-copied', 'is-fallback');
     try {
-      if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(address);
+      await copyText(address);
       status.textContent = t('copied'); status.classList.add('is-copied');
       button.classList.add('copied');
       copyStatusTimer = window.setTimeout(() => {
