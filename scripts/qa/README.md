@@ -13,6 +13,7 @@ site served locally on port 8765:
 
     node scripts/qa/viewer-characterization.cjs     # full-screen view: spreads, Ctrl+click, single pages, phone tap-to-zoom (starts its own server)
     node scripts/qa/edition-characterization.cjs    # edition.js: file cabinet, "All pages" sheet, loupe, folio, Previous/Next, EN/KO switch (own server)
+    node scripts/qa/edition-page-characterization.cjs  # edition.js: tab title, focus, 02 / 05, sizes, thumbnail arrows, missing-project note, counters, menu bar, timeline, map
                                                     # both need `npm install` and Google Chrome; PINNED BUG lines record known bugs (docs/TECH-DEBT.md)
 
     node scripts/qa/visual-regression.cjs capture .qa/before   # then change CSS, capture .qa/after, then:
