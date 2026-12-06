@@ -78,5 +78,15 @@
     return dx < 0 ? 1 : -1;
   };
 
-  window.PortfolioRules = Object.freeze({PORTRAIT_RATIO, projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection});
+  // Folder tabs: the tab a key moves to (null when it is not a tab key). Arrows stop at the ends; the open tab can be -1 (none).
+  const stepTab = (current, key, count) => {
+    if (!count) return null;
+    if (key === 'ArrowRight' || key === 'ArrowDown') return Math.min(count - 1, current + 1);
+    if (key === 'ArrowLeft' || key === 'ArrowUp') return Math.max(0, current - 1);
+    if (key === 'Home') return 0;
+    if (key === 'End') return count - 1;
+    return null;
+  };
+
+  window.PortfolioRules = Object.freeze({PORTRAIT_RATIO, stepTab, projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection});
 })();

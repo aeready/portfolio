@@ -168,10 +168,11 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       await page.waitForSelector('.ed-sheet-open');
       assert.equal(await page.textContent('.ed-sheet-open .ed-sheet-label'), 'All previews', 'video tab uses "All previews"');
       await page.waitForFunction(() => !document.documentElement.classList.contains('vt-open')); // the open animation is over
-      // The video stays inside its stage, so it never covers the controls below it (TECH-DEBT #18, fixed).
+      // The video stays inside its stage and never covers the controls (TECH-DEBT #18, fixed). The controls sit under the
+      // work on phones and above it on the desktop stage (7 Dec), so the check is "the two boxes do not overlap".
       const fit = await page.evaluate(() => {
         const v = document.querySelector('#gallery-video').getBoundingClientRect(), s = document.querySelector('#video-stage').getBoundingClientRect(), b = document.querySelector('.ed-sheet-open').getBoundingClientRect();
-        return { insideStage: v.bottom <= s.bottom + 1 && v.top >= s.top - 1, clearOfButton: v.bottom <= b.top };
+        return { insideStage: v.bottom <= s.bottom + 1 && v.top >= s.top - 1, clearOfButton: v.bottom <= b.top || v.top >= b.bottom || v.right <= b.left || v.left >= b.right };
       });
       assert.deepEqual(fit, { insideStage: true, clearOfButton: true }, 'the video does not cover the "All previews" button');
       await page.click('.ed-sheet-open'); // a real mouse click: Playwright refuses if anything covers the button

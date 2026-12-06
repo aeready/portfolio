@@ -160,4 +160,15 @@ test('swipes: long, mostly sideways movements only', () => {
   assert.equal(rules.swipeDirection(-60, 40), 1);
 });
 
+test('folder tabs: arrows stop at the ends, Home and End jump, other keys are ignored', () => {
+  assert.equal(rules.stepTab(0, 'ArrowRight', 4), 1);
+  assert.equal(rules.stepTab(3, 'ArrowRight', 4), 3, 'no wrap at the end');
+  assert.equal(rules.stepTab(0, 'ArrowLeft', 4), 0, 'no wrap at the start');
+  assert.equal(rules.stepTab(-1, 'ArrowRight', 4), 0, 'from no open tab the first one opens');
+  assert.equal(rules.stepTab(2, 'Home', 4), 0);
+  assert.equal(rules.stepTab(1, 'End', 4), 3);
+  assert.equal(rules.stepTab(1, 'x', 4), null);
+  assert.equal(rules.stepTab(0, 'ArrowRight', 0), null, 'no tabs');
+});
+
 console.log(JSON.stringify({status: 'passed', tests: checks.length, checks}));

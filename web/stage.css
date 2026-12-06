@@ -1,0 +1,154 @@
+/* stage.css — the project page as a stage (desktop, 7 Dec 2026).
+   Goal: the work is on screen the moment a project opens. A slim title strip, one row of
+   gallery tabs + controls, the work, its thumbnails, and a dock of four folder tabs along the
+   foot; each tab opens its sheet over the lower part of the work (project-page.js: "Folder tabs").
+   Loads after edition.css and before fixes.css. Phones keep the older stacked layout for now.
+   Undo: remove 'stage.css' from ORDER in scripts/build-css.mjs and `npm run build`.
+
+   Motion tokens (shared with the rest of the site later):
+     --ease-out  expo-out for reveals;  --spring  one-overshoot spring (CSS linear()) for things that settle. */
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1);
+}
+
+/* The tab button inside each file heading: plain heading text where tabs are off (phones, narrow windows). */
+.ed-file-toggle { all: unset; box-sizing: border-box; display: flex; align-items: baseline; gap: 12px; color: inherit; cursor: default; }
+.ed-file-toggle:disabled { opacity: 1; color: inherit; }   /* a disabled button is dimmed by default; here it is just a heading */
+
+@media (min-width: 1001px) {
+  /* 1. A slim title strip: number | eyebrow + title | one-paragraph pitch. */
+  html body #project-dialog .detail-head {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 27rem) !important;
+    grid-template-areas: "num eyebrow desc" "num title desc" !important;
+    column-gap: 20px !important; row-gap: 2px;
+    align-items: center !important;
+    padding-block: 12px 14px !important;
+  }
+  html body #project-dialog .detail-head > .detail-number { grid-area: num !important; align-self: center; margin: 0; font-size: 2.75rem !important; }
+  html body #project-dialog .detail-head > .eyebrow { grid-area: eyebrow !important; }
+  html body #project-dialog .detail-head > #project-title { grid-area: title !important; margin: 0 !important; max-width: none; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.125rem) !important; line-height: 1.05 !important; text-wrap: balance; }
+  html body #project-dialog .detail-head > p:last-child {
+    grid-area: desc !important; margin: 0 !important; max-width: none;
+    font-size: .9375rem !important; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  /* "At a glance" repeated what the Brief and Role sheets say. */
+  html body #project-dialog .project-glance { display: none; }
+
+  /* 2. The gallery: [tabs · caption · controls] / work / thumbnails. */
+  html body #project-dialog .gallery.gallery {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "tabs cap ctrl" "stage stage stage" "strip strip strip" !important;
+    gap: 10px 20px !important;
+    margin-block: calc(-1 * var(--s6, 64px)) 0 !important; padding-block: 14px 12px !important;
+    align-items: center;
+  }
+  html body #project-dialog .gallery.gallery::before { display: none; }   /* the tape-X moves to the dock */
+  html body #project-dialog .gallery.gallery > .gallery-stage { justify-self: center; }
+
+  /* Gallery tabs: one slim segmented control (thumbnail · name · count). */
+  html body #project-dialog .gallery.gallery > .gallery-tabs { display: flex !important; gap: 8px !important; width: auto; max-width: none; margin: 0 !important; }
+  html body #project-dialog .gallery-tabs .gallery-tabs-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed] {
+    display: flex !important; align-items: center; gap: 10px;
+    min-height: 52px; padding: 6px 14px 6px 6px !important;
+    background: rgb(73 43 81 / .1) !important; color: var(--ink); border: 0 !important; border-radius: 10px;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 420ms var(--spring);
+  }
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed]:hover { background: rgb(73 43 81 / .18) !important; transform: translateY(-2px); }
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed]:active { transform: scale(.97); }
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed][aria-pressed="true"] { background: var(--ink) !important; color: var(--paper) !important; }
+  html body #project-dialog .gallery-tabs .tab-thumb { grid-row: auto; width: 56px; height: 38px; aspect-ratio: auto; border-radius: 6px; object-fit: cover; object-position: top; }
+  html body #project-dialog .gallery-tabs .tab-name { align-self: center; white-space: nowrap; font: 700 1rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  html[lang="ko"] body #project-dialog .gallery-tabs .tab-name { font-family: var(--read); text-transform: none; }
+  html body #project-dialog .gallery-tabs .tab-n { align-self: center; padding: 3px 7px; border-radius: 6px; background: rgb(73 43 81 / .85); color: var(--paper); font: 700 .8125rem/1 var(--label); }
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed][aria-pressed="true"] .tab-n { background: var(--acid) !important; color: var(--ink) !important; }
+
+  /* Caption: one quiet line between the tabs and the controls. */
+  html body #project-dialog .gallery > .gallery-caption { margin: 0; padding-inline: 18px; max-width: none !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9375rem; text-align: center; opacity: .85; }
+
+  /* Thumbnails: a slim strip. */
+  html body #project-dialog .gallery-thumbnails { width: 100%; max-width: none; justify-self: stretch; padding: 4px 2px 6px !important; margin: 0; gap: 10px !important; }
+  html body #project-dialog .gallery-thumbnails button { height: 64px !important; width: auto; min-width: 0; flex: 0 0 auto; padding: 0 !important; }
+  html body #project-dialog .gallery-thumbnails button img { height: 100%; width: auto; max-width: none; object-fit: cover; }
+
+  /* 3. The dock: four folder tabs stuck to the foot of the screen while the work is in view. */
+  html body #project-dialog .detail-body > .detail-story {
+    grid-column: 1 / -1 !important; grid-row: 2 !important;
+    position: sticky; bottom: 0; z-index: 8;
+    margin: 0; padding: 0;
+    max-width: none; width: 100%;
+  }
+  html body #project-dialog .detail-story .ed-cabinet.ed-cabinet.is-tabbed {
+    position: relative; display: flex !important; align-items: flex-end; gap: 8px !important;
+    grid-template-columns: none !important; min-height: 0; height: 64px; margin: 0; padding: 0;
+    background: none;
+  }
+  html body #project-dialog .detail-story .ed-cabinet.ed-cabinet.is-tabbed::before { content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; background: var(--paper); pointer-events: none; }
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed > .ed-file.ed-file.ed-file { display: contents !important; }
+  /* Every sheet is aubergine with paper text and lime accents (the file tone only matters on phones). */
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed > .ed-file.ed-file.ed-file { --f-bg: var(--ink); --f-ink: var(--paper); --f-text: var(--paper); --f-num: var(--acid); }
+
+  html body #project-dialog .ed-cabinet.is-tabbed .ed-file-tab { padding: 0; margin: 0; background: none; display: block; }
+  .ed-cabinet.is-tabbed .ed-file-toggle {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: flex; align-items: baseline; gap: 10px;
+    height: 46px; padding: 12px 22px 0; border-radius: 14px 14px 0 0;
+    background: rgb(73 43 81 / .1); color: var(--ink);
+    transition: background-color 200ms var(--ease-out), height 420ms var(--spring), transform 420ms var(--spring);
+  }
+  .ed-cabinet.is-tabbed .ed-file-toggle:hover { background: rgb(73 43 81 / .18); height: 52px; }
+  .ed-cabinet.is-tabbed .ed-file-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle { background: var(--ink); color: var(--paper); height: 56px; }
+  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle .ed-file-num { color: var(--acid); opacity: 1; }
+  .ed-cabinet.is-tabbed .ed-file-toggle { position: relative; }
+  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle { z-index: 3; }
+  .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-num { font: 700 .8125rem/1 var(--label); color: var(--ink); opacity: .6; }
+  .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-title { font: 700 1.125rem/1 var(--display) !important; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+  html[lang="ko"] .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-title { font-family: var(--read) !important; text-transform: none; font-size: 1rem !important; }
+
+  /* A strip of washi tape holds the open tab (Gemini-made riso piece; AI-assisted, supplied by the owner). */
+  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle::after { content: ""; position: absolute; top: -8px; right: -16px; width: 76px; height: 23px; background: url('assets/riso/lib/tape-lime--4435a0de6558.webp') center / contain no-repeat; pointer-events: none; }
+
+  /* The sheet: aubergine, rising from the dock over the lower part of the work. */
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file-body {
+    position: absolute; left: 0; right: 0; bottom: 56px; z-index: 2; max-width: none !important; width: auto;
+    max-height: min(52svh, 480px); overflow: auto;
+    display: none; padding: 28px 36px 32px;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 18px 44px;
+    align-content: start;
+    background-color: var(--ink);
+    background-image: var(--grain-paper, none);
+    color: var(--paper); border-radius: 16px 16px 0 0;
+    box-shadow: 0 -18px 50px rgb(40 22 45 / .28);
+    opacity: 0; transform: translateY(28px) scale(.985); transform-origin: 50% 100%;
+    transition: opacity 220ms var(--ease-out), transform 460ms var(--spring), display 460ms allow-discrete;
+  }
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body {
+    display: grid; opacity: 1; transform: none;
+    @starting-style { opacity: 0; transform: translateY(28px) scale(.985); }
+  }
+    html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file-body .ed-file-subhead:first-child { margin-top: 0; }
+
+  /* The project page's reading-rail rule puts every story child in column 2; inside a sheet they flow into the sheet's own columns. */
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file-body > * { grid-column: auto !important; min-width: 0; }
+  /* The sheet's contents rise one after another once the sheet has landed. */
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body > * {
+    transition: opacity 280ms var(--ease-out), translate 560ms var(--spring);
+    @starting-style { opacity: 0; translate: 0 16px; }
+  }
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body > :nth-child(2) { transition-delay: 70ms; }
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body > :nth-child(n+3) { transition-delay: 140ms; }
+
+  /* 4. While a sheet is open the work steps back a little. */
+  #project-dialog.has-sheet .gallery-stage { filter: saturate(.85) brightness(.9); transition: filter 320ms var(--ease-out); }
+}
+
+@media (min-width: 1001px) and (prefers-reduced-motion: reduce) {
+  html body #project-dialog .ed-cabinet.is-tabbed .ed-file-body,
+  .ed-cabinet.is-tabbed .ed-file-toggle,
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed] { transition: none; }
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body,
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-body > * { @starting-style { opacity: 1; transform: none; translate: none; } }
+}
