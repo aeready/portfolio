@@ -16,6 +16,7 @@ const quick = process.argv.includes('--quick');
 const checks = [
   ['web pages and viewer logic (fake page)', ['scripts/validate.mjs'], {}],
   ['same, opening on a project link', ['scripts/validate.mjs'], {PORTFOLIO_TEST_DIRECT_ENTRY: '1'}],
+  ['viewer rules (no browser, no fake page)', ['scripts/test-rules.mjs'], {}],
   ['English and Korean strings paired', ['scripts/validate-locales.mjs'], {}],
   ['downloads', ['scripts/validate-downloads.mjs'], {}],
   ['site.css matches its sources', ['scripts/build-css.mjs', '--check'], {}],

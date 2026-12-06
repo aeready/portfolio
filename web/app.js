@@ -17,13 +17,12 @@
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
   const dialog = $('#project-dialog'), grid = $('#project-grid');
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
-  // Breakpoints and the portrait rule come from site-core.js; the timings below belong to this file.
-  const {DESKTOP_QUERY, PHONE_QUERY, PORTRAIT_RATIO} = window.PortfolioSite;
+  // Breakpoints come from site-core.js and the viewer's rules from viewer-rules.js; the timings below belong to this file.
+  const {DESKTOP_QUERY, PHONE_QUERY} = window.PortfolioSite;
+  const {projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection} = window.PortfolioRules;
   const SLIDE_LOADING_DELAY_MS = 450;    // a slide slower than this shows "Loading…"
   const LANGUAGE_SWITCH_ANIMATION_MS = 240; // length of the language button's switch animation
   const COPIED_MESSAGE_MS = 3000;         // how long "Copied!" stays after copying the email address
-  const SWIPE_MIN_DISTANCE_PX = 45;       // a swipe must travel at least this far…
-  const SWIPE_SIDEWAYS_BIAS = 1.4;        // …and be this many times more sideways than vertical
   const REVEAL_STEP_MS = 50, REVEAL_MAX_STEPS = 3; // scroll-in delay between siblings, up to this many steps
   const revealSelectors = '.hero-art,.hero-copy,.section-heading,.work-tools,.project-card,.section-intro,.training-rows,.timeline article,.qualifications,.contact-section';
   let revealObserver = null;
@@ -103,13 +102,6 @@
     if (value === undefined) throw Error('Missing translation: ' + key);
     return value.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
   };
-  function localize(project) {
-    if (language === 'en') return project;
-    return {...project, ...project.ko,
-      slides: project.slides.map((slide, i) => [slide[0], ...project.ko.slides[i]]),
-      documents: project.documents.map((doc, i) => [doc[0], ...project.ko.documents[i]]),
-      bookSlides: project.bookSlides?.map((slide, i) => [slide[0], ...project.ko.bookSlides[i]])};
-  }
   const previewImage = (src, sizes, eager = false) => window.PortfolioCards.previewImage(variants, src, sizes, eager);
   function wirePreviewImages(root) {
     if (typeof root.querySelectorAll !== 'function') return;
@@ -120,7 +112,7 @@
       if (img.complete) ready();
     });
   }
-  const matchedProjects = () => projects.filter(p => category === 'all' || p.categories.includes(category));
+  const matchedProjects = () => projectsInCategory(projects, category);
   // Hydrate: index.html ships the cards pre-rendered (scripts/build-html.mjs). On the first English
   // render with no filter we keep that DOM and only wire it up; any other state re-renders from data.
   let hydrate = typeof grid.querySelectorAll === 'function' && grid.dataset?.prerendered === 'true';
@@ -138,7 +130,7 @@
     $('#empty-state').hidden = visible.length > 0;
     $$('#category-filters button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.filter === category));
-      button.setAttribute('data-count', String(projects.filter(p => button.dataset.filter === 'all' || p.categories.includes(button.dataset.filter)).length));
+      button.setAttribute('data-count', String(projectsInCategory(projects, button.dataset.filter).length));
     });
     if (revealObserver) prepareReveals(grid);
   }
@@ -146,7 +138,7 @@
     category = nextCategory;
     withViewTransition(renderProjects);
   }
-  const currentSlides = () => activeGallery === 'bookSlides' ? activeProject.bookSlides : activeProject.slides;
+  const currentSlides = () => slidesOf(activeProject, activeGallery);
   function renderThumbnails() {
     const slides = currentSlides();
     const strip = $('#gallery-thumbnails');
@@ -170,22 +162,14 @@
   // Booklet spreads (desktop, portrait galleries): the cover alone on the right,
   // then pages side by side (2–3, 4–5 …), like an open booklet.
   function isSpread() {
-    if (!activeProject || typeof window.matchMedia !== 'function' || !window.matchMedia(DESKTOP_QUERY).matches) return false;
-    const first = variants[currentSlides()[0][0]];
-    return !!first && first.height > first.width * PORTRAIT_RATIO;
+    if (!activeProject || typeof window.matchMedia !== 'function') return false;
+    return isSpreadLayout(variants[currentSlides()[0][0]], window.matchMedia(DESKTOP_QUERY).matches);
   }
-  const startsWithSpread = () => activeGallery === 'bookSlides' && activeProject?.bookStartsAsSpread;
-  const spreadStart = i => startsWithSpread() ? i - (i % 2) : (i === 0 ? 0 : (i % 2 ? i : i - 1));
+  const startsWithSpread = () => startsAsSpread(activeProject, activeGallery);
   function stepSlide(direction) {
-    const last = currentSlides().length - 1;
     const stage = $('#open-image');
     if (stage?.dataset) stage.dataset.turn = direction > 0 ? 'next' : 'prev';
-    if (!isSpread()) slideIndex = Math.max(0, Math.min(last, slideIndex + direction));
-    else {
-      const start = spreadStart(slideIndex);
-      if (startsWithSpread()) slideIndex = direction > 0 ? Math.min(last, start + 2) : Math.max(0, start - 2);
-      else slideIndex = direction > 0 ? Math.min(last, start === 0 ? 1 : start + 2) : (start <= 1 ? 0 : start - 2);
-    }
+    slideIndex = stepIndex({index: slideIndex, direction, count: currentSlides().length, spread: isSpread(), startsAsSpread: startsWithSpread()});
     renderSlide();
   }
   // Plays the slide-change animation again: remove the class, force a reflow so the browser notices, add it back.
@@ -276,8 +260,6 @@
     if (changed) replayEnterAnimation(img);
     return changed;
   }
-  // True once a booklet is open (the closed cover has been turned), so the page beside the current one matters.
-  const bookletIsOpen = () => slideIndex > 0 || startsWithSpread();
   // Second page of a spread (or a blank left page beside the cover).
   function renderFacingPage(spread, pair, src, changed) {
     const stage = $('#open-image');
@@ -311,34 +293,31 @@
   }
   function renderSlide() {
     if (!activeProject) return;
-    if (isSpread()) slideIndex = spreadStart(slideIndex);
+    if (isSpread()) slideIndex = spreadStart(slideIndex, startsWithSpread());
     const slides = currentSlides();
     const [src, caption, source] = slides[slideIndex];
     const stage = $('#open-image');
     const videoSource = syncVideoStage(src, caption, source);
     const changed = loadSlideImage(slides, src, caption, videoSource);
     const spread = isSpread();
-    const pair = spread && bookletIsOpen() && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
-    const showEnd = spread && bookletIsOpen() && !pair;
-    renderFacingPage(spread, pair, src, changed);
-    renderEndPage(showEnd, src, changed);
-    stage.classList?.toggle('is-end', showEnd);
+    const view = spreadView({slides, index: slideIndex, spread, startsAsSpread: startsWithSpread()});
+    renderFacingPage(spread, view.pair, src, changed);
+    renderEndPage(view.showEnd, src, changed);
+    stage.classList?.toggle('is-end', view.showEnd);
     stage.classList?.toggle('is-spread', spread);
-    stage.classList?.toggle('is-cover', spread && slideIndex === 0 && !startsWithSpread());
-    renderSlideControls(slides, src, caption, source, pair);
+    stage.classList?.toggle('is-cover', view.isCover);
+    renderSlideControls(slides, src, caption, source, view);
   }
   // Caption, "2–3 / 31" counter, Previous / Next, the link to the full-size picture and the thumbnails' pressed state.
-  function renderSlideControls(slides, src, caption, source, pair) {
-    const lastShown = pair ? slideIndex + 1 : slideIndex;
-    const label = pair ? `${slideIndex + 1}–${slideIndex + 2}` : `${slideIndex + 1}`;
-    $('#gallery-caption').textContent = pair ? `${caption} / ${pair[1]}` : caption;
+  function renderSlideControls(slides, src, caption, source, view) {
+    $('#gallery-caption').textContent = view.pair ? `${caption} / ${view.pair[1]}` : caption;
     const count = $('#slide-count');
-    count.textContent = `${label} / ${slides.length} · ${source}`;
-    if (typeof count.insertAdjacentHTML === 'function') count.innerHTML = `<b class="count-now">${label}</b><span class="count-total"> / ${slides.length}</span><span class="count-source">${escape(source)}</span>`;
-    $('#previous-slide').disabled = slideIndex === 0;
-    $('#next-slide').disabled = lastShown >= slides.length - 1;
+    count.textContent = `${view.label} / ${slides.length} · ${source}`;
+    if (typeof count.insertAdjacentHTML === 'function') count.innerHTML = `<b class="count-now">${view.label}</b><span class="count-total"> / ${slides.length}</span><span class="count-source">${escape(source)}</span>`;
+    $('#previous-slide').disabled = view.previousDisabled;
+    $('#next-slide').disabled = view.nextDisabled;
     $('#open-image').href = src;
-    $$('.gallery-thumbnails button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === slideIndex || i === lastShown)));
+    $$('.gallery-thumbnails button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === slideIndex || i === view.lastShown)));
   }
   function renderDownloadState() {
     if (!activeProject) return;
@@ -454,7 +433,7 @@
   function setLanguage(next, persist = true) {
     const oldId = activeProject?.id, oldSlide = slideIndex, oldGallery = activeGallery, scroll = dialog.scrollTop;
     language = next === 'ko' ? 'ko' : 'en';
-    projects = baseProjects.map(localize).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+    projects = baseProjects.map(project => localizeProject(project, language)).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
     document.documentElement.setAttribute('lang', language); document.title = t('siteTitle');
     $('meta[name="description"]').setAttribute('content', t('description'));
     const page = window.PORTFOLIO_LOCALES[language].page;
@@ -513,7 +492,7 @@
     const download = event.target.closest('[data-original]');
     if (download) { const id = download.dataset.original; window.PortfolioDownloads.download(id, () => { if (activeProject?.original === id) renderDownloadState(); }, t('powerpointType')); return; }
     const neighbor = event.target.closest('[data-neighbor]');
-    if (neighbor) { let list = matchedProjects(); if (!list.some(p => p.id === activeProject.id)) list = projects; const i = list.findIndex(p => p.id === activeProject.id); openProject(list[(i + (neighbor.dataset.neighbor === 'next' ? 1 : -1) + list.length) % list.length].id); }
+    if (neighbor) openProject(neighborProject(matchedProjects(), projects, activeProject.id, neighbor.dataset.neighbor === 'next' ? 1 : -1).id);
   });
   let touchStart = null;
   dialog.addEventListener('touchstart', event => {
@@ -526,8 +505,8 @@
     const dx = end.screenX - touchStart.screenX;
     const dy = end.screenY - touchStart.screenY;
     touchStart = null;
-    if (Math.abs(dx) < SWIPE_MIN_DISTANCE_PX || Math.abs(dx) < Math.abs(dy) * SWIPE_SIDEWAYS_BIAS) return;
-    stepSlide(dx < 0 ? 1 : -1);
+    const direction = swipeDirection(dx, dy);
+    if (direction) stepSlide(direction);
   }, {passive:true});
   dialog.addEventListener('keydown', event => {
     // Arrow keys turn pages from anywhere on the project page, except inside

@@ -13,7 +13,7 @@ import {fileURLToPath} from 'node:url';
 import {transformSync} from 'esbuild';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
-export const ORDER = ['preview-assets.js', 'projects.js', 'locales.js', 'originals.js', 'downloads.js', 'cards.js', 'site-core.js', 'app.js', 'project-page.js', 'home-motion.js'];
+export const ORDER = ['preview-assets.js', 'projects.js', 'locales.js', 'originals.js', 'downloads.js', 'cards.js', 'site-core.js', 'viewer-rules.js', 'app.js', 'project-page.js', 'home-motion.js'];
 
 export function bundle() {
   const code = ORDER.map(f => transformSync(readFileSync(join(web, f), 'utf8'), {minify: true, target: 'es2020', legalComments: 'none'}).code.trim().replace(/;?$/, ';')).join('\n');

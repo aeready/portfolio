@@ -9,7 +9,8 @@
   'use strict';
   const root = document.documentElement;
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
-  const {DESKTOP_MIN_WIDTH, PORTRAIT_RATIO, openProjectId, ui} = window.PortfolioSite;
+  const {DESKTOP_MIN_WIDTH, openProjectId, ui} = window.PortfolioSite;
+  const {PORTRAIT_RATIO} = window.PortfolioRules;
   // Gallery sizing.
   const STAGE_MIN_HEIGHT_PX = 320, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 28;
   const PHONE_STAGE_SHARE = .52;          // on phones the gallery takes about half the screen height
