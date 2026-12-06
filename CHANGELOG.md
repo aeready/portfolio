@@ -4,10 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Readability cleanup of the scripts (no visible change)
+- Code only: widths and timings got names, about 120 lines of unused code went (an old opening sequence, a section index that was never shown, a caption tidier for a list the page doesn't have), two repeated snippets became helpers, and stale comments were reworded. The site looks and behaves the same; the page's card markup is identical.
+- Files to upload (all of this round's changes together): `site.css`, `site--5da81f35217c.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert the commits "Name the magic numbers…", "Delete dead code…", "Share two repeated expressions…" and "Fix stale comments…", then `npm run build`.
+
 ## 6 Dec 2026 — Video no longer covers "All previews"; letting go of the loupe no longer opens full screen
 - **Korean Office project, desktop:** the video was taller than its box and covered the "All previews" button, the caption and part of the thumbnails, so a mouse couldn't reach the button. The video now stays inside its box: on a 1440 px screen it is smaller (about 570 × 320 px instead of 930 × 520) and centred. Phones are unchanged. Layout change at the owner's request ("fix bugs 18 and 19").
 - **Press-and-hold magnifier:** letting go of the mouse after magnifying a page also opened the full-screen view. It no longer does; a plain click still opens it.
-- Files to upload: `site.css`, `site--33d832fec043.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Files to upload: see the newest entry above (the script file name changed again).
 - Undo: revert the commit "Fix the video covering All previews and the loupe release opening full screen", rebuild with `npm run build`.
 
 ## 6 Dec 2026 — Ctrl+click on a slide opens it in a new tab

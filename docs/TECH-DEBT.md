@@ -15,7 +15,7 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 8 | Large-original download is switched off for all five projects, but its code and records remain | `web/downloads.js`, `web/originals.js`, `web/app.js` | dead code | Low | S | P3 | open; confirm the owner won't turn it back on |
 | 9 | Project filter bar is hidden at every size; its buttons and code still run | `web/index.html`, `web/app.js`, `web/press.js`, CSS | dead code | Low | M | P3 | open; confirm with owner ("Apps coming soon") |
 | 10 | Arrow keys don't change pages in the full-screen view | `web/press.js` | accessibility | Low | S | P3 | open |
-| 11 | Leftovers: `press-intro` code, `withFacts`, `adult-communication` in `FEATURED` | `web/press.js`, `web/cards.js` | dead code | Low | S | P3 | open |
+| 11 | Leftovers: `press-intro` code, `withFacts`, `adult-communication` in `FEATURED` | `web/press.js`, `web/cards.js` | dead code | Low | S | P3 | done 2026-12-06, commit 0d6b1fc (JS only; leftover CSS is row 24) |
 | 12 | Cloudflare's injected script is blocked by the security policy (console error on every visit) | Cloudflare settings, not the repo | config | Low | S | P3 | open; owner action |
 | 13 | No CI; checks run by hand | repo | process | Medium | M | P3 | open |
 | 14 | `validate.mjs` failed on Windows (path built wrongly) | `scripts/validate.mjs` | tooling | Medium | S | P1 | done 2026-12-06, commit b9c0cc9 |
@@ -24,15 +24,27 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 17 | On Windows, Git converts files to CRLF, so the build checks report `site.css` and `index.html` as stale. Worked around in this clone with `git config core.autocrlf false`; a repo-wide fix would be a `.gitattributes` with `* text=auto eol=lf` | repo settings | tooling | Medium | S | P2 | open; owner decision |
 | 18 | On desktop, the video on the Korean Office project covers the "All previews" button (the video is 522 px tall in a 320 px box), so a mouse can't reach it; keyboard works. Phones are fine | `web/press.css`, `web/edition.css` (`#video-stage`, `.gallery-controls`) | bug | Medium: a visible control that can't be clicked | S | P2 | done 2026-12-06, commit 4b7c12b (owner asked for the fix; video is now about 570 × 320 px at 1440 wide); test updated |
 | 19 | Releasing a press-and-hold (loupe) on a slide also opens the full-screen view. `edition.js` tries to swallow that click, but `press.js` runs first | `web/press.js`, `web/edition.js` | bug | Medium | S | P2 | done 2026-12-06, commit 4b7c12b; test updated |
-| 20 | The section index (`buildIndex`, `.ed-index`) is never called, so it never appears. About 40 lines of script plus CSS | `web/edition.js`, `web/edition.css` | dead code | Low | S | P3 | open; pinned as empty |
+| 20 | The section index (`buildIndex`, `.ed-index`) is never called, so it never appears. About 40 lines of script plus CSS | `web/edition.js`, `web/edition.css` | dead code | Low | S | P3 | script done 2026-12-06, commit 0d6b1fc; CSS is row 24 |
 | 21 | Choosing a page in "All pages" tries to focus the slide, but the sheet's close handler then puts focus back on the button | `web/edition.js` (`sheet` click handler) | bug | Low | S | P3 | open; pinned |
-| 22 | `tidySkills` hides duplicate tool captions, but the page has no `.software-skills` list | `web/edition.js` | dead code | Low | S | P3 | open; pinned |
+| 22 | `tidySkills` hides duplicate tool captions, but the page has no `.software-skills` list | `web/edition.js` | dead code | Low | S | P3 | done 2026-12-06, commit 0d6b1fc |
+| 24 | CSS rules for removed features that can never match: `.ed-index`, `.press-intro*`, `.skill-alt` / `.software-skills` | `web/edition.css`, `web/press.css`, `web/style.css` | dead code | Low | M | P3 | open; remove after a `visual-regression.cjs` baseline (CLAUDE.md) |
+| 25 | Fake-page guards: 13 `typeof x === 'function'` checks in `app.js` exist only so `validate.mjs`'s fake DOM can run the file | `web/app.js`, `scripts/validate.mjs` | test-induced noise | Low | M | P3 | open; Phase 3 or 4 |
+| 26 | `press.js` keeps a fourth copy of the "open project id" lookup (`projectId`) and `edition.js` defines `openProjectId` twice, one per scope. A shared place needs a new file | `web/press.js`, `web/edition.js` | duplication | Low | S | P3 | open; Phase 4 |
 | 23 | `edition.js` is about 725 lines holding nine unrelated jobs (project decorations, counters, menu bar, timeline, map, tab titles, focus, sizes, progress) | `web/edition.js` | structure | Medium | L | P3 | open; Phase 4, now covered by tests |
 
 ## Smell Inventory
 | Smell | Location | Refactoring | Status |
 |---|---|---|---|
-| | | | Filled from Phase 2 on |
+| Long function: `renderSlide`, 123 lines (video, image loading, spread partner, end page, counter, thumbnails state) | `web/app.js` | Extract Method, one step per job | ticketed, Phase 3 |
+| Long function: `openProject`, 50 lines, mostly one template literal with lines up to 1,500 characters | `web/app.js` | Extract Method per section (gallery, materials, story) | ticketed, Phase 3 |
+| Long function: `buildCabinet`, 71 lines | `web/edition.js` | Extract Method (sort sections into files, build cards) | ticketed, Phase 3 |
+| Fake-page guards (ledger 25) | `web/app.js` | Remove guards after enriching the fake page or retiring it | ticketed, Phase 3 |
+| Magic numbers (widths, timings, sizes) | `web/app.js`, `web/press.js`, `web/edition.js` | Replace Magic Number with Symbolic Constant | done, commit b56b7d7. Tuning numbers for motion (map ring delays, mask size) left as they are |
+| Dead code: section index, caption tidier, opening sequence, `withFacts`, unused variables | `web/edition.js`, `web/press.js`, `web/cards.js` | Remove Dead Code | done, commit 0d6b1fc |
+| Duplicated expressions (animation replay ×3, open project id ×3) | `web/app.js`, `web/edition.js` | Extract Method | done, commit 9e4cd9c. A fourth copy remains (ledger 26) |
+| Dated and audit-tagged comments, one comment wrong about phones | all four scripts | Delete journal comments; reword | done, commit a2a9ec5 |
+| Dead CSS selectors (ledger 24) | CSS | Remove Dead Code, with screenshot proof | ticketed, Phase 3 |
+| One-letter names `t`, `p`, `c`, `i` in short callbacks | all | none | accepted: `t` is the translation function (see conventions); the others are short-scope callbacks |
 
 ## Sprout / Wrap Register
 Code added beside legacy (to fold back in later). Empty so far.
@@ -41,4 +53,14 @@ Code added beside legacy (to fold back in later). Empty so far.
 Set in Phase 6.
 
 ## Adopted Conventions
-Set in Phase 2. Project rules that already apply are in `CLAUDE.md` and `AGENTS.md`: both languages for every visible change, no publishing, branch unless the owner says push, every new `!important` paid for by removing one.
+Project rules that already apply are in `CLAUDE.md` and `AGENTS.md`: both languages for every visible change, no publishing, branch unless the owner says push, every new `!important` paid for by removing one.
+
+Readability rules adopted 2026-12-06 (Phase 2; owner approved; written rules only, no script enforces them). They apply to new and touched code:
+- **Comments say why, not when or who.** No date, audit number or round name in a code comment; the CHANGELOG holds that history.
+- **Numbers that affect logic get a named constant** with a one-line meaning. Breakpoints match the CSS. Constants live inside each file's own function wrapper, because the scripts are joined into one file and top-level names would clash.
+- **An expression repeated three times gets a helper.**
+- **An empty `catch` needs a one-line reason** (for example, storage can be blocked in private windows).
+- **No new fake-page guards** (`typeof x === 'function'`) in site code; if a test needs them, fix the test.
+- **Names:** `t` means the translation function everywhere. Other short names only in short callbacks.
+- **Dead code is deleted, not commented out**; Git remembers it.
+- Phase 2 score for `app.js`, `press.js`, `edition.js`: about 5/10 before, about 6.5/10 after. The remaining gaps are the three long functions and the template string, each in the Smell Inventory with a fix.
