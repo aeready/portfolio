@@ -76,7 +76,7 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [x] Fix ledger rows 1 and 2: owner chose B (both pages); fixed in commits 2574245 and c87e47a, test updated (agent, 2026-12-06)
 - [ ] Owner: decide the slide label wording ("new tab") in English and Korean, and whether to add `.gitattributes` for line endings (ledger rows 2 and 17)
 - [x] Pin `edition.js` before any phase touches it: two browser tests, 2026-12-06 (agent)
-- [ ] Owner: decide on bugs 18 and 19 (ledger): the covered "All previews" button needs a layout fix; releasing the loupe opens full screen (owner, then agent)
+- [x] Fix bugs 18 and 19 (ledger): video no longer covers "All previews"; loupe release no longer opens full screen (agent, 2026-12-06, commit 4b7c12b)
 - [ ] Phase 2 (readability) on the pinned code: `app.js`, `press.js` full-screen view, `edition.js` (agent, next phase)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
