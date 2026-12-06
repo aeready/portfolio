@@ -243,7 +243,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/reading-slide-03-optimized--1d241aacfafe.jpg",
     "previewTertiaryAlt": "Training presentation, slide 3 of 32.",
     "displayTitle": "Reading for Meaning",
-    "displayLabel": "Teacher training · Reading",
+    "displayLabel": "Reading workshop",
     "previewCaption": "Reading comprehension training for EFL educators",
     "previewIndices": [
       0,
@@ -270,7 +270,7 @@ window.PORTFOLIO_PROJECTS = [
       "previewCaption": "영어 교육자를 위한 읽기 이해 연수",
       "previewTertiaryAlt": "읽기 이해 지도 연수 슬라이드 3/32.",
       "displayTitle": "의미를 찾는 읽기",
-      "displayLabel": "교사 연수 · 읽기",
+      "displayLabel": "읽기 연수",
       "slides": [
         [
           "읽기 이해 지도 연수 슬라이드 1/32.",
@@ -692,7 +692,7 @@ window.PORTFOLIO_PROJECTS = [
       ],
       "previewTertiaryAlt": "바람과 소망을 표현하는 팝송에서 음악 활용 지점을 찾습니다.",
       "displayTitle": "영어 수업과 음악",
-      "displayLabel": "교사 연수 · 듣기",
+      "displayLabel": "듣기 연수",
       "materialsNote": "PDF는 정적 자료이며 원본에 포함된 오디오와 동영상은 제공되지 않습니다.",
       "evidence": "교사는 교과서 주제를 짧은 듣기 활동으로 바꾸고 직접 만든 슬라이드를 공유합니다."
     },
@@ -701,7 +701,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/music-workshop/wanting-wishing--44b09d6a2c5b.webp",
     "previewTertiaryAlt": "Finding music windows through pop songs about wanting and wishing.",
     "displayTitle": "Music in English Classes",
-    "displayLabel": "Teacher training · Listening",
+    "displayLabel": "Listening workshop",
     "previewSecondary": "assets/music-workshop/micro-listening--520af0aedaa7.webp",
     "previewIndices": [
       0,
@@ -922,7 +922,7 @@ window.PORTFOLIO_PROJECTS = [
       "materialsNote": "갤러리와 PDF에 개정된 16장 전체 발표 자료를 담았습니다.",
       "previewTertiaryAlt": "입문 교육, 지속적 CPD, 구조화된 멘토링, 실천 중심 학습, 공정한 접근성에 관한 제언.",
       "displayTitle": "입문 연수 이후의 전문성 개발",
-      "displayLabel": "연구 · 교사 전문성 개발",
+      "displayLabel": "교사 전문성 개발 연구",
       "source": "갤러리와 PDF에 16장 전체 발표 자료를 담았습니다."
     },
     "previewCaption": "Research, context & recommendations",
@@ -930,7 +930,7 @@ window.PORTFOLIO_PROJECTS = [
     "previewTertiary": "assets/teacher-development/preview-recommendations--a1e4091e4dda.webp",
     "previewTertiaryAlt": "Recommendations address induction, sustained CPD, structured mentoring, practice-based learning, and equitable access.",
     "displayTitle": "Beyond Teacher Induction",
-    "displayLabel": "Research · Teacher development",
+    "displayLabel": "Teacher development research",
     "previewSecondary": "assets/teacher-development/preview-epik-limitations--fe3e79aae444.webp",
     "previewIndices": [
       0,
@@ -1224,11 +1224,11 @@ window.PORTFOLIO_PROJECTS = [
         ]
       ],
       "displayTitle": "미국 문화 캠프",
-      "displayLabel": "학습 자료 · 캠프 교육과정",
+      "displayLabel": "캠프 교육과정",
       "previewTertiaryAlt": "미국 지도, 국기, 국가 상징과 주요 정보를 담은 USA Camp 국가 프로필 페이지."
     },
     "displayTitle": "USA Camp",
-    "displayLabel": "Learning materials · Camp curriculum",
+    "displayLabel": "Camp curriculum",
     "previewIndices": [
       0,
       5,
@@ -1242,7 +1242,7 @@ window.PORTFOLIO_PROJECTS = [
     "title": "첫 출근 했습니다! — Korean Office Survival Guide",
     "displayTitle": "Korean Office Survival Guide",
     "label": "Learning materials · Self-study book",
-    "displayLabel": "Learning materials · Self-study book",
+    "displayLabel": "Self-study book",
     "categories": [
       "curriculum"
     ],
@@ -1489,7 +1489,7 @@ window.PORTFOLIO_PROJECTS = [
       "title": "첫 출근 했습니다! — Korean Office Survival Guide",
       "displayTitle": "첫 출근 했습니다!",
       "label": "학습 자료 · 자습서",
-      "displayLabel": "학습 자료 · 자습서",
+      "displayLabel": "자습서",
       "audienceLabel": "직장에서 쓸 한국어를 배우는 성인 학습자",
       "format": "381쪽 독학 교재, 단어 카드 및 Anki 덱",
       "context": "비즈니스 한국어와 직장 내 의사소통",

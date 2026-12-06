@@ -267,44 +267,7 @@ html[lang="ko"] .project-card .wall-label > div { grid-template-columns: 7em 1fr
    Nothing runs under prefers-reduced-motion; nothing gates content on JS.
    ========================================================================== */
 
-/* ---------- Opening sequence: once per session (press-boot.js) ---------- */
-.press-intro-sheet { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  html.press-intro { --intro: 1000ms; }
-  html.press-intro .press-intro-sheet {
-    position: fixed; inset: 0; z-index: 2000;
-    display: grid; place-items: center;
-    background: var(--paper) var(--grain-ink) 0 0 / 320px 320px;
-    animation: sheet-feed 520ms var(--ease-plate) 880ms both;
-    cursor: pointer;
-  }
-  html.press-intro .press-intro-sheet.is-skipped { animation-duration: 200ms; animation-delay: 0ms; }
-  .press-plate {
-    position: absolute; left: 50%; top: 50%;
-    width: min(56vw, 360px); height: min(30vw, 190px);
-    translate: -50% -50%;
-  }
-  .press-plate--lime { background: var(--acid) var(--grain-ink) 0 0 / 320px; animation: plate-lime 640ms var(--ease-press) both; }
-  .press-plate--ink  { background: var(--ink) var(--grain-paper) 0 0 / 320px; animation: plate-ink 640ms var(--ease-press) 60ms both; }
-  .press-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(14vw, 84px); animation: mark-in 360ms var(--ease-press) 420ms both; }
-  .press-mark img { width: 100%; height: auto; display: block; }
-  .press-name {
-    position: absolute; left: 50%; top: calc(50% + min(15vw, 95px) + 28px); translate: -50% 0;
-    font: 700 clamp(1.5rem, 1rem + 2.4vw, 2.75rem)/1 var(--display); letter-spacing: .01em; text-transform: uppercase;
-    color: var(--ink); white-space: nowrap;
-    text-shadow: .06em .05em 0 var(--acid);
-    animation: name-print 420ms var(--ease-press) 360ms both;
-  }
-  .press-tick { position: absolute; width: 28px; height: 28px; border: 0 solid var(--ink); animation: mark-in 300ms var(--ease-press) 200ms both; }
-  .press-tick--tl { left: calc(50% - min(28vw, 180px) - 24px); top: calc(50% - min(15vw, 95px) - 24px); border-width: 1.5px 0 0 1.5px; }
-  .press-tick--br { left: calc(50% + min(28vw, 180px) - 4px); top: calc(50% + min(15vw, 95px) - 4px); border-width: 0 1.5px 1.5px 0; }
-
-  @keyframes plate-lime { from { transform: translate(-70vw, 18px); } 70% { transform: translate(14px, 10px); } to { transform: translate(7px, 7px); } }
-  @keyframes plate-ink  { from { transform: translate(70vw, -18px); } 70% { transform: translate(-6px, -3px); } to { transform: none; } }
-  @keyframes mark-in    { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
-  @keyframes name-print { from { clip-path: inset(0 100% 0 0); text-shadow: .3em .2em 0 var(--acid); } to { clip-path: inset(0 0 0 0); text-shadow: .06em .05em 0 var(--acid); } }
-  @keyframes sheet-feed { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
-
   /* ---------- Hero: printed in two passes ---------- */
   .hero-art { animation: roller 760ms var(--ease-plate) calc(var(--intro, 0ms) + 40ms) both; }
   .hero-art .hero-image { animation: settle 1100ms var(--ease-press) calc(var(--intro, 0ms) + 40ms) both; }
@@ -434,7 +397,7 @@ html[lang="ko"] .project-card .wall-label > div { grid-template-columns: 7em 1fr
 @media (max-width: 760px) { #contact::after { top: -30px; width: 52vw; } }
 
 /* Opening sequence: quarter-target registration marks at the sheet corners. */
-.press-tick { border: 0 !important; width: 56px !important; height: 44px !important; background: url('assets/riso/lib/quarter-target--0d756a39498b.webp') center / contain no-repeat; }
+
 @media (max-width: 760px) {
   .contact-section h2 { font-size: clamp(3rem, 2rem + 9vw, 4.5rem) !important; max-width: none !important; }
   html[lang="ko"] .contact-section h2 { font-size: clamp(2.25rem, 1.5rem + 6vw, 3.25rem) !important; }
@@ -676,7 +639,10 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 
 /* Ornament budget: about half. Gone: the small stickers and frames that
    competed with text (measured overlaps on tablet, phone and Korean desktop). */
-.flourish--cross, .flourish--circles, .flourish--bg-circles, .flourish--graph, .flourish--moon { display: none !important; }
+.flourish--cross,
+.flourish--circles,
+.flourish--bg-circles,
+.flourish--moon { display: none !important; }
 .contact-actions::before { content: none !important; }
 #project-dialog .gallery::before { content: none !important; }          /* X-tape sat on the cover */
 .project-card .artifact-arrangement::after { content: none !important; } /* tape strips sat on every cover */
@@ -814,7 +780,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
   font-size: clamp(4.25rem, 1.5rem + 12.5vw, 16rem) !important; line-height: .84 !important;
   padding: .02em .12em .04em !important; white-space: nowrap;
 }
-#home.hero--poster .hero-art-note { top: var(--s4, 32px) !important; bottom: auto !important; left: var(--edge) !important; }
 #home.hero--poster .hero-copy {
   display: grid !important; margin: 0 auto !important;
   padding: calc(clamp(4.25rem, 1.5rem + 12.5vw, 16rem) * .55 + var(--s4, 32px)) var(--gutter) 0 !important;
@@ -834,7 +799,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
   #home.hero--poster .hero-art { height: auto; aspect-ratio: 4 / 2.4 !important; } /* 22 Nov: phone collage has no empty paper below the book; 4 Dec: shorter (was 4 / 3.6) */
   #home.hero--poster .hero-art .hero-image { object-position: 50% 28%; }
   #home.hero--poster .hero-art .hero-name { left: 16px !important; font-size: clamp(3.25rem, 16.5vw, 5.5rem) !important; }
-  #home.hero--poster .hero-art-note { left: 16px !important; right: 16px; top: 16px !important; }
   #home.hero--poster .hero-copy { padding: calc(clamp(3.25rem, 16.5vw, 5.5rem) * .55 + 24px) var(--gutter) 0 !important; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'role' 'intro' 'proof' 'location' 'actions'; }
   #home.hero--poster .hero-copy > .hero-proof { flex-direction: row; }
   #home.hero--poster::after { display: none; }
@@ -1093,8 +1057,7 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 
 /* Each new page is laid down: a quick wipe, like a sheet onto the table. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sheet-down { from { clip-path: inset(0 0 100% 0); transform: translateY(-10px); } to { clip-path: inset(0 0 0 0); transform: none; } }
-}
+  }
 @media (max-width: 760px) {
   #project-dialog .gallery-stage { max-height: 64vh; }
   #project-dialog .gallery-controls button { min-width: 52px !important; min-height: 52px !important; }
@@ -1308,8 +1271,7 @@ html { overflow-x: clip; }
 }
 #project-dialog .gallery-stage > img { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sheet-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-}
+  }
 
 /* ==========================================================================
    Motion system v2 (17 Nov 2026). One rule: things are *printed* once,
@@ -1333,7 +1295,7 @@ html { overflow-x: clip; }
 .project-collection > .project-card:nth-child(7n+6) .artifact-arrangement { rotate: none !important; }
 /* The pile: square, ordered. The top print sits straight; the two behind
    it are set at a fixed ±2°, the same on every band (a system, not noise). */
-.project-collection > .project-card.project-card .artifact-main-frame { rotate: 0deg !important; }
+.project-collection > .project-card.project-card.is-big .artifact-main-frame { rotate: 0deg !important; } /* small covers tilt (owner, 6 Dec 2026) */
 .project-collection > .project-card.project-card .artifact-fixed { rotate: 2deg !important; }
 .project-collection > .project-card.project-card .artifact-fixed.artifact-tertiary { rotate: -2deg !important; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1469,7 +1431,7 @@ html { overflow-x: clip; }
    Fourth pass (17 Nov 2026)
    ========================================================================== */
 /* Proof numbers: always two columns, in both languages (labels wrap inside). */
-.hero .hero-proof { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px !important; }
+.hero .hero-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px !important; }
 .hero .hero-proof p { max-width: none !important; }
 #home.hero--poster .hero-copy > .hero-proof { flex-direction: unset; }
 @media (min-width: 1001px) { #home.hero--poster .hero-copy > .hero-proof { grid-template-columns: minmax(0, 1fr); } }
@@ -1628,18 +1590,21 @@ html { overflow-x: clip; }
    compact rows (thumbnail, label, title, arrow) so the 1 big · 3 small · 1 big
    rhythm still reads. Decorations behind cards are off. */
 @media (max-width: 760px) {
+  /* Makeover round 2 (6 Dec 2026, owner): phones show one card per row, cover whole on top
+     (landscape slides and portrait booklets were cropped in the old thumbnail rows, and too
+     small side by side). Desktop keeps the bento. Every card shows its number. */
   html body #project-grid > article.project-card.project-card { grid-column: 1 / -1 !important; }
   html body #project-grid > article.project-card.project-card.is-big,
   html body #project-grid > article.project-card.is-big ~ article.project-card.is-big { --big-cols: minmax(0, 1fr); --big-areas: 'head' 'media' 'copy'; grid-template-rows: auto auto auto !important; row-gap: 16px !important; padding: 22px 20px !important; }
   html body #project-grid > article.project-card.is-big .project-title { font-size: 2rem !important; }
   html body #project-grid > article.project-card.is-big .project-index { font-size: 2.75rem !important; }
-  html body #project-grid > article.project-card.project-card:not(.is-big) { grid-template-columns: 88px minmax(0, 1fr) !important; grid-template-rows: auto auto !important; grid-template-areas: 'media head' 'media copy' !important; gap: 4px 14px !important; padding: 14px !important; align-items: center !important; }
-  html body #project-grid > article.project-card:not(.is-big) .artifact-arrangement { aspect-ratio: 3 / 4 !important; align-self: stretch !important; }
-  html body #project-grid > article.project-card:not(.is-big) .artifact-main-frame img { object-fit: cover !important; object-position: top center !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-index { display: none !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-heading { grid-template-columns: minmax(0, 1fr); row-gap: 6px !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-title { font-size: 1.375rem !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-copy > p { display: none !important; }
+  html body #project-grid > article.project-card.project-card:not(.is-big) { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto auto !important; grid-template-areas: 'media' 'head' 'copy' !important; gap: 10px !important; padding: 14px 12px !important; align-items: start !important; }
+  html body #project-grid > article.project-card:not(.is-big) .artifact-arrangement { aspect-ratio: 16 / 10 !important; align-self: stretch !important; }
+  html body #project-grid > article.project-card:not(.is-big) .artifact-main-frame img { object-fit: contain !important; object-position: center !important; }
+  html body #project-grid > article.project-card:not(.is-big) .project-index { font-size: 1.75rem !important; }
+  html body #project-grid > article.project-card:not(.is-big) .project-heading { row-gap: 6px !important; }
+  html body #project-grid > article.project-card:not(.is-big) .project-heading { grid-template-areas: 'index' 'meta' 'title' !important; grid-template-columns: minmax(0, 1fr) !important; }
+  html body #project-grid > article.project-card:not(.is-big) .project-title { font-size: 1.25rem !important; }
   html body #project-grid > article.project-card:not(.is-big) .project-action { padding: 6px 12px !important; font-size: .9375rem !important; }
 }
 html body #project-grid > article.project-card::after { display: none !important; } /* no riso ornaments behind cards */

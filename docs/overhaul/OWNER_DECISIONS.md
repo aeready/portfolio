@@ -3,11 +3,11 @@
 Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 2026.
 
 ## Site-wide (17 Nov)
-- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges. Only the hero name has a text shadow.
+- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges and the small project covers (±1.5°, 6 Dec). Only the hero name has a text shadow.
 - Keep the dotted frames, riso decorations and cloudy texture. Two inks only; fine riso pieces only; Noto Sans body; reduced motion fully static.
-- Monospace only for tiny index labels. No special cursor. No "fonts and inks" colophon. Tagline ribbon and folio bar removed.
+- Monospace only for tiny index labels (FORMAT/AUDIENCE moved to sans sentence case, 6 Dec). No special cursor. No "fonts and inks" colophon. Tagline ribbon and folio bar removed.
 - Fonts: "Zine Condensed" = Open Sans Condensed Bold, "Zine Mono" = Noto Sans Mono. Favicon = AR outlines in that face (`favicon-ar-v3.svg` + PNGs).
-- Buttons: title face (condensed caps; Korean: reading face), like the phone menu. View moves only when itself hovered. Contact links are a numbered list.
+- Buttons: title face (condensed caps; Korean: reading face), like the phone menu. View moves only when itself hovered. Contact: lime band, Email as a solid purple bar, no 01/02/03 numbers (6 Dec).
 
 ## Projects
 - Order: Reading for Meaning, Music in English Classes, Clearer Global Communication, then the rest.
@@ -22,5 +22,11 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - Desktop: map left, timeline left → right on a wavy line, oldest first; no big years; no looping comet.
 - Compass Publishing (웅진컴퍼스): "Starting Dec 2026" / NEXT until the first day, then "Dec 2026–Present" / NOW. Teacher Trainer Mar–Dec 2026; English Teacher. Gangneung club removed.
 - Career cards lift on hover (no mouse tilt). Education: one card per degree; MSc has an IN PROGRESS corner badge.
-- Skills: clean panel, faint ruled lines only (no tilt, holes, tape, outlines; colours kept); EN/KO mixed, tool rows, strengths chips. Die-cut stickers rejected.
+- Skills: clean panel, faint ruled lines only (no tilt, holes, tape, outlines; colours kept); EN/KO mixed, tool tiles (6 Dec; logos keep original colours, owner: "the original colors make them recognizable"), strengths chips. Die-cut stickers rejected.
 - Registration grid on the Contact seam (torn circle removed).
+
+## Makeover rounds 1–2 (6 Dec 2026)
+- No opening sheet/loader. Hero name feeds in; strengths, tools and map route animate on scroll; phones get the card-to-page morph.
+- Project labels are short plain phrases (no chips). Phones: one full-width card per row, cover whole on top; desktop keeps the bento.
+- Phones: hero hides the 250+/30+ figures and "Now" line (they repeat the career cards); career cards are a swipe row that lights map pins.
+- Logos and seals stay in original colours (hard no on recolouring). LinkedIn mark back to original colours.

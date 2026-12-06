@@ -446,6 +446,15 @@
     card.addEventListener('focusin', () => light(card.dataset.job));
     card.addEventListener('focusout', () => light(''));
   });
+  // Makeover round 2 (6 Dec 2026): on phones the cards are a swipe row; the card in view lights its pins.
+  const phone = window.matchMedia?.('(max-width: 760px)');
+  if (phone && 'IntersectionObserver' in window && timeline) {
+    const swipe = new IntersectionObserver(entries => {
+      if (!phone.matches) return;
+      entries.forEach(e => { if (e.isIntersecting) light(e.target.dataset.job); });
+    }, {root: timeline, threshold: .6});
+    cards.forEach(card => swipe.observe(card));
+  }
 })();
 
 /* ---------- Background: motion for the map and the left-to-right timeline --

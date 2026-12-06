@@ -3,6 +3,17 @@
 Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `claude/colour-bands-polish`.
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
+
+## 6 Dec 2026 — Makeover round 2 (owner: "do it all")
+- Phones: projects one per row with whole covers (`press.css` phone block); every card numbered; small covers tilt ±1.5°.
+- Labels: `displayLabel` in `projects.js` rewritten EN+KO as plain phrases; chip styling removed (`edition.css` item 4).
+- Contact: lime band again, 6px rule, Email as purple bar, no counters; LinkedIn mark original colours.
+- Skills: sentence-case subheadings, tool tiles (2/3 across), FORMAT/AUDIENCE in sans.
+- Hero: faint lime misregistration on the name; phones hide `.hero-proof`.
+- Background: phone swipe row for career cards; `edition.js` lights pins for the card in view.
+- Cleanup: rules for 17 classes no longer in the markup and 6 unused @keyframes removed (!important 1265→1139 edition, 803→795 press); unused fonts moved to `archive/unused-assets/fonts/`; `404.html` loads `site.css`.
+- Undo: revert the round-2 commit.
+
 ## 4 December 2026 · Audit round 2: cohesion, function, visual (owner: "apply all")
 
 - **One card system at every width** (`press.css` grid block no longer desktop-only). Tablet: same bento. Phones: big cards stacked; the three small ones are compact rows (thumbnail, label, title, View). No riso ornaments behind cards. Full summaries (line clamps removed).
