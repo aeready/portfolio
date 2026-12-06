@@ -16,8 +16,10 @@ site served locally on port 8765:
     node scripts/qa/edition-page-characterization.cjs  # edition.js: tab title, focus, 02 / 05, sizes, thumbnail arrows, missing-project note, counters, menu bar, timeline, map
                                                     # both need `npm install` and Google Chrome; PINNED BUG lines record known bugs (docs/TECH-DEBT.md)
 
-    node scripts/qa/visual-regression.cjs capture .qa/before   # then change CSS, capture .qa/after, then:
-    node scripts/qa/visual-regression.cjs compare .qa/before .qa/after   # 39 screenshots, byte compare; IDENTICAL for a pure refactor
+    node scripts/qa/visual-regression.cjs capture .qa/before   # then change code, capture .qa/after, then:
+    node scripts/qa/visual-regression.cjs compare .qa/before .qa/after   # 71 screenshots (starts its own server, uses Chrome); SAME for a pure refactor
+                                                    # a changed file is measured pixel by pixel; under 0.2% of pixels counts as run-to-run noise
+    npm run check                                   # every automatic check in one go (add -- --quick to skip the browser tests)
 
 Expected output for the first two is just "audit done" / nothing (the only allowed
 "over" entries are the big H2 headings whose slide-in starts off-screen, and a
