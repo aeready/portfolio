@@ -182,6 +182,12 @@
     }
     renderSlide();
   }
+  // Plays the slide-change animation again: remove the class, force a reflow so the browser notices, add it back.
+  function replayEnterAnimation(element) {
+    element.classList.remove('slide-enter');
+    void element.offsetWidth;
+    element.classList.add('slide-enter');
+  }
   function renderSlide() {
     if (!activeProject) return;
     if (isSpread()) slideIndex = spreadStart(slideIndex);
@@ -259,11 +265,7 @@
       if (!img.complete) showImageStatus('imageLoading', true);
       else if (!img.naturalWidth) img.onerror();
     }, SLIDE_LOADING_DELAY_MS);
-    if (changed) {
-      img.classList.remove('slide-enter');
-      void img.offsetWidth;
-      img.classList.add('slide-enter');
-    }
+    if (changed) replayEnterAnimation(img);
     // Second page of a spread (or a blank left page beside the cover).
     const spread = isSpread();
     const pair = spread && (slideIndex > 0 || startsWithSpread()) && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
@@ -273,7 +275,7 @@
       partner.classList.toggle('is-blank', !pair);
       partner.src = pair ? pair[0] : src; partner.alt = pair ? pair[1] : '';
       if (!pair) partner.setAttribute('aria-hidden', 'true'); else partner.removeAttribute('aria-hidden');
-      if (changed) { partner.classList.remove('slide-enter'); void partner.offsetWidth; partner.classList.add('slide-enter'); }
+      if (changed) replayEnterAnimation(partner);
     } else if (partner) partner.replaceWith();
     // Last page of a booklet alone on the left: the facing page reads "The end!".
     let endPage = typeof stage.querySelector === 'function' ? stage.querySelector('#gallery-end') : null;
@@ -289,7 +291,7 @@
       if (dims && endPage.style) endPage.style.aspectRatio = `${dims.width} / ${dims.height}`;
       const endText = endPage.querySelector('.gallery-end-text');
       if (endText && endText.textContent !== t('theEnd')) endText.textContent = t('theEnd');
-      if (showEnd && changed) { endPage.classList.remove('slide-enter'); void endPage.offsetWidth; endPage.classList.add('slide-enter'); }
+      if (showEnd && changed) replayEnterAnimation(endPage);
     }
     stage.classList?.toggle('is-end', showEnd);
     stage.classList?.toggle('is-spread', spread);

@@ -17,6 +17,8 @@
   const LOUPE_HOLD_MS = 220;              // press and hold this long to start magnifying
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  // The id of the open project: from the page history, or from the address when a link opened it directly.
+  const openProjectId = () => history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
 
   /* ---------- Contact sheet: every page of the gallery at once ---------- */
   // A top-level modal <dialog> (sibling of #project-dialog, not nested in it): the browser stacks it in the
@@ -180,7 +182,7 @@
   dialog.append(folio);
   const buildFolio = () => {
     // The project's own numeral from its band (word order differs between languages in "3 of 7").
-    const currentId = history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
+    const currentId = openProjectId();
     const num = document.getElementById('explore-' + currentId)?.querySelector('.project-index')?.textContent.trim() || '';
     const title = (detail.querySelector('#project-title')?.textContent || '').trim();
     folio.innerHTML = `<span>Anna Ready · ${esc(ui().portfolio || 'Portfolio')}</span><span>${num ? esc(num) + ' · ' : ''}${esc(title)}</span>`;
@@ -221,7 +223,7 @@
     // Previous and Next both show the neighbour's number, name and cover (audit F11);
     // no wrap-around: Previous is hidden on the first project, Next on the last (F12).
     const all = [...document.querySelectorAll('.project-collection > .project-card')];
-    const currentId = history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
+    const currentId = openProjectId();
     let cards = all.filter(c => !c.hidden && getComputedStyle(c).display !== 'none');
     if (!cards.some(c => c.dataset.projectCard === currentId)) cards = all;
     const i = cards.findIndex(c => c.dataset.projectCard === currentId);
@@ -643,13 +645,14 @@
   const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const dialog = document.getElementById('project-dialog');
   const detail = document.getElementById('project-detail');
+  const openProjectId = () => history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
 
   // 1. "03 / 07" between Previous and Next, and a thin ink progress line.
   const syncPosition = () => {
     if (!dialog?.open || !detail) return;
     const foot = detail.querySelector('.detail-footer');
     const cards = [...document.querySelectorAll('.project-collection > .project-card')].filter(c => !c.hidden && getComputedStyle(c).display !== 'none');
-    const id = history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
+    const id = openProjectId();
     let list = cards.some(c => c.dataset.projectCard === id) ? cards : [...document.querySelectorAll('.project-collection > .project-card')];
     const i = list.findIndex(c => c.dataset.projectCard === id);
     if (!foot || i < 0) return;
