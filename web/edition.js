@@ -107,11 +107,9 @@
      existing section nodes are moved, not copied, so app.js stays the
      source of truth and a language switch rebuilds everything. */
   let cabinetSeq = 0;
-  const buildCabinet = () => {
-    const story = detail.querySelector('.detail-story');
-    if (!story || story.querySelector('.ed-cabinet')) return;
-    // Four files on every project: My role, Brief, Design choices, Evidence.
-    // Sections are moved, not rewritten; merged ones keep their own sub-heading.
+  // Sorts the story sections into four files on every project: My role, Brief, Design choices, Evidence.
+  // Sections are moved, not rewritten; merged ones keep their own sub-heading. Returns the files that have content.
+  const sortSectionsIntoFiles = story => {
     const L = ui();
     const buckets = [
       {title: '', nodes: []},
@@ -140,7 +138,10 @@
     put(1, later.details);
     [later.evidence, later.callout, later.credit, later.source].forEach(n => put(3, n));
     const items = buckets.filter(b => b.nodes.length && b.title);
-    if (items.length < 2) return;
+    return items;
+  };
+  // One card per file: a numbered heading and a body that holds the moved sections.
+  const buildFileCards = items => {
     const tones = ['ink', 'cream', 'cream', 'cream']; // colour by rank
     const id = ++cabinetSeq;
     const cab = el('div', 'ed-cabinet');
@@ -163,6 +164,10 @@
       card.append(head, body);
       cab.append(card);
     });
+    return cab;
+  };
+  // Puts the cabinet at the top of the story and tidies what is left behind.
+  const placeCabinet = (story, cab) => {
     story.prepend(cab);
     // Put the files after the cabinet in the page itself, so Tab and
     // screen-reader order match what is on screen (CSS order already shows it there).
@@ -177,6 +182,13 @@
       const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { cab.classList.remove('is-waiting'); cab.classList.add('is-dealt'); io.disconnect(); } }, {root: dialog, threshold: .15});
       io.observe(cab);
     }
+  };
+  const buildCabinet = () => {
+    const story = detail.querySelector('.detail-story');
+    if (!story || story.querySelector('.ed-cabinet')) return;
+    const items = sortSectionsIntoFiles(story);
+    if (items.length < 2) return;
+    placeCabinet(story, buildFileCards(items));
   };
 
   /* ---------- Folio: running foot, like the page line of a magazine ------ */
