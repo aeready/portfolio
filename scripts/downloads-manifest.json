@@ -1,0 +1,38 @@
+{
+  "assets/reading-for-meaning.pdf": {
+    "bytes": 6086082,
+    "sha256": "cd50b9f442303d9225352cf0347c112e32d7f0bf02c3a7480da73d796004e1bf"
+  },
+  "assets/being-a-bee-sample.pdf": {
+    "bytes": 1324529,
+    "sha256": "6dd60b4a0e3d5d23a8cb83b02b0ff3833e2d52f4260b80b39a80db322d3d806c"
+  },
+  "assets/epik-workshop-full.pdf": {
+    "bytes": 21511125,
+    "sha256": "40d42fa044934ddbff23d47a134f12be0b0da8354ca589c8da13ae3fd7c03720"
+  },
+  "assets/epik-course-guide.pdf": {
+    "bytes": 1492298,
+    "sha256": "0d243d8285965b1c2be1331e3148c92dd576c088ca3bf5506ecb1c39cc213054"
+  },
+  "assets/downloads/teacher-development-final.pdf": {
+    "bytes": 73589192,
+    "sha256": "6eee0cd310832fab585a30d581660b724d88a227b8c8196a6144ff780f3e994f"
+  },
+  "assets/downloads/usa-camp-book.pdf": {
+    "bytes": 12962063,
+    "sha256": "2b9d68749af6668601511fbb18e93b0060207962185806c8857245231647c8e3"
+  },
+  "assets/downloads/korean-office-survival-guide.pdf": {
+    "bytes": 21455781,
+    "sha256": "c36daa9c5df5f9c7a0056e22f879e2a7a5c323f2461b78d013c2d127428a3dbe"
+  },
+  "assets/downloads/korean-office-flashcards.pdf": {
+    "bytes": 8956139,
+    "sha256": "7d496fbba46562a1236b4ae3ba1c8a0115492dd1f7020a297dba65245ab66d28"
+  },
+  "assets/downloads/korean-office-anki.apkg": {
+    "bytes": 70759,
+    "sha256": "7679a22c78ea7b0ab228e8a1bb1d44bab34dc087ca40a9e117ca05449fc1c363"
+  }
+}
