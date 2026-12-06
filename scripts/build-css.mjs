@@ -12,7 +12,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
-export const ORDER = ['style.css', 'overhaul-v2.css', 'refine.css', 'press.css', 'edition.css', 'stage.css', 'sections.css', 'fixes.css'];
+export const ORDER = ['style.css', 'overhaul-v2.css', 'refine.css', 'press.css', 'edition.css', 'stage.css', 'sections.css', 'phone.css', 'fixes.css'];
 
 // String- and url()-aware minifier. Only removes comments and redundant whitespace around { } ; , and newlines.
 export function minify(css) {

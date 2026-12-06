@@ -1,0 +1,84 @@
+/* phone.css — the phone pass (mobile audit, 6 Dec 2026; docs/overhaul/MOBILE_AUDIT_2026-12.md).
+   Phones only (760 px and narrower). Owner's brief: bolder, tactile, bouncy, less beige and less text.
+   Loads after sections.css, before fixes.css. No !important here: every rule wins by specificity
+   (html body #id ...), so this sheet can be read and removed on its own.
+   Undo: remove 'phone.css' from ORDER in scripts/build-css.mjs and `npm run build`. */
+
+@media (max-width: 760px) {
+  /* Project cards: see the phone block in press.css ("Mobile audit, 6 Dec 2026"), which holds the winning rules. */
+
+  /* ---------- Hero (C18, C21, U3) ----------
+     The buttons come straight after the role, so the first screen has something to tap; the bio follows them.
+     The credentials row drops to label size so it stops competing with the headings. */
+  html body #home.hero.hero--poster .hero-copy { grid-template-areas: 'role' 'location' 'actions' 'intro' 'proof'; }
+  html body #home.hero .hero-copy > .intro { margin-top: 28px; font-size: 1.0625rem; line-height: 1.55; }
+  html body #home.hero .hero-copy > .location > span { font-size: 1rem; }
+
+  /* ---------- Rhythm (C19, C21) ---------- */
+  html body #work.work-section { padding-top: 48px; }
+  html body main p { line-height: 1.55; }
+  html[lang="ko"] body main p { line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+  html body main :is(h1, h2, h3) { text-wrap: balance; }
+  html body main p { text-wrap: pretty; }
+
+  /* ---------- Tool logos (B15): wordmarks get a wider box so they read as large as the symbols ---------- */
+  html body #background .tools-grid .tool-mark:has(img[src*="canva"], img[src*="adobe"]) { width: 88px; }
+  html body #background .tools-grid .tool-mark img:is([src*="canva"], [src*="adobe"]) { width: 88px; height: 40px; object-position: left center; }
+}
+
+/* ===== Motion, phones (mobile audit D/E, research picks R1–R10, 6 Dec 2026) =====
+   Owner: "bouncy and tactile and unique, not just scroll down and it unfades". Things behave like
+   paper, ink and stamps: they press down, land with a bounce, pile up and print slightly out of register.
+   Nothing is tilted at rest (owner decision). Springs come from --spring in stage.css.
+   QA freezes all of this with window.__PORTFOLIO_STATIC__ (no .rv / .is-in classes are added then). */
+@media (max-width: 760px) {
+  /* R1 Rubber-stamp press: anything you tap sinks and springs back (feedback on press, not release). */
+  html body :is(.button, .hero-actions > a, .project-action, .gallery-tabs button, .gallery-controls button, .ed-file-toggle, .contact-actions > .button, .email-link, .tools-grid > li, .header-tools > *, .menu-toggle) {
+    transition-property: scale, background-color, color, opacity; transition-duration: 520ms, 200ms, 200ms, 200ms; transition-timing-function: var(--spring), ease, ease, ease;
+  }
+  html body :is(.button, .hero-actions > a, .project-action, .gallery-tabs button, .gallery-controls button, .ed-file-toggle, .contact-actions > .button, .email-link, .tools-grid > li, .header-tools > *, .menu-toggle):active { scale: .94; transition-duration: 70ms; }
+  html body #project-grid > article.project-card:active { scale: .985; transition: scale 90ms ease-out; }
+  html body #project-grid > article.project-card { transition: scale 560ms var(--spring); }
+
+  /* R2 A pile of prints: each card stops when its foot reaches the bottom of the screen (or under the
+     header if it is short) and the next card slides over it, casting a soft shadow. --card-h comes from home-motion.js. */
+  html body #project-grid > article.project-card.project-card {
+    position: sticky; top: min(64px, calc(100svh - var(--card-h, 100svh) - 10px));
+    box-shadow: 0 -18px 32px -12px rgb(40 22 45 / .35);
+  }
+
+  /* R3 Cards land, they don't fade: they drop in from below and overshoot a little. */
+  html.rv-on body #project-grid > article.project-card.rv:not(.is-in) { opacity: 0; translate: 0 64px; }
+  html.rv-on body #project-grid > article.project-card.rv.is-in { animation: ph-land 760ms var(--spring) both; }
+  @keyframes ph-land { from { opacity: 0; translate: 0 64px; scale: .96; } 30% { opacity: 1; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+  /* R4 The big number is stamped on: it lands large and faint, then thumps into place. */
+  html.rv-on body #project-grid > article.project-card.rv.is-in .project-index { animation: ph-stamp 680ms var(--spring) 260ms both; }
+  @keyframes ph-stamp { from { opacity: 0; scale: 1.9; } 40% { opacity: 1; } to { opacity: 1; scale: 1; } }
+
+  /* R5 Two-ink misregistration: section headings print with the lime pass off, then pull into register. */
+  html.rv-on body .rv.is-in h2 { animation: v2-mask-up 820ms var(--ease-press) both, ph-register 1300ms var(--spring) 250ms both; }
+  @keyframes ph-register { from { text-shadow: -.16em .1em 0 rgb(214 223 102 / .95); } to { text-shadow: .035em .03em 0 rgb(214 223 102 / .9); } }
+
+  /* R6 Badges are rubber stamps: NOW and IN PROGRESS thump down when they arrive. */
+  html body .ph-stampable { opacity: 0; }
+  html body .ph-stampable.is-stamped { animation: ph-badge 620ms var(--spring) both; }
+  @keyframes ph-badge { from { opacity: 0; scale: 2.2; } 35% { opacity: 1; } to { opacity: 1; scale: 1; } }
+
+  /* R7 Ink roller: a lime band under the header fills as you read down the page. */
+  html body .ph-roller { position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--acid); transform-origin: 0 50%; pointer-events: none; animation: ph-roll linear both; animation-timeline: scroll(root block); }
+  @keyframes ph-roll { from { scale: 0 1; } to { scale: 1 1; } }
+
+  /* R8 Career cards: the one in view sits full size, its neighbours step back. */
+  html body #background .timeline.ph-snap > article { scale: .93; transition: scale 560ms var(--spring); }
+  html body #background .timeline.ph-snap > article.is-snapped { scale: 1; }
+
+  /* R9 Tap the ANNA READY bar: the inks jiggle out of register and settle. */
+  html body #home .hero-name.ph-jiggle { animation: ph-jiggle 720ms var(--spring); }
+  @keyframes ph-jiggle { 0% { translate: 0 0; } 20% { translate: -6px 3px; text-shadow: .12em .1em 0 rgb(243 235 221 / .35), -.14em -.09em 0 rgb(214 223 102 / .8); } 45% { translate: 4px -2px; } 100% { translate: 0 0; } }
+
+  /* R10 Tool tiles flip like a flashcard when tapped (the description shows on focus). */
+  html body #background .tools-grid > li { perspective: 700px; }
+  html body #background .tools-grid > li:focus-within, html body #background .tools-grid > li:focus { animation: ph-flip 560ms var(--spring); }
+  @keyframes ph-flip { from { rotate: y 0deg; } 50% { rotate: y 90deg; } to { rotate: y 0deg; } }
+}

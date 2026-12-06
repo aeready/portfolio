@@ -468,8 +468,8 @@ html[lang="ko"] .contact-section .contact-actions > .button { font-size: clamp(1
 .contact-section h2 { font-size: clamp(3.25rem, 1.5rem + 4.6vw, 6.5rem) !important; }
 html[lang="ko"] .contact-section h2 { font-size: clamp(2.5rem, 1.2rem + 3.4vw, 4.5rem) !important; }
 /* The LinkedIn mark sits by the arrow so all three labels start on the same line. */
-.contact-section .contact-actions > .button .linkedin-mark { margin: 0 0 0 auto !important; position: static !important; order: 1; }
-.contact-section .contact-actions > .button:has(.linkedin-mark) > [aria-hidden="true"] { order: 2; margin-left: 12px; }
+.contact-section .contact-actions > .button .linkedin-mark { margin: 0 0 0 .4em !important; position: static !important; order: 1; }   /* sits right after the word (audit B16) */
+.contact-section .contact-actions > .button:has(.linkedin-mark) > [aria-hidden="true"] { order: 2; margin-left: auto; }
 @media (min-width: 761px) {
   .contact-section h2 { font-size: clamp(3rem, 1.2rem + 3.4vw, 5rem) !important; white-space: nowrap; text-align: left !important; }
   .contact-section h2 * { display: inline !important; }
@@ -701,7 +701,7 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
   #project-dialog #slide-count .count-total { font-size: 1.125rem; }
   #project-dialog #slide-count .count-source { display: none !important; }
   #project-dialog .gallery-controls > div { order: 3; gap: 6px !important; }
-  #project-dialog .gallery-controls > div button { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; }
+  #project-dialog .gallery-controls > div button { min-width: 52px !important; min-height: 52px !important; width: 52px !important; height: 52px !important; }   /* same height as All pages (audit G3) */
   #project-dialog .gallery-controls .ed-sheet-open { order: 2; grid-row: auto; padding: 0 8px; min-height: 44px; }
   #project-dialog .gallery-controls .ed-sheet-label { font-size: .8125rem; }
   #project-dialog .gallery-controls .ed-sheet-icon { display: none; }
@@ -1082,6 +1082,16 @@ html[lang="ko"] .work-map .map-label { font: 700 16px/1 var(--read) !important; 
 .work-map .map-label[data-key="suwon"] { rotate: -4deg; }
 .work-map .map-label[data-key="pyeongchang"] { rotate: 6deg; }
 .work-map .map-label[data-key="gangneung"] { rotate: -6deg; }
+/* Phones: straight labels with a wider paper halo, two nudged clear of the coast and route (mobile audit A8, 6 Dec). */
+@media (max-width: 1000px) {
+  .work-map .map-label[data-key] { rotate: 0deg; stroke-width: 7px; }
+  .work-map .map-label[data-key="suwon"] { translate: 16px 2px; }
+  /* Unlit places dim their ink, not the whole label, so the halo still hides the coast and route behind them. */
+  .work-map[data-lit]:not([data-lit=""]) .map-label[data-job] { opacity: 1; fill: rgb(73 43 81 / .4); }
+  .work-map[data-lit="compass"]:not(#_) .map-label[data-job="compass"],
+  .work-map[data-lit="gige"]:not(#_) .map-label[data-job="gige"],
+  .work-map[data-lit="teacher"]:not(#_) .map-label[data-job="teacher"] { fill: var(--ink); }
+}
 @media (hover: hover) and (pointer: fine) {
   .work-map .map-label { opacity: 0 !important; scale: .85; }
   .work-map:hover .map-label,
@@ -2143,7 +2153,6 @@ html[lang="ko"] #background .tools-grid li:nth-child(6) .tool-korean {
   #background .credential-copy p { font-size: 1.05rem; }
   #background .credential .degree-badge { top: -8px; right: 12px; padding: 5px 8px; rotate: 5deg; font-size: .9rem; }
   #background .credential .degree-note { margin-top: 6px; padding: 3px 6px; font-size: .875rem; }
-  #background .credential--msc .degree-note { padding-inline: 0; }
   #background .skills-directory { display: flex; flex-direction: column; gap: 0; margin-top: 26px; }
   #background .skills-directory > .skills-heading { order: 1; margin: 24px 0 14px; border-bottom: 0; padding-bottom: 0; font-size: clamp(2.75rem, 8vw, 3.5rem); }
   #background .skills-heading .folio-highlight { padding: 0; background: none; color: var(--ink); }
@@ -2465,7 +2474,12 @@ html body #project-dialog .gallery.gallery > .gallery-tabs .gallery-tabs-label {
 
 /* 6 Dec 2026 (owner, makeover round 2): Contact is lime and bold again, under a thick purple rule
    (was a cream band from 4 Dec). Undo: background back to var(--paper-deep), border 3px. */
-html body #contact.contact-section { background: var(--acid) !important; border-top: 6px solid var(--ink); padding-bottom: 72px !important; }
+html body #contact.contact-section { background: var(--acid) !important; border-top: 6px solid var(--ink); padding-bottom: clamp(40px, 9vw, 72px) !important; }   /* 40 px on phones: less empty lime under the last row (audit C19) */
+/* Phones: no ink seam (it doubled the header rule), less empty lime under the last row, room above 한국어 가능 (audit A6, B17, C19). */
+@media (max-width: 760px) {
+  html body #contact.contact-section { border-top: 0; }
+  #contact .contact-section > div > p span[lang="ko"], #contact > div > p > span[lang="ko"] { display: inline-block; margin-top: 8px; }
+}
 html body #contact .contact-actions > .button.outline:not(:hover) { background: transparent !important; }
 #background::after { display: none; }
 #contact::before, #contact::after, .flourish--footer-cross, .flourish--moon { display: none !important; }
@@ -2485,15 +2499,15 @@ html body #contact .contact-actions > .button.outline:not(:hover) { background: 
     /* Strengths: each lime highlight is drawn in like a marker stroke as it scrolls in. */
     #background .expertise-list .highlight-lime {
       background: linear-gradient(var(--acid), var(--acid)) no-repeat 0 0 / 100% 100%;
-      animation: mk-marker linear both; animation-timeline: view(); animation-range: entry 20% cover 40%;
+      animation: mk-marker linear both; animation-timeline: view(); animation-range: entry 20% entry 70%;   /* done once the chip is fully on screen (was cover 40-55%: unfinished mid-screen) */
     }
-    #background .expertise-list li:nth-child(2) .highlight-lime { animation-range: entry 30% cover 45%; }
-    #background .expertise-list li:nth-child(3) .highlight-lime { animation-range: entry 40% cover 50%; }
-    #background .expertise-list li:nth-child(4) .highlight-lime { animation-range: entry 50% cover 55%; }
+    #background .expertise-list li:nth-child(2) .highlight-lime { animation-range: entry 30% entry 80%; }
+    #background .expertise-list li:nth-child(3) .highlight-lime { animation-range: entry 40% entry 90%; }
+    #background .expertise-list li:nth-child(4) .highlight-lime { animation-range: entry 50% entry 100%; }
     @keyframes mk-marker { from { background-size: 0% 100%; } }
 
     /* Tools: rows slide in one after another. */
-    #background .tools-grid > li { animation: mk-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+    #background .tools-grid > li { animation: mk-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     @keyframes mk-rise { from { opacity: .001; translate: 0 18px; } }
 
     /* Map: the dashed route draws itself as the map scrolls into view. */
@@ -2532,14 +2546,24 @@ html body #background .tools-grid .tool-description { font-size: .875rem; line-h
 /* Phones: career cards become a sideways swipe row, one card at a time with the next peeking in. */
 @media (max-width: 760px) {
   html body #background .timeline {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% - 30px); gap: 12px;   /* the next card shows only its colour edge, never sliced words (audit A7) */
     grid-template-columns: none !important; grid-template-rows: none !important;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     padding-bottom: 12px; scrollbar-width: thin;
   }
   html body #background .timeline > article { scroll-snap-align: start; margin: 0 !important; grid-row: 1 !important; grid-column: auto !important; }
   html body #background .timeline::before { display: none; }
+  html body #background .timeline { scrollbar-width: none; padding-bottom: 0; }
+  #background .tl-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 0; }
+  #background .tl-dots > span { width: 8px; height: 8px; background: rgb(73 43 81 / .25); transition: width 420ms var(--spring), background-color 200ms var(--ease-out); }
+  #background .tl-dots > span.is-on { width: 24px; background: var(--ink); }
+  /* The pin of the card in view hops as it lights. */
+  .work-map[data-lit="compass"] .map-pin[data-job="compass"] .map-pin-body,
+  .work-map[data-lit="gige"] .map-pin[data-job="gige"] .map-pin-body,
+  .work-map[data-lit="teacher"] .map-pin[data-job="teacher"] .map-pin-body { animation: tl-pin-hop 620ms var(--spring); transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes tl-pin-hop { 0% { translate: 0 0; } 35% { translate: 0 -9px; } 100% { translate: 0 0; } }
 }
+@media (min-width: 761px) { #background .tl-dots { display: none; } }
 
 /* Hero name: a faint lime ghost slips up-left of the letters, like a two-colour print out of register.
    The existing paper shadow stays; this only adds a second layer. */
@@ -2552,9 +2576,7 @@ html body #home.hero--poster .hero-name { text-shadow: .022em .022em 0 rgb(243 2
   html body #home .hero-copy .location { gap: 6px 14px; }
 }
 
-/* Small project covers sit like pinned paper: alternate slight tilts (owner approved, 6 Dec 2026). */
-#project-grid > article.project-card:not(.is-big) .artifact-main-frame { rotate: -1.5deg; }
-#project-grid > article.project-card:not(.is-big):nth-of-type(odd) .artifact-main-frame { rotate: 1.5deg; }
+/* Small project covers no longer tilt (owner, 6 Dec 2026: "no tilted cards in the gallery bento"). */
 
 /* ===== Riso layer back on desktop (owner, 6 Dec 2026: "we used to have them") =====
    7 Dec 2026 (owner: "too much"): the pieces on the project cards, the colour bars beside the Projects heading

@@ -3,7 +3,7 @@
 Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 2026.
 
 ## Site-wide (17 Nov)
-- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges and the small project covers (±1.5°, 6 Dec). Only the hero name has a text shadow.
+- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges. Project covers do not tilt on any width (owner, 6 Dec 2026, mobile audit: "no tilted cards in the gallery bento"; replaces the ±1.5° cover tilt). Only the hero name has a text shadow.
 - Riso (7 Dec, owner: "too much"): none on the project cards, Skills or Contact; only the halftone behind PROJECTS, the hero artwork and the stage pieces (ribbon, stamp, tape, arrow) remain. Keep the dotted frames and cloudy texture. Two inks only; fine riso pieces only; Noto Sans body; motion for everyone: the owner removed reduced-motion support on 7 Dec 2026 ("i want motion and fluidity and fun"); the site no longer reads the visitor's setting. Springs and bounce are welcome.
 - Monospace only for tiny index labels (FORMAT/AUDIENCE moved to sans sentence case, 6 Dec). No special cursor. No "fonts and inks" colophon. Tagline ribbon and folio bar removed.
 - Fonts: "Zine Condensed" = Open Sans Condensed Bold, "Zine Mono" = Noto Sans Mono. Favicon = AR outlines in that face (`favicon-ar-v3.svg` + PNGs).
@@ -11,7 +11,7 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 
 ## Projects
 - Order: Reading for Meaning, Music in English Classes, Clearer Global Communication, then the rest.
-- Bands: colours cycle lime → aubergine → cream by position as shown (also when filtered), via `data-tone`. One layout for all (work one side, text the other, alternating); bands size to content with View visible; cover plus the two other samples all fully visible.
+- Bands: colours cycle lime → aubergine → cream by position as shown (also when filtered), via `data-tone` (`TONES` in `cards.js`; re-confirmed by the owner 6 Dec 2026 after the code had drifted to ink/cream/cream/cream/lime). One layout for all (work one side, text the other, alternating); bands size to content with View visible; cover plus the two other samples all fully visible.
 - Project pages: gallery and controls visible together (desktop, 22 Nov: compact title strip, work centred on paper, one control bar under it; phones: one-row top bar, compact strip). No Close button (Back only). Click the image to zoom.
 - **Stage layout (7 Dec, desktop, owner's brief): the work is on screen the moment a project opens. Slim title strip, one row of gallery tabs + controls, the work, thumbnails, and a dock of four folder tabs whose aubergine sheets rise over the work. "At a glance" is dropped on desktop (the Brief and Role sheets say the same). This replaces the 2×2 card bento on desktop; phones still stack the four cards.**
 - File cabinet: coloured cards, Korean spines upright, four cards on every project: My role, Project brief, Design choices, What it includes / 구성 (was "Evidence"; rename back when real outcomes are added). On desktop these four are the folder tabs above.

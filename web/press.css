@@ -1566,8 +1566,10 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card :is(.artifact-fixed, .preview-papers > :not(.artifact-main-frame), .artifact-arrangement > :not(.project-cover)) { display: none !important; }
   html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::before,
   html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::after { content: none !important; display: none !important; }
+  @media (min-width: 761px) {   /* phones show the real cover at its own shape (mobile audit C20) */
   html body #project-grid > article[data-project-card="usa-camp-workbook"] .preview-papers { display: none !important; }
   html body #project-grid > article[data-project-card="usa-camp-workbook"] .artifact-arrangement { background: var(--paper) url("assets/previews/usa-camp-booklet-01-960--0ee2933b9ab6.webp") center / contain no-repeat !important; }
+  }
   html body #project-grid > article.project-card .project-copy { grid-area: copy !important; position: static !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 14px !important; }
   html body #project-grid > article.project-card .project-copy > p { display: block !important; margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; max-width: 46ch !important; }
   html body #project-grid > article.project-card .project-copy .wall-label { display: none !important; }
@@ -1582,21 +1584,25 @@ html { overflow-x: clip; }
    compact rows (thumbnail, label, title, arrow) so the 1 big · 3 small · 1 big
    rhythm still reads. Decorations behind cards are off. */
 @media (max-width: 760px) {
-  /* Makeover round 2 (6 Dec 2026, owner): phones show one card per row, cover whole on top
-     (landscape slides and portrait booklets were cropped in the old thumbnail rows, and too
-     small side by side). Desktop keeps the bento. Every card shows its number. */
-  html body #project-grid > article.project-card.project-card { grid-column: 1 / -1 !important; }
+  /* Mobile audit, 6 Dec 2026 (replaces makeover round 2 here): every card has ONE layout (B9, B12):
+     the work first at its own shape (portrait books run tall, no 16:9 box or paper bands: owner, C20),
+     then a big outlined number over the cover's edge with the label, the title, the blurb and one
+     full-width View bar (B11). Format/Audience stay on the project page (less text on the card). */
+  html body #project-grid > article.project-card.project-card,
   html body #project-grid > article.project-card.project-card.is-big,
-  html body #project-grid > article.project-card.is-big ~ article.project-card.is-big { --big-cols: minmax(0, 1fr); --big-areas: 'head' 'media' 'copy'; grid-template-rows: auto auto auto !important; row-gap: 16px !important; padding: 22px 20px !important; }
-  html body #project-grid > article.project-card.is-big .project-title { font-size: 2rem !important; }
-  html body #project-grid > article.project-card.is-big .project-index { font-size: 2.75rem !important; }
-  html body #project-grid > article.project-card.project-card:not(.is-big) { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto auto !important; grid-template-areas: 'media' 'head' 'copy' !important; gap: 10px !important; padding: 14px 12px !important; align-items: start !important; }
-  html body #project-grid > article.project-card:not(.is-big) .artifact-arrangement { aspect-ratio: 16 / 10 !important; align-self: stretch !important; }
-  html body #project-grid > article.project-card:not(.is-big) .artifact-main-frame img { object-fit: contain !important; object-position: center !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-index { font-size: 1.75rem !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-heading { row-gap: 6px !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-heading { grid-template-areas: 'index' 'meta' 'title' !important; grid-template-columns: minmax(0, 1fr) !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-title { font-size: 1.25rem !important; }
-  html body #project-grid > article.project-card:not(.is-big) .project-action { padding: 6px 12px !important; font-size: .9375rem !important; }
+  html body #project-grid > article.project-card.is-big ~ article.project-card.is-big {
+    grid-column: 1 / -1 !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto auto !important;
+    grid-template-areas: 'media' 'head' 'copy' !important; padding: 18px 18px 20px !important;
+  }
+  html body #project-grid > article.project-card .artifact-arrangement { aspect-ratio: auto !important; background: none !important; overflow: visible !important; align-self: stretch !important; }
+  html body #project-grid > article.project-card :is(.project-cover, .preview-papers, .artifact-main-frame, .artifact-main-frame .preview-open) { height: auto !important; overflow: visible !important; }
+  html body #project-grid > article.project-card .artifact-main-frame img { width: 100% !important; height: auto !important; max-height: 82svh !important; box-shadow: 0 14px 28px rgb(40 22 45 / .28), 0 2px 4px rgb(40 22 45 / .2); }
+  /* The number fills the empty space to the right of the label and title (owner, 6 Dec), clear of the cover. */
+  html body #project-grid > article.project-card .project-heading { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: 'meta index' 'title index' !important; align-items: end !important; }
+  html body #project-grid > article.project-card.project-card .project-index { align-self: end; font-size: 5.5rem !important; line-height: .78 !important; }
+  html body #project-grid > article.project-card .project-meta { align-self: end; margin: 0 0 6px; }
+  html body #project-grid > article.project-card.project-card .project-title { font-size: clamp(2.1rem, 10vw, 2.75rem) !important; text-wrap: balance; }
+  html body #project-grid > article.project-card.is-big .project-copy .wall-label { display: none !important; }
+  html body #project-grid > article.project-card .project-action { display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box; min-height: 58px; padding: 0 20px !important; font-size: 1.625rem !important; }
 }
 html body #project-grid > article.project-card::after { display: none !important; } /* no riso ornaments behind cards */

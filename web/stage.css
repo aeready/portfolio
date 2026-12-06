@@ -187,7 +187,7 @@ html body #project-dialog .project-glance { display: none; }
   html body #project-dialog .gallery-tabs .gallery-tabs-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed] {
     display: flex !important; flex: 1 1 0; min-width: 0; align-items: center; gap: 8px; scroll-snap-align: start;
-    min-height: 44px; padding: 4px 10px 4px 4px !important;
+    min-height: 44px; padding: 4px 8px 4px var(--tab-pad-start, 4px) !important;
     background: rgb(243 235 221 / .14) !important; color: var(--paper) !important; border: 0 !important; border-radius: 10px;
     transition: background-color 200ms var(--ease-out), transform 420ms var(--spring);
   }
@@ -249,3 +249,30 @@ html body #project-dialog .project-glance { display: none; }
   html body #project-dialog .detail-body > .detail-story.is-scrolled::after { opacity: 0; animation: none; }
   @keyframes dock-nudge { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 9px 0; } }
 }
+
+/* ===== Phones: the sub-galleries, tidied (mobile audit G1–G3, 6 Dec 2026) =====
+   One slim chip per gallery (no repeated thumbnail; the count never runs into the name), and one control row
+   where the counter, "All pages" and the arrows share a 52 px height and a centre line. */
+@media (max-width: 760px) {
+  html body #project-dialog .gallery.gallery > .gallery-tabs .tab-thumb { display: none; }
+  html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed] { justify-content: space-between; gap: 10px; --tab-pad-start: 14px; min-height: 48px; }
+  html body #project-dialog .gallery.gallery > .gallery-tabs .tab-name { font-size: .9375rem; line-height: 1.05; overflow-wrap: anywhere; }
+  html[lang="ko"] body #project-dialog .gallery.gallery > .gallery-tabs .tab-name { font-size: .875rem; }
+  html body #project-dialog .gallery.gallery > .gallery-tabs .tab-n { flex: none; min-width: 26px; text-align: center; }
+
+  html body #project-dialog .gallery.gallery > .gallery-controls { align-items: center; }
+  html body #project-dialog .gallery.gallery > .gallery-controls .ed-sheet-open { padding-inline: 14px; }
+}
+
+/* ===== Phones: dock and sheet fixes (audit A3, A4, B13) ===== */
+@media (max-width: 1000px) {
+  /* The nudge arrow sits on a dark fade at the dock's right end instead of on top of a tab's name. */
+  html body #project-dialog .detail-body > .detail-story::before { content: ""; position: absolute; right: 0; bottom: 0; z-index: 1; width: 72px; height: var(--st-dock-h); background: linear-gradient(to right, rgb(73 43 81 / 0), var(--ink) 55%); pointer-events: none; transition: opacity 260ms var(--ease-out); }
+  html body #project-dialog .detail-body > .detail-story::after { z-index: 2; bottom: 20px; right: 10px; }
+  html body #project-dialog .detail-body > .detail-story.is-scrolled::before { opacity: 0; }
+  /* The sheet's last lines stay clear of the dock's taller inactive tabs and the tape. */
+  html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file-body { padding-bottom: calc(26px + var(--st-dock-h) - var(--st-tab-on-h) + 16px); scroll-padding-bottom: 32px; }
+  /* Sheet labels in sentence case, sans (6 Dec decision: mono is for tiny index labels only). */
+  html body #project-dialog .detail-story .ed-file-body .detail-facts strong { font: 700 .875rem/1.4 var(--read); letter-spacing: 0; text-transform: none; }
+}
+

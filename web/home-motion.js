@@ -282,8 +282,19 @@
   if (phone && 'IntersectionObserver' in window && timeline) {
     const swipe = new IntersectionObserver(entries => {
       if (!phone.matches) return;
-      entries.forEach(e => { if (e.isIntersecting) light(e.target.dataset.job); });
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        light(e.target.dataset.job);
+        dots.forEach((d, i) => d.classList.toggle('is-on', cards[i] === e.target));
+        cards.forEach(c => c.classList.toggle('is-snapped', c === e.target));
+      });
     }, {root: timeline, threshold: .6});
+    // Position dots under the row (decorative: the swipe itself is the control). Mobile audit A7/D25, 6 Dec 2026.
+    const row = document.createElement('div');
+    row.className = 'tl-dots'; row.setAttribute('aria-hidden', 'true');
+    const dots = cards.map((_, i) => { const d = document.createElement('span'); if (!i) d.className = 'is-on'; row.append(d); return d; });
+    timeline.after(row);
+    timeline.classList.add('ph-snap');
     cards.forEach(card => swipe.observe(card));
   }
 })();
@@ -452,4 +463,49 @@
     if (el) { current = el; lean(el, event); }
   }, {passive: true});
   document.addEventListener('pointerleave', () => { if (current) { release(current); current = null; } });
+})();
+
+/* ---------- Phone tactility (mobile audit, 6 Dec 2026; CSS in phone.css) ----------
+   Owns: the card heights for the sticky pile, the ink roller under the header, the stamped badges,
+   the hero-name jiggle and a tiny vibration on primary taps (Android). Does nothing when QA freezes the page. */
+(() => {
+  if (window.__PORTFOLIO_STATIC__ === true || !window.matchMedia) return;
+  const phone = window.matchMedia(window.PortfolioSite?.PHONE_QUERY || '(max-width: 760px)');
+  // Sticky pile: each card needs its own height so a tall card stops when its foot reaches the screen bottom.
+  const grid = document.querySelector('#project-grid');
+  if (grid && 'ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => entries.forEach(e => {
+      const h = Math.round(e.borderBoxSize?.[0]?.blockSize || e.target.offsetHeight);
+      if (e.target.style.getPropertyValue('--card-h') !== `${h}px`) e.target.style.setProperty('--card-h', `${h}px`);
+    }));
+    const watch = () => grid.querySelectorAll(':scope > .project-card').forEach(card => ro.observe(card));
+    watch();
+    new MutationObserver(watch).observe(grid, {childList: true});
+  }
+  // Ink roller under the header.
+  const header = document.querySelector('.site-header');
+  if (header && !header.querySelector('.ph-roller')) {
+    const roller = document.createElement('span');
+    roller.className = 'ph-roller'; roller.setAttribute('aria-hidden', 'true');
+    header.append(roller);
+  }
+  // Stamped badges.
+  if ('IntersectionObserver' in window) {
+    const badges = [...document.querySelectorAll('.timeline-now, .degree-badge')];
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-stamped'); io.unobserve(e.target); }
+    }), {threshold: .9});
+    badges.forEach(b => { b.classList.add('ph-stampable'); io.observe(b); });
+    window.setTimeout(() => badges.forEach(b => { if (b.getBoundingClientRect().top < innerHeight) b.classList.add('is-stamped'); }), 4000);
+  }
+  // Hero name jiggle on tap.
+  const name = document.querySelector('#home .hero-name');
+  name?.addEventListener('click', () => { name.classList.remove('ph-jiggle'); void name.offsetWidth; name.classList.add('ph-jiggle'); });
+  name?.addEventListener('animationend', e => { if (e.animationName === 'ph-jiggle') name.classList.remove('ph-jiggle'); });
+  // A tiny vibration on primary taps (Android Chrome; ignored elsewhere).
+  const coarse = window.matchMedia('(pointer: coarse)');
+  document.addEventListener('pointerdown', e => {
+    if (!coarse.matches || !phone.matches || typeof navigator.vibrate !== 'function') return;
+    if (e.target.closest?.('.project-action, .hero-actions > a, .ed-file-toggle, .gallery-tabs button, .contact-actions > .button, .email-link')) navigator.vibrate(8);
+  }, {passive: true});
 })();
