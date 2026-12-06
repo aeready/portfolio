@@ -237,8 +237,6 @@ html body #project-dialog .project-glance { display: none; }
   /* A bookmark ribbon hangs from the title strip beside the project number. */
   html body #project-dialog .detail-head > .detail-number { position: relative; }
   html body #project-dialog .detail-head > .detail-number::before { content: ""; position: absolute; left: -46px; top: -26px; width: 40px; height: 47px; background: url('assets/riso/lib/ribbon--9bc75b4fb22a.webp') center / contain no-repeat; pointer-events: none; }
-  /* Halftone shading in the corner of the stage, behind the work. */
-  html body #project-dialog .gallery.gallery::after { content: ""; position: absolute; left: -90px; bottom: 30px; width: 260px; height: 265px; z-index: -1; background: url('assets/riso/lib/halftone-plum--c990707a370d.webp') center / contain no-repeat; opacity: .16; mix-blend-mode: multiply; pointer-events: none; }
 }
 
 @media (max-width: 1000px) {

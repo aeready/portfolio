@@ -4,6 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Editorial round: serif accent, giant words, balanced hero, career tabs, Skills
+- **Serif accent (owner: "Yes, Bodoni Moda").** Bodoni Moda Italic (OFL, self-hosted, 17 KB, `assets/fonts/BodoniModa-Italic--af6bca11d9b8.woff2`) for two touches only: a "The portfolio of" / "포트폴리오" tag on the name bar, and the ampersand in "Teacher trainer & ELT content developer". New sheet `web/vogue.css` (no `!important`). Section labels ("No. 01 · Selected work", "The story so far", "Let's talk") were tried and removed at the owner's request. Undo: drop `vogue.css` from `ORDER`, the `vg-*` markup and `home.kicker`.
+- **Giant words (phones).** Projects, Professional background and Contact me are sized so the longest word fills the column; in Korean the whole heading fills one line (`home-motion.js`, "Giant words"). Undo: delete that block.
+- **Hero, desktop (owner: "weird white space").** The location row moved under the buttons, so the left column ends level with the bio. The "NOW … Compass Publishing" line is removed (the bio already says it; owner: "does it need to say Compass twice"). `edition.css` H7 rule; `home.now` removed from `locales.js`.
+- **Career cards, desktop (owner: tabs "look messed up").** Each date tab is a square tab in its card's own colour (lime, aubergine, cream), condensed caps like the project-page gallery tabs, with NOW as a small pill. All three cards now have the same tab markup (`.career-tab`). `edition.css`, min-width 1001 block.
+- **Skills, desktop.** Square corners like every other card; Canva and Adobe wordmarks get a wider box so they read as large as the square logos; "Strengths" label brighter. `sections.css`.
+- **Project page, desktop.** The halftone blob behind the gallery is removed (owner). `stage.css`.
+- Upload: `index.html`, `site.css`, `site--9bc9c0a33a9f.js` (delete `site--99c1a092e80f.js`), `assets/fonts/BodoniModa-Italic--af6bca11d9b8.woff2`, `assets/fonts/BODONI-MODA-LICENSE.txt`; rebuild and publish the Worker.
+
 ## 6 Dec 2026 — Phone pass: bugs, one card layout, tall book covers, tactile motion (mobile audit)
 Full list with status: `docs/overhaul/MOBILE_AUDIT_2026-12.md`. Phones are 760 px and narrower unless noted.
 - **Bugs.** Strengths highlighter now covers the whole word (its scroll range ended mid-screen); "Expected 2028" has its padding back; map labels no longer collide with the coast and route on phones (unlit places dim their ink instead of the whole label, so the paper halo still works; labels straight, Suwon nudged); career row peeks only the next card's colour edge, with position dots and a hopping pin; Contact loses the ink seam that doubled the header rule; LinkedIn mark sits right after the word; project dock arrow sits on its own dark fade instead of over a tab name; sheet text stays clear of the dock; sheet labels (Audience, Context, Format) in sans sentence case.

@@ -509,3 +509,40 @@
     if (e.target.closest?.('.project-action, .hero-actions > a, .ed-file-toggle, .gallery-tabs button, .contact-actions > .button, .email-link')) navigator.vibrate(8);
   }, {passive: true});
 })();
+
+// Giant words (vogue.css): on phones each section heading is sized so its longest word fills the column.
+// Runs in QA's static mode too (it is layout, not motion). Inline !important beats the per-section sizes in press.css.
+(() => {
+  if (!window.matchMedia) return;
+  const phone = window.matchMedia(window.PortfolioSite?.PHONE_QUERY || '(max-width: 760px)');
+  const heads = () => document.querySelectorAll('#work .section-heading h2, #background .background-heading h2, #contact h2');
+  const fit = () => heads().forEach(h => {
+    if (!phone.matches) { if (h.style.fontSize) { h.style.removeProperty('font-size'); h.style.removeProperty('max-width'); } return; }
+    h.style.setProperty('max-width', 'none', 'important'); // some sheets cap headings in em, which shrinks the line with the font
+    const box = getComputedStyle(h.parentElement);
+    const room = h.parentElement.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+    h.style.setProperty('font-size', '100px', 'important');
+    let word;
+    if (document.documentElement.lang === 'ko') {
+      // Korean headings are short phrases: measure the whole phrase on one line.
+      h.style.setProperty('white-space', 'nowrap', 'important');
+      const range = document.createRange(); range.selectNodeContents(h);
+      word = range.getBoundingClientRect().width;
+      h.style.removeProperty('white-space');
+    } else {
+      // English: min-content is the longest word, which then fills the line.
+      h.style.setProperty('width', 'min-content', 'important');
+      word = h.getBoundingClientRect().width;
+      h.style.removeProperty('width');
+    }
+    if (!room || !word) return;
+    h.style.setProperty('font-size', `${Math.min(140, Math.floor(100 * room / word))}px`, 'important');
+  });
+  let queued = 0;
+  const later = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(fit); };
+  fit();
+  document.fonts?.ready?.then(later);
+  document.fonts?.addEventListener?.('loadingdone', later);
+  addEventListener('resize', later, {passive: true});
+  new MutationObserver(later).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+})();
