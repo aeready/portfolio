@@ -3,7 +3,8 @@
   "private": true,
   "description": "Build tooling only; the site itself has no runtime dependencies.",
   "scripts": {
-    "build": "node scripts/build-css.mjs && node scripts/build-js.mjs && node scripts/build-html.mjs"
+    "build": "node scripts/build-css.mjs && node scripts/build-js.mjs && node scripts/build-html.mjs",
+    "check": "node scripts/check-all.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
