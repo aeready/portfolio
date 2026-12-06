@@ -94,6 +94,31 @@ What fashion magazines do that this site doesn't yet, in order of impact:
 - [ ] H5. Captions and credits: tiny italic captions under the work ("Fig. 3 — USA Camp workbook, 12 periods"), like photo credits.
 - [ ] H6. Full-bleed moments: one cover per project runs edge to edge on phones (no card padding), with the text card overlapping it.
 
+## I. "Make it look like a $100,000 site" + 2027 trends (owner, 6 Dec)
+
+Finding: the built `site.css` has 183 font sizes, 41 letter-spacings, 19 radii, 9 easing curves, 25 durations and 33 hex colours. A studio system uses about a tenth of that. That spread, not a missing effect, is what reads as "not expensive".
+
+Order of work (S = small, M = medium, L = large):
+- [ ] I1. One type scale (~8 steps) as tokens (L; best done in the planned hub token sheet).
+- [ ] I2. One giant word per screen (hero name, section openers, project title), everything else quiet (M; = H2).
+- [ ] I3. Tracking by size: big caps about -0.02em, small mono labels about +0.08em; 41 values down to 4 (S).
+- [ ] I4. One radius, two easings (a strong ease-out plus the spring), three durations (M).
+- [ ] I5. Spring only on tap feedback and transforms, never on opacity (S).
+- [ ] I6. The cover grows into the project page on tap: shared-element view transition, no JS (M).
+- [ ] I7. Opening sequence: paper and type first, then meta, then image; nothing shifts (M).
+- [ ] I8. Image crops art-directed: a focal point per project and a fixed set of ratios (M).
+- [ ] I9. Project page alternates full-bleed and framed spreads with a pull quote (M; = H6, F5).
+- [ ] I10. Lime is scarce: about 70 cream / 25 aubergine / 5 lime, one lime thing per screen (S; reopens U1, so ask first).
+- [ ] I11. A visible grid: fixed outer margins, everything hangs from the same column lines (M; = F7).
+- [ ] I12. Micro-typography: curly quotes, real dashes, no widows, plus a validator rule (S).
+- [ ] I13. Korean set on its own rules: leading about 1.75, no tracking (S).
+- [ ] I14. One branded focus ring instead of 70+ rules (S).
+- [ ] I15. A share card per project, an on-brand 404 and favicon (M).
+- [ ] I16. Phone basics: `dvh`, safe areas, 44 px targets, thumb-reachable nav (S).
+- [ ] I17. Editor's voice: numbered sections, a one-line standfirst per project (M; owner copy).
+
+2027 trends that fit: oversized and kinetic type as the hero, "human-made" texture against AI-smooth sites, controlled maximalism (one bold element per calm page), and native view transitions and scroll-driven CSS. Trends that don't fit: 3D/WebGL heroes, custom cursors, voice and AR.
+
 ## Unslop additions (polish mode)
 
 - [x] U1. Lime is on many small things. **Owner: keep the chips and badges.** No change beyond A1/A2.
