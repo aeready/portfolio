@@ -223,15 +223,11 @@
     }
     return videoSource;
   }
-  function renderSlide() {
-    if (!activeProject) return;
-    if (isSpread()) slideIndex = spreadStart(slideIndex);
-    const slides = currentSlides();
-    const [src, caption, source] = slides[slideIndex];
+  // Starts loading this slide's picture and handles slow or failed loads. Returns true if the picture changed.
+  function loadSlideImage(slides, src, caption, videoSource) {
     const img = $('#gallery-image');
     const stage = $('#open-image');
     const status = $('#gallery-media-status');
-    const videoSource = syncVideoStage(src, caption, source);
     const sequence = ++slideLoadSequence;
     window.clearTimeout(slideLoadTimer);
     stage.classList.remove('is-loading');
@@ -272,6 +268,17 @@
       else if (!img.naturalWidth) img.onerror();
     }, SLIDE_LOADING_DELAY_MS);
     if (changed) replayEnterAnimation(img);
+    return changed;
+  }
+  function renderSlide() {
+    if (!activeProject) return;
+    if (isSpread()) slideIndex = spreadStart(slideIndex);
+    const slides = currentSlides();
+    const [src, caption, source] = slides[slideIndex];
+    const img = $('#gallery-image');
+    const stage = $('#open-image');
+    const videoSource = syncVideoStage(src, caption, source);
+    const changed = loadSlideImage(slides, src, caption, videoSource);
     // Second page of a spread (or a blank left page beside the cover).
     const spread = isSpread();
     const pair = spread && (slideIndex > 0 || startsWithSpread()) && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
