@@ -13,6 +13,9 @@
   const wide = window.matchMedia('(min-width: 1100px)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const LOUPE_ZOOM = 2.6;                 // the magnifier shows the page this many times larger
+  const LOUPE_FALLBACK_SIZE_PX = 240;     // used until the magnifier has been measured
+  const LOUPE_HOLD_MS = 220;              // press and hold this long to start magnifying
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
@@ -71,7 +74,7 @@
     const img = target?.closest?.('#gallery-image, #gallery-image-b');
     if (img && !img.classList.contains('is-blank')) loupeImg = img;
     if (!loupeImg) return;
-    const r = loupeImg.getBoundingClientRect(), zoom = 2.6, size = loupe.offsetWidth || 240;
+    const r = loupeImg.getBoundingClientRect(), zoom = LOUPE_ZOOM, size = loupe.offsetWidth || LOUPE_FALLBACK_SIZE_PX;
     const x = Math.max(0, Math.min(r.width, event.clientX - r.left)), y = Math.max(0, Math.min(r.height, event.clientY - r.top));
     loupe.style.backgroundImage = `url("${(loupeImg.currentSrc || loupeImg.src).replace(/"/g, '%22')}")`;
     loupe.style.backgroundSize = `${r.width * zoom}px ${r.height * zoom}px`;
@@ -84,7 +87,7 @@
     const img = event.target.closest?.('#gallery-image, #gallery-image-b');
     if (!img || img.classList.contains('is-blank')) return;
     loupeImg = img;
-    holdTimer = setTimeout(() => { loupeOn = true; swallowClick = true; loupe.hidden = false; dialog.classList.add('is-louping'); moveLoupe(event); }, 220);
+    holdTimer = setTimeout(() => { loupeOn = true; swallowClick = true; loupe.hidden = false; dialog.classList.add('is-louping'); moveLoupe(event); }, LOUPE_HOLD_MS);
   });
   dialog.addEventListener('pointermove', moveLoupe);
   window.addEventListener('pointerup', () => { stopLoupe(); setTimeout(() => { swallowClick = false; }, 0); });
@@ -319,6 +322,7 @@
   if (!section || !window.matchMedia) return;
   const timeline = section.querySelector('.timeline');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DESKTOP_MIN_WIDTH = 1001; // same breakpoint as the CSS
   const items = [...section.querySelectorAll('[data-par]')];
   let frame = 0;
   const update = () => {
@@ -330,7 +334,7 @@
       timeline.style.setProperty('--tl-p', p.toFixed(3));
     }
     if (still.matches) { items.forEach(el => { el.style.translate = ''; }); return; }
-    const narrow = innerWidth < 1001;
+    const narrow = innerWidth < DESKTOP_MIN_WIDTH;
     items.forEach(el => {
       if (narrow && el.classList.contains('tl-year')) { el.style.translate = ''; return; }
       const r = el.getBoundingClientRect();
@@ -350,6 +354,7 @@
   'use strict';
   if (!window.matchMedia) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const COUNT_UP_MS = 1100; // how long the hero figures take to count up
 
   /* One ink bar under the main navigation: it slides to the link you point
      at and rests under the section you are reading (desktop). */
@@ -398,7 +403,7 @@
       const target = +m[2], sr = document.createElement('span');
       sr.className = 'sr-only'; sr.textContent = final; strong.after(sr); strong.setAttribute('aria-hidden', 'true');
       strong.classList.add('ed-counting');
-      const t0 = performance.now(), dur = 1100;
+      const t0 = performance.now(), dur = COUNT_UP_MS;
       const tick = now => {
         const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
         strong.textContent = m[1] + Math.round(target * e) + (k === 1 ? m[3] : '');
@@ -468,6 +473,7 @@
   const map = section?.querySelector('.work-map');
   if (!timeline || !window.matchMedia || !window.requestAnimationFrame) return;
   section.classList.add('tl-motion');
+  const DESKTOP_MIN_WIDTH = 1001; // same breakpoint as the CSS
   const order = ['teacher', 'gige', 'compass'];
   const keys = ['pyeongchang', 'gangneung', 'seongnam', 'seoul'];
   if (map) {
@@ -484,7 +490,7 @@
     const vh = innerHeight;
     const r = timeline.getBoundingClientRect();
     const p = Math.max(0, Math.min(1, (vh * .85 - r.top) / Math.max(1, r.height * .6)));
-    if (innerWidth > 1000 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.style.setProperty('--tl-p', p.toFixed(3));
+    if (innerWidth >= DESKTOP_MIN_WIDTH && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.style.setProperty('--tl-p', p.toFixed(3));
     timeline.querySelectorAll(':scope > article').forEach(card => {
       const on = p > (order.indexOf(card.dataset.job) * 2 + 1) / 6 - .12;
       if (card.classList.contains('tl-on') !== on && on) card.classList.add('tl-on');
@@ -582,9 +588,10 @@
 
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DESKTOP_MIN_WIDTH = 1001; // same breakpoint as the CSS
   timeline.querySelectorAll(':scope > article').forEach(card => {
     card.addEventListener('pointermove', e => {
-      if (!fine.matches || still.matches || innerWidth < 1001) return;
+      if (!fine.matches || still.matches || innerWidth < DESKTOP_MIN_WIDTH) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       card.style.setProperty('--tx', (x * 8).toFixed(2) + 'deg'); card.style.setProperty('--ty', (-y * 8).toFixed(2) + 'deg');
@@ -601,6 +608,8 @@
   const dialog = document.getElementById('project-dialog');
   const detail = document.getElementById('project-detail');
   const baseTitle = document.title;
+  const NOTE_FADE_AFTER_MS = 5200, NOTE_REMOVE_AFTER_MS = 6000; // the "project isn't here" note fades, then goes
+  const SCROLL_TO_LIST_DELAY_MS = 50;                           // lets the note appear before the page scrolls
 
   // B2: the browser tab names the open project. F3: focus lands on the title, not Close.
   const onProject = () => {
@@ -669,10 +678,10 @@
     note.className = 'ed-missing'; note.setAttribute('role', 'status');
     note.textContent = ui().projectMissing || 'That project isn’t here.';
     document.body.append(note);
-    setTimeout(() => note.classList.add('is-out'), 5200);
-    setTimeout(() => note.remove(), 6000);
+    setTimeout(() => note.classList.add('is-out'), NOTE_FADE_AFTER_MS);
+    setTimeout(() => note.remove(), NOTE_REMOVE_AFTER_MS);
     const work = document.getElementById('work');
-    if (work) setTimeout(() => work.scrollIntoView({block: 'start'}), 50);
+    if (work) setTimeout(() => work.scrollIntoView({block: 'start'}), SCROLL_TO_LIST_DELAY_MS);
   };
   if (document.readyState === 'complete') missing(); else window.addEventListener('load', missing);
   window.addEventListener('hashchange', () => { if (document.documentElement.dataset.missingProject) missing(); });

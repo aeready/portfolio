@@ -10,6 +10,15 @@
   let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
   const dialog = $('#project-dialog'), grid = $('#project-grid');
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  // Layout and timing values. The widths match the breakpoints in the CSS.
+  const DESKTOP_QUERY = '(min-width: 1001px)', PHONE_QUERY = '(max-width: 760px)';
+  const PORTRAIT_RATIO = 1.15;            // a page taller than 1.15 × its width counts as portrait (a booklet)
+  const SLIDE_LOADING_DELAY_MS = 450;    // a slide slower than this shows "Loading…"
+  const LANGUAGE_SWITCH_ANIMATION_MS = 240; // length of the language button's switch animation
+  const COPIED_MESSAGE_MS = 3000;         // how long "Copied!" stays after copying the email address
+  const SWIPE_MIN_DISTANCE_PX = 45;       // a swipe must travel at least this far…
+  const SWIPE_SIDEWAYS_BIAS = 1.4;        // …and be this many times more sideways than vertical
+  const REVEAL_STEP_MS = 50, REVEAL_MAX_STEPS = 3; // scroll-in delay between siblings, up to this many steps
   const revealSelectors = '.hero-art,.hero-copy,.section-heading,.work-tools,.project-card,.section-intro,.training-rows,.timeline article,.qualifications,.contact-section';
   let revealObserver = null;
   let listScrollY = 0, closingProject = false;
@@ -46,7 +55,7 @@
     targets.forEach((el, index) => {
       const siblings = [...el.parentElement.children].filter(sibling => sibling.matches(revealSelectors));
       const siblingIndex = siblings.indexOf(el);
-      el.style.setProperty('--reveal-delay', `${Math.min(3,Math.max(0, siblingIndex)) * 50}ms`);
+      el.style.setProperty('--reveal-delay', `${Math.min(REVEAL_MAX_STEPS, Math.max(0, siblingIndex)) * REVEAL_STEP_MS}ms`);
       if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('is-revealed'); return; }
       el.classList.add('will-reveal');
       revealObserver.observe(el);
@@ -135,7 +144,7 @@
   function renderThumbnails() {
     const slides = currentSlides();
     const strip = $('#gallery-thumbnails');
-    const compact = window.matchMedia?.('(max-width: 760px)').matches;
+    const compact = window.matchMedia?.(PHONE_QUERY).matches;
     strip.innerHTML = slides.map(([src, , caption], i) => {
       const small = compact && variants[src]?.outputs[0];
       const image = small
@@ -155,9 +164,9 @@
   // Booklet spreads (desktop, portrait galleries): the cover alone on the right,
   // then pages side by side (2–3, 4–5 …), like an open booklet.
   function isSpread() {
-    if (!activeProject || typeof window.matchMedia !== 'function' || !window.matchMedia('(min-width: 1001px)').matches) return false;
+    if (!activeProject || typeof window.matchMedia !== 'function' || !window.matchMedia(DESKTOP_QUERY).matches) return false;
     const first = variants[currentSlides()[0][0]];
-    return !!first && first.height > first.width * 1.15;
+    return !!first && first.height > first.width * PORTRAIT_RATIO;
   }
   const startsWithSpread = () => activeGallery === 'bookSlides' && activeProject?.bookStartsAsSpread;
   const spreadStart = i => startsWithSpread() ? i - (i % 2) : (i === 0 ? 0 : (i % 2 ? i : i - 1));
@@ -249,7 +258,7 @@
       if (sequence !== slideLoadSequence) return;
       if (!img.complete) showImageStatus('imageLoading', true);
       else if (!img.naturalWidth) img.onerror();
-    }, 450);
+    }, SLIDE_LOADING_DELAY_MS);
     if (changed) {
       img.classList.remove('slide-enter');
       void img.offsetWidth;
@@ -407,7 +416,7 @@
   for (const id of ['language-toggle', 'dialog-language-toggle']) for (const intent of ['pointerenter', 'focus', 'touchstart']) $('#' + id).addEventListener(intent, () => window.warmKo?.(), {passive: true, once: true});
   for (const id of ['language-toggle', 'dialog-language-toggle']) $('#' + id).addEventListener('click', () => {
     const button = $('#' + id);
-    if (!reduceMotion) { button.classList.add('is-switching'); window.setTimeout(() => button.classList.remove('is-switching'), 240); }
+    if (!reduceMotion) { button.classList.add('is-switching'); window.setTimeout(() => button.classList.remove('is-switching'), LANGUAGE_SWITCH_ANIMATION_MS); }
     setLanguage(language === 'en' ? 'ko' : 'en'); button.focus();
   });
   $('#category-filters').addEventListener('click', event => { const button = event.target.closest('button[data-filter]'); if (button) setFilters(button.dataset.filter); });
@@ -448,7 +457,7 @@
     const dx = end.screenX - touchStart.screenX;
     const dy = end.screenY - touchStart.screenY;
     touchStart = null;
-    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (Math.abs(dx) < SWIPE_MIN_DISTANCE_PX || Math.abs(dx) < Math.abs(dy) * SWIPE_SIDEWAYS_BIAS) return;
     stepSlide(dx < 0 ? 1 : -1);
   }, {passive:true});
   dialog.addEventListener('keydown', event => {
@@ -514,7 +523,7 @@
         status.classList.remove('is-copied');
         status.textContent = '';
         button.classList.remove('copied');
-      }, 3000);
+      }, COPIED_MESSAGE_MS);
     } catch { status.textContent = t('copyFallback', {address}); status.classList.add('is-fallback'); }
   });
   function syncRoute() {
@@ -535,7 +544,7 @@
   }
   let cameFromProject = location.hash.startsWith('#project/');
   window.addEventListener('hashchange', syncRoute); window.addEventListener('popstate', syncRoute);
-  const mobileExplore = window.matchMedia?.('(max-width: 760px)');
+  const mobileExplore = window.matchMedia?.(PHONE_QUERY);
   const exploreLink = $('#explore-work');
   const syncExploreTarget = () => {
     if (exploreLink) exploreLink.href = mobileExplore?.matches ? exploreLink.dataset.mobileHref : '#work';

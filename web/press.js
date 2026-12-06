@@ -4,6 +4,11 @@
   'use strict';
   const root = document.documentElement;
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+  // Gallery sizing. The desktop width matches the breakpoint in the CSS.
+  const DESKTOP_MIN_WIDTH = 1001;
+  const PORTRAIT_RATIO = 1.15;            // a page taller than 1.15 × its width counts as portrait (a booklet)
+  const STAGE_MIN_HEIGHT_PX = 320, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 28;
+  const PHONE_STAGE_SHARE = .52;          // on phones the gallery takes about half the screen height
 
   /* ---------- Opening sequence: tap or key skips; removed when done ------ */
   const sheet = document.querySelector('.press-intro-sheet');
@@ -153,9 +158,10 @@
     // Leave room for the control bar when it sits under the work (desktop redesign).
     const ctrl = stage.parentElement?.querySelector('.gallery-controls');
     const below = ctrl && ctrl.getBoundingClientRect().top > stage.getBoundingClientRect().top + 40 ? ctrl.getBoundingClientRect().height + 18 : 0;
-    const cap = window.innerWidth > 1000 ? Math.max(320, window.innerHeight - stageTop - 28 - below) : window.innerHeight * .52;
-    const spread = window.innerWidth > 1000 && tallest > 1.15;
-    const h = Math.min(cap, 760, stage.getBoundingClientRect().width * tallest / (spread ? 2 : 1));
+    const isDesktop = window.innerWidth >= DESKTOP_MIN_WIDTH;
+    const cap = isDesktop ? Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - below) : window.innerHeight * PHONE_STAGE_SHARE;
+    const spread = isDesktop && tallest > PORTRAIT_RATIO;
+    const h = Math.min(cap, STAGE_MAX_HEIGHT_PX, stage.getBoundingClientRect().width * tallest / (spread ? 2 : 1));
     if (h > 0) stage.style.setProperty('--stage-h', `${Math.round(h)}px`);
   };
   const galleryHost = document.querySelector('#project-detail');
