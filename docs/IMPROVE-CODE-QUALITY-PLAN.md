@@ -36,8 +36,8 @@ Started 2026-12-06. Project: annaready.kr, an education portfolio site. Reposito
 | 6 — Lock in the habits | pragmatic-programmer | done (page text single-sourced, stale notes fixed, policy written) | TECH-DEBT.md | 2026-12-06 |
 | 7 — Make it survive production | release-it | done (Worker hardened; owner still to add an uptime monitor) | RELIABILITY.md | 2026-12-06 |
 | 8 — Size for real load | system-design | done (no scaling needed; triggers recorded) | ARCHITECTURE.md + RELIABILITY.md | 2026-12-06 |
-| 9 — Get the data layer right | ddia-systems | pending | ARCHITECTURE.md | |
-| Optional — Domain language | domain-driven-design | pending | ARCHITECTURE.md | |
+| 9 — Get the data layer right | ddia-systems | done (no database; downloads fingerprinted, verified live and backed up) | ARCHITECTURE.md | 2026-12-06 |
+| Optional — Domain language | domain-driven-design | skipped: the code does not tangle around business language; the rules were separated in Phase 5 and the domain is one small aggregate (a project) | ARCHITECTURE.md | 2026-12-06 |
 Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reason> · skipped: <reason>
 
 ## Key Decisions
@@ -57,6 +57,8 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | 3 | Scope: split the three long functions and remove dead CSS; no feature to prepare for | Owner's choice |
 | 2026-12-06 | 4 | Do the shared-rules module and the regrouping now; defer "draw the finished page in app.js" | Owner's choice; biggest change, touches several tests, better as its own step |
 | 2026-12-06 | 4 | Every script file starts with a header: owns, needs, promises | Owner's choice (design-intent comments) |
+| 2026-12-06 | 9 | Download the 9 live downloads to `Documents\annaready-backup` and record their fingerprints | Owner was unsure other copies exist; the site's file store may be the only one |
+| 2026-12-06 | 9 | Add `verify-live.mjs` (read-only check of the live site) | Owner's choice |
 | 2026-12-06 | 8 | Load assumptions: 20 to 200 visitors a day, no big burst; size for 10 times the upper figure. No scaling moves now | Owner's answers; every move waits for its trigger number |
 | 2026-12-06 | 7 | Fix now: faster decoding with memory, friendly R2 failure, health check, size headroom in the checks | Owner's choice (all four) |
 | 2026-12-06 | 6 | Fix the duplicated page text and stale CLAUDE.md notes now; leave clutter as owner decisions | Owner's choice |
@@ -79,7 +81,18 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 11. Leftover code (`press-intro`, `withFacts`, `adult-communication`).
 12. Cloudflare's injected script is blocked by the security policy (console error).
 
+## Exit Checklist (closed 2026-12-06)
+- [x] Business rules have tests that run with no database or framework: `scripts/test-rules.mjs` (14 tests) and the pinned browser behavior (TESTING.md Safety Net Map complete for every changed module).
+- [x] Every outbound call has a timeout and a friendly failure; deep health check exists; the owner still has to publish the Worker and add an outside monitor (RELIABILITY.md; TECH-DEBT 36 and 46).
+- [x] Dependency Rule holds: data and rules import nothing from the page; one known gap, the DOM contract between `app.js` and `project-page.js` (ARCHITECTURE.md; TECH-DEBT 27).
+- [x] Database isolation level: not applicable, there is no database; data decisions are in ARCHITECTURE.md (Data & Storage Decisions).
+- [x] No untracked hacks: every open item is a Debt Ledger row with a priority (TECH-DEBT.md, 47 rows).
+
+## Journey summary
+Nine phases and one skipped optional phase, all on branch `quality/phase1-safety-net` (see `git log`): 15 checks run by `npm run check` (Node checks, Worker tests, three browser tests, page-weight budgets) plus screenshot comparison; the viewer, the project-page decorations and the Worker are pinned by tests; long functions split; dead code and 116 unused CSS rules removed; shared rules in `site-core.js` and `viewer-rules.js`; English page text generated from `locales.js`; the Worker hardened; load sized (about 1 request a second at 10 times the expected traffic); downloads fingerprinted, verified live and backed up. Nothing was pushed or published. What is left is the owner's: the open Debt Ledger rows, led by row 46 (release it).
+
 ## Next Actions
+Everything still open is carried into the Debt Ledger (`TECH-DEBT.md`), which is the single queue from now on; the owner items below are the ones that need you.
 - [x] Find the GitHub repository (agent, 2026-12-06)
 - [x] Get the source on this computer and install Git (agent, 2026-12-06)
 - [x] Pin the `press.js` zoom view in `scripts/qa/viewer-characterization.cjs` (agent, 2026-12-06)
@@ -99,6 +112,7 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [ ] Owner: publish the new Worker (`node scripts/build-worker.mjs`), then set up an outside uptime monitor on `/_portfolio-health` (settings in RELIABILITY.md); tag published states in Git (owner)
 - [x] Phase 8 (size for real load): measured page weights, estimated 1 request a second at 10 times expected traffic, no scaling moves, triggers recorded; page-weight budgets added to `npm run check` (agent, 2026-12-06)
 - [ ] Owner: replace the load guesses with a month of host analytics and check the hosting plan's request limits (ledger 42)
-- [ ] Phase 9 (data layer): this site has no database; confirm and record what data and storage decisions apply (language setting, R2 objects), then close the journey (agent, next phase)
+- [x] Phase 9 (data layer): data decisions recorded; `scripts/verify-live.mjs` and `scripts/downloads-manifest.json` added; 9 downloads verified live and backed up to `Documents\annaready-backup`; journey closed (agent, 2026-12-06)
+- [ ] Owner: release the work (TECH-DEBT 46), decide the EPIK PDF mismatch (47), confirm backups of the two originals not on the site (44), plus the earlier owner items (label wording in ledger 2, `.gitattributes` 17, repository visibility 15, old folders and unused assets 28 and 29, analytics 42)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
