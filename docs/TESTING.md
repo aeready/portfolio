@@ -12,6 +12,8 @@ Three layers, fastest first.
 | Module | Pinned behaviors | Test files | Gaps |
 |---|---|---|---|
 | `web/app.js` (projects, gallery, language, history) | Project order and count; every slide in both languages; filters; language switch keeps position; deep link, Back and Forward; mobile menu; email reveal and copy | `scripts/validate.mjs`, `scripts/validate-locales.mjs` | Swipe, video errors, spread layout by screen width, view transitions |
+| `web/viewer-rules.js` (category filter, Korean text, spreads, stepping, neighbor project, swipes) | 14 unit tests against the real project data, no browser: step sequences through a cover-first booklet, a spread-first book and single pages; what each spread shows; wrap-around; swipe limits | `scripts/test-rules.mjs` | Floating-point edge of the portrait ratio is not specified |
+| `web/site-core.js` (open project id, strings, storage, clipboard) | Covered indirectly: language persistence and email copy in `validate.mjs`; project id in the browser tests | `scripts/validate.mjs`, browser tests | Blocked storage (private window) |
 | `web/project-page.js`: full-screen view | Spread: cover alone, both pages shown, next and previous by spread, arrow key (pinned: does nothing), zoom toggle, Escape. Single page: open, next, Escape, focus return. Ctrl+click opens a new tab. Phone tap-to-zoom | `scripts/qa/viewer-characterization.cjs` | Zoom pan position, Korean labels, hint text |
 | `web/project-page.js`: project page decorations | Four-card cabinet on all five projects; Previous/Next at first, middle and last; running foot (wide vs narrow); English-Korean-English while open, no duplicates; "All pages" sheet (open, pick, current page, Escape, portrait books, video project); loupe hold and release (no full screen afterwards); video stays clear of the "All previews" button; phone run | `scripts/qa/edition-characterization.cjs` | Sheet and loupe in Korean; loupe on the second page of a spread; Korean text of the folio on narrow screens |
 | `web/project-page.js` and `web/home-motion.js`: page-level parts | Tab title and its reset; focus on the project title; "02 / 05"; progress line; download sizes; thumbnail strip arrow keys; missing-project note; hero counters; menu ink bar and highlight; timeline progress; map pins, rings and route; card cover proportions | `scripts/qa/edition-page-characterization.cjs` | Scroll parallax offsets, card tilt on hover, the travelling light on the timeline line, map lighting on hover and on the phone swipe row, reduced-motion paths, phone and Korean runs of these |
@@ -37,6 +39,7 @@ The individual commands, in order, before handing changes to the owner:
 ```
 npm run build
 node scripts/validate.mjs && PORTFOLIO_TEST_DIRECT_ENTRY=1 node scripts/validate.mjs
+node scripts/test-rules.mjs
 node scripts/validate-locales.mjs && node scripts/validate-downloads.mjs
 node scripts/build-css.mjs --check && node scripts/build-js.mjs --check && node scripts/build-html.mjs --check
 node scripts/lint-source.mjs

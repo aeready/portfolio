@@ -57,6 +57,13 @@ Phase 4 (design) findings, 2026-12-06. Score for the scripts: about 4/10 before,
 | Hidden contract: `project-page.js` re-parses and rearranges the DOM that `app.js` draws, through 20 MutationObservers; class names are the interface | `app.js` markup, `project-page.js` | Draw the finished page in one place | deferred by owner decision (ledger 27) |
 | No design-intent comments on scripts | all | Header comment per file: owns, needs, promises | done for the two new files and `site-core.js`; `app.js`, `cards.js`, `press-boot.js` still to get one |
 
+Phase 5 (architecture) findings, 2026-12-06. Details in `docs/ARCHITECTURE.md`.
+
+| Smell | Location | Refactoring | Status |
+|---|---|---|---|
+| Business rules mixed with DOM and state (Divergent Change: a rule change meant touching drawing code) | `web/app.js` | Extract Class / Move Method into a pure module | done, commit c0eb335: `viewer-rules.js` + `scripts/test-rules.mjs` |
+| Direct use of browser storage and clipboard with repeated try/catch | `web/app.js` | Wrap the vendor API behind owned functions | done, commit ea38068 (`press-boot.js` excepted) |
+
 ## Sprout / Wrap Register
 Code added beside legacy (to fold back in later). Empty so far.
 

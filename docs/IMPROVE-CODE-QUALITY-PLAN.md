@@ -32,7 +32,7 @@ Started 2026-12-06. Project: annaready.kr, an education portfolio site. Reposito
 | 2 — Make the code readable | clean-code | done (`app.js`, `press.js`, `edition.js`, `cards.js`) | TECH-DEBT.md | 2026-12-06 |
 | 3 — Apply named refactorings | refactoring-patterns | done (`renderSlide`, `openProject`, `buildCabinet`, dead CSS) | TECH-DEBT.md | 2026-12-06 |
 | 4 — Reduce complexity | software-design-philosophy | done (shared rules and regrouping; "draw the finished page in app.js" deferred) | TECH-DEBT.md | 2026-12-06 |
-| 5 — Draw the architecture boundary | clean-architecture | pending | ARCHITECTURE.md | |
+| 5 — Draw the architecture boundary | clean-architecture | done (rules extracted, storage and clipboard wrapped) | ARCHITECTURE.md | 2026-12-06 |
 | 6 — Lock in the habits | pragmatic-programmer | pending | TECH-DEBT.md | |
 | 7 — Make it survive production | release-it | pending | RELIABILITY.md | |
 | 8 — Size for real load | system-design | pending | ARCHITECTURE.md + RELIABILITY.md | |
@@ -57,6 +57,7 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | 3 | Scope: split the three long functions and remove dead CSS; no feature to prepare for | Owner's choice |
 | 2026-12-06 | 4 | Do the shared-rules module and the regrouping now; defer "draw the finished page in app.js" | Owner's choice; biggest change, touches several tests, better as its own step |
 | 2026-12-06 | 4 | Every script file starts with a header: owns, needs, promises | Owner's choice (design-intent comments) |
+| 2026-12-06 | 5 | Extract the viewer rules and wrap storage and clipboard; write ARCHITECTURE.md | Owner's choice; no ports-and-adapters layers for a small static site (see its Decision Log) |
 | 2026-12-06 | 3 | Screenshot comparison treats under 0.2% changed pixels as run-to-run noise | Same Chrome gives tiny differences in lazy-loaded images; real layout changes move far more |
 
 ## Findings from the 2026-12-06 audit of the live site
@@ -87,6 +88,7 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [x] Phase 3 (named refactorings): `renderSlide` 123 to 18 lines, `openProject` 50 to 38 with the template in seven pieces, `buildCabinet` 71 to 7, 116 dead CSS rules removed; 12 commits, each green (agent, 2026-12-06)
 - [x] Phase 4 (deeper modules): `site-core.js` for shared rules; `press.js` + `edition.js` regrouped into `project-page.js` and `home-motion.js` (agent, 2026-12-06, commits 3968c58, 616f3e9)
 - [ ] Add a header comment to `app.js`, `cards.js` and `press-boot.js` (agent, small)
-- [ ] Phase 5 (architecture boundary): decide how far to push business rules away from the page; for this site that mostly means the data and card rendering vs the DOM code (agent, next phase)
+- [x] Phase 5 (architecture boundary): `viewer-rules.js` with 14 unit tests; storage and clipboard wrapped in `site-core.js`; `docs/ARCHITECTURE.md` written (agent, 2026-12-06, commits c0eb335, ea38068)
+- [ ] Phase 6 (habits): duplicated knowledge, broken windows, debt budget and policy (agent, next phase)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
