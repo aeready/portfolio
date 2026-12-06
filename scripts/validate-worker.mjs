@@ -74,3 +74,72 @@ const deck = await built.fetch(new Request('https://test/assets/downloads/korean
 assert.equal(deck.headers.get('content-type'),'application/zip');
 assert.deepEqual(Buffer.from(await deck.arrayBuffer()),fs.readFileSync('web/assets/downloads/korean-office-anki.apkg'));
 console.log('Video range requests and the downloadable Anki deck passed.');
+
+// ---- Reliability: R2 failures and timeouts, the health check, and decoded-file memory ----
+const captureErrors = async fn => { const original = console.error, lines = []; console.error = (...parts) => lines.push(parts.join(' ')); try { return await fn(lines); } finally { console.error = original; } };
+const failingBucket = {get: async () => { throw Error('R2 is down'); }, put: async () => { throw Error('R2 is down'); }, head: async () => { throw Error('R2 is down'); }};
+const hangingBucket = {get: () => new Promise(() => {}), head: () => new Promise(() => {})};
+await captureErrors(async lines => {
+  // A broken or hung file store gives a friendly, uncached 503 and one JSON log line, never an unhandled error.
+  res = await worker.fetch(new Request('https://test/some-file.css'), {BUCKET: failingBucket});
+  assert.equal(res.status, 503);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  assert.equal(res.headers.get('retry-after'), '30');
+  assert.match(res.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
+  assert.match(await res.text(), /try again shortly/);
+  assert.deepEqual(Object.keys(JSON.parse(lines[0])), ['event', 'where', 'message']);
+  assert.equal(JSON.parse(lines[0]).event, 'r2-unavailable');
+  res = await worker.fetch(new Request('https://test/some-file.css'), {BUCKET: hangingBucket, R2_TIMEOUT_MS: '40'});
+  assert.equal(res.status, 503);
+  assert.match(JSON.parse(lines.at(-1)).message, /timeout after 40 ms/);
+  res = await worker.fetch(new Request('https://test/no-such-page'), {BUCKET: {get: async key => { if (key === 'site/404.html') throw Error('R2 is down'); return null; }}});
+  assert.equal(res.status, 503, 'a failure while fetching the 404 page is also handled');
+  res = await worker.fetch(new Request('https://test/_portfolio-upload/site/x.css', {method: 'PUT', headers: {'X-Portfolio-Upload-Key': 'test-secret', 'Content-Length': String(bytes.length), 'X-Content-SHA256': hash}, body: bytes}), {PORTFOLIO_UPLOAD_SECRET: 'test-secret', BUCKET: failingBucket});
+  assert.equal(res.status, 503, 'a failed upload is reported, not thrown');
+
+  // Health check: ok, degraded in three ways, HEAD, and never cached or indexed.
+  res = await worker.fetch(new Request('https://test/_portfolio-health'), {BUCKET: {head: async () => ({size: 1})}});
+  assert.equal(res.status, 200);
+  const health = await res.json();
+  assert.deepEqual({status: health.status, r2: health.r2}, {status: 'ok', r2: 'ok'});
+  assert.ok(!Number.isNaN(Date.parse(health.time)));
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
+  res = await worker.fetch(new Request('https://test/_portfolio-health', {method: 'HEAD'}), {BUCKET: {head: async () => ({size: 1})}});
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), '');
+  for (const [bucket, expected] of [[failingBucket, 'error'], [hangingBucket, 'timeout'], [{head: async () => null}, 'missing-index']]) {
+    res = await worker.fetch(new Request('https://test/_portfolio-health'), {BUCKET: bucket, R2_TIMEOUT_MS: '40'});
+    assert.equal(res.status, 503);
+    assert.deepEqual({status: (await res.json()).status}, {status: 'degraded'});
+    res = await worker.fetch(new Request('https://test/_portfolio-health'), {BUCKET: bucket, R2_TIMEOUT_MS: '40'});
+    assert.equal((await res.json()).r2, expected);
+  }
+  res = await worker.fetch(new Request('https://test/_portfolio-health', {method: 'POST'}), {BUCKET: failingBucket});
+  assert.equal(res.status, 405, 'only GET and HEAD');
+});
+console.log('R2 failure, timeout, upload failure and health check behavior passed.');
+
+// Embedded files are decoded once and kept (bounded), not decoded again for every request or range.
+{
+  let atobCalls = 0;
+  const realAtob = globalThis.atob;
+  globalThis.atob = text => { atobCalls++; return realAtob(text); };
+  try {
+    const videoTwoFile = fs.readdirSync('web/assets/office-guide').find(name => /^rotating-book--.+\.mp4$/.test(name));
+    const videoTwoBytes = fs.readFileSync('web/assets/office-guide/' + videoTwoFile);
+    const once = async (url, expected, env = {}) => { const r = await built.fetch(new Request(url), env); assert.deepEqual(Buffer.from(await r.arrayBuffer()), expected); };
+    await once(videoUrl, videoBytes);
+    atobCalls = 0;
+    for (let n = 0; n < 3; n++) await once(videoUrl, videoBytes);
+    const ranged = await built.fetch(new Request(videoUrl, {headers: {range: 'bytes=0-9'}}), {});
+    assert.equal(ranged.status, 206);
+    assert.equal(atobCalls, 0, 'repeat requests and range requests reuse the decoded copy');
+    // With a 2 MB limit the second video pushes the first out, so asking for the first again decodes it again.
+    const tight = {DECODED_LIMIT_BYTES: String(2 * 1024 * 1024)};
+    await once('https://test/assets/office-guide/' + videoTwoFile, videoTwoBytes, tight);
+    await once(videoUrl, videoBytes, tight);
+    assert.ok(atobCalls >= 2, 'the oldest copy was dropped once the limit was passed (decodes: ' + atobCalls + ')');
+  } finally { globalThis.atob = realAtob; }
+}
+console.log('Decoded-file memory is reused and bounded.');

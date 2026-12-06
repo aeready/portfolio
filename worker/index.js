@@ -21,8 +21,41 @@ function getVideoRange(header, size) {
  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end) return null;
  return {start, end};
 }
+// ---- Reliability helpers -------------------------------------------------------------------------------------
+// The only outbound call this Worker makes is to R2 (env.BUCKET). It gets a time limit and a friendly failure.
+const R2_TIMEOUT_MS=8000;
+const within=(promise,ms)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout after '+ms+' ms')),ms);})]).finally(()=>clearTimeout(timer));};
+const unavailable=(error,where)=>{
+ console.error(JSON.stringify({event:'r2-unavailable',where,message:String(error&&error.message||error)}));
+ const headers=new Headers({'content-type':'text/plain; charset=utf-8','cache-control':'no-store','retry-after':'30'});secure(headers);
+ return new Response('Temporarily unavailable. Please try again shortly.',{status:503,headers});
+};
+// Decoded copies of embedded files are kept while this isolate lives, so a download or a video asked for in
+// ranges is not decoded again for every request. The decode is a plain loop (about 30 times faster than
+// Uint8Array.from with a mapper function). Bounded: past DECODED_LIMIT bytes the oldest copies are dropped.
+const DECODED_LIMIT=24*1024*1024;const decodedBodies=new Map();let decodedBytes=0;
+const decodeBase64=text=>{const binary=atob(text);const out=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)out[i]=binary.charCodeAt(i);return out;};
+const embeddedBody=async(override,limit)=>{
+ const kept=decodedBodies.get(override);if(kept)return kept;
+ let body=decodeBase64(override.base64);
+ if(override.encoding==='gzip')body=new Uint8Array(await new Response(new Response(body).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ if(body.length<=limit){
+  decodedBodies.set(override,body);decodedBytes+=body.length;
+  for(const [key,value] of decodedBodies){if(decodedBytes<=limit)break;decodedBodies.delete(key);decodedBytes-=value.length;}
+ }
+ return body;
+};
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ const r2Timeout=Number(env.R2_TIMEOUT_MS)||R2_TIMEOUT_MS;
+ // Health check for an uptime monitor: does the Worker answer, and does R2 answer within the time limit?
+ if(url.pathname==='/_portfolio-health'&&['GET','HEAD'].includes(request.method)){
+  let r2='ok';
+  try{const probe=await within(Promise.resolve(env.BUCKET.head?env.BUCKET.head('site/index.html'):env.BUCKET.get('site/index.html')),r2Timeout);if(!probe)r2='missing-index';}
+  catch(error){r2=/timeout/.test(String(error&&error.message))?'timeout':'error';}
+  const ok=r2==='ok';const headers=new Headers({'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex, nofollow'});secure(headers);
+  return new Response(request.method==='HEAD'?null:JSON.stringify({status:ok?'ok':'degraded',r2,time:new Date().toISOString()}),{status:ok?200:503,headers});
+ }
  if(url.pathname==='/_portfolio-assemble'&&request.method==='POST'){
   if(!authorised(request,env))return respond('Not found',404);
   const spec=await request.json();if(!/^originals\/[a-z0-9-]+\.pptx$/.test(spec.key)||!Array.isArray(spec.parts)||spec.parts.length>50)return respond('Invalid request',400);
@@ -55,7 +88,7 @@ export default {async fetch(request,env){
   const key=decodeURIComponent(url.pathname.slice('/_portfolio-upload/'.length));if(!/^(site|originals)\//.test(key)||key.includes('..'))return respond('Invalid path',400);
   const size=Number(request.headers.get('Content-Length'));if(!size||size>25*1024*1024)return respond('Invalid size',413);
   const hash=request.headers.get('X-Content-SHA256');if(!/^[a-f0-9]{64}$/.test(hash||''))return respond('Invalid checksum',400);
-  const object=await env.BUCKET.put(key,request.body,{sha256:hash,httpMetadata:{contentType:siteContentType(key)||request.headers.get('X-File-Content-Type')||'application/octet-stream'},customMetadata:{sha256:hash}});
+  let object;try{object=await env.BUCKET.put(key,request.body,{sha256:hash,httpMetadata:{contentType:siteContentType(key)||request.headers.get('X-File-Content-Type')||'application/octet-stream'},customMetadata:{sha256:hash}});}catch(error){return unavailable(error,'put');}
   return Response.json({key,bytes:object.size,sha256:hash});
  }
  if(!['GET','HEAD'].includes(request.method))return respond('Method not allowed',405);
@@ -80,10 +113,7 @@ export default {async fetch(request,env){
     return new Response(null,{status:416,headers});
    }
   }
-  let body=Uint8Array.from(atob(override.base64),c=>c.charCodeAt(0));
-  if(override.encoding==='gzip'){
-   body=new Uint8Array(await new Response(new Response(body).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  }
+  const body=await embeddedBody(override,Number(env.DECODED_LIMIT_BYTES)||DECODED_LIMIT);
   if(range) {
    headers.set('content-range', `bytes ${range.start}-${range.end}/${override.bytes}`);
    headers.set('content-length', String(range.end - range.start + 1));
@@ -92,7 +122,8 @@ export default {async fetch(request,env){
   return new Response(body,{headers});
  }
  const key=path.startsWith('/assets/originals/')?'originals/'+path.slice('/assets/originals/'.length):'site/'+(path==='/'?'index.html':path.slice(1));
- const object=await env.BUCKET.get(key);if(!object){const page=request.method==='GET'&&!/\.[a-z0-9]{2,5}$/i.test(path)?await env.BUCKET.get('site/404.html'):null;if(!page)return respond('Not found',404);const h=new Headers({'content-type':'text/html; charset=utf-8','cache-control':'no-store'});secure(h);return new Response(page.body,{status:404,headers:h});}
+ let object;try{object=await within(Promise.resolve(env.BUCKET.get(key)),r2Timeout);}catch(error){return unavailable(error,'get');}
+ if(!object){let page=null;try{page=request.method==='GET'&&!/\.[a-z0-9]{2,5}$/i.test(path)?await within(Promise.resolve(env.BUCKET.get('site/404.html')),r2Timeout):null;}catch(error){return unavailable(error,'get-404');}if(!page)return respond('Not found',404);const h=new Headers({'content-type':'text/html; charset=utf-8','cache-control':'no-store'});secure(h);return new Response(page.body,{status:404,headers:h});}
  const headers=new Headers();object.writeHttpMetadata(headers);
  const contentType=siteContentType(key);if(contentType)headers.set('content-type',contentType);if(key==='site/assets/anna-ready-cv.pdf')headers.set('x-robots-tag','noindex, nofollow');
  // Changing the response type must invalidate an older cached response with incorrect metadata.

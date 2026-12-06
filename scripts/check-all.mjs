@@ -23,6 +23,8 @@ const checks = [
   ['script bundle is current', ['scripts/build-js.mjs', '--check'], {}],
   ['index.html is current', ['scripts/build-html.mjs', '--check'], {}],
   ['!important limits', ['scripts/lint-source.mjs'], {}],
+  ['Worker bundle builds with at least 1 MiB of size headroom', ['scripts/build-worker.mjs', '--strict'], {}],
+  ['Worker routes, health check, failure handling, ranges', ['scripts/validate-worker.mjs'], {}],
 ];
 if (!quick) {
   checks.push(

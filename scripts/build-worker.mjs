@@ -30,7 +30,15 @@ for(const [url,file,type] of assets){
 }
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
 const worker=fs.readFileSync('worker/index.js','utf8').replace('const RETIRED_ASSETS = new Set();',`const RETIRED_ASSETS = new Set(${JSON.stringify(retiredAssets.map(p=>'/'+p))});`).replace('const SITE_OVERRIDES = new Map();',`const SITE_OVERRIDES = (()=>{const payloads=${JSON.stringify(payloads)};return new Map(${JSON.stringify(routes)}.map(([url,index])=>[url,payloads[index]]));})();`);
-if(Buffer.byteLength(worker)>63*1024*1024)throw Error('Worker exceeds the safe uncompressed packaging budget');
+// The host rejects a Worker over its uncompressed size limit (this once broke a release). 63 MiB is the safe budget.
+const BUDGET=63*1024*1024,MIN_HEADROOM=1024*1024;
+const size=Buffer.byteLength(worker),headroom=BUDGET-size;
+if(headroom<0)throw Error('Worker exceeds the safe uncompressed packaging budget');
 fs.writeFileSync('dist/server/index.js',worker);
-console.log('Worker bytes:',Buffer.byteLength(worker));
+console.log(`Worker bytes: ${size} (${(size/BUDGET*100).toFixed(1)}% of the ${BUDGET/1048576} MiB budget, headroom ${(headroom/1024).toFixed(0)} KiB)`);
+if(headroom<MIN_HEADROOM){
+ const message=`Worker headroom is under ${MIN_HEADROOM/1048576} MiB: the next image or PDF added to the bundle may break the release. Move something to R2 or drop an asset.`;
+ if(process.argv.includes('--strict'))throw Error(message);
+ console.warn('WARNING: '+message);
+}
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
