@@ -12,7 +12,7 @@ Three layers, fastest first.
 | Module | Pinned behaviors | Test files | Gaps |
 |---|---|---|---|
 | `web/app.js` (projects, gallery, language, history) | Project order and count; every slide in both languages; filters; language switch keeps position; deep link, Back and Forward; mobile menu; email reveal and copy | `scripts/validate.mjs`, `scripts/validate-locales.mjs` | Swipe, video errors, spread layout by screen width, view transitions |
-| `web/press.js` full-screen view | Spread: right-page click, full-screen next, arrow key, zoom toggle, Escape. Single page: open, next, Escape, focus return. Ctrl+click. Phone tap-to-zoom | `scripts/qa/viewer-characterization.cjs` | Zoom pan position, Korean labels, hint text |
+| `web/press.js` full-screen view | Spread: cover alone, both pages shown, next and previous by spread, arrow key (pinned: does nothing), zoom toggle, Escape. Single page: open, next, Escape, focus return. Ctrl+click opens a new tab. Phone tap-to-zoom | `scripts/qa/viewer-characterization.cjs` | Zoom pan position, Korean labels, hint text |
 | `web/edition.js` (project page layout, "All pages" sheet, magnifier, neighbor labels, section index) | Nothing | none | All of it |
 | `web/downloads.js` | The switched-off original-file download code | `scripts/validate-downloads.mjs` | None while the feature stays off |
 | `web/projects.js`, `web/locales.js` | English and Korean strings paired; originals records | `scripts/validate-locales.mjs` | Wording itself |
@@ -27,12 +27,15 @@ Three layers, fastest first.
 - [ ] Run `validate-worker.mjs` once and record the result (risk: low; priority: P3)
 
 ## CI Gates
+On Windows, run `git config core.autocrlf false` once in the clone, then re-checkout files, or the build `--check` steps report stale files (TECH-DEBT #17). Since 2026-12-06 the build scripts really run on Windows; before that their `--check` modes silently did nothing.
+
 No CI exists. Run by hand, in this order, before handing changes to the owner:
 ```
 npm run build
 node scripts/validate.mjs && PORTFOLIO_TEST_DIRECT_ENTRY=1 node scripts/validate.mjs
 node scripts/validate-locales.mjs && node scripts/validate-downloads.mjs
-node scripts/build-css.mjs --check && node scripts/lint-source.mjs
+node scripts/build-css.mjs --check && node scripts/build-js.mjs --check && node scripts/build-html.mjs --check
+node scripts/lint-source.mjs
 node scripts/qa/viewer-characterization.cjs
 ```
 Also from CLAUDE.md when relevant: `scripts/build-worker.mjs` then `validate-worker.mjs`, `check-korean-font.py` (needs Python), `scripts/qa/audit-sizes.cjs`.

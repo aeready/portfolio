@@ -5,8 +5,8 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 
 | # | Item | Location | Type | Risk | Effort | Priority | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | On two-page spreads, clicking the right page opens the left page full screen, and full-screen next jumps from page 2 to 4 | `web/press.js` zoom view (`sync`, click handler) | bug | High: visitors can't enlarge right-hand pages | S | P1 | open; pinned in `viewer-characterization.cjs` |
-| 2 | Ctrl, Command and Shift clicks on a slide are intercepted, and its label says "new tab" | `web/press.js` zoom click handler, label in `web/locales.js` | bug | Medium | S | P1 | open; pinned |
+| 1 | On two-page spreads, clicking the right page opens the left page full screen, and full-screen next jumps from page 2 to 4 | `web/press.js` zoom view (`sync`, click handler) | bug | High: visitors can't enlarge right-hand pages | S | P1 | done 2026-12-06, commit 2574245 (owner chose B: full screen shows both pages); test updated |
+| 2 | Ctrl, Command and Shift clicks on a slide are intercepted, and its label says "new tab" | `web/press.js` zoom click handler, label in `web/locales.js` | bug | Medium | S | P1 | Ctrl, Command and Shift clicks fixed 2026-12-06, commit c87e47a. Still open: the label says "new tab" but a plain click opens full screen; wording is the owner's call (both languages) |
 | 3 | `teacher-development-final.pdf` is 74 MB; other PDFs 13 to 21 MB | `web/assets/downloads/` (stored in R2) | speed | Medium on phone data. Originals must not be replaced under the same label (AGENTS.md) | M | P2 | open; needs owner decision |
 | 4 | No test for the project page layout built by `edition.js` | `web/edition.js` | test gap | Medium | M | P2 | open; in Characterization Backlog |
 | 5 | `edition.js` rearranges the project window after `app.js` draws it, using MutationObservers | `web/edition.js`, `web/app.js` | structure | Medium: renaming a style name silently breaks layout | L | P3 | open; Phase 4 |
@@ -20,6 +20,8 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 13 | No CI; checks run by hand | repo | process | Medium | M | P3 | open |
 | 14 | `validate.mjs` failed on Windows (path built wrongly) | `scripts/validate.mjs` | tooling | Medium | S | P1 | done 2026-12-06, commit b9c0cc9 |
 | 15 | Public repository holds the CV PDF with contact details | GitHub settings | privacy | Medium | S | P2 | open; already an owner decision in CLAUDE.md |
+| 16 | `npm run build` and the `--check` modes of the three build scripts did nothing on Windows and exited 0 (a URL compared with a path). An earlier "build-css --check passes" in this journey was a false pass | `scripts/build-css.mjs`, `build-js.mjs`, `build-html.mjs` | tooling | High: stale site files could ship unnoticed | S | P1 | done 2026-12-06, commit 2216627 |
+| 17 | On Windows, Git converts files to CRLF, so the build checks report `site.css` and `index.html` as stale. Worked around in this clone with `git config core.autocrlf false`; a repo-wide fix would be a `.gitattributes` with `* text=auto eol=lf` | repo settings | tooling | Medium | S | P2 | open; owner decision |
 
 ## Smell Inventory
 | Smell | Location | Refactoring | Status |

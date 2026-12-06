@@ -49,6 +49,8 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | 1 | Download `esbuild` and `playwright-core` with npm; use the installed Chrome | Owner's choice; no browser download |
 | 2026-12-06 | 1 | Pin known bugs as `PINNED BUG` and ledger them; fix each in its own commit | Callers may depend on the quirk; keeps structure and behavior changes apart |
 | 2026-12-06 | 1 | `edition.js` stays off-limits until pinned | Gate rule: no phase touches code absent from the Safety Net Map |
+| 2026-12-06 | 1 | Full-screen view shows both pages of a spread (option B) | Owner's choice; no text change, so no translation needed |
+| 2026-12-06 | 1 | `core.autocrlf false` in this clone | Windows line endings made the build checks report stale files |
 
 ## Findings from the 2026-12-06 audit of the live site
 Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Phase 1.
@@ -70,7 +72,8 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [x] Get the source on this computer and install Git (agent, 2026-12-06)
 - [x] Pin the `press.js` zoom view in `scripts/qa/viewer-characterization.cjs` (agent, 2026-12-06)
 - [x] Write docs/TESTING.md and docs/TECH-DEBT.md (agent, 2026-12-06)
-- [ ] Choose the fix for ledger rows 1 and 2 (A one page at a time, B both pages, C new tab on desktop spreads), then fix in its own commit and update the `PINNED BUG` lines (owner, then agent)
+- [x] Fix ledger rows 1 and 2: owner chose B (both pages); fixed in commits 2574245 and c87e47a, test updated (agent, 2026-12-06)
+- [ ] Owner: decide the slide label wording ("new tab") in English and Korean, and whether to add `.gitattributes` for line endings (ledger rows 2 and 17)
 - [ ] Pin `edition.js` before any phase touches it (agent)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)
