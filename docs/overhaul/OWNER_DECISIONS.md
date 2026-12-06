@@ -21,7 +21,7 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 ## Background
 - Map of South Korea with job-coloured pins: Seoul = Compass, Seongnam = GIGE, Pyeongchang → Gangneung = teacher, Suwon = home (house, "SUWON (HOME!)"). Seoul and Seongnam deliberately pulled apart.
 - Desktop: map left, timeline left → right on a wavy line, oldest first; no big years; no looping comet.
-- Compass Publishing (웅진컴퍼스): "Starting Dec 2026" / NEXT until the first day, then "Dec 2026–Present" / NOW. Teacher Trainer Mar–Dec 2026; English Teacher. Gangneung club removed.
+- Compass Publishing (웅진컴퍼스): "Dec 2026–Present" with a big tilted "NEW!" / "새 출발!" sticker under the description (owner, 6 Dec 2026; was a NOW badge in the tab). Teacher Trainer Mar–Dec 2026; English Teacher. Gangneung club removed.
 - Career cards lift on hover (no mouse tilt). Education: one card per degree; MSc has an IN PROGRESS corner badge.
 - Skills: clean panel, faint ruled lines only (no tilt, holes, tape, outlines; colours kept); EN/KO mixed, tool tiles (6 Dec; logos keep original colours, owner: "the original colors make them recognizable"), strengths chips. Die-cut stickers rejected.
 - **Skills, desktop (7 Dec, owner's brief): one aubergine card (languages with a five-step meter, strengths as lime pills) beside six equal tool tiles; a tile's description slides over its logo on hover, keyboard focus or tap. Logos keep their original colours. The halftone and target pieces around Skills are removed. Replaces the outlined 3×2 tiles and the bullet list on desktop; phones keep the earlier layout.**

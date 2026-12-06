@@ -1876,21 +1876,31 @@ html body #background .timeline article[data-job="gige"] .timeline-date {
 }
 @media (min-width:1001px) {
   #background .timeline { padding-top:0; }
-  /* Desktop tabs match the project page's gallery tabs (owner, 6 Dec 2026): a square tab in the card's own colour
-     (lime, purple, cream in order), condensed caps, and NOW as a small pill like the gallery count. */
+  /* Desktop: the date is the card's own header (owner, 6 Dec 2026: the folder tabs above the cards looked
+     unbalanced). Condensed caps over a thin rule, inside the card, so all three cards start on one line. */
   html body #background .timeline article:nth-of-type(n) {
-    margin-top: 60px; overflow: visible;
-    --c-tag-bg: transparent; --c-tag-ink: var(--c-ink); --tl-date-pad: 0; --tl-date-face: var(--display); --tl-date-size: 1.0625rem; --tl-date-track: .03em;
+    margin-top: 32px;
+    --c-tag-bg: transparent; --c-tag-ink: var(--c-ink); --tl-date-pad: 0; --tl-date-face: var(--display); --tl-date-size: 1.125rem; --tl-date-track: .03em;
   }
   html body #background .timeline article .career-tab.career-tab {
-    display: flex; align-items: center; gap: 10px; position: absolute; z-index: 2; top: -44px; left: 0; height: 44px; padding: 0 16px;
-    background-color: var(--c-bg); background-image: inherit;
+    display: flex; align-items: center; padding-bottom: 12px; margin-bottom: 4px;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--c-ink) 35%, transparent);
   }
-  html body #background .timeline article .timeline-date.timeline-date.timeline-date { position: static; width: auto; min-height: 0; clip-path: none; outline: 0; }
-  html body #background .timeline article .timeline-now {
-    position: static; rotate: none; animation: none; padding: 3px 8px; background: var(--c-ink); color: var(--c-bg); font-size: .875rem; line-height: 1.2;
-  }
+  html body #background .timeline article .timeline-date.timeline-date.timeline-date { position: static; align-self: center; width: auto; min-height: 0; clip-path: none; outline: 0; }
+  /* Three equal cards (was 1.3fr / 1fr / 1fr). */
+  html body #background .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* NEW sticker (owner, 6 Dec 2026: "make the NOW into NEW, bigger, below the description like a fun sticker").
+   Sits under the Compass description on every width; tilted like the other stickers, and wobbles a little. */
+html body #background .timeline article .timeline-now.timeline-now {
+  position: static; display: inline-block; justify-self: start; align-self: start; width: fit-content; opacity: 1;
+  margin: 20px 0 4px 4px; padding: 10px 18px 8px; rotate: -6deg; transform-origin: 30% 60%;
+  background: var(--ink); color: var(--acid); font: 700 2.25rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase;
+  animation: ed-sticker 2.8s ease-in-out infinite;
+}
+html[lang="ko"] body #background .timeline article .timeline-now.timeline-now { font: 700 1.625rem/1.1 var(--read); text-transform: none; }
+@keyframes ed-sticker { 0%, 100% { rotate: -6deg; } 50% { rotate: -2deg; } }
+@media (max-width: 760px) { html body #background .timeline article .timeline-now.timeline-now { font-size: 1.875rem; } }
 @media (max-width:1000px) {
   html body #background .timeline { row-gap: 16px; padding: 0 !important; }
   html body #background .timeline article:nth-of-type(n) {
