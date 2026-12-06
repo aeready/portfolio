@@ -34,7 +34,7 @@ Started 2026-12-06. Project: annaready.kr, an education portfolio site. Reposito
 | 4 — Reduce complexity | software-design-philosophy | done (shared rules and regrouping; "draw the finished page in app.js" deferred) | TECH-DEBT.md | 2026-12-06 |
 | 5 — Draw the architecture boundary | clean-architecture | done (rules extracted, storage and clipboard wrapped) | ARCHITECTURE.md | 2026-12-06 |
 | 6 — Lock in the habits | pragmatic-programmer | done (page text single-sourced, stale notes fixed, policy written) | TECH-DEBT.md | 2026-12-06 |
-| 7 — Make it survive production | release-it | pending | RELIABILITY.md | |
+| 7 — Make it survive production | release-it | done (Worker hardened; owner still to add an uptime monitor) | RELIABILITY.md | 2026-12-06 |
 | 8 — Size for real load | system-design | pending | ARCHITECTURE.md + RELIABILITY.md | |
 | 9 — Get the data layer right | ddia-systems | pending | ARCHITECTURE.md | |
 | Optional — Domain language | domain-driven-design | pending | ARCHITECTURE.md | |
@@ -57,6 +57,7 @@ Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reas
 | 2026-12-06 | 3 | Scope: split the three long functions and remove dead CSS; no feature to prepare for | Owner's choice |
 | 2026-12-06 | 4 | Do the shared-rules module and the regrouping now; defer "draw the finished page in app.js" | Owner's choice; biggest change, touches several tests, better as its own step |
 | 2026-12-06 | 4 | Every script file starts with a header: owns, needs, promises | Owner's choice (design-intent comments) |
+| 2026-12-06 | 7 | Fix now: faster decoding with memory, friendly R2 failure, health check, size headroom in the checks | Owner's choice (all four) |
 | 2026-12-06 | 6 | Fix the duplicated page text and stale CLAUDE.md notes now; leave clutter as owner decisions | Owner's choice |
 | 2026-12-06 | 6 | Policy: one nearby ledger fix per round; every hack gets a ledger row the same day | Owner's choice |
 | 2026-12-06 | 5 | Extract the viewer rules and wrap storage and clipboard; write ARCHITECTURE.md | Owner's choice; no ports-and-adapters layers for a small static site (see its Decision Log) |
@@ -93,6 +94,8 @@ Numbers match the audit report in the chat. Each becomes a Debt Ledger row in Ph
 - [x] Phase 5 (architecture boundary): `viewer-rules.js` with 14 unit tests; storage and clipboard wrapped in `site-core.js`; `docs/ARCHITECTURE.md` written (agent, 2026-12-06, commits c0eb335, ea38068)
 - [x] Phase 6 (habits): English page text generated from `locales.js`; stale CLAUDE.md facts replaced; debt budget and broken-windows policy written (agent, 2026-12-06, commits 6d77104, b3dc83b)
 - [ ] Owner decisions from Phase 6: delete unused assets and old folders? (ledger 28, 29); generate share-card tags from `locales.js`? (ledger 30)
-- [ ] Phase 7 (survive production): timeouts, health checks, deploy and rollback for the Worker and the downloads (agent, next phase)
+- [x] Phase 7 (survive production): Worker decode 28x faster with bounded memory, 503 on R2 failure, health check, size headroom guard, Worker tests in `npm run check`; `docs/RELIABILITY.md` written (agent, 2026-12-06, commit abd7ee0)
+- [ ] Owner: publish the new Worker (`node scripts/build-worker.mjs`), then set up an outside uptime monitor on `/_portfolio-health` (settings in RELIABILITY.md); tag published states in Git (owner)
+- [ ] Phase 8 (size for real load): back-of-envelope numbers for this site; likely "no scaling needed" (agent, next phase)
 - [ ] Capture a screenshot baseline with `visual-regression.cjs` before Phase 3 CSS work (agent)
 - [ ] Decide whether the repository should stay public; it holds the CV PDF with contact details (owner; already listed in CLAUDE.md)

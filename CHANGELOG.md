@@ -4,6 +4,12 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Worker hardening (publish the Worker to get it; no visible change)
+- `worker/index.js`: embedded files (the PDFs, videos and images packed inside the Worker) are decoded about 28 times faster (the 5.8 MB PDF: 283 ms of CPU down to 10 ms, same bytes) and kept in memory (up to 24 MiB) instead of being decoded again on every request and every video range request. If the file store (R2) errors or hangs for more than 8 seconds, visitors get a short "try again shortly" page (503, not cached) instead of a platform error, and one JSON line is logged. New address `/_portfolio-health` answers `ok` or `degraded` for an uptime monitor.
+- `build-worker.mjs` prints the size headroom (now 1.5 MiB of a 63 MiB limit that once broke a release) and `npm run check` fails under 1 MiB; the Worker build and its tests are now part of `npm run check`.
+- What to publish: build with `node scripts/build-worker.mjs` and publish `dist/server/index.js` the usual way (the web files are unchanged by this entry). After publishing, open `/_portfolio-health` (expect `{"status":"ok","r2":"ok"}`). Set up an outside uptime monitor on it (settings in `docs/RELIABILITY.md`).
+- Undo: revert "Harden the Worker…", rebuild and republish the Worker.
+
 ## 6 Dec 2026 — English page text comes from one place (small wording fix before the script loads)
 - The English words in `index.html` were a second copy of `locales.js`, and 17 of 75 had drifted: before the script finished loading (and for visitors without scripts or search engines) the menu said "Selected projects", the intro and some career lines read differently, then the script swapped in the `locales.js` wording. `index.html` is now generated from `locales.js`, so first paint, no-script and after-load all show the same words. After load nothing changes. `npm run check` fails if someone edits those words in `index.html` by hand: change them in `locales.js`, then `npm run build`.
 - Files to upload (this and the earlier entries today, all together): `site.css`, `site--37eff96942d5.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.

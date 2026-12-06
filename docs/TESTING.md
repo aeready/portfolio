@@ -19,7 +19,7 @@ Three layers, fastest first.
 | `web/project-page.js` and `web/home-motion.js`: page-level parts | Tab title and its reset; focus on the project title; "02 / 05"; progress line; download sizes; thumbnail strip arrow keys; missing-project note; hero counters; menu ink bar and highlight; timeline progress; map pins, rings and route; card cover proportions | `scripts/qa/edition-page-characterization.cjs` | Scroll parallax offsets, card tilt on hover, the travelling light on the timeline line, map lighting on hover and on the phone swipe row, reduced-motion paths, phone and Korean runs of these |
 | `web/downloads.js` | The switched-off original-file download code | `scripts/validate-downloads.mjs` | None while the feature stays off |
 | `web/projects.js`, `web/locales.js` | English and Korean strings paired; originals records | `scripts/validate-locales.mjs` | Wording itself |
-| `worker/index.js` | File routing and content types | `scripts/validate-worker.mjs` | Not run on 2026-12-06 (needs `build-worker.mjs`) |
+| `worker/index.js` | Upload authorization and checksums, routing, content types, HEAD, caching, embedded home page, video ranges, the Anki deck; R2 failure and hang give a 503 with Retry-After; upload failure; health check ok and degraded three ways; decoded files reused and bounded (fails when the cache is switched off) | `scripts/validate-worker.mjs` (run by `npm run check` after `build-worker.mjs --strict`, which also guards the size headroom) | Real R2, the host's CPU limit, range requests for R2 files |
 | CSS and overall look | `!important` limits; `site.css` matches its sources; 71 screenshots (home page at five widths in both languages, the five project pages at phone and desktop width, 40 gallery states, the 404 page) | `scripts/lint-source.mjs`, `scripts/build-css.mjs --check`, `scripts/qa/visual-regression.cjs` | Hover and focus states; real phones; Safari and Firefox |
 
 ## Characterization Backlog
@@ -28,7 +28,7 @@ Three layers, fastest first.
 - [ ] Korean runs of the sheet, loupe and page-level checks (risk: medium; priority: P2)
 - [ ] Korean mode inside the full-screen view (risk: medium; priority: P2)
 - [x] Screenshot baseline with `visual-regression.cjs` (done 2026-12-06, used for all of Phase 3)
-- [ ] Run `validate-worker.mjs` once and record the result (risk: low; priority: P3)
+- [x] Run `validate-worker.mjs`: passes (2026-12-06; now part of `npm run check`)
 
 ## CI Gates
 On Windows, run `git config core.autocrlf false` once in the clone, then re-checkout files, or the build `--check` steps report stale files (TECH-DEBT #17). Since 2026-12-06 the build scripts really run on Windows; before that their `--check` modes silently did nothing.
@@ -43,6 +43,7 @@ node scripts/test-rules.mjs
 node scripts/validate-locales.mjs && node scripts/validate-downloads.mjs
 node scripts/build-css.mjs --check && node scripts/build-js.mjs --check && node scripts/build-html.mjs --check
 node scripts/lint-source.mjs
+node scripts/build-worker.mjs --strict && node scripts/validate-worker.mjs
 node scripts/qa/viewer-characterization.cjs
 node scripts/qa/edition-characterization.cjs
 node scripts/qa/edition-page-characterization.cjs
