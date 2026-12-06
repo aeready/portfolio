@@ -4,6 +4,12 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Riso layer back on desktop (owner)
+- Project cards bleed one riso piece each off a corner (moon overprint, tape X, quarter target, bullseye, plum/cream circles); halftone dots on the lime card; pieces drift slightly on scroll. Desktop only (min-width 1001px).
+- Halftone shading + colour bars around the Projects heading; tape X by Background, halftone + target by Skills, overprint circles on Contact.
+- Projects intro is now a generic line ("Open any project for more details and downloadable project files."), EN+KO.
+- Undo: delete the "Riso layer back on desktop" block at the end of `edition.css`.
+
 ## 6 Dec 2026 — Makeover round 2 (owner: "do it all")
 - Phones: projects one per row with whole covers (`press.css` phone block); every card numbered; small covers tilt ±1.5°.
 - Labels: `displayLabel` in `projects.js` rewritten EN+KO as plain phrases; chip styling removed (`edition.css` item 4).
