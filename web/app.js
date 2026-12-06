@@ -23,7 +23,7 @@
   let revealObserver = null;
   let listScrollY = 0, closingProject = false;
   let sectionObserver = null, timelineObserver = null;
-  // Press run (R6): the card's cover morphs into the project page's gallery and back,
+  // The card's cover morphs into the project page's gallery and back,
   // while the page itself feeds in and out like a sheet. Native View Transitions only;
   // without them (or under reduced motion) the page simply opens and closes.
   const supportsViewTransitions = typeof document.startViewTransition === 'function';

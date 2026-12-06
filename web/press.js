@@ -23,7 +23,7 @@
     const card = cardFor(currentId);
     const head = detail?.querySelector('.detail-head');
     if (!card || !head) return;
-    // 4 Dec 2026: the page band takes the card's own colour (data-tone), so the page is visibly the card you opened.
+    // The page band takes the card's own colour (data-tone), so the page is visibly the card you opened.
     dialog.dataset.band = ({lime: '2', ink: '3', cream: '1'})[card.dataset.tone] || '1';
     dialog.style.setProperty('--orn', getComputedStyle(card).getPropertyValue('--orn'));
     if (!head.querySelector('.detail-number')) {
@@ -36,7 +36,7 @@
   if (dialog && detail && grid) {
     new MutationObserver(decorate).observe(detail, {childList: true});
     new MutationObserver(() => { if (dialog.open) decorate(); }).observe(dialog, {attributes: true, attributeFilter: ['open']});
-    // Direct links open the page before the bands exist: decorate again once they do (audit B1).
+    // Direct links open the page before the bands exist: decorate again once they do.
     new MutationObserver(() => { if (dialog.open) decorate(); }).observe(grid, {childList: true});
     window.addEventListener('load', () => { if (dialog.open) decorate(); });
 
@@ -187,7 +187,7 @@
   const collection = document.querySelector('.project-collection, #project-grid');
   if (collection) new MutationObserver(queueOrnaments).observe(collection, {childList: true});
 
-  /* ---------- Phones: tap the page to view it full screen and zoom -------- */
+  /* ---------- Full-screen view: tap or click the page to enlarge and zoom --- */
   const dlg = document.querySelector('#project-dialog');
   if (dlg && window.matchMedia) {
     const ui = () => window.PORTFOLIO_LOCALES?.[root.lang === 'ko' ? 'ko' : 'en']?.ui || {};
@@ -252,7 +252,7 @@
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-in'); io.unobserve(entry.target);
-    }), {threshold: 0, rootMargin: '0px 0px 25% 0px'}); // 4 Dec 2026: start a quarter-screen early so nothing is caught blank
+    }), {threshold: 0, rootMargin: '0px 0px 25% 0px'}); // start a quarter-screen early so nothing is caught blank
     const arm = scope => (scope.matches?.(selector) ? [scope] : [...scope.querySelectorAll(selector)]).forEach(el => {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv');
@@ -304,6 +304,4 @@
       frame.style.setProperty('--gx', `${130 - t * 160}%`);      // light travels with the pointer
     }, {passive: true});
   }
-
-  /* Registration cursor removed 18 Nov 2026 (owner's request). */
 })();

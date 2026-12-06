@@ -8,7 +8,7 @@
     .replace(/USA Camp ·/g, 'USA Camp&nbsp;·')
     .replace(/12-period/g, '<span class="nowrap">12-period</span>');
   const FEATURED = ['reading-for-meaning', 'epik-music', 'korean-office-survival-guide'];
-  // Bento (4 Dec 2026, owner): two big cards lead two groups — Reading for Meaning (aubergine), Office guide (lime); the rest cream.
+  // Bento layout: two big cards lead two groups — Reading for Meaning (aubergine), Office guide (lime); the rest cream.
   const TONES = ['ink', 'cream', 'cream', 'cream', 'lime'];
   // Display order of the projects (data order in projects.js is not the page order).
   const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];

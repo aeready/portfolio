@@ -1,7 +1,9 @@
-/* edition.js — "Editorial edition" round (18 Nov 2026). Progressive
-   enhancement only; the site works without it. Undo: remove the tag.
-   Group 4: contact sheet, crop marks + spine, loupe, thumb index, folio,
-   next-project sheet. */
+/* edition.js — the editorial layer. Progressive enhancement only; the site
+   works without it. Undo: remove the tag.
+   Project page: "All pages" sheet, crop marks + spine, loupe, file cabinet,
+   running foot, Previous / Next sheets. Then, on the whole page: hero
+   counters, main-menu ink bar, career timeline and map, tab title and focus,
+   position and progress, download sizes. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -108,7 +110,7 @@
   const buildCabinet = () => {
     const story = detail.querySelector('.detail-story');
     if (!story || story.querySelector('.ed-cabinet')) return;
-    // Four files on every project (audit F8): My role, Brief, Design choices, Evidence.
+    // Four files on every project: My role, Brief, Design choices, Evidence.
     // Sections are moved, not rewritten; merged ones keep their own sub-heading.
     const L = ui();
     const buckets = [
@@ -139,7 +141,7 @@
     [later.evidence, later.callout, later.credit, later.source].forEach(n => put(3, n));
     const items = buckets.filter(b => b.nodes.length && b.title);
     if (items.length < 2) return;
-    const tones = ['ink', 'cream', 'cream', 'cream']; // 4 Dec 2026: colour by rank
+    const tones = ['ink', 'cream', 'cream', 'cream']; // colour by rank
     const id = ++cabinetSeq;
     const cab = el('div', 'ed-cabinet');
     cab.setAttribute('role', 'group');
@@ -148,7 +150,7 @@
       const card = el('section', 'ed-file');
       card.dataset.tone = tones[i % 4];
       card.style.setProperty('--i', i);
-      // 4 Dec 2026: every card is open (a 2×2 grid on desktop), so the title is a heading, not a toggle.
+      // Every card is open (a 2×2 grid on desktop), so the title is a heading, not a toggle.
       const head = el('h3', 'ed-file-tab');
       head.id = `ed-file-${id}-${i}`;
       head.innerHTML = `<span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(item.title)}</span>`;
@@ -162,7 +164,7 @@
       cab.append(card);
     });
     story.prepend(cab);
-    // Audit M4: put the files after the cabinet in the page itself, so Tab and
+    // Put the files after the cabinet in the page itself, so Tab and
     // screen-reader order match what is on screen (CSS order already shows it there).
     const mats = detail.querySelector('.detail-left > .project-materials');
     if (mats && story.parentElement) story.after(mats);
@@ -220,8 +222,8 @@
 
   /* ---------- Next project: the next band's sheet rises at the foot ------ */
   const decorateNext = () => {
-    // Previous and Next both show the neighbour's number, name and cover (audit F11);
-    // no wrap-around: Previous is hidden on the first project, Next on the last (F12).
+    // Previous and Next both show the neighbour's number, name and cover;
+    // no wrap-around: Previous is hidden on the first project, Next on the last.
     const all = [...document.querySelectorAll('.project-collection > .project-card')];
     const currentId = openProjectId();
     let cards = all.filter(c => !c.hidden && getComputedStyle(c).display !== 'none');
@@ -311,7 +313,7 @@
   update();
 })();
 
-/* ---------- Group 5 · Motion ------------------------------------------------ */
+/* ---------- Motion: menu ink bar and hero counters -------------------------- */
 (() => {
   'use strict';
   if (!window.matchMedia) return;
@@ -414,7 +416,7 @@
     card.addEventListener('focusin', () => light(card.dataset.job));
     card.addEventListener('focusout', () => light(''));
   });
-  // Makeover round 2 (6 Dec 2026): on phones the cards are a swipe row; the card in view lights its pins.
+  // On phones the cards are a swipe row; the card in view lights its pins.
   const phone = window.matchMedia?.('(max-width: 760px)');
   if (phone && 'IntersectionObserver' in window && timeline) {
     const swipe = new IntersectionObserver(entries => {
@@ -647,7 +649,7 @@
   const detail = document.getElementById('project-detail');
   const openProjectId = () => history.state?.portfolioProject || (location.hash.startsWith('#project/') ? location.hash.slice(9) : '');
 
-  // 1. "03 / 07" between Previous and Next, and a thin ink progress line.
+  // "03 / 07" between Previous and Next, and a thin ink progress line.
   const syncPosition = () => {
     if (!dialog?.open || !detail) return;
     const foot = detail.querySelector('.detail-footer');
@@ -678,9 +680,7 @@
     new MutationObserver(() => { if (dialog.open) requestAnimationFrame(() => { syncPosition(); syncBar(); }); }).observe(dialog, {attributes: true, attributeFilter: ['open']});
   }
 
-  // 2. (Stats count up in the hero block above; one counter only.)
-
-  // 3. Downloads add their size to "PDF · 27 pages" (read from the server once).
+  // Downloads add their size to "PDF · 27 pages" (read from the server once).
   const sizes = new Map();
   const human = bytes => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
   const addSizes = () => {
