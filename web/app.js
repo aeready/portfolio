@@ -270,18 +270,12 @@
     if (changed) replayEnterAnimation(img);
     return changed;
   }
-  function renderSlide() {
-    if (!activeProject) return;
-    if (isSpread()) slideIndex = spreadStart(slideIndex);
-    const slides = currentSlides();
-    const [src, caption, source] = slides[slideIndex];
-    const img = $('#gallery-image');
+  // True once a booklet is open (the closed cover has been turned), so the page beside the current one matters.
+  const bookletIsOpen = () => slideIndex > 0 || startsWithSpread();
+  // Second page of a spread (or a blank left page beside the cover).
+  function renderFacingPage(spread, pair, src, changed) {
     const stage = $('#open-image');
-    const videoSource = syncVideoStage(src, caption, source);
-    const changed = loadSlideImage(slides, src, caption, videoSource);
-    // Second page of a spread (or a blank left page beside the cover).
-    const spread = isSpread();
-    const pair = spread && (slideIndex > 0 || startsWithSpread()) && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
+    const img = $('#gallery-image');
     let partner = typeof stage.querySelector === 'function' ? stage.querySelector('#gallery-image-b') : null;
     if (spread && typeof document.createElement === 'function') {
       if (!partner) { partner = document.createElement('img'); partner.id = 'gallery-image-b'; partner.decoding = 'async'; img.after(partner); }
@@ -290,9 +284,11 @@
       if (!pair) partner.setAttribute('aria-hidden', 'true'); else partner.removeAttribute('aria-hidden');
       if (changed) replayEnterAnimation(partner);
     } else if (partner) partner.replaceWith();
-    // Last page of a booklet alone on the left: the facing page reads "The end!".
+  }
+  // Last page of a booklet alone on the left: the facing page reads "The end!".
+  function renderEndPage(showEnd, src, changed) {
+    const stage = $('#open-image');
     let endPage = typeof stage.querySelector === 'function' ? stage.querySelector('#gallery-end') : null;
-    const showEnd = spread && (slideIndex > 0 || startsWithSpread()) && !pair;
     if (showEnd && !endPage && typeof document.createElement === 'function') {
       endPage = document.createElement('span'); endPage.id = 'gallery-end'; endPage.className = 'gallery-end';
       endPage.innerHTML = '<span class="gallery-end-text"></span><span class="gallery-end-mark" aria-hidden="true">AR</span>';
@@ -306,6 +302,21 @@
       if (endText && endText.textContent !== t('theEnd')) endText.textContent = t('theEnd');
       if (showEnd && changed) replayEnterAnimation(endPage);
     }
+  }
+  function renderSlide() {
+    if (!activeProject) return;
+    if (isSpread()) slideIndex = spreadStart(slideIndex);
+    const slides = currentSlides();
+    const [src, caption, source] = slides[slideIndex];
+    const img = $('#gallery-image');
+    const stage = $('#open-image');
+    const videoSource = syncVideoStage(src, caption, source);
+    const changed = loadSlideImage(slides, src, caption, videoSource);
+    const spread = isSpread();
+    const pair = spread && bookletIsOpen() && slides[slideIndex + 1] ? slides[slideIndex + 1] : null;
+    const showEnd = spread && bookletIsOpen() && !pair;
+    renderFacingPage(spread, pair, src, changed);
+    renderEndPage(showEnd, src, changed);
     stage.classList?.toggle('is-end', showEnd);
     stage.classList?.toggle('is-spread', spread);
     stage.classList?.toggle('is-cover', spread && slideIndex === 0 && !startsWithSpread());
