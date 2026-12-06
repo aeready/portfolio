@@ -188,15 +188,10 @@
     void element.offsetWidth;
     element.classList.add('slide-enter');
   }
-  function renderSlide() {
-    if (!activeProject) return;
-    if (isSpread()) slideIndex = spreadStart(slideIndex);
-    const slides = currentSlides();
-    const [src, caption, source] = slides[slideIndex];
-    const img = $('#gallery-image');
+  // Shows the video stage or the image stage for this slide. Returns the video's address, or null for an image slide.
+  function syncVideoStage(src, caption, source) {
     const stage = $('#open-image');
     const video = $('#gallery-video');
-    const status = $('#gallery-media-status');
     const videoSource = video && activeGallery === 'slides' ? activeProject.videos[slideIndex] : null;
     if (video) {
       const fallback = $('#gallery-video-fallback');
@@ -226,6 +221,17 @@
         video.load?.();
       }
     }
+    return videoSource;
+  }
+  function renderSlide() {
+    if (!activeProject) return;
+    if (isSpread()) slideIndex = spreadStart(slideIndex);
+    const slides = currentSlides();
+    const [src, caption, source] = slides[slideIndex];
+    const img = $('#gallery-image');
+    const stage = $('#open-image');
+    const status = $('#gallery-media-status');
+    const videoSource = syncVideoStage(src, caption, source);
     const sequence = ++slideLoadSequence;
     window.clearTimeout(slideLoadTimer);
     stage.classList.remove('is-loading');
