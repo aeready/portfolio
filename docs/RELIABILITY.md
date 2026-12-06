@@ -20,6 +20,8 @@ Audited 2026-12-06 (Phase 7). Load assumed: a personal portfolio, a few visitors
 - **Large downloads without resume.** Files served from R2 (the 74 MB teacher-development PDF, the 20.5 MB EPIK PDF) have no Range support, so an interrupted phone download starts over (ledger 38, tied to debt item 3).
 - **Caching.** HTML, `site.css` and PDFs are `private, no-cache`, so every visit reaches the Worker (hashed assets are cached for a year). Fine at this load; a CDN cannot absorb a burst for those files (ledger 41, owner decision).
 - **Unbounded result sets:** none; there is no query or list endpoint.
+- **Sizing (Phase 8).** About 47 requests and 2.6 MB per first-time visit; even at 10 times the expected traffic (2,000 visitors a day) that is about 1 request a second on average and about 5 at peak. The bottlenecks, in the order they would appear: the Worker bundle's size limit (1.5 MiB left), the hosting plan's request cap if it has one (about 2,100 visitors a day at 100,000 requests a day), then nothing else. Numbers, assumptions and the table of "do it when" triggers are in `docs/ARCHITECTURE.md`.
+- **Page-weight budgets** guard those numbers: home page at most 1.8 MB and 55 requests, an opened project at most +1.3 MB and +30 requests (`scripts/qa/page-weight.cjs`, part of `npm run check`).
 
 ## Health Checks & Metrics
 - **Deep health check:** `GET` or `HEAD /_portfolio-health` answers `200 {"status":"ok","r2":"ok"}` when the Worker runs and R2 answers within 8 s; otherwise `503 {"status":"degraded","r2":"error|timeout|missing-index"}`. Never cached, never indexed, no secrets. Tested in `scripts/validate-worker.mjs`.

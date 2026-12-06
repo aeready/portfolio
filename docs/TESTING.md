@@ -20,6 +20,7 @@ Three layers, fastest first.
 | `web/downloads.js` | The switched-off original-file download code | `scripts/validate-downloads.mjs` | None while the feature stays off |
 | `web/projects.js`, `web/locales.js` | English and Korean strings paired; originals records | `scripts/validate-locales.mjs` | Wording itself |
 | `worker/index.js` | Upload authorization and checksums, routing, content types, HEAD, caching, embedded home page, video ranges, the Anki deck; R2 failure and hang give a 503 with Retry-After; upload failure; health check ok and degraded three ways; decoded files reused and bounded (fails when the cache is switched off) | `scripts/validate-worker.mjs` (run by `npm run check` after `build-worker.mjs --strict`, which also guards the size headroom) | Real R2, the host's CPU limit, range requests for R2 files |
+| Page weight | Bytes and requests per visit: home page (scrolled) and an opened project, desktop and phone, against budgets (home 1.8 MB / 55 requests, project +1.3 MB / +30) | `scripts/qa/page-weight.cjs` | Real network speed, second visits (cache) |
 | CSS and overall look | `!important` limits; `site.css` matches its sources; 71 screenshots (home page at five widths in both languages, the five project pages at phone and desktop width, 40 gallery states, the 404 page) | `scripts/lint-source.mjs`, `scripts/build-css.mjs --check`, `scripts/qa/visual-regression.cjs` | Hover and focus states; real phones; Safari and Firefox |
 
 ## Characterization Backlog
@@ -47,5 +48,6 @@ node scripts/build-worker.mjs --strict && node scripts/validate-worker.mjs
 node scripts/qa/viewer-characterization.cjs
 node scripts/qa/edition-characterization.cjs
 node scripts/qa/edition-page-characterization.cjs
+node scripts/qa/page-weight.cjs
 ```
 Also from CLAUDE.md when relevant: `scripts/build-worker.mjs` then `validate-worker.mjs`, `check-korean-font.py` (needs Python), `scripts/qa/audit-sizes.cjs`.

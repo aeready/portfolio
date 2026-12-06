@@ -46,6 +46,7 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 39 | A failed multipart assemble leaves its temporary parts in R2 (`site/upload-parts/`) | `worker/index.js` | steady state | Low | S | P3 | open |
 | 40 | The Worker has not been load-tested | Worker | capacity | Low (static, tiny load) | M | P3 | open; test against a staging copy, never production |
 | 41 | HTML, `site.css` and PDFs are `private, no-cache`, so every visit reaches the Worker and a CDN cannot absorb a burst for them | `worker/index.js` | capacity | Low | S | P3 | open; owner decision (the site is meant to be private) |
+| 42 | The load estimates (20 to 200 visitors a day, no big burst) are the owner's guesses, and the hosting plan's request limits are unknown | `docs/ARCHITECTURE.md` | assumption | Low | S | P3 | open; owner: read a month of analytics and the plan's limits, then update the sizing table |
 | 23 | `edition.js` is about 725 lines holding nine unrelated jobs (project decorations, counters, menu bar, timeline, map, tab titles, focus, sizes, progress) | `web/edition.js` | structure | Medium | L | P3 | done 2026-12-06, commit 616f3e9: regrouped by what it touches (see Smell Inventory) |
 
 ## Smell Inventory
