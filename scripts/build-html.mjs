@@ -9,7 +9,7 @@
 //   node scripts/build-html.mjs          rewrite index.html
 //   node scripts/build-html.mjs --check  exit 1 if index.html is stale
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
-import {join, dirname} from 'node:path';
+import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
@@ -48,7 +48,7 @@ export function build() {
   html = replaceBlock(html, 'ko-font', koFonts());
   return html;
 }
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) { // comparing paths, not URLs, so it also runs on Windows
   const built = build();
   if (process.argv.includes('--check')) {
     if (built !== readFileSync(file, 'utf8')) { console.error('web/index.html is stale: run node scripts/build-js.mjs && node scripts/build-html.mjs'); process.exit(1); }

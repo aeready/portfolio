@@ -8,7 +8,7 @@
 // Edit the SOURCE sheets (edition.css etc.), never site.css. Upload site.css with the other files.
 // 404.html keeps its own sheet list (it never loaded edition.css), so it is not bundled.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
@@ -55,7 +55,7 @@ export function build() {
   return ORDER.map(f => minify(readFileSync(join(web, f), 'utf8'))).join('');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) { // comparing paths, not URLs, so it also runs on Windows
   const out = join(web, 'site.css');
   const built = build();
   if (process.argv.includes('--check')) {

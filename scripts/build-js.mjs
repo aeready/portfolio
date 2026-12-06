@@ -8,7 +8,7 @@
 //   node scripts/build-js.mjs --check  exit 1 if the bundle or index.html is stale
 import {readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {join, dirname} from 'node:path';
+import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {transformSync} from 'esbuild';
 
@@ -21,7 +21,7 @@ export function bundle() {
   return {code, name: `site--${hash}.js`};
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) { // comparing paths, not URLs, so it also runs on Windows
   const {code, name} = bundle();
   const check = process.argv.includes('--check');
   const path = join(web, name);
