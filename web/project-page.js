@@ -430,6 +430,7 @@
     story.querySelectorAll(':scope > .case-study').forEach(c => { if (!c.querySelector('.case-facts, .case-block')) c.remove(); });
     cab.querySelectorAll('.ed-file').forEach(card => card.classList.add('is-open'));
     cab.classList.add('is-tabbed');
+    cab.addEventListener('scroll', () => cab.closest('.detail-story')?.classList.add('is-scrolled'), {once: true, passive: true});   // hides the dock's arrow hint
   };
   const buildCabinet = () => {
     const story = detail.querySelector('.detail-story');

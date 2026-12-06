@@ -424,3 +424,32 @@
     card.addEventListener('pointerleave', () => { card.style.removeProperty('--tx'); card.style.removeProperty('--ty'); });
   });
 })();
+
+/* ---------- Magnetic buttons (7 Dec 2026, owner: more fun) ----------------------------------------------------
+   On a mouse, the big buttons lean toward the pointer (a few pixels) and spring back with a little overshoot when
+   it leaves. Uses the Web Animations API, so it does not fight the buttons' own CSS transitions. Touch: nothing. */
+(() => {
+  'use strict';
+  const {DESKTOP_QUERY} = window.PortfolioSite;
+  const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (!pointer.matches || !window.matchMedia(DESKTOP_QUERY).matches || window.__PORTFOLIO_STATIC__ === true) return;
+  const targets = '.hero-actions > a, .project-card .project-action, .site-header .nav-contact, .contact-actions > .button, #project-dialog .dialog-contact';
+  const PULL_X = 7, PULL_Y = 5;                       // how far a button leans, in px
+  let current = null;
+  const lean = (el, event) => {
+    const r = el.getBoundingClientRect();
+    const x = ((event.clientX - r.left) / r.width - .5) * 2, y = ((event.clientY - r.top) / r.height - .5) * 2;
+    el.style.transform = 'translate(' + (x * PULL_X).toFixed(1) + 'px,' + (y * PULL_Y).toFixed(1) + 'px)';
+  };
+  const release = el => {
+    const from = el.style.transform || 'none';
+    el.style.transform = '';
+    el.animate([{transform: from}, {transform: 'none'}], {duration: 560, easing: 'cubic-bezier(.34, 1.7, .5, 1)'});
+  };
+  document.addEventListener('pointermove', event => {
+    const el = event.target.closest?.(targets);
+    if (current && current !== el) { release(current); current = null; }
+    if (el) { current = el; lean(el, event); }
+  }, {passive: true});
+  document.addEventListener('pointerleave', () => { if (current) { release(current); current = null; } });
+})();

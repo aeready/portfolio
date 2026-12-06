@@ -356,9 +356,6 @@ html[lang="ko"] #project-dialog .gallery-end-text { word-break: keep-all; }
   align-self: end; justify-self: end; padding: 6px 8px; background: var(--ink); color: var(--acid);
   font: 700 1.125rem/1 var(--display); letter-spacing: .02em;
 }
-@media all {
-}
-
 /* ---------- Band colours: lime, aubergine, cream, repeating ----------------
    Owner's order (18 Nov): the first card shown is lime, then aubergine, then
    cream, and so on. Set by position in the list as rendered, so it holds
@@ -2560,47 +2557,14 @@ html body #home.hero--poster .hero-name { text-shadow: .022em .022em 0 rgb(243 2
 #project-grid > article.project-card:not(.is-big):nth-of-type(odd) .artifact-main-frame { rotate: 1.5deg; }
 
 /* ===== Riso layer back on desktop (owner, 6 Dec 2026: "we used to have them") =====
-   Each project card gets one riso piece bleeding off a corner, plus halftone dot shading in the
-   opposite corner on the lime card, drawn behind the text (z-index -1 inside the card's own stack).
-   Phones stay clean. All decorative: pseudo-elements, no pointer events.
-   Undo: delete this block and restore the press.css line marked "no riso ornaments behind cards". */
+   7 Dec 2026 (owner: "too much"): the pieces on the project cards, the colour bars beside the Projects heading
+   and the tape by Background are removed; only the halftone shading behind the word PROJECTS stays.
+   Undo: revert the commit "Riso off the project cards". */
 @media (min-width: 1001px) {
-  html body #project-grid > article.project-card.project-card.project-card { overflow: visible !important; }
-  html body #project-grid > article.project-card::after {
-    content: '' !important; display: block !important; position: absolute !important; inset: -44px !important;
-    z-index: -1 !important; pointer-events: none; width: auto !important; height: auto !important; translate: none;
-    background: var(--riso-a) var(--riso-a-pos, right top) / var(--riso-a-size, 190px) no-repeat,
-                var(--riso-b, none) var(--riso-b-pos, left 30px bottom 30px) / var(--riso-b-size, 220px) no-repeat !important;
-    mix-blend-mode: var(--riso-blend, multiply); opacity: 1 !important;
-  }
-  #project-grid > [data-project="reading-for-meaning"] { --riso-a: url('assets/riso/lib/moon-overprint--7871739a814c.webp'); --riso-a-size: 230px; --riso-a-pos: right -10px top -6px; --riso-blend: normal; }
-  #project-grid > [data-project="epik-music"] { --riso-a: url('assets/riso/lib/tape-x--4361c7a31c87.webp'); --riso-a-size: 150px; --riso-a-pos: right 6px top 0; }
-  #project-grid > [data-project="teacher-development"] { --riso-a: url('assets/riso/lib/quarter-target--0d756a39498b.webp'); --riso-a-size: 130px; --riso-a-pos: right 0 top 0; }
-  #project-grid > [data-project="usa-camp-workbook"] { --riso-a: url('assets/riso/bullseye.webp'); --riso-a-size: 120px; --riso-a-pos: right 4px top 4px; }
-  #project-grid > [data-project="korean-office-survival-guide"] { --riso-a: url('assets/riso/plum-cream-circles.webp'); --riso-a-size: 210px; --riso-a-pos: left 0 bottom 0; --riso-b: url('assets/riso/halftone-dots.webp'); --riso-b-size: 170px; --riso-b-pos: right 0 top 0; }
-
-  /* Projects heading: printer's colour bars beside the intro, halftone shading behind the word. */
+  /* Projects heading: halftone shading behind the word. */
   #work .section-heading { isolation: isolate; }
   #work .section-heading::before {
     content: ''; position: absolute; z-index: -1; left: -60px; top: -40px; width: 380px; height: 260px; pointer-events: none;
     background: url('assets/riso/halftone-fade.webp') left top / contain no-repeat; opacity: .35; mix-blend-mode: multiply;
-  }
-  #work .section-heading::after {
-    content: ''; position: absolute; right: -24px; bottom: -64px; width: 150px; height: 150px; pointer-events: none;
-    background: url('assets/riso/bars-crosshairs.webp') center / contain no-repeat; rotate: -6deg;
-  }
-}
-@media (min-width: 1001px) {
-  /* The pieces drift a little as the card passes, like sheets shifting in the tray. */
-  @supports (animation-timeline: view()) {
-    html body #project-grid > article.project-card::after { animation: riso-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-    @keyframes riso-drift { from { translate: 0 18px; } to { translate: 0 -18px; } }
-  }
-}
-/* Riso pieces for the lower sections on desktop (same block; owner, 6 Dec 2026). */
-@media (min-width: 1001px) {
-  #background .background-heading::after {
-    content: ''; position: absolute; right: 2%; top: -18px; width: 200px; height: 130px; pointer-events: none;
-    background: url('assets/riso/lib/tape-x--4361c7a31c87.webp') center / contain no-repeat; rotate: 8deg;
   }
 }

@@ -227,3 +227,25 @@ html body #project-dialog .project-glance { display: none; }
   }
 }
 
+
+/* ===== Gemini riso pieces on the stage (AI-assisted art, supplied by the owner; processed by scripts/process-riso-art.cjs) ===== */
+/* "The end" mark of a booklet gets a rubber-stamp ring. */
+#project-dialog .gallery-end-mark { position: relative; }
+#project-dialog .gallery-end-mark::before { content: ""; position: absolute; inset: -34px -36px; z-index: -1; background: url('assets/riso/lib/stamp-ring--86813261cff8.webp') center / contain no-repeat; pointer-events: none; }
+
+@media (min-width: 1001px) {
+  /* A bookmark ribbon hangs from the title strip beside the project number. */
+  html body #project-dialog .detail-head > .detail-number { position: relative; }
+  html body #project-dialog .detail-head > .detail-number::before { content: ""; position: absolute; left: -46px; top: -26px; width: 40px; height: 47px; background: url('assets/riso/lib/ribbon--9bc75b4fb22a.webp') center / contain no-repeat; pointer-events: none; }
+  /* Halftone shading in the corner of the stage, behind the work. */
+  html body #project-dialog .gallery.gallery::after { content: ""; position: absolute; left: -90px; bottom: 30px; width: 260px; height: 265px; z-index: -1; background: url('assets/riso/lib/halftone-plum--c990707a370d.webp') center / contain no-repeat; opacity: .16; mix-blend-mode: multiply; pointer-events: none; }
+}
+
+@media (max-width: 1000px) {
+  /* Lime tape on the open tab, like the desktop one but smaller. */
+  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle::after { content: ""; position: absolute; top: -8px; right: -8px; width: 56px; height: 17px; background: url('assets/riso/lib/tape-lime--4435a0de6558.webp') center / contain no-repeat; pointer-events: none; }
+  /* A hand-drawn arrow nudges the dock sideways until the visitor scrolls it. */
+  html body #project-dialog .detail-body > .detail-story::after { content: ""; position: absolute; right: 8px; bottom: 14px; width: 38px; height: 20px; background: var(--acid); -webkit-mask: url('assets/riso/lib/arrow--462367e31b4f.webp') center / contain no-repeat; mask: url('assets/riso/lib/arrow--462367e31b4f.webp') center / contain no-repeat; pointer-events: none; animation: dock-nudge 2.4s var(--ease-out) infinite; transition: opacity 260ms var(--ease-out); }
+  html body #project-dialog .detail-body > .detail-story.is-scrolled::after { opacity: 0; animation: none; }
+  @keyframes dock-nudge { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 9px 0; } }
+}

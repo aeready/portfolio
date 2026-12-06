@@ -19,19 +19,19 @@ const outDir = path.resolve(process.argv[2] || path.join(root, '.qa', 'art-out')
 // name: [source file, longest side in px, crop to content?, alpha floor (kills paper haze), margin (share of each edge ignored: the sheet edge of the paper)]
 const PIECES = {
   'tape-lime':        ['01-tape-strip-2000.webp', 720, true, .16, 0],
-  'tape-plum':        ['02-tape-strip-purple.webp', 720, true, .16, 0],
+  'tape-plum':        ['02-tape-strip-purple.webp', 360, true, .16, 0],
   'torn-edge':        ['03-torn-edge.webp', 1024, true, .16, 0],
-  'halftone-plum':    ['04-halftone-fade-purple.webp', 560, true, .16, 0],
+  'halftone-plum':    ['04-halftone-fade-purple.webp', 320, true, .16, 0],
   'halftone-lime':    ['05-halftone-fade-lime.webp', 560, true, .16, 0],
   'overprint':        ['06-overprint-circles.webp', 480, true, .16, 0],
   'registration':     ['07-registration-marks.webp', 420, true, .22, 0.07],
-  'arrow':            ['08-hand-arrow.webp', 420, true, .22, 0.1],
+  'arrow':            ['08-hand-arrow.webp', 280, true, .22, 0.1],
   'underline':        ['09-marker-underline.webp', 720, true, .16, 0],
-  'cutouts':          ['10-cutout-blobs.webp', 560, true, .2, 0.08],
-  'stamp-ring':       ['11-stamp-ring.webp', 420, true, .22, 0.07],
-  'ribbon':           ['12-bookmark-ribbon.webp', 320, true, .22, 0.1],
+  'cutouts':          ['10-cutout-blobs.webp', 360, true, .2, 0.08],
+  'stamp-ring':       ['11-stamp-ring.webp', 280, true, .22, 0.07],
+  'ribbon':           ['12-bookmark-ribbon.webp', 200, true, .22, 0.1],
   'grain-tile':       ['13-grain-tile.webp', 512, false, .1, 0],
-  'star-burst':       ['14-star-burst.webp', 420, true, .16, 0]
+  'star-burst':       ['14-star-burst.webp', 240, true, .16, 0]
 };
 
 const PAGE_JS = async ({ b64, max, crop, floor, margin }) => {

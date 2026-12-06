@@ -1051,8 +1051,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 #project-dialog .gallery-thumbnails button[aria-pressed="true"]::before { color: var(--acid); }
 
 /* Each new page is laid down: a quick wipe, like a sheet onto the table. */
-@media all {
-  }
 @media (max-width: 760px) {
   #project-dialog .gallery-stage { max-height: 64vh; }
   #project-dialog .gallery-controls button { min-width: 52px !important; min-height: 52px !important; }
@@ -1265,9 +1263,6 @@ html { overflow-x: clip; }
   background: radial-gradient(circle, var(--acid) 1.2px, transparent 1.5px) 0 0 / 6px 6px !important;
 }
 #project-dialog .gallery-stage > img { position: relative; z-index: 1; }
-@media all {
-  }
-
 /* ==========================================================================
    Motion system v2 (17 Nov 2026). One rule: things are *printed* once,
    completely, when they arrive — never scrubbed by the scroll position,
