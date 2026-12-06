@@ -1,5 +1,5 @@
 'use strict';
-// Characterization test for the page-level parts of web/edition.js, in a real browser:
+// Characterization test for the page-level parts of web/project-page.js and web/home-motion.js (formerly edition.js), in a real browser:
 // the browser tab title, focus on the project title, "02 / 05" position and progress line, arrow keys
 // on the thumbnail strip, file sizes on downloads, the "project not found" note, hero counters,
 // the main-menu ink bar, and the career timeline and map. Companion to edition-characterization.cjs

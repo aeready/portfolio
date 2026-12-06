@@ -1,6 +1,8 @@
-// Project-card markup shared by the browser (app.js) and the build step
-// (scripts/build-html.mjs pre-renders the same cards into index.html).
-// Pure: everything it needs comes in through `ctx` ({t, variants}).
+// cards.js — how a project card looks as markup.
+// Owns: the card's HTML, the display order of projects, which cards are featured or big, and the
+// responsive image sizes. Needs: nothing from the page; everything comes in through `ctx` ({t, variants}).
+// Promises: the browser (app.js) and the build step (scripts/build-html.mjs, which pre-renders the same
+// cards into index.html) get identical markup, because both call renderCard. Pure: no DOM access.
 (() => {
   'use strict';
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

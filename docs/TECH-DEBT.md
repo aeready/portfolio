@@ -1,6 +1,7 @@
 # Technical Debt
 
 ## Debt Ledger
+File names: since 2026-12-06 (commit 616f3e9) `press.js` and `edition.js` are `project-page.js` and `home-motion.js`. Rows keep the names used when they were written.
 Found in the 2026-12-06 audit of the live site; the live script matches `main`. Priority: P1 fix next, P2 soon, P3 when nearby.
 
 | # | Item | Location | Type | Risk | Effort | Priority | Status |
@@ -29,8 +30,9 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | 22 | `tidySkills` hides duplicate tool captions, but the page has no `.software-skills` list | `web/edition.js` | dead code | Low | S | P3 | done 2026-12-06, commit 0d6b1fc |
 | 24 | CSS rules for removed features that can never match: `.ed-index`, `.press-intro*`, `.skill-alt` / `.software-skills` | `web/edition.css`, `web/press.css`, `web/style.css` | dead code | Low | M | P3 | done 2026-12-06, commit b6a11cc: 116 rules and 130 `!important` removed, `site.css` 15 KB smaller; 71 screenshots SAME. Note: `.skills-directory` and `.skills-heading` are live and were kept |
 | 25 | Fake-page guards: 13 `typeof x === 'function'` checks in `app.js` exist only so `validate.mjs`'s fake DOM can run the file | `web/app.js`, `scripts/validate.mjs` | test-induced noise | Low | M | P3 | open; Phase 3 or 4 |
-| 26 | `press.js` keeps a fourth copy of the "open project id" lookup (`projectId`) and `edition.js` defines `openProjectId` twice, one per scope. A shared place needs a new file | `web/press.js`, `web/edition.js` | duplication | Low | S | P3 | open; Phase 4 |
-| 23 | `edition.js` is about 725 lines holding nine unrelated jobs (project decorations, counters, menu bar, timeline, map, tab titles, focus, sizes, progress) | `web/edition.js` | structure | Medium | L | P3 | open; Phase 4, now covered by tests |
+| 26 | `press.js` keeps a fourth copy of the "open project id" lookup (`projectId`) and `edition.js` defines `openProjectId` twice, one per scope. A shared place needs a new file | `web/press.js`, `web/edition.js` | duplication | Low | S | P3 | done 2026-12-06, commit 3968c58: `site-core.js` owns the rule; every copy replaced |
+| 27 | `project-page.js` rearranges what `app.js` draws, through 20 MutationObservers, so class names in `app.js`'s markup are a hidden contract between two files (same root as row 5) | `web/app.js`, `web/project-page.js` | design | Medium | L | P3 | open; deferred by owner decision in Phase 4. Fix: `app.js` draws the finished page (cabinet, sheet button) directly; needs `validate.mjs` expectations and the browser tests updated together |
+| 23 | `edition.js` is about 725 lines holding nine unrelated jobs (project decorations, counters, menu bar, timeline, map, tab titles, focus, sizes, progress) | `web/edition.js` | structure | Medium | L | P3 | done 2026-12-06, commit 616f3e9: regrouped by what it touches (see Smell Inventory) |
 
 ## Smell Inventory
 | Smell | Location | Refactoring | Status |
@@ -45,6 +47,15 @@ Found in the 2026-12-06 audit of the live site; the live script matches `main`. 
 | Dated and audit-tagged comments, one comment wrong about phones | all four scripts | Delete journal comments; reword | done, commit a2a9ec5 |
 | Dead CSS selectors (ledger 24) | CSS | Remove Dead Code, with screenshot proof | done 2026-12-06, commit b6a11cc |
 | One-letter names `t`, `p`, `c`, `i` in short callbacks | all | none | accepted: `t` is the translation function (see conventions); the others are short-scope callbacks |
+
+Phase 4 (design) findings, 2026-12-06. Score for the scripts: about 4/10 before, about 6.5/10 after.
+
+| Smell | Location | Refactoring | Status |
+|---|---|---|---|
+| Information leakage: "which project is open" in 4 copies, "which language's strings" in 4, breakpoints and the portrait ratio in 3 files plus CSS | `app.js`, `press.js`, `edition.js` | Move to one module that owns the knowledge | done, commit 3968c58: `site-core.js`. CSS media queries still repeat the breakpoints (a CSS file cannot read JS) |
+| Temporal decomposition: files named for the round they were written in (`press`, `edition`), each mixing project-page and home-page jobs | `press.js`, `edition.js` | Reorganize by knowledge: what the code touches | done, commit 616f3e9: `project-page.js` (decorates a project page) and `home-motion.js` (home page motion and controls); code moved, not rewritten |
+| Hidden contract: `project-page.js` re-parses and rearranges the DOM that `app.js` draws, through 20 MutationObservers; class names are the interface | `app.js` markup, `project-page.js` | Draw the finished page in one place | deferred by owner decision (ledger 27) |
+| No design-intent comments on scripts | all | Header comment per file: owns, needs, promises | done for the two new files and `site-core.js`; `app.js`, `cards.js`, `press-boot.js` still to get one |
 
 ## Sprout / Wrap Register
 Code added beside legacy (to fold back in later). Empty so far.
@@ -63,4 +74,5 @@ Readability rules adopted 2026-12-06 (Phase 2; owner approved; written rules onl
 - **No new fake-page guards** (`typeof x === 'function'`) in site code; if a test needs them, fix the test.
 - **Names:** `t` means the translation function everywhere. Other short names only in short callbacks.
 - **Dead code is deleted, not commented out**; Git remembers it.
+- **Every script file starts with a header** saying what knowledge it owns, what it needs, and what it promises to the rest of the site (design intent). Rules shared by more than one file live in `site-core.js`, not copied. Adopted in Phase 4, 2026-12-06.
 - Phase 2 score for `app.js`, `press.js`, `edition.js`: about 5/10 before, about 6.5/10 after. The remaining gaps are the three long functions and the template string, each in the Smell Inventory with a fix.

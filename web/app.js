@@ -1,3 +1,10 @@
+/* app.js — the project list and the project viewer.
+   Owns: drawing the project cards (via cards.js), filters, the project page's markup and gallery (slides,
+   booklet spreads, video, thumbnails, counter), opening and closing a project with the address and browser
+   history, the English/Korean switch, the main menu, the email reveal.
+   Needs: the data scripts (projects, locales, originals, previews), cards.js and site-core.js, loaded first.
+   Promises: the project page's markup (class names and structure) is the contract project-page.js decorates;
+   change it only together with project-page.js and the browser tests in scripts/qa. */
 (() => {
   'use strict';
   const baseProjects = window.PORTFOLIO_PROJECTS || [];

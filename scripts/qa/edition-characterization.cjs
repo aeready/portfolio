@@ -1,5 +1,5 @@
 'use strict';
-// Characterization test for web/edition.js (project page decorations), in a real browser.
+// Characterization test for the project page decorations in web/project-page.js (formerly edition.js), in a real browser.
 //
 // It pins what the site does TODAY: the four-card "file cabinet", the "All pages" sheet, the loupe,
 // the running foot (folio), the Previous / Next buttons, and English/Korean switching while a

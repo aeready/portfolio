@@ -4,10 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Scripts regrouped by what they touch (no visible change)
+- Code only. `press.js` and `edition.js` (named for the round they were written in) are now `project-page.js` (everything that decorates a project page) and `home-motion.js` (the home page's motion and controls), and a new small `site-core.js` holds the rules several files shared: which project is open, which language's strings apply, the desktop and phone breakpoints. Code was moved, not rewritten; each file starts with a header saying what it owns. 71 before-and-after screenshots are the same.
+- Files to upload (this and the earlier entries today, all together): `site.css`, `site--77e327b16c24.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert "Regroup press.js and edition.js…" and "Add site-core.js…", then `npm run build`.
+
 ## 6 Dec 2026 — Long functions split; 116 unused CSS rules removed (no visible change)
 - Code only. The gallery drawing function (123 lines) is now 18 lines calling five named steps; the project page's one huge text template is seven named pieces; the project page's file cabinet builder is three steps. Style rules for features that no longer exist (the old skills tiles and notebook, the section index, the opening sequence) are deleted: `site.css` is 15 KB smaller (355.9 KB to 340.3 KB) and 130 `!important` marks are gone. The live Skills section styles were kept.
 - Checked with 71 before-and-after screenshots (home page at five widths in English and Korean, all five project pages, 40 gallery states, the 404 page): all the same, within 0.2% run-to-run noise.
-- Files to upload (this and the earlier entries today, all together): `site.css`, `site--2c2130ed594e.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Files to upload: see the newest entry above (the script file name changed again).
 - Undo: revert the "Extract Method…" commits and "Remove 116 CSS rules…", then `npm run build`.
 
 ## 6 Dec 2026 — Readability cleanup of the scripts (no visible change)
