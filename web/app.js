@@ -308,7 +308,6 @@
     if (isSpread()) slideIndex = spreadStart(slideIndex);
     const slides = currentSlides();
     const [src, caption, source] = slides[slideIndex];
-    const img = $('#gallery-image');
     const stage = $('#open-image');
     const videoSource = syncVideoStage(src, caption, source);
     const changed = loadSlideImage(slides, src, caption, videoSource);
@@ -320,6 +319,10 @@
     stage.classList?.toggle('is-end', showEnd);
     stage.classList?.toggle('is-spread', spread);
     stage.classList?.toggle('is-cover', spread && slideIndex === 0 && !startsWithSpread());
+    renderSlideControls(slides, src, caption, source, pair);
+  }
+  // Caption, "2–3 / 31" counter, Previous / Next, the link to the full-size picture and the thumbnails' pressed state.
+  function renderSlideControls(slides, src, caption, source, pair) {
     const lastShown = pair ? slideIndex + 1 : slideIndex;
     const label = pair ? `${slideIndex + 1}–${slideIndex + 2}` : `${slideIndex + 1}`;
     $('#gallery-caption').textContent = pair ? `${caption} / ${pair[1]}` : caption;
