@@ -16,6 +16,8 @@ site served locally on port 8765:
     node scripts/qa/edition-page-characterization.cjs  # edition.js: tab title, focus, 02 / 05, sizes, thumbnail arrows, missing-project note, counters, menu bar, timeline, map
                                                     # both need `npm install` and Google Chrome; PINNED BUG lines record known bugs (docs/TECH-DEBT.md)
 
+    node scripts/qa/page-weight.cjs                 # bytes and requests per visit (home page scrolled; a project opened) against budgets, desktop and phone (own server)
+
     node scripts/qa/visual-regression.cjs capture .qa/before   # then change code, capture .qa/after, then:
     node scripts/qa/visual-regression.cjs compare .qa/before .qa/after   # 71 screenshots (starts its own server, uses Chrome); SAME for a pure refactor
                                                     # a changed file is measured pixel by pixel; under 0.2% of pixels counts as run-to-run noise

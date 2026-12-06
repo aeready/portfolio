@@ -31,6 +31,7 @@ if (!quick) {
     ['browser: full-screen viewer', ['scripts/qa/viewer-characterization.cjs'], {}],
     ['browser: project page decorations', ['scripts/qa/edition-characterization.cjs'], {}],
     ['browser: page-level behavior', ['scripts/qa/edition-page-characterization.cjs'], {}],
+    ['browser: page weight within budget', ['scripts/qa/page-weight.cjs'], {}],
   );
 }
 
