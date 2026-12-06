@@ -168,15 +168,13 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       await page.waitForSelector('.ed-sheet-open');
       assert.equal(await page.textContent('.ed-sheet-open .ed-sheet-label'), 'All previews', 'video tab uses "All previews"');
       await page.waitForFunction(() => !document.documentElement.classList.contains('vt-open')); // the open animation is over
-      const hit = await page.evaluate(() => {
-        const btn = document.querySelector('.ed-sheet-open'); btn.scrollIntoView({ block: 'center' });
-        const r = btn.getBoundingClientRect();
-        const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return e?.id || e?.className || e?.tagName;
+      // The video stays inside its stage, so it never covers the controls below it (TECH-DEBT #18, fixed).
+      const fit = await page.evaluate(() => {
+        const v = document.querySelector('#gallery-video').getBoundingClientRect(), s = document.querySelector('#video-stage').getBoundingClientRect(), b = document.querySelector('.ed-sheet-open').getBoundingClientRect();
+        return { insideStage: v.bottom <= s.bottom + 1 && v.top >= s.top - 1, clearOfButton: v.bottom <= b.top };
       });
-      assert.equal(hit, 'gallery-video', 'PINNED BUG 18: the video covers the "All previews" button, so a mouse cannot reach it on desktop');
-      await page.focus('.ed-sheet-open');
-      await page.keyboard.press('Enter');
+      assert.deepEqual(fit, { insideStage: true, clearOfButton: true }, 'the video does not cover the "All previews" button');
+      await page.click('.ed-sheet-open'); // a real mouse click: Playwright refuses if anything covers the button
       const s = await sheet(page);
       assert.deepEqual({ title: s.title, items: s.items, portrait: s.portrait }, { title: 'All previews', items: 5, portrait: false });
       await page.click('.ed-sheet-grid li:nth-child(2) button');
@@ -209,9 +207,13 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       await page.mouse.up();
       assert.equal(await page.evaluate(() => document.querySelector('.ed-loupe').hidden), true, 'releasing hides the loupe');
       assert.equal(await page.evaluate(() => document.querySelector('#project-dialog').classList.contains('is-louping')), false);
-      // PINNED BUG 19: edition.js means to swallow the click that ends a hold, but press.js handles it first.
-      assert.equal(await page.evaluate(() => !!document.querySelector('.zoom-view')?.open), true, 'PINNED BUG 19: releasing a hold also opens the full-screen view');
+      // The click that ends a hold is swallowed: no full-screen view (TECH-DEBT #19, fixed).
+      assert.equal(await page.evaluate(() => !!document.querySelector('.zoom-view')?.open), false, 'releasing a hold does not open the full-screen view');
+      // A plain click afterwards still does.
+      await page.click('#gallery-image');
+      await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
       await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('.zoom-view')?.open);
       // Closing the project hides the foot and the loupe.
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('#project-dialog').open);

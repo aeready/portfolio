@@ -90,8 +90,9 @@
   window.addEventListener('pointerup', () => { stopLoupe(); setTimeout(() => { swallowClick = false; }, 0); });
   window.addEventListener('blur', stopLoupe);
   dialog.addEventListener('dragstart', event => { if (event.target.closest?.('#open-image')) event.preventDefault(); });
-  // A hold that showed the loupe must not also open the image in a new tab.
-  dialog.addEventListener('click', event => { if (swallowClick && event.target.closest('#open-image')) { event.preventDefault(); event.stopImmediatePropagation(); swallowClick = false; } }, true);
+  // A hold that showed the loupe must not also open the image full screen or in a new tab. Listening on
+  // window (capture) runs this before press.js's full-screen handler on the dialog (TECH-DEBT #19).
+  window.addEventListener('click', event => { if (swallowClick && event.target.closest?.('#open-image')) { event.preventDefault(); event.stopImmediatePropagation(); swallowClick = false; } }, true);
 
   /* ---------- Thumb index: section tabs on the page edge (wide desktop) -- */
   const index = el('nav', 'ed-index'); index.hidden = true;

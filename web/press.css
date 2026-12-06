@@ -1527,7 +1527,9 @@ html { overflow-x: clip; }
   position: relative;
   z-index: 2;
   display: block;
-  width: 100%;
+  /* Never taller than the stage (--stage-h, set by press.js), or it covers the controls below it (TECH-DEBT #18). */
+  width: min(100%, calc(var(--stage-h, 9999px) * 16 / 9));
+  justify-self: center;
   height: auto;
   max-height: 100%;
   aspect-ratio: 16 / 9;

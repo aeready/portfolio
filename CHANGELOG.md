@@ -4,9 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 6 Dec 2026 — Video no longer covers "All previews"; letting go of the loupe no longer opens full screen
+- **Korean Office project, desktop:** the video was taller than its box and covered the "All previews" button, the caption and part of the thumbnails, so a mouse couldn't reach the button. The video now stays inside its box: on a 1440 px screen it is smaller (about 570 × 320 px instead of 930 × 520) and centred. Phones are unchanged. Layout change at the owner's request ("fix bugs 18 and 19").
+- **Press-and-hold magnifier:** letting go of the mouse after magnifying a page also opened the full-screen view. It no longer does; a plain click still opens it.
+- Files to upload: `site.css`, `site--33d832fec043.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Undo: revert the commit "Fix the video covering All previews and the loupe release opening full screen", rebuild with `npm run build`.
+
 ## 6 Dec 2026 — Ctrl+click on a slide opens it in a new tab
 - Ctrl, Command or Shift plus click on a project slide now does what the browser normally does (opens the image in a new tab or window). Before, the full-screen view opened instead and the browser shortcut was blocked. A plain click still opens the full-screen view. The slide's label still says "new tab"; the wording is left for the owner to decide.
-- Files to upload: `site.css`, `site--0862e75e669f.js`, `index.html`; delete the old `site--0c6eea567ddc.js`.
+- Files to upload: see the newest entry above (the script file name changed again).
 - Undo: revert the commit "Let Ctrl, Command and Shift clicks on a slide open a new tab", rebuild with `npm run build`.
 
 ## 6 Dec 2026 — Full-screen view shows both pages of a spread (owner: option B)
