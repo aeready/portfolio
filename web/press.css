@@ -396,8 +396,6 @@ html[lang="ko"] .project-card .wall-label > div { grid-template-columns: 7em 1fr
 #contact { overflow: visible !important; }
 @media (max-width: 760px) { #contact::after { top: -30px; width: 52vw; } }
 
-/* Opening sequence: quarter-target registration marks at the sheet corners. */
-
 @media (max-width: 760px) {
   .contact-section h2 { font-size: clamp(3rem, 2rem + 9vw, 4.5rem) !important; max-width: none !important; }
   html[lang="ko"] .contact-section h2 { font-size: clamp(2.25rem, 1.5rem + 6vw, 3.25rem) !important; }

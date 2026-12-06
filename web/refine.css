@@ -231,11 +231,6 @@ html[lang="ko"] .timeline h3 { font: 700 1.375rem/1.35 var(--read); letter-spaci
 .university-lockup .university-logo { display: block; width: 44px; height: 44px; object-fit: contain; }
 .university-lockup p { font-size: var(--fs-small); line-height: 1.55; }
 .qualifications p[data-i18n="skills.languages"] { font-size: var(--fs-small); line-height: 1.7; }
-.software-skills { display: grid; gap: 0; margin: var(--s3) 0 0; padding: 0; }
-.software-skills li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: var(--s2); min-height: 48px; padding: 0; border-bottom: 1px solid var(--ink-15); font-size: var(--fs-small); }
-.software-skills .skill-logo { display: flex; align-items: center; justify-content: flex-start; height: 48px; border: 0; }
-.software-skills .skill-logo img { max-width: 64px; max-height: 24px; width: auto; height: auto; object-fit: contain; }
-.software-skills .skill-logo img.square-logo { max-height: 22px; }
 
 /* ---------- How I work -------------------------------------------------- */
 /* Ruled-paper lines ran through the text; rows now use their own rules only. */

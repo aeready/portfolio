@@ -225,26 +225,6 @@ html[lang="ko"] .ed-sheet-title { font-family: var(--read); letter-spacing: 0; t
 .ed-loupe-hint { grid-column: 1 / -1 !important; margin: 10px 0 0 !important; font: 400 .8125rem/1.4 var(--read); color: var(--room-ink, #F3EBDD); opacity: .7; }
 @media (hover: none), (pointer: coarse) { .ed-loupe-hint { display: none; } }
 
-/* Thumb index: numbered tabs on the page edge, like a dictionary's cut
-   tabs. The label slides out on hover / focus; the current section is inked. */
-.ed-index { position: fixed; right: 0; top: 50%; translate: 0 -50%; z-index: 30; }
-.ed-index[hidden] { display: none; }
-.ed-index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.ed-index a {
-  display: flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; padding: 0 10px; text-decoration: none;
-  background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-right: 0;
-  font: 700 .75rem/1 var(--label); letter-spacing: .06em; text-transform: uppercase;
-  translate: 4px 0; transition: translate 200ms ease, background-color 200ms ease, color 200ms ease;
-}
-html[lang="ko"] .ed-index a { letter-spacing: 0; }
-.ed-index-label { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 260ms var(--ease-press), opacity 200ms ease, margin 260ms ease; }
-html[lang="ko"] .ed-index-label { font-family: var(--read); text-transform: none; font-size: .8125rem; }
-.ed-index a:is(:hover, :focus-visible) { translate: 0 0; }
-.ed-index a:is(:hover, :focus-visible) .ed-index-label { max-width: 28ch; opacity: 1; margin-left: 12px; }
-.ed-index a { flex-direction: row; } .ed-index-label { order: 2; }
-.ed-index a[aria-current] { background: var(--ink); color: var(--paper); translate: 0 0; }
-.ed-index a[aria-current] .ed-index-num { color: var(--acid); }
-
 /* Folio: a running foot on wide screens, set like a magazine's page line. */
 .ed-folio {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; margin: 0; justify-content: space-between; gap: 24px;
@@ -283,7 +263,6 @@ html[lang="ko"] .ed-folio { font-family: var(--read); letter-spacing: 0; text-tr
 }
 @media (max-width: 760px) { #project-dialog .gallery-stage .ed-crop { left: calc(var(--sx, 0px) - 10px); top: calc(var(--sy, 0px) - 10px); width: calc(var(--sw, 100%) + 20px); height: calc(var(--sh, 100%) + 20px); } }
 #project-dialog .gallery-stage.is-spread:not(.is-cover) .ed-spine { left: calc(var(--sx, 0px) + var(--sw, 100%) / 2); top: var(--sy, 0px); bottom: auto; height: var(--sh, 100%); }
-.ed-index a[aria-current] { box-shadow: -4px 0 0 var(--acid); }
 /* USA Camp: the role's rule and the case facts' own rules sat 4 px apart. */
 #project-dialog .detail-role:has(+ .detail-story > .case-study:first-child) { border-bottom: 0 !important; }
 /* Varnish sheen only over the page(s), never the empty stage around a spread. */
@@ -686,16 +665,7 @@ html[lang="ko"] #background .timeline-now { font-family: var(--read); font-size:
 #background .qualifications h3 { font: 700 clamp(2.25rem, 1.4rem + 2vw, 3.5rem)/1 var(--display) !important; text-transform: uppercase; }
 #background .university-lockup { background: var(--paper); border: 1.5px solid var(--ink) !important; padding: 16px 18px !important; margin: 8px 0 18px !important; }
 #background .qualifications h4 { display: inline-block; background: var(--acid); padding: 4px 8px; margin: 0 !important; }
-#background .software-skills { margin-top: 18px !important; padding: 0 !important; list-style: none; }
-#background .software-skills li { flex-direction: column; justify-content: space-between; border: 1.5px solid var(--ink) !important; background: var(--paper);
-}
-#background .software-skills li:nth-child(3n+1) { background: var(--acid); }
-#background .software-skills li:nth-child(3n+2) { background: var(--ink); color: var(--paper); }
-#background .software-skills li:nth-child(3n+2) .skill-logo { background: var(--paper); padding: 6px 8px; }
-#background .software-skills li > span:last-child { font: 700 1.25rem/1 var(--display); text-transform: uppercase; }
-html[lang="ko"] #background .software-skills li > span:last-child { font: 700 1rem/1.3 var(--read); text-transform: none; }
 
-#background .skill-logo img { height: 24px !important; width: auto !important; max-width: 110px; }
 
 @media (max-width: 1000px) {
   #background .timeline { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
@@ -704,7 +674,6 @@ html[lang="ko"] #background .software-skills li > span:last-child { font: 700 1r
   #background .timeline article::before, #background .timeline article:nth-of-type(even)::before { left: -39px; right: auto; }
   #background .qualifications { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 520px) { #background .software-skills { grid-template-columns: 1fr 1fr; } }
 [data-par] { will-change: translate; }
 #background .timeline article { overflow: hidden; }
 #background .tl-year { right: 14px !important; left: auto !important; }
@@ -874,29 +843,13 @@ html[lang="ko"] .ed-file:not(.is-open) .ed-file-title { word-spacing: -.45em; le
 @media (max-width: 760px) { #contact::before { bottom: 12px; right: 12px; opacity: .6; } }
 #contact > * { position: relative; z-index: 1; }
 
-/* ---------- Skills as tall coloured panels (moodboard: "TAPER" cards) ------- */
+/* ---------- Education and skills: one column of panels ---------------------- */
 #background .qualifications { grid-template-columns: minmax(0, 1fr) !important; }
 #background .qualifications > div:first-child { column-gap: 24px; align-items: start; }
 #background .qualifications > div:first-child > h4:nth-of-type(1) { grid-column: 1; grid-row: 2; }
 
 #background .qualifications > div:first-child > h4:nth-of-type(2) { grid-column: 2; grid-row: 2; }
 
-#background .software-skills li {
-  position: relative; align-items: start; translate: none;
-}
-#background .software-skills li::before { font: 700 clamp(3.5rem, 2rem + 3vw, 5rem)/.8 var(--display); color: inherit; grid-row: 1;
-}
-#background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { justify-self: start; margin-left: clamp(52px, 3.6vw, 72px); padding-bottom: 4px; }
-#background .software-skills li .skill-desc { opacity: .9; }
-#background .software-skills li:nth-child(4n+1) { background: var(--acid) var(--grain-ink) 0 0 / 320px; color: var(--ink); }
-#background .software-skills li:nth-child(4n+2) { background: var(--ink) var(--grain-paper) 0 0 / 320px; color: var(--paper); }
-#background .software-skills li:nth-child(4n+3) { background: var(--paper) var(--grain-ink) 0 0 / 320px; color: var(--ink); }
-#background .software-skills li:nth-child(4n+4) { background: var(--paper-deep, #e7dccb) var(--grain-ink) 0 0 / 320px; color: var(--ink); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #background .software-skills li { transition: translate 260ms var(--ease-press), box-shadow 260ms var(--ease-press); }
-  #background .software-skills li:hover { translate: 0 -6px !important; box-shadow: 6px 6px 0 var(--ink); }
-}
-@media (max-width: 1000px) { #background .software-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } #background .software-skills li { min-height: 220px !important; } }
 @media (max-width: 640px) { #background .qualifications > div:first-child { grid-template-columns: 1fr; } #background .qualifications > div:first-child > * { grid-column: 1 !important; grid-row: auto !important; } }
 @media (min-width: 1001px) {
   .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { column-gap: 16px; }
@@ -905,9 +858,6 @@ html[lang="ko"] .ed-file:not(.is-open) .ed-file-title { word-spacing: -.45em; le
   .project-collection > .project-card.project-card[data-tone] .artifact-arrangement { grid-template-columns: minmax(0, 1fr) minmax(0, .36fr) !important; }
   .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-arrangement { grid-template-columns: minmax(0, .36fr) minmax(0, 1fr) !important; }
 }
-/* Skill panels: letter, then name, then line, logo at the foot. */
-#background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { font-size: 1.375rem !important; line-height: 1 !important; }
-html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { font-size: 1.125rem !important; }
 /* Timeline: overlapping rows so the cards interlock (squished). */
 @media (min-width: 1001px) {
   #background .timeline article:nth-of-type(1) { grid-row: 1 / 3 !important; }
@@ -1021,45 +971,15 @@ html[lang="ko"] #background .degree > h4 { font: 700 1.25rem/1.3 var(--read) !im
 #background .lang-list > span { display: inline-flex; align-items: baseline; gap: 10px; }
 
 html[lang="ko"] #background .lang-list strong { font: 700 1.0625rem/1.3 var(--read); }
-#background .software-skills { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 14px !important; align-items: stretch !important; margin: 0 !important; }
-#background .software-skills li {
-  display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr !important; align-content: start; gap: 8px !important;
-  min-height: 0 !important; padding: 16px 16px 20px !important; text-align: left !important;
-}
-#background .software-skills li::before { content: none !important; display: none !important; }
-#background .software-skills li .skill-logo {
-  grid-row: 1 !important; grid-column: 1 !important; justify-self: stretch !important; align-self: start !important; width: auto !important; height: 64px !important;
-  display: flex !important; align-items: center; justify-content: center; margin: 0 0 6px !important; padding: 12px !important; background: var(--paper) !important; border: 1.5px solid var(--ink);
-}
 
-#background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) {
-  grid-row: 2 !important; grid-column: 1 !important; margin: 0 !important; padding: 0 !important; align-self: start;
-  font: 700 1.5rem/1 var(--display) !important; text-transform: uppercase !important;
-}
-html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { font: 700 1.0625rem/1.35 var(--read) !important; text-transform: none !important; }
-#background .software-skills li .skill-desc { grid-row: 3 !important; grid-column: 1 !important; max-width: none !important; font: 400 .9375rem/1.45 var(--read) !important; text-transform: none !important; }
-@media (max-width: 1100px) {
-  #background .software-skills { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  #background .software-skills li { grid-template-columns: 96px minmax(0, 1fr) !important; grid-template-rows: auto 1fr !important; column-gap: 16px !important; row-gap: 4px !important; padding: 14px !important; }
-
-  #background .software-skills li .skill-logo img.square-logo { height: 30px !important; }
-  #background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { grid-column: 2 !important; grid-row: 1 !important; align-self: end; }
-  #background .software-skills li .skill-desc { grid-column: 2 !important; grid-row: 2 !important; }
-  #background .software-skills li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
 @media (max-width: 760px) {
   #background .qualifications > div:first-child { grid-template-columns: minmax(0, 1fr) !important; }
   #background .degree { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; padding: 16px !important; box-shadow: 4px 4px 0 var(--acid); margin-right: 4px !important; }
 
   #background .degree > h4 { font-size: 1.375rem !important; }
 
-  #background .software-skills { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
-  #background .software-skills li { grid-template-columns: 76px minmax(0, 1fr) !important; column-gap: 14px !important; padding: 12px !important; }
-  #background .software-skills li .skill-logo { height: 52px !important; padding: 8px !important; }
-
-  #background .software-skills li .skill-logo img.square-logo { height: 26px !important; }
-  #background .software-skills li > span[data-i18n^="skills."]:not(.skill-desc) { font-size: 1.25rem !important; }
-  #background .lang-list { flex-direction: column; gap: 6px; }
+      
+      #background .lang-list { flex-direction: column; gap: 6px; }
 
   #background .lang-list strong { margin-right: 8px; }
 }
@@ -1073,15 +993,8 @@ html[lang="ko"] #background .software-skills li > span[data-i18n^="skills."]:not
 @media (max-width: 760px) { #contact::before { inset: -28px 16px auto auto !important; width: 40vw !important; } }
 /* Logo tiles: even visual weight (square marks larger, wide wordmarks capped). */
 
-#background .software-skills li .skill-logo img.square-logo { height: 40px !important; }
 
-#background .software-skills li .skill-logo img[src*="adobe"] { height: 40px !important; }
 
-@media (max-width: 1100px) {
-
-  #background .software-skills li .skill-logo img.square-logo, #background .software-skills li .skill-logo img[src*="adobe"] { height: 30px !important; }
-
-}
 @media (max-width: 760px) {
   #background .degree { align-items: start; }
   #background .degree .university-logo { grid-row: 1 / 3; align-self: start; }
@@ -1253,30 +1166,13 @@ html[lang="ko"] .work-map .map-label { font: 700 16px/1 var(--read) !important; 
   }
 }
 
-/* ---------- Skills as a notebook page (owner's moodboard, 18 Nov) ----------
-   A ruled sheet with punched holes and a lime margin, set slightly askew.
-   English and Korean mixed: heading "SKILLS 역량" / "역량 Skills", each tool
-   shows its name in the other language, strengths are bilingual chips.
-   Tools: logo tile + name bar (lime / aubergine / cream) + one line.
-   Undo: delete this block; remove .skills-notebook, .skill-alt spans and
-   the strengths list from index.html and the skills.*.alt / strengths strings. */
-
 /* Punched holes down the left edge. */
-#background .qualifications > .skills-notebook::before {
-  content: ''; position: absolute; left: 18px; top: 24px; bottom: 24px; width: 22px; pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, var(--paper-deep, #eadfcb) 0 8px, var(--ink) 8px 9.5px, transparent 10px) 0 0 / 22px 88px repeat-y;
-}
 /* A strip of tape over the top edge. */
 
-#background .skills-notebook > h3 { grid-column: 1; grid-row: 1; margin: 0 !important; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 
-html[lang="ko"] #background .skills-notebook > h3::after { content: 'Skills'; font: 700 1.75rem/1 var(--display); text-transform: uppercase; }
 
-#background .skills-notebook > .lang-list strong { display: inline-block; }
 
-html[lang="ko"] #background .skills-notebook > .strengths-title { font: 700 1.125rem/1.2 var(--read) !important; text-transform: none; }
 
-html[lang="ko"] #background .skills-notebook > .strengths-title span { font-family: var(--display); text-transform: uppercase; }
 
 #background .strength-chips li {
   display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper);
@@ -1289,48 +1185,22 @@ html[lang="ko"] #background .strength-chips li { font-weight: 400; }
 
 /* Tools: two columns of rows on the right page. */
 
-#background .skills-notebook .software-skills li,
-#background .skills-notebook .software-skills li:nth-child(n) {
-  display: grid !important; grid-template-rows: auto auto 1fr !important; grid-template-areas: 'tile name' 'tile alt' 'tile desc'; row-gap: 0 !important;
-  padding: 0 !important; min-height: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--ink) !important; text-align: left !important; translate: none !important;
-}
 
-#background .skills-notebook .software-skills li:nth-child(even) .skill-logo { rotate: 2.5deg; }
 
-#background .skills-notebook .software-skills li .skill-logo img.square-logo { max-height: 40px !important; }
 
-html[lang="ko"] #background .skills-notebook .software-skills li > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { font: 700 1rem/1.3 var(--read) !important; text-transform: none !important; }
 
-html[lang="ko"] #background .skills-notebook .software-skills li .skill-alt { font: 700 .9375rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-
-  #background .skills-notebook .software-skills li:hover .skill-logo { rotate: 0deg; translate: 0 -3px; }
-
-}
 @media (max-width: 1000px) {
 
-  #background .qualifications > .skills-notebook::before { left: 12px; width: 20px; background-size: 20px 80px; }
-
-  #background .skills-notebook > .software-skills { margin: 10px 0 !important; }
-
+  
+  
   #background .strength-chips { margin-top: 0 !important; }
-}
-@media (max-width: 640px) {
-
-  #background .qualifications > .skills-notebook::before { left: 8px; width: 18px; background-size: 18px 72px;
-    background-image: radial-gradient(circle at 50% 50%, var(--paper-deep, #eadfcb) 0 7px, var(--ink) 7px 8.5px, transparent 9px); }
-
-  #background .skills-notebook .software-skills li, #background .skills-notebook .software-skills li:nth-child(n) { grid-column: auto !important; }
 }
 /* Notebook fixes: the other-language name is its own line under the bar
    (older span rules caught it); chips keep to one line; languages tidy. */
 
-html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-alt { font: 700 .9375rem/1.1 var(--display) !important; text-transform: uppercase !important; letter-spacing: .02em; }
 
-#background .skills-notebook > .lang-list > span { gap: 8px !important; }
 
-@media (max-width: 1000px) { #background .skills-notebook > .lang-list strong { margin-right: 8px; } }
 /* Suwon: a little house, "SUWON (HOME!)". */
 .work-map .map-home .map-house { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
 .work-map .map-home .map-house-door { fill: var(--acid); stroke: var(--ink); stroke-width: 1.4; }
@@ -1364,26 +1234,15 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
    Riso grain on the notebook, bars, chips and logo tiles; a halftone dot
    field behind the tools and behind the map, like the bands' print dots. */
 
-#background .qualifications > .skills-notebook > * { position: relative; z-index: 1; }
 
-#background .skills-notebook .software-skills::before {
-  content: ''; position: absolute; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle, rgb(73 43 81 / .55) 1.1px, transparent 1.4px) 0 0 / 6px 6px;
-}
 
 @media (max-width: 1000px) {
 
 }
-@media (max-width: 640px) {
 
-  #background .skills-notebook .software-skills::before { inset: 20px -8px -10px 30px; }
-}
-
-#background .skills-notebook .software-skills li:nth-child(3n+2) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background-image: var(--grain-paper) !important; }
 
 #background .strength-chips li:nth-child(3n) { background-image: var(--grain-paper); }
 
-#background .qualifications > .skills-notebook > .skill-desc { background: none; }
 /* Map: lime print dots behind the country, offset like a misregistered print. */
 #background .work-map { position: relative; isolation: isolate; }
 #background .work-map::before {
@@ -1395,19 +1254,7 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
 @media (max-width: 1000px) { #background .work-map::before { inset: 0 6% 0 10%; } }
 /* AI tools tile; languages line; quieter dots behind the tool text. */
 
-#background .skills-notebook > .lang-list > span { display: grid !important; grid-template-columns: 5.2em minmax(0, 1fr); column-gap: 10px !important; align-items: baseline; }
 
-#background .skills-notebook .software-skills::before { inset: 46% -14px -18px 38% !important; background-image: radial-gradient(circle, rgb(73 43 81 / .35) 1px, transparent 1.3px) !important;
-  -webkit-mask-image: linear-gradient(135deg, transparent 20%, #000 75%) !important; mask-image: linear-gradient(135deg, transparent 20%, #000 75%) !important; }
-@media (max-width: 640px) {
-
-  #background .skills-notebook .software-skills li, #background .skills-notebook .software-skills li:nth-child(n) { grid-template-columns: 52px minmax(0, 1fr) !important; column-gap: 12px !important; }
-
-  #background .skills-notebook .software-skills li > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { align-self: center !important; font-size: 1.125rem !important; }
-
-  #background .skills-notebook .software-skills li .skill-logo--ai { font-size: 1.5rem !important; }
-
-}
 
 /* ---------- Skills: crisp pass (owner, 17 Nov) ----------
    Match the hero: no tilt, holes, tape, outlines, offset shadows or halftone.
@@ -1416,32 +1263,15 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
    Type scale here: 2.5rem title / 1.25rem item / .9375rem body / .8125rem caption.
    Undo: delete this block. */
 
-#background .qualifications > .skills-notebook::before,
-#background .qualifications > .skills-notebook::after,
-#background .skills-notebook .software-skills::before { content: none !important; display: none !important; }
 
 /* Headings: Korean as a quiet caption, never a lime tag. */
 
-#background .skills-notebook > .strengths-title span,
-html[lang="ko"] #background .skills-notebook > .strengths-title span { font: 600 .8125rem/1 var(--read) !important; text-transform: none !important; color: var(--ink-70); opacity: 1; }
 
 /* Tools: borderless logo, plain name, caption, line — all on one left edge. */
 
-#background .skills-notebook .software-skills li .skill-logo,
-#background .skills-notebook .software-skills li:nth-child(n) .skill-logo {
-  width: 48px !important; height: 48px !important; padding: 8px !important; grid-row: 1 / 4 !important; grid-column: 1 !important;
-  background: #fff !important; border: 0 !important; border-radius: 10px; box-shadow: 0 1px 2px rgb(73 43 81 / .12); align-self: start !important; rotate: none !important; translate: none !important;
-}
 
-#background .skills-notebook .software-skills li .skill-logo--ai { font-size: 1.25rem !important; background: var(--acid) !important; }
 
-#background .skills-notebook .software-skills li > span.skill-alt,
-html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-alt,
-#background .skills-notebook .software-skills li .skill-desc {
-  grid-column: 2 !important; padding: 2px 0 0 !important;
-}
 
-#background .skills-notebook .software-skills li .skill-desc { font-size: .9375rem !important; color: var(--ink-text); opacity: 1; }
 
 /* Strengths: one quiet chip style, straight. */
 
@@ -1452,9 +1282,7 @@ html[lang="ko"] #background .skills-notebook .software-skills li > span.skill-al
 }
 /* Colours back (owner liked them), still borderless and straight. */
 
-#background .skills-notebook .software-skills li:nth-child(3n+2) > span[data-i18n^="skills."]:not(.skill-desc):not(.skill-alt) { background: var(--ink) !important; color: var(--paper) !important; }
 
-#background .skills-notebook .software-skills li > span.skill-alt, #background .skills-notebook .software-skills li .skill-desc { padding-top: 4px !important; }
 
 #background .strength-chips li:nth-child(even) { background: var(--acid) !important; }
 
@@ -1608,9 +1436,8 @@ html body #project-grid .project-card .project-meta { width: auto; background: n
 }
 
 
-/* 8. Stray marks: footer cross sits inside the page; Skills ruled lines stop at the content. */
+/* 8. Stray marks: the footer cross sits inside the page. */
 html body .site-footer .flourish--footer-cross { right: 16px !important; top: 16px !important; left: auto !important; }
-#background .qualifications > .skills-notebook { background-clip: content-box, padding-box !important; background-origin: content-box, padding-box !important; }
 
 /* 9. Contact (makeover round 2): Email is a solid purple bar with lime letters on the lime band;
    résumé and LinkedIn are plain lines under it; no 01/02/03. Footer no longer repeats "Email me". */
@@ -2095,7 +1922,7 @@ html body #background .timeline article[data-job="gige"] .timeline-date {
   }
 }
 
-/* Education and skills: one paper spread, isolated from the former notebook. */
+/* Education and skills: one paper spread. */
 #background .credentials-folio {
   --folio-rule: rgb(73 43 81 / .62);
   grid-column: 1 / -1;
