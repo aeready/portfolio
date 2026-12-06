@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
 
-const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../web');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../web');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const sectionOrder=[...html.matchAll(/<section\b[^>]*\bid="(home|work|background|trainer|contact)"/g)].map(m=>m[1]);
 assert.deepEqual(sectionOrder,['home','work','background','contact'],'Sections: home, work, background, contact (How I work removed 16 Nov 2026)');
