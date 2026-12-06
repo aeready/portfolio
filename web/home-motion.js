@@ -174,13 +174,10 @@
   update();
 })();
 
-/* ---------- Motion: menu ink bar and hero counters -------------------------- */
+/* ---------- Motion: menu ink bar (hero figures: see Whimsy) --------------------- */
 (() => {
   'use strict';
   if (!window.matchMedia) return;
-  const reduced = {matches: window.__PORTFOLIO_STATIC__ === true};
-  const COUNT_UP_MS = 1100;             // how long the hero figures take to count up
-  const COUNT_UP_START_DELAY_MS = 500;  // wait this long after the figures scroll into view
 
   /* One ink bar under the main navigation: it slides to the link you point
      at and rests under the section you are reading (desktop). */
@@ -218,29 +215,7 @@
     }
   }
 
-  /* 250+ / 15+ count up once when the hero first shows; the lime plate
-     registers as the count lands. Screen readers get the final figure only. */
-  const figures = [...document.querySelectorAll('.hero-proof strong')];
-  if (figures.length && !reduced.matches && 'IntersectionObserver' in window) {
-    const run = strong => {
-      const final = strong.textContent; const m = final.match(/^(\D*)(\d+)(.*)$/);
-      if (!m || strong.dataset.counted) return;
-      strong.dataset.counted = '1';
-      const target = +m[2], sr = document.createElement('span');
-      sr.className = 'sr-only'; sr.textContent = final; strong.after(sr); strong.setAttribute('aria-hidden', 'true');
-      strong.classList.add('ed-counting');
-      const t0 = performance.now(), dur = COUNT_UP_MS;
-      const tick = now => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        strong.textContent = m[1] + Math.round(target * e) + (k === 1 ? m[3] : '');
-        if (k < 1) requestAnimationFrame(tick);
-        else { strong.textContent = final; strong.removeAttribute('aria-hidden'); sr.replaceWith(); strong.classList.remove('ed-counting'); strong.classList.add('ed-counted'); }
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); setTimeout(() => run(e.target), COUNT_UP_START_DELAY_MS); } }), {threshold: .6});
-    figures.forEach(f => io.observe(f));
-  }
+  // 250+ / 30+: the odometer in the Whimsy block rolls them (replaced the plain count-up, 6 Dec 2026).
 })();
 
 /* ---------- Background: winding line + map pins --
@@ -489,15 +464,7 @@
     roller.className = 'ph-roller'; roller.setAttribute('aria-hidden', 'true');
     header.append(roller);
   }
-  // Stamped badges.
-  if ('IntersectionObserver' in window) {
-    const badges = [...document.querySelectorAll('.timeline-now, .degree-badge')];
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-stamped'); io.unobserve(e.target); }
-    }), {threshold: .9});
-    badges.forEach(b => { b.classList.add('ph-stampable'); io.observe(b); });
-    window.setTimeout(() => badges.forEach(b => { if (b.getBoundingClientRect().top < innerHeight) b.classList.add('is-stamped'); }), 4000);
-  }
+  // Stamped badges: moved to the Whimsy block (every width).
   // Hero name jiggle on tap.
   const name = document.querySelector('#home .hero-name');
   name?.addEventListener('click', () => { name.classList.remove('ph-jiggle'); void name.offsetWidth; name.classList.add('ph-jiggle'); });
@@ -545,4 +512,114 @@
   document.fonts?.addEventListener?.('loadingdone', later);
   addEventListener('resize', later, {passive: true});
   new MutationObserver(later).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+})();
+
+/* ---------- Whimsy (owner, 6 Dec 2026: "apply it all"; CSS in motion.css) ----------
+   Owns: stamped badges (every width), foil glints, squishy logos, the flashcard language switch, the bouncing
+   name, the scroll lean, the paper plane and pin hops, the odometer figures. Does nothing when QA freezes the page. */
+(() => {
+  if (window.__PORTFOLIO_STATIC__ === true || !window.matchMedia) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  document.addEventListener('animationend', e => { const c = {'mo-squish': 'mo-squish', 'mo-flip': 'mo-flip', 'mo-hop': 'mo-hop', 'mo-glint': 'mo-tapped'}[e.animationName]; if (c) (e.animationName === 'mo-glint' ? e.target.parentElement : e.target.closest('.' + c) || e.target)?.classList.remove(c); });
+
+  // 2 Stamped badges: NEW! and IN PROGRESS thump down when they arrive.
+  if ('IntersectionObserver' in window) {
+    const badges = [...document.querySelectorAll('.timeline-now, .degree-badge')];
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-stamped'); io.unobserve(e.target); } }), {threshold: .9});
+    badges.forEach(b => { b.classList.add('mo-stamp'); io.observe(b); });
+    setTimeout(() => badges.forEach(b => b.classList.add('is-stamped')), 6000); // never leave one hidden
+  }
+
+  // 5 Foil glint: one light band per lime thing; plays on hover, or once on tap.
+  document.querySelectorAll('.button.primary, .header-contact, .project-card .project-action, #background .timeline-now').forEach(el => {
+    if (el.querySelector(':scope > .mo-glint')) return;
+    const g = document.createElement('span'); g.className = 'mo-glint'; g.setAttribute('aria-hidden', 'true');
+    el.classList.add('mo-shine'); el.append(g);
+    el.addEventListener('pointerdown', () => replay(el, 'mo-tapped'));
+  });
+
+  // 7 Squishy logos: on tap, and when the pointer leaves a tile (the logo comes back with a squash).
+  document.querySelectorAll('.tools-grid > li').forEach(tile => {
+    const mark = tile.querySelector('.tool-mark'); if (!mark) return;
+    tile.addEventListener('pointerleave', () => replay(mark, 'mo-squish'));
+    tile.addEventListener('click', () => replay(mark, 'mo-squish'));
+  });
+
+  // 8 Flashcard language switch.
+  document.addEventListener('click', e => { const t = e.target.closest?.('.language-toggle'); if (t) replay(t, 'mo-flip'); });
+
+  // 9 Bouncing name: letters drop in one by one (the h1 keeps its words for screen readers).
+  const name = document.querySelector('#home .hero-name');
+  if (name && !name.querySelector('.mo-letter')) {
+    const text = name.textContent;
+    name.setAttribute('aria-label', text);
+    name.replaceChildren(...[...text].map((ch, i) => {
+      const s = document.createElement('span'); s.className = 'mo-letter' + (ch === ' ' ? ' mo-space' : ''); s.textContent = ch === ' ' ? '\u00a0' : ch;
+      s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); return s;
+    }));
+    new MutationObserver(() => { if (!name.querySelector('.mo-letter')) name.setAttribute('aria-label', name.textContent); }).observe(name, {childList: true});
+  }
+
+  // 10 Lean with scroll speed: a spring pulls the headings back upright.
+  let lean = 0, vel = 0, lastY = scrollY, lastT = performance.now(), running = false;
+  const root = document.documentElement;
+  const step = () => {
+    vel *= .82; lean += (vel - lean) * .18;
+    if (Math.abs(lean) < .02 && Math.abs(vel) < .02) { root.style.removeProperty('--mo-lean'); running = false; return; }
+    root.style.setProperty('--mo-lean', `${lean.toFixed(2)}deg`); requestAnimationFrame(step);
+  };
+  addEventListener('scroll', () => {
+    const now = performance.now(), dy = scrollY - lastY, dt = Math.max(16, now - lastT);
+    lastY = scrollY; lastT = now;
+    vel = Math.max(-3, Math.min(3, -dy / dt * 3));
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }, {passive: true});
+
+  // 12 Paper plane along the map route (while the map is on screen), and pin hops.
+  const map = document.querySelector('#background .work-map svg');
+  const route = map?.querySelector('.map-route');
+  if (route && 'IntersectionObserver' in window) {
+    const plane = document.createElementNS(ns, 'path');
+    plane.setAttribute('class', 'mo-plane'); plane.setAttribute('aria-hidden', 'true');
+    plane.setAttribute('d', 'M-14 -8L16 0L-14 8L-8 0Z'); map.append(plane);
+    const len = route.getTotalLength(); let t0 = 0, on = false;
+    const FLY = 5200, REST = 1800;
+    const fly = now => {
+      if (!on) return;
+      const k = ((now - t0) % (FLY + REST)) / FLY;
+      if (k > 1) { plane.style.opacity = '0'; requestAnimationFrame(fly); return; }
+      const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const p = route.getPointAtLength(e * len), q = route.getPointAtLength(Math.min(len, e * len + 1));
+      plane.style.opacity = String(Math.min(1, k * 8, (1 - k) * 8));
+      plane.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI).toFixed(1)})`);
+      requestAnimationFrame(fly);
+    };
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { t0 = performance.now(); requestAnimationFrame(fly); } }).observe(map);
+  }
+  const hop = job => map?.querySelectorAll(`.map-pin[data-job="${job}"]`).forEach(pin => replay(pin, 'mo-hop'));
+  document.querySelectorAll('#background .timeline > article').forEach(card => {
+    card.addEventListener('pointerenter', () => hop(card.dataset.job));
+    card.addEventListener('click', () => hop(card.dataset.job));
+  });
+
+  // 13 Odometer figures: each digit rolls up to its value (replaces the plain count-up's text).
+  document.querySelectorAll('.hero-proof strong').forEach(strong => {
+    const final = strong.textContent; if (!/\d/.test(final) || strong.querySelector('.mo-odo')) return;
+    strong.setAttribute('aria-label', final); strong.dataset.counted = '1';
+    const parts = [...final].map((ch, i) => {
+      if (!/\d/.test(ch)) { const s = document.createElement('i'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); return s; }
+      const col = document.createElement('i'); col.className = 'mo-odo'; col.setAttribute('aria-hidden', 'true');
+      const strip = document.createElement('i'); strip.style.setProperty('--d', `${i * 140}ms`);
+      for (let d = 0; d <= 9; d++) { const n = document.createElement('i'); n.textContent = d; strip.append(n); }
+      col.append(strip); col.dataset.digit = ch; return col;
+    });
+    strong.replaceChildren(...parts);
+    // Roll, then put the plain figure back (copy, screen readers and the page tests read "250+").
+    const go = () => {
+      strong.querySelectorAll('.mo-odo').forEach(c => { c.firstChild.style.translate = `0 -${c.dataset.digit}em`; });
+      setTimeout(() => { strong.textContent = final; strong.removeAttribute('aria-label'); strong.classList.add('ed-counted'); }, 1400 + final.length * 140 + 100);
+    };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(go, 400); } }, {threshold: .6}).observe(strong);
+  });
 })();

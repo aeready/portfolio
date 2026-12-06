@@ -26,6 +26,9 @@
   html body #background .tools-grid .tool-mark img:is([src*="canva"], [src*="adobe"]) { width: 88px; height: 40px; object-position: left center; }
 }
 
+/* The ink roller is added on every width; it only shows on phones and never takes a place in the header grid. */
+html body .site-header > .ph-roller { display: none; position: absolute; }
+
 /* ===== Motion, phones (mobile audit D/E, research picks R1–R10, 6 Dec 2026) =====
    Owner: "bouncy and tactile and unique, not just scroll down and it unfades". Things behave like
    paper, ink and stamps: they press down, land with a bounce, pile up and print slightly out of register.
@@ -60,13 +63,10 @@
   html.rv-on body .rv.is-in h2 { animation: v2-mask-up 820ms var(--ease-press) both, ph-register 1300ms var(--spring) 250ms both; }
   @keyframes ph-register { from { text-shadow: -.16em .1em 0 rgb(214 223 102 / .95); } to { text-shadow: .035em .03em 0 rgb(214 223 102 / .9); } }
 
-  /* R6 Badges are rubber stamps: NOW and IN PROGRESS thump down when they arrive. */
-  html body .ph-stampable { opacity: 0; }
-  html body .ph-stampable.is-stamped { animation: ph-badge 620ms var(--spring) both; }
-  @keyframes ph-badge { from { opacity: 0; scale: 2.2; } 35% { opacity: 1; } to { opacity: 1; scale: 1; } }
+  /* R6 Badges are rubber stamps: moved to motion.css (mo-stamp, every width). */
 
   /* R7 Ink roller: a lime band under the header fills as you read down the page. */
-  html body .ph-roller { position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--acid); transform-origin: 0 50%; pointer-events: none; animation: ph-roll linear both; animation-timeline: scroll(root block); }
+  html body .site-header > .ph-roller { display: block; position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--acid); transform-origin: 0 50%; pointer-events: none; animation: ph-roll linear both; animation-timeline: scroll(root block); }
   @keyframes ph-roll { from { scale: 0 1; } to { scale: 1 1; } }
 
   /* R8 Career cards: the one in view sits full size, its neighbours step back. */

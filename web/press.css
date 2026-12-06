@@ -1463,9 +1463,9 @@ html { overflow-x: clip; }
    from slightly soft focus, instead of wiping down from the top. */
 @media all {
   #project-dialog #gallery-image.slide-enter { animation: slide-settle 460ms cubic-bezier(.2, .7, .1, 1) both !important; }
-  @keyframes slide-settle {
-    from { opacity: 0; transform: translateY(8px) scale(.985); filter: blur(5px); }
-    60%  { opacity: 1; filter: blur(0); }
+  @keyframes slide-settle { /* 6 Dec 2026: a page turning on its spine (--mo-turn and the hinge side come from motion.css) */
+    from { opacity: .35; transform: rotateY(var(--mo-turn, 0deg)); filter: brightness(.82); }
+    60%  { opacity: 1; filter: brightness(.97); }
     to   { opacity: 1; transform: none; filter: none; }
   }
 }

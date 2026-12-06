@@ -21,7 +21,7 @@ const problems = [];
 const notes = [];
 
 // 1. !important ratchet (source sheets only; site.css is generated from them)
-const sheets = ['style.css', 'overhaul-v2.css', 'refine.css', 'press.css', 'edition.css', 'stage.css', 'sections.css', 'phone.css', 'vogue.css', 'fixes.css', 'nf.css'];
+const sheets = ['style.css', 'overhaul-v2.css', 'refine.css', 'press.css', 'edition.css', 'stage.css', 'sections.css', 'phone.css', 'vogue.css', 'motion.css', 'fixes.css', 'nf.css'];
 const count = {};
 for (const f of sheets) {
   const css = readFileSync(join(web, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

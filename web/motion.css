@@ -1,0 +1,102 @@
+/* motion.css — whimsy round (owner, 6 Dec 2026: "apply it all", the 15 ideas).
+   Paper, ink and a teacher's desk: things peel, stamp, curl, deal, shine, flip, drop, lean, fly and roll.
+   Nothing is tilted at rest except the NEW!/IN PROGRESS stickers (decision); tilts only happen mid-motion.
+   Scripts: home-motion.js "Whimsy" block (classes mo-*), app.js page turns use data-turn.
+   QA's static mode adds none of the mo-* classes. No !important here.
+   Undo: remove 'motion.css' from ORDER in scripts/build-css.mjs, delete the "Whimsy" block, `npm run build`. */
+
+/* 1 · Peel-off sticker: hover (or press) NEW! and its corner lifts, showing the paper under it. */
+html body #background .timeline-now { position: relative; }
+html body #background .timeline article .timeline-now.timeline-now::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 0; height: 0;
+  background: linear-gradient(135deg, transparent 50%, rgb(0 0 0 / .18) 50%, var(--paper) 58%, var(--paper-deep) 100%);
+  box-shadow: -3px -3px 6px rgb(40 22 45 / .25); transition: width 380ms var(--spring), height 380ms var(--spring);
+}
+html body #background .timeline article .timeline-now.timeline-now:is(:hover, :active)::after { width: 30px; height: 30px; }
+html body #background .timeline article .timeline-now.timeline-now:is(:hover, :active) { cursor: grab; }
+
+/* 2 · Stamped on arrival (every width): big and faint, then thump. Stacks with the sticker's wobble. */
+html body #background .timeline article .timeline-now.timeline-now.mo-stamp:not(.is-stamped),
+html body .degree-badge.mo-stamp:not(.is-stamped) { opacity: 0; }
+html body #background .timeline article .timeline-now.timeline-now.mo-stamp.is-stamped { animation: mo-thump 640ms var(--spring) both, ed-sticker 2.8s ease-in-out 640ms infinite; }
+html body .degree-badge.mo-stamp.is-stamped { animation: mo-thump 640ms var(--spring) both; }
+@keyframes mo-thump { from { opacity: 0; scale: 2.3; } 35% { opacity: 1; } 60% { scale: .92 1.06; } to { opacity: 1; scale: 1; } }
+
+/* 3 · Page-corner curl: hover a project cover and its bottom-right corner bends back, showing the paper's back. */
+@media (hover: hover) and (pointer: fine) {
+  /* Cards whose cover stands alone (not the paper piles): the mat-and-print loses its corner; the box behind it (.artifact-arrangement, same size) shows the paper's back there. */
+  html body .project-card .artifact-arrangement:has(> .project-cover:only-child) { background-image: linear-gradient(315deg, #d9c9a8 0%, var(--paper-deep) 30%, #c9b893 47%, rgb(40 22 45 / .55) 50%, transparent 50%); background-position: right bottom; background-size: 0 0; background-repeat: no-repeat; transition: background-size 460ms var(--spring); }
+  html body .project-card .artifact-arrangement > .project-cover:only-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%); transition: clip-path 460ms var(--spring); }
+  html body .project-card:hover .artifact-arrangement:has(> .project-cover:only-child) { background-size: 64px 64px; }
+  html body .project-card:hover .artifact-arrangement > .project-cover:only-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), calc(100% - 64px) 100%, 0 100%); }
+}
+
+/* 4 · Cards dealt onto the desk (tablet and desktop; phones keep their landing drop): each card slides in
+   from the left with a small turn and lands flat. */
+@media (min-width: 761px) {
+  html.rv-on body #project-grid > article.project-card.rv:not(.is-in) { opacity: 0; }
+  html.rv-on body #project-grid > article.project-card.rv.is-in { animation: mo-deal 820ms var(--spring) both; }
+  html.rv-on body #project-grid > article.project-card.rv.is-in:nth-child(3n+2) { animation-delay: 90ms; }
+  html.rv-on body #project-grid > article.project-card.rv.is-in:nth-child(3n) { animation-delay: 180ms; }
+}
+@keyframes mo-deal { from { opacity: 0; translate: -90px 40px; rotate: -4deg; } 35% { opacity: 1; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+
+/* 5 · Foil shine: a band of light sweeps across lime buttons and stickers on hover (or once on tap). */
+html body :is(.button.primary, .header-contact, .project-card .project-action, .expertise-list .folio-highlight, #background .timeline-now) { --shine: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .6) 48%, rgb(255 255 255 / .15) 55%, transparent 65%); }
+:where(.mo-shine) { position: relative; overflow: hidden; }  /* :where keeps any position the element already has */
+html body .mo-shine > .mo-glint {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2; background: var(--shine); background-size: 260% 100%; background-repeat: no-repeat;
+  background-position: 130% 0; mix-blend-mode: soft-light;
+}
+html body .mo-shine:is(:hover, :focus-visible, .mo-tapped) > .mo-glint { animation: mo-glint 900ms cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes mo-glint { from { background-position: 130% 0; } to { background-position: -40% 0; } }
+
+/* 7 · Squishy logos: a tool logo squashes and springs back (class set on tap and when the hover ends). */
+html body .tools-grid .tool-mark.mo-squish { animation: mo-squish 620ms var(--spring); }
+@keyframes mo-squish { 0% { scale: 1; } 25% { scale: 1.22 .78; } 55% { scale: .9 1.12; } 100% { scale: 1; } }
+
+/* 8 · Flashcard language switch: the button flips over when the language changes. */
+html body .language-toggle.mo-flip { animation: mo-flip 620ms var(--spring); }
+@keyframes mo-flip { 0% { rotate: x 0deg; } 45% { rotate: x 90deg; } 100% { rotate: x 0deg; } }
+
+/* 9 · Bouncing name: the letters of ANNA READY drop in one by one. */
+html body #home .hero-name .mo-letter { display: inline-block; animation: mo-drop 760ms var(--spring) both; animation-delay: calc(560ms + var(--i) * 55ms); }
+html body #home .hero-name .mo-letter.mo-space { width: .28em; }
+@keyframes mo-drop { from { opacity: 0; translate: 0 -.9em; scale: 1 1.15; } 45% { opacity: 1; } 70% { scale: 1.08 .9; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+/* 10 · Lean when you scroll fast: big headings tip with the scroll speed and spring back upright. */
+/* (rotate, not transform: the headings' reveal animation owns transform.) */
+html body :is(main h2, .folio-heading) { rotate: var(--mo-lean, 0deg); transform-origin: left center; }
+
+/* 11 · Highlighter on hover: a lime stroke draws across links (a paper stroke on the lime Contact band). */
+html body :is(.site-header nav a, .site-footer a, .back-projects, #contact .contact-actions > a:not(.button)) {
+  background-image: linear-gradient(var(--mo-hl, rgb(214 223 102 / .75)), var(--mo-hl, rgb(214 223 102 / .75)));
+  background-repeat: no-repeat; background-size: 0% .5em; background-position: 0 88%;
+  transition: background-size 360ms cubic-bezier(.2, .8, .2, 1);
+}
+html body #contact .contact-actions > a:not(.button) { --mo-hl: rgb(243 235 221 / .85); }
+html body :is(.site-header nav a, .site-footer a, .back-projects, #contact .contact-actions > a:not(.button)):is(:hover, :focus-visible) { background-size: 100% .5em; }
+
+/* 12 · Paper plane on the map route; pins hop when their job is pointed at or in view. */
+html body .work-map .mo-plane { fill: var(--acid); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; pointer-events: none; }
+html body .work-map .map-pin.mo-hop > .map-pin-body { animation: mo-hop 700ms var(--spring); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes mo-hop { 0% { translate: 0 0; } 30% { translate: 0 -14px; scale: .92 1.1; } 60% { translate: 0 0; scale: 1.1 .9; } 100% { translate: 0 0; scale: 1; } }
+
+/* 13 · Rolling numbers: each digit of 250+ / 30+ rolls up like an odometer. */
+html body .hero-proof strong i { font: inherit; font-style: normal; }
+html body .hero-proof strong .mo-odo { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+html body .hero-proof strong .mo-odo > i { display: block; translate: 0 0; transition: translate 1400ms var(--spring); transition-delay: var(--d, 0ms); }
+html body .hero-proof strong .mo-odo > i > i { display: block; height: 1em; }
+
+/* 14 · Real page turns for single pages: the page swings in from its spine (spreads already turn leaves). */
+html body #project-dialog .gallery-stage:not(.is-spread) { perspective: 2000px; }
+html body #project-dialog .gallery-stage:not(.is-spread) > #gallery-image { transform-origin: left center; --mo-turn: -78deg; }
+html body #project-dialog .gallery-stage[data-turn="prev"]:not(.is-spread) > #gallery-image { transform-origin: right center; --mo-turn: 78deg; }
+
+/* 15 · Thumbnail fan: the thumbnail you point at lifts, its neighbours lean away like a hand of cards. */
+@media (hover: hover) and (pointer: fine) {
+  html body #gallery-thumbnails > * { transition: translate 420ms var(--spring), rotate 420ms var(--spring), scale 420ms var(--spring); transform-origin: 50% 100%; }
+  html body #gallery-thumbnails > :hover { translate: 0 -10px; scale: 1.08; z-index: 2; }
+  html body #gallery-thumbnails > :has(+ :hover) { rotate: -4deg; translate: -4px -3px; }
+  html body #gallery-thumbnails > :hover + * { rotate: 4deg; translate: 4px -3px; }
+}
