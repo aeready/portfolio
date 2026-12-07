@@ -173,6 +173,8 @@
   // then pages side by side (2–3, 4–5 …), like an open booklet.
   function isSpread() {
     if (!activeProject || typeof window.matchMedia !== 'function') return false;
+    // A gallery that mixes in videos is never a booklet, even when its first picture is a tall cover.
+    if (activeGallery === 'slides' && activeProject.videos) return false;
     return isSpreadLayout(variants[currentSlides()[0][0]], window.matchMedia(DESKTOP_QUERY).matches);
   }
   const startsWithSpread = () => startsAsSpread(activeProject, activeGallery);

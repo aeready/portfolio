@@ -2494,6 +2494,18 @@ window.PORTFOLIO_PREVIEWS = {
         "width": 160,
         "height": 107,
         "bytes": 4482
+      },
+      {
+        "path": "assets/previews/book-and-cards-480--1ae1229180dc.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 18836
+      },
+      {
+        "path": "assets/previews/book-and-cards-960--dcd2a05ba567.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 42812
       }
     ]
   },

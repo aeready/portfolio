@@ -1263,23 +1263,28 @@ window.PORTFOLIO_PROJECTS = [
     "evidence": "",
     "note": "",
     "source": "First edition, November 2026. The people, company and workplace documents in the book are fictional teaching examples.",
-    "cover": "assets/office-guide/cover--fda51c09b408.webp",
-    "coverAlt": "Front cover of 첫 출근 했습니다! — Korean Office Survival Guide.",
+    "cover": "assets/office-guide/book-and-cards--fea4fa1085e0.webp",
+    "coverAlt": "The book 첫 출근 했습니다! beside its vocabulary cards.",
     "previewSecondary": "assets/office-guide/book-spread--19bcf43f812b.webp",
     "previewSecondaryAlt": "An open spread showing two sample pages.",
     "previewTertiary": "assets/office-guide/cards-flatlay--79a3645f7224.webp",
     "previewTertiaryAlt": "Korean vocabulary cards laid out on a table.",
-    "previewCaption": "Cover, a sample spread and the companion flashcards.",
+    "previewCaption": "Book and vocabulary cards, a sample spread and the flashcards.",
     "previewIndices": [
       0,
-      2,
-      3
+      0,
+      0
     ],
     "galleryLabels": [
       "Book & videos",
       "Read Chapter 1"
     ],
     "slides": [
+      [
+        "assets/office-guide/cover--fda51c09b408.webp",
+        "Front cover of 첫 출근 했습니다! — Korean Office Survival Guide.",
+        "Front cover"
+      ],
       [
         "assets/office-guide/rotating-book--3971bb3a849b.webp",
         "A rotating view of the book and its spine.",
@@ -1302,6 +1307,7 @@ window.PORTFOLIO_PROJECTS = [
       ]
     ],
     "videos": [
+      null,
       "assets/office-guide/rotating-book--6a0835ace802.mp4"
     ],
     "bookSlides": [
@@ -1468,7 +1474,7 @@ window.PORTFOLIO_PROJECTS = [
         "PDF"
       ],
       [
-        "assets/downloads/korean-office-flashcards.pdf",
+        "assets/downloads/korean-office-vocab-deck.pdf",
         "Flashcards",
         "PDF"
       ],
@@ -1498,15 +1504,19 @@ window.PORTFOLIO_PROJECTS = [
       "evidence": "",
       "note": "",
       "source": "2026년 11월 초판. 책에 등장하는 인물과 회사, 업무 문서는 학습을 위한 가상의 예시입니다.",
-      "coverAlt": "첫 출근 했습니다! 한국 직장 생활 안내서의 앞표지.",
+      "coverAlt": "첫 출근 했습니다! 책과 단어 카드입니다.",
       "previewSecondaryAlt": "책을 펼친 두 페이지의 예시입니다.",
       "previewTertiaryAlt": "한국어 단어 카드를 펼쳐 놓은 모습입니다.",
-      "previewCaption": "책 표지, 펼침면 예시와 단어 카드.",
+      "previewCaption": "책과 단어 카드, 펼침면 예시와 단어 카드.",
       "galleryLabels": [
         "책과 영상",
         "제1과 읽기"
       ],
       "slides": [
+        [
+          "첫 출근 했습니다! 한국 직장 생활 안내서의 앞표지.",
+          "앞표지"
+        ],
         [
           "책이 회전하며 표지와 책등을 보여 줍니다.",
           "회전하는 책 모형"

@@ -57,9 +57,9 @@ window.PORTFOLIO_ORIGINALS = {
         "sha256": "c36daa9c5df5f9c7a0056e22f879e2a7a5c323f2461b78d013c2d127428a3dbe"
       },
       {
-        "url": "assets/downloads/korean-office-flashcards.pdf",
-        "bytes": 8956139,
-        "sha256": "7d496fbba46562a1236b4ae3ba1c8a0115492dd1f7020a297dba65245ab66d28"
+        "url": "assets/downloads/korean-office-vocab-deck.pdf",
+        "bytes": 10152874,
+        "sha256": "98ac51403d3e73ee2e643a3052ee827a4a7937a2807975a753a9bbd75e94ea10"
       }
     ]
   }

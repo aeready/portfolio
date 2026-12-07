@@ -4,6 +4,13 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 Dec 2026 — Office guide: new card picture, opens on the cover, new vocabulary deck (owner's request)
+- **Card.** The home card shows the book-and-cards picture (the same file as the old second slide) instead of the flat cover. Previous / Next cards use it too.
+- **Project page.** "Book & videos" now opens on the flat front cover, then the rotating-book video, book and cards, spread, flashcards (5 slides). Every spot on the card opens at the cover. A gallery with videos is never shown as a two-page booklet (`app.js`).
+- **Deck PDF.** `korean-office-vocab-deck.pdf` (10,152,874 bytes, 194 pages) replaces `korean-office-flashcards.pdf`, which is now retired (410). The PDF is not in Git.
+- **Files to upload:** `index.html`, the new `site--*.js` named in `index.html`, `projects.js`, `originals.js`, `preview-assets.js`, and `assets/downloads/korean-office-vocab-deck.pdf`; rebuild and publish the Worker. Delete from the bucket: `assets/downloads/korean-office-flashcards.pdf` and `site--162de4f49cd6.js`.
+- **Undo:** revert this commit (the old PDF must be uploaded again if it was deleted).
+
 ## 7 Dec 2026 — Riso off the cards, Gemini art on the stage, more spring (owner's brief point 3 and "more fun")
 - **Riso off the project cards (desktop).** The piece bleeding off each card (moon, tape, target, bullseye, circles, halftone), the colour bars beside the Projects heading and the tape by Background are removed. Only the halftone shading behind the word PROJECTS stays. 10 `!important` marks freed in `edition.css`.
 - **Gemini art placed (AI-assisted, supplied by the owner).** A bookmark ribbon hangs from the project title strip (desktop); a halftone fade sits in the stage corner (desktop); a rubber-stamp ring frames the "AR" mark on a booklet's last page; lime tape holds the open tab on phones; a lime hand-drawn arrow nudges the phone dock sideways until it is scrolled. Not used (still processed and waiting in `.qa/art-out/`): star burst, cut-outs, plum tape, registration marks, grain tile, lime halftone, torn edge, marker underline, overprint circles.

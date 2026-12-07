@@ -65,12 +65,15 @@ await byId('close-dialog').emit('click');
 const book=projects.find(p=>p.id==='korean-office-survival-guide');
 assert.equal(window.PortfolioCards.ORDER.at(-1),book.id);
 await grid.emit('click',{target:byId('project-link-'+book.id)});
+assert.equal(byId('video-stage').hidden,true,'the project opens on the front cover');
+assert.equal(byId('gallery-image').src,book.slides[0][0]);
+await byId('project-dialog').emit('click',{target:byId('next-slide')});
 assert.equal(byId('video-stage').hidden,false);
 assert.equal(byId('open-image').hidden,true);
-assert.equal(byId('gallery-video').getAttribute('src'),book.videos[0]);
+assert.equal(byId('gallery-video').getAttribute('src'),book.videos[1]);
 await byId('project-dialog').emit('click',{target:byId('next-slide')});
-assert.equal(book.videos.length,1,'only the rotating-book video is left (7 Dec 2026)');
-assert.equal(byId('video-stage').hidden,true,'the second slide is a picture, not a video');
+assert.equal(book.videos.filter(Boolean).length,1,'only the rotating-book video is left (7 Dec 2026)');
+assert.equal(byId('video-stage').hidden,true,'the third slide is a picture, not a video');
 assert.equal(byId('open-image').hidden,false);
 await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='bookSlides')});
 assert.equal(byId('video-stage').hidden,true);
@@ -90,7 +93,7 @@ for(const match of html.matchAll(/\s(?:src|href)="([^"]+)"/g)){const url=match[1
 for(const entry of Object.values(window.PORTFOLIO_PREVIEWS))for(const output of entry.outputs){assetPaths.add(output.path);assert.equal(fs.statSync(path.join(root,output.path)).size,output.bytes);}
 for(const match of fs.readFileSync(path.join(root,'style.css'),'utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)){if(!match[1].startsWith('data:'))assetPaths.add(match[1]);}
 const r2HostedAssets=new Set(['assets/downloads/editing-skills.pdf','assets/downloads/usa-camp-book.pdf','assets/downloads/how-does-it-taste-complete.pdf','assets/downloads/dogica-font-pack.zip','assets/downloads/teacher-development-final.pdf',...Object.values(window.PORTFOLIO_ORIGINALS).flatMap(file=>file.relatedFiles?.map(record=>record.url)||[])]);
-for(const asset of assetPaths){if(asset.startsWith('https://')||asset==='assets/teacher-development-full.pdf'||r2HostedAssets.has(asset))continue;const [file,fragment]=asset.split('#');assert(fs.existsSync(path.join(root,file)),`Missing asset ${file}`);assert(fs.statSync(path.join(root,file)).size>0,`Empty asset ${file}`);if(fragment)assert(fs.readFileSync(path.join(root,file),'utf8').includes(`id="${fragment}"`),`Missing SVG symbol ${fragment}`);}
+for(const asset of assetPaths){if(!asset||asset.startsWith('https://')||asset==='assets/teacher-development-full.pdf'||r2HostedAssets.has(asset))continue;const [file,fragment]=asset.split('#');assert(fs.existsSync(path.join(root,file)),`Missing asset ${file}`);assert(fs.statSync(path.join(root,file)).size>0,`Empty asset ${file}`);if(fragment)assert(fs.readFileSync(path.join(root,file),'utf8').includes(`id="${fragment}"`),`Missing SVG symbol ${fragment}`);}
 for(const lang of ['en','ko']){
  if(document.documentElement.getAttribute('lang')!==lang)await byId('language-toggle').emit('click');
 for(const category of ['all','training','curriculum','apps']){
