@@ -13,7 +13,7 @@
   const {PORTRAIT_RATIO} = window.PortfolioRules;
   // Gallery sizing.
   const STAGE_MIN_HEIGHT_PX = 240, STAGE_MAX_HEIGHT_PX = 760, STAGE_BOTTOM_GAP_PX = 16;
-  const STAGE_ROW_GAP_PX = 12, STAGE_DOCK_PX = 72, STAGE_DOCK_PHONE_PX = 64, STAGE_PHONE_EXTRA_GAP_PX = 52;   // gap between gallery rows; height of the folder-tab dock, desktop and phone (keep in step with stage.css)
+  const STAGE_DOCK_PX = 72, STAGE_DOCK_PHONE_PX = 64, STAGE_PHONE_EXTRA_GAP_PX = 12;   // height of the folder-tab dock, desktop and phone (keep in step with stage.css)
 
   /* ---------- Project pages: carry the band's colour, number and riso piece */
   const dialog = document.querySelector('#project-dialog');
@@ -116,15 +116,15 @@
     // so a booklet spread is fully visible without scrolling.
     const scroller = stage.closest('dialog') && stage.closest('dialog').scrollHeight > stage.closest('dialog').clientHeight ? stage.closest('dialog') : document.scrollingElement;
     const stageTop = stage.getBoundingClientRect().top + (scroller ? scroller.scrollTop : 0);
-    // Leave room for the control bar when it sits under the work (desktop redesign).
-    const ctrl = stage.parentElement?.querySelector('.gallery-controls');
-    const below = ctrl && ctrl.getBoundingClientRect().top > stage.getBoundingClientRect().top + 40 ? ctrl.getBoundingClientRect().height + 18 : 0;
+    // Everything that sits under the work (controls, gallery switch, thumbnails) shares the first screen with it.
     const isDesktop = window.innerWidth >= DESKTOP_MIN_WIDTH;
-    // The thumbnail strip under the work and the folder-tab dock at the foot share the first screen with it, at every width.
-    const strip = stage.parentElement?.querySelector('.gallery-thumbnails');
-    const stripH = strip && strip.getBoundingClientRect().top > stage.getBoundingClientRect().top ? strip.getBoundingClientRect().height + STAGE_ROW_GAP_PX : 0;
+    const box = stage.getBoundingClientRect();
+    const under = Math.max(0, ...['.gallery-controls', '.gallery-tabs', '.gallery-thumbnails'].map(selector => {
+      const r = stage.parentElement?.querySelector(selector)?.getBoundingClientRect();
+      return r && r.height && r.top > box.top + 40 ? r.bottom - box.bottom : 0;
+    }));
     const dockH = document.querySelector('#project-dialog .ed-cabinet.is-tabbed') ? (isDesktop ? STAGE_DOCK_PX : STAGE_DOCK_PHONE_PX) : 0;
-    const cap = Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - (isDesktop ? 0 : STAGE_PHONE_EXTRA_GAP_PX) - below - stripH - dockH);
+    const cap = Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - (isDesktop ? 0 : STAGE_PHONE_EXTRA_GAP_PX) - under - dockH);
     const spread = isDesktop && tallest > PORTRAIT_RATIO;
     const h = Math.min(cap, STAGE_MAX_HEIGHT_PX, stage.getBoundingClientRect().width * tallest / (spread ? 2 : 1));
     if (h > 0) stage.style.setProperty('--stage-h', `${Math.round(h)}px`);
@@ -303,10 +303,10 @@
   const sortSectionsIntoFiles = story => {
     const L = ui();
     const buckets = [
-      {title: '', nodes: []},
-      {title: L.caseBrief || 'Project brief', nodes: []},
-      {title: L.designChoices || 'Design choices', nodes: []},
-      {title: L.evidence || 'Evidence', nodes: []}
+      {title: '', short: L.tabRole, nodes: []},
+      {title: L.caseBrief || 'Project brief', short: L.tabBrief, nodes: []},
+      {title: L.designChoices || 'Design choices', short: L.tabDesign, nodes: []},
+      {title: L.evidence || 'Evidence', short: L.tabIncludes, nodes: []}
     ];
     const put = (b, node) => { if (node) buckets[b].nodes.push(node); };
     const role = detail.querySelector('.detail-role');
@@ -347,7 +347,7 @@
       head.id = `ed-file-${id}-${i}`;
       const body = el('div', 'ed-file-body');
       body.id = `ed-body-${id}-${i}`;
-      head.innerHTML = `<button type="button" class="ed-file-toggle" aria-controls="${body.id}"><span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(item.title)}</span></button>`;
+      head.innerHTML = `<button type="button" class="ed-file-toggle" aria-controls="${body.id}"><span class="ed-file-num" aria-hidden="true">${i + 1}</span><span class="ed-file-title">${esc(item.title)}</span><span class="ed-file-short" aria-hidden="true">${esc(item.short || item.title)}</span></button>`;
       item.nodes.forEach(n => {
         n.querySelectorAll(':scope > h3, :scope > h4').forEach(h => h.classList.add(h.textContent.trim() === item.title ? 'ed-file-hidden-head' : 'ed-file-subhead'));
         body.append(n);
@@ -430,7 +430,6 @@
     story.querySelectorAll(':scope > .case-study').forEach(c => { if (!c.querySelector('.case-facts, .case-block')) c.remove(); });
     cab.querySelectorAll('.ed-file').forEach(card => card.classList.add('is-open'));
     cab.classList.add('is-tabbed');
-    cab.addEventListener('scroll', () => cab.closest('.detail-story')?.classList.add('is-scrolled'), {once: true, passive: true});   // hides the dock's arrow hint
   };
   const buildCabinet = () => {
     const story = detail.querySelector('.detail-story');
@@ -532,7 +531,7 @@
    Undo: delete this block. */
 (() => {
   const root = document.documentElement;
-  const {ui} = window.PortfolioSite;
+  const {ui, openProjectId} = window.PortfolioSite;
   const dialog = document.getElementById('project-dialog');
   const detail = document.getElementById('project-detail');
   const baseTitle = document.title;
@@ -545,6 +544,12 @@
     const title = (detail?.querySelector('#project-title')?.textContent || '').trim();
     const want = title ? `${title} — Anna Ready` : baseTitle;
     if (document.title !== want) document.title = want;
+    // The top bar names the project (the heading itself stays for screen readers and focus; stage.css hides it on desktop).
+    const bar = dialog.querySelector('.dialog-title');
+    if (!bar) return;
+    const number = document.getElementById('explore-' + openProjectId())?.querySelector('.project-index')?.textContent.trim() || '';
+    if (bar.firstElementChild.textContent !== number) bar.firstElementChild.textContent = number;
+    if (bar.lastElementChild.textContent !== title) bar.lastElementChild.textContent = title;
   };
   if (dialog && detail) {
     new MutationObserver(onProject).observe(detail, {childList: true});

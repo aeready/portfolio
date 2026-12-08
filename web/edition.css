@@ -47,17 +47,12 @@ html[lang="ko"] #project-dialog .detail-facts strong { font-family: var(--read);
 
 /* Hero role: two set lines ("Teacher trainer & / curriculum designer"),
    never a third line with one word on it. */
-@media (min-width: 1024px) {
-  html[lang="en"] #home.hero--poster .hero-copy > .role { font-size: clamp(1.75rem, .9rem + 1.5vw, 2.5rem) !important; white-space: nowrap; }
-}
 /* One rule between Source & scope and Project files (was rule, 48 px gap, rule). */
 #project-dialog .project-materials { margin-top: 0 !important; border-top: 0 !important; }
 #project-dialog .document-card .document-format { flex: none; white-space: nowrap; }
 /* "My background": a complete outlined box. An old rule (press.css "Phase 0")
    removed its bottom border, leaving an open-bottomed box beside the solid
    primary button. Same height, same 1.5 px ink outline on all four sides. */
-#home .hero-actions > a.text-link { border: 1.5px solid var(--ink); background: var(--paper) !important; }
-@media (hover: hover) { #home .hero-actions > a.text-link:hover { background: var(--acid); } }
 #project-dialog .document-card .document-label { justify-content: flex-start !important; flex-wrap: wrap; }
 @media (max-width: 520px) {
   #project-dialog .document-card { padding: 18px 20px !important; gap: 8px !important; }
@@ -81,7 +76,6 @@ html[lang="en"] :is(p, li) { hanging-punctuation: first; }
    a little more leading for Hangul; no negative tracking on Hangul text. */
 html[lang="ko"] body { word-break: keep-all; line-break: strict; overflow-wrap: anywhere; }
 html[lang="ko"] :is(p, li, dd) { line-height: 1.75; letter-spacing: 0; }
-html[lang="ko"] #home.hero--poster .hero-copy > .role { line-height: 1.3; letter-spacing: -.01em; }
 
 /* Project reading rail: one text size for every paragraph and list
    (paragraphs were 14.4 px beside 17 px lists). */
@@ -127,10 +121,6 @@ html[lang="ko"] #project-dialog .detail-story :is(p, li) { line-height: 1.8 !imp
 /* One left edge. The hero's text block started at 80 px at 1440 (everything
    else at 152) and touched both screen edges at 1024. It now uses the same
    --edge as the header, title, sections and footer. */
-#home.hero--poster .hero-copy {
-  max-width: none !important; margin-inline: 0 !important;
-  padding-left: var(--edge) !important; padding-right: var(--edge) !important;
-}
 
 /* Colophon: what the page is set in and printed with, under the licence. */
 @media (max-width: 760px) { .site-footer .footer-links { order: 5; } }
@@ -294,10 +284,6 @@ html[lang="ko"] #project-dialog .gallery-controls .ed-sheet-open { font-size: .8
 }
 
 /* Hero figures: the lime plate lands in register as the count finishes. */
-@media all {
-  .hero-proof strong.ed-counting { text-shadow: none !important; }
-  .hero-proof strong.ed-counted { animation: ed-title-plate 700ms var(--ease-press) both; }
-}
 
 /* Gallery tabs (Reading: presentation / sample booklet; Music: slides /
    course guide). Phones: a compact two-column switch instead of two
@@ -325,7 +311,7 @@ html[lang="ko"] #project-dialog .gallery-tabs button { font-family: var(--read) 
    ========================================================================== */
 /* No special cursor anywhere: the ordinary arrow, and a hand on links. */
 @media (hover: hover) and (pointer: fine) {
-  .hero, .project-collection, .section-ribbon, #work .section-heading, .project-card { cursor: auto !important; }
+  .project-collection, .section-ribbon, #work .section-heading, .project-card { cursor: auto !important; }
   .project-card, .project-card * { cursor: pointer !important; }
 }
 
@@ -404,7 +390,6 @@ html[lang="ko"] :is(.hero-actions > a, .contact-actions > .button, .empty-state 
   font-family: var(--read) !important; text-transform: none !important; letter-spacing: 0 !important;
 }
 /* Sizes: big enough to read as type, like the menu. */
-.hero .hero-actions > a { font-size: 1.375rem !important; min-height: 56px !important; }
 .project-collection .project-card .project-action { font-size: 1.375rem !important; }
 .filter-group button { font-size: 1.125rem !important; }
 #project-dialog .detail-footer button { font-size: 1.25rem !important; }
@@ -414,17 +399,12 @@ html[lang="ko"] :is(.hero-actions > a, .contact-actions > .button, .empty-state 
 html[lang="ko"] :is(.hero .hero-actions > a, .project-collection .project-card .project-action) { font-size: 1.0625rem !important; }
 
 /* Hero: "Explore work" is the lime block from the menu; "My background" an outlined box. */
-.hero .hero-actions > .button.primary { background: var(--acid); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-@media (hover: hover) {
-  .hero .hero-actions > .button.primary:hover { background: var(--acid) !important; translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink) !important; }
-  #home .hero-actions > a.text-link.text-link:hover { translate: -2px -2px; }
-}
 
 /* Contact: a numbered list like the menu. Rows ruled in ink on the lime;
    the email row is the solid block. */
 .contact-section .contact-actions { counter-reset: act; display: grid; gap: 0 !important; }
 .contact-section .contact-actions > .button {
-  counter-increment: act; display: flex !important; align-items: baseline !important; justify-content: flex-start !important; gap: 14px !important;
+  counter-increment: act; display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 14px !important;
   min-height: 72px !important; padding: 14px 0 !important; border: 0 !important; border-bottom: 1.5px solid var(--ink) !important;
   background: transparent !important; color: var(--ink); box-shadow: none;
   font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem) !important; text-align: left;
@@ -459,7 +439,7 @@ html[lang="ko"] .contact-section .contact-actions > .button { font-size: clamp(1
 .contact-section h2 { font-size: clamp(3.25rem, 1.5rem + 4.6vw, 6.5rem) !important; }
 html[lang="ko"] .contact-section h2 { font-size: clamp(2.5rem, 1.2rem + 3.4vw, 4.5rem) !important; }
 /* The LinkedIn mark sits by the arrow so all three labels start on the same line. */
-.contact-section .contact-actions > .button .linkedin-mark { margin: 0 0 0 auto !important; position: static !important; order: 1; }
+.contact-section .contact-actions > .button .linkedin-mark { margin: 0 !important; position: static !important; order: 1; }
 .contact-section .contact-actions > .button:has(.linkedin-mark) > [aria-hidden="true"] { order: 2; margin-left: 12px; }
 @media (min-width: 761px) {
   .contact-section h2 { font-size: clamp(3rem, 1.2rem + 3.4vw, 5rem) !important; white-space: nowrap; text-align: left !important; }
@@ -1050,20 +1030,8 @@ html[lang="ko"] #background .lang-list strong { font: 700 1.0625rem/1.3 var(--re
 }
 
 /* Hero buttons: both get the same hard shadow (owner: not one with, one without). */
-#home .hero-actions > a.text-link.text-link {
-  display: inline-flex !important; align-items: center; background: var(--paper) !important; color: var(--ink) !important;
-  border: 1.5px solid var(--ink) !important; box-shadow: 4px 4px 0 var(--ink) !important; text-decoration: none !important;
-}
-@media (hover: hover) {
-  .hero .hero-actions > .text-link { transition: translate 160ms ease, box-shadow 160ms ease; }
-  #home .hero-actions > a.text-link.text-link:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink) !important; }
-}
 
 /* Hero facts (Suwon, visa, citizenship, languages): darker, in the title face. */
-.hero .location > span { color: var(--ink) !important; opacity: 1 !important; font: 700 1.25rem/1.2 var(--display) !important; text-transform: uppercase !important; letter-spacing: .01em !important; }
-.hero .location > span [lang="ko"] { font-family: var(--read) !important; font-size: 1.0625rem !important; text-transform: none !important; }
-html[lang="ko"] .hero .location > span { font: 700 1.0625rem/1.3 var(--read) !important; text-transform: none !important; letter-spacing: 0 !important; }
-.hero .location .icon { color: var(--ink); opacity: 1; }
 /* Map labels in the title face, each at its own slight angle. With a mouse
    they stay hidden until you hover the map (or a job card: its places only). */
 .work-map .map-label { font: 700 18px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .01em; transform-box: fill-box; transform-origin: center; transition: opacity 220ms ease, scale 260ms var(--ease-press); }
@@ -1207,12 +1175,6 @@ html[lang="ko"] #background .strength-chips li { font-weight: 400; }
    field behind the tools and behind the map, like the bands' print dots. */
 
 
-
-@media (max-width: 1000px) {
-
-}
-
-
 #background .strength-chips li:nth-child(3n) { background-image: var(--grain-paper); }
 
 /* Map: lime print dots behind the country, offset like a misregistered print. */
@@ -1248,10 +1210,6 @@ html[lang="ko"] #background .strength-chips li { font-weight: 400; }
 /* Strengths: one quiet chip style, straight. */
 
 #background .strength-chips li span { color: var(--ink-70); opacity: 1; font-size: .8125rem; }
-
-@media (hover: hover) {
-
-}
 /* Colours back (owner liked them), still borderless and straight. */
 
 
@@ -1431,8 +1389,7 @@ html body .contact-section .contact-actions > .button.primary:hover { translate:
 /* Typefaces (owner chose fewer monospace uses): mono stays only for tiny
    index labels (menu, FORMAT/AUDIENCE, counters). Tags and dates use the
    reading face in bold caps. */
-.hero-art-note, .project-card .project-meta, #background .timeline-date, #background .degree .degree-note,
-#project-dialog .detail-head .project-meta, #project-dialog [class*="tag"] {
+.project-card .project-meta, #background .timeline-date, #background .degree .degree-note, #project-dialog .detail-head .project-meta, #project-dialog [class*="tag"] {
   font-family: var(--read) !important; font-weight: 700 !important; letter-spacing: .04em !important;
 }
 @media (min-width: 761px) { /* 4 Dec 2026: tablet too */
@@ -1461,12 +1418,6 @@ html body .site-header .language-toggle.language-toggle { background: var(--pape
 #project-dialog .detail-footer.is-single { grid-template-columns: 1fr !important; }
 
 /* B6/C8: hero buttons filled like every other button. */
-html body .hero .hero-actions > a, html body #home .hero-actions > a.text-link {
-  border: 0 !important; box-shadow: none !important; translate: none !important;
-}
-html body .hero .hero-actions > a.button.primary { background: var(--acid) !important; color: var(--ink) !important; }
-html body .hero .hero-actions > a.text-link { background: var(--paper-deep) !important; color: var(--ink) !important; }
-html body .hero .hero-actions > a:hover { background: var(--ink) !important; color: var(--acid) !important; translate: none !important; box-shadow: none !important; }
 
 /* F1: a shorter project header so the gallery shows on the first screen. */
 html body #project-dialog .detail-head { padding: clamp(20px, 1.8vw, 28px) 0 clamp(16px, 1.6vw, 24px) !important; } /* 22 Nov: tighter so a booklet spread fits the first desktop screen */
@@ -1623,9 +1574,6 @@ html body #project-dialog .ed-file.is-open .ed-file-num { align-self: flex-start
    and put the "career.*" strings in locales.js / index.html back.
    ---------------------------------------------------------------------- */
 :root { --ink-70: rgba(73, 43, 81, .85); }
-html body #home.hero .location { display: flex !important; flex-wrap: wrap !important; gap: 10px 28px !important; }
-@media (min-width: 480px) { html body #home.hero .location { display: grid !important; grid-template-columns: repeat(2, max-content) !important; } }
-html body #home.hero .location > span { min-width: 0; max-width: 100%; }
 @media all {
   #background .timeline-now,
   .work-map.map-on .map-ring,
@@ -1652,29 +1600,11 @@ html body #home.hero .location > span { min-width: 0; max-width: 100%; }
    ---------------------------------------------------------------------- */
 
 /* M1 */
-html body #home .hero-actions > a.button.primary,
-html body #home .hero-actions > a.text-link.text-link {
-  border: 0 !important; outline: 0; box-shadow: none !important; translate: none !important; text-decoration: none !important;
-}
-html body #home .hero-actions > a.button.primary { background: var(--acid) !important; color: var(--ink) !important; }
-html body #home .hero-actions > a.text-link.text-link { background: var(--paper-deep, #EADFCB) !important; color: var(--ink) !important; }
-@media (hover: hover) {
-  html body #home .hero-actions > a.button.primary:hover,
-  html body #home .hero-actions > a.text-link.text-link:hover { translate: none !important; box-shadow: none !important; background: var(--ink) !important; color: var(--acid) !important; }
-}
-html body #home .hero-actions > a:focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 3px; }
-html body .hero .hero-proof strong { text-shadow: none !important; }
 html body .project-collection > .project-card.project-card:is(:hover, :focus-visible, :focus-within) :is(.artifact-main-frame, .artifact-fixed) { rotate: none !important; }
 
 /* H7 */
-@media (min-width: 1001px) {
-  /* 4 Dec 2026: shorter collage band so the work comes up sooner (was min(52vh, 560px)). */
-  html body #home.hero--poster .hero-art { height: min(34vh, 320px); min-height: 0 !important; }
-}
 
 /* M10 */
-html body #home.hero .intro { font-size: clamp(1.0625rem, .95rem + .3vw, 1.1875rem) !important; line-height: 1.75 !important; }
-html[lang="ko"] body #home.hero .intro { font-size: clamp(1.125rem, 1rem + .32vw, 1.25rem) !important; line-height: 1.8 !important; }
 
 /* M7, redesigned 22 Nov: one compact title strip — numeral, tag over title,
    summary on the right. Padding comes from F1 above. */
@@ -1727,16 +1657,10 @@ html body .contact-section .contact-actions > .button.copied::after { content: '
   html body .project-collection > .project-card.project-card[data-tone]:nth-child(even) > :is(.project-heading, .project-copy) { grid-column: 1 !important; }
 }
 /* H7 (cont.): desktop — the buttons sit straight under the role line, not a row lower. */
-@media (min-width: 1001px) {
-  html body #home .hero-copy { grid-template-areas: "role intro proof" "actions intro proof" ". location proof" !important; grid-template-rows: auto 1fr auto !important; }
-  html body #home .hero-copy > .role { align-self: start !important; }
-  html body #home .hero-copy > .hero-actions { align-self: start !important; margin-top: 0 !important; }
-}
 html body .zoom-view .zv-nav { grid-template-columns: 1fr auto 1fr !important; }
 html body .zoom-view .zv-nav button { width: 96px !important; }
 html body .zoom-view .zv-nav .zv-prev { justify-self: end !important; }
 html body .zoom-view .zv-nav .zv-next { justify-self: start !important; }
-@media (min-width: 1001px) { html body #home .hero-copy > .hero-actions { display: flex !important; flex-wrap: wrap !important; gap: 12px !important; max-width: 100%; min-width: 0; } }
 
 /* ---------- 21 Nov polish ---------------------------------------------------
    Motion tokens: 150 / 300 / 500 ms, one easing (--ease-press). */
@@ -2421,9 +2345,6 @@ html body #project-dialog .gallery-tabs .tab-n { align-self: start; justify-self
 }
 
 /* 4 Dec 2026: current role under the hero stats (the strongest single fact for the pivot). */
-html body .hero .hero-proof .hero-now { grid-column: 1 / -1; display: block; margin-top: 4px; padding-top: 12px; border-top: 1.5px solid var(--ink); font: 600 1rem/1.4 var(--read); }
-html body .hero .hero-proof .hero-now strong { display: inline-block; margin-right: 8px; padding: 2px 8px; background: var(--acid); color: var(--ink); font: 700 .875rem/1.4 var(--display); text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; }
-html[lang="ko"] body .hero .hero-proof .hero-now strong { font-family: var(--read); text-transform: none; }
 
 /* 4 Dec 2026: date tabs stay on one line. */
 #background .timeline .timeline-date { white-space: nowrap; }
@@ -2460,7 +2381,6 @@ html body #contact.contact-section { background: var(--acid) !important; border-
 html body #contact .contact-actions > .button.outline:not(:hover) { background: transparent !important; }
 #background::after { display: none; }
 #contact::before, #contact::after, .flourish--footer-cross, .flourish--moon { display: none !important; }
-@media (min-width: 761px) and (max-width: 1000px) { html body #home.hero--poster .hero-art { height: min(34vh, 320px) !important; min-height: 0 !important; } }
 
 /* ===== Makeover round 1 (6 Dec 2026) ======================================
    Motion that rewards scrolling, now that the opening sheet is gone.
@@ -2469,8 +2389,6 @@ html body #contact .contact-actions > .button.outline:not(:hover) { background: 
    Undo: delete this block. */
 @media all {
   /* Hero: the name is fed through the press as the page opens (replaces the intro sheet). */
-  #home.hero--poster .hero-art .hero-name { animation: mk-feed 640ms cubic-bezier(.2, .8, .2, 1) 120ms both; }
-  @keyframes mk-feed { from { clip-path: inset(0 100% 0 0); translate: -14px 0; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
 
   @supports (animation-timeline: view()) {
     /* Strengths: each lime highlight is drawn in like a marker stroke as it scrolls in. */
@@ -2507,7 +2425,7 @@ html body #background .tools-grid { display: grid; grid-template-columns: repeat
 @media (min-width: 761px) { html body #background .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 html body #background .tools-grid > li {
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px !important;
-  background: var(--paper); border: 1.5px solid var(--ink) !important;
+  background: var(--paper-deep); border: 0 !important;
 }
 html body #background .tools-grid .tool-mark { width: 40px; height: 40px; }
 html body #background .tools-grid .tool-mark img { width: 40px; height: 40px; object-fit: contain; }
@@ -2528,10 +2446,6 @@ html body #background .tools-grid .tool-description { font-size: .875rem; line-h
 
 /* Phones: a shorter hero. The 250+ / 30+ figures and the "Now" line repeat the career cards just below,
    so on phones they are left to those cards and the first project arrives a screen sooner. */
-@media (max-width: 760px) {
-  html body #home .hero-proof { display: none; }
-  html body #home .hero-copy .location { gap: 6px 14px; }
-}
 
 /* Small project covers sit like pinned paper: alternate slight tilts (owner approved, 6 Dec 2026). */
 #project-grid > article.project-card:not(.is-big) .artifact-main-frame { rotate: -1.5deg; }
@@ -2545,7 +2459,7 @@ html body #background .tools-grid .tool-description { font-size: .875rem; line-h
   /* Projects heading: halftone shading behind the word. */
   #work .section-heading { isolation: isolate; }
   #work .section-heading::before {
-    content: ''; position: absolute; z-index: -1; left: -60px; top: -40px; width: 380px; height: 260px; pointer-events: none;
-    background: url('assets/riso/halftone-fade.webp') left top / contain no-repeat; opacity: .35; mix-blend-mode: multiply;
+    content: ''; position: absolute; z-index: -1; left: -130px; top: -90px; width: 380px; height: 260px; pointer-events: none;
+    background: url('assets/riso/halftone-fade.webp') left top / contain no-repeat; opacity: .28; mix-blend-mode: multiply;
   }
 }

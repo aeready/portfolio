@@ -4,6 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 Dec 2026 — Work-first project pages, new hero, tidy-up (owner approved from mockups)
+- **Project pages, desktop.** The title moved into the top bar (number + name). The work is first, then the gallery switch and controls, then thumbnails, then the four tabs. The title strip, its description, the cut-off captions (still read by screen readers), the bookmark ribbon and the corner halftone are gone.
+- **Project pages, phones.** Small title, work, controls, thumbnails, then the gallery switch. Four equal tabs with short names (Role, Brief, Design, Includes) replace the sideways-scrolling row and its arrow. "Training presentation" no longer runs into its count.
+- **Hero.** Desktop: name stacked beside the whole collage; phones: name on one line as before. Shorter intro (English and Korean), buttons under it (above it on phones), numbers in one row, the "Now" box removed.
+- **Tidy-up.** No purple outline or lime offset shadow on project covers; no borders on phone tool tiles; Contact button text centred, LinkedIn mark beside its word; the three small projects line up; USA Camp shows three pages side by side; the halftone behind PROJECTS moved off the letters; air above the Skills card.
+- **Under the hood.** The old hero rules in five sheets are deleted; the hero is styled in one place (`sections.css`). About 165 `!important` marks removed net.
+- **Files to upload:** `site.css`, `index.html`, `locales.js`, `projects.js`, `originals.js`, `preview-assets.js`, `site--6f2b1bf4d9fc.js` (delete older `site--*.js`), plus the new deck PDF from the entry below; publish the Worker.
+- **Undo:** revert this commit.
+
 ## 8 Dec 2026 — Calmer scrolling, no hero shadow, tool tiles still on phones, Chapter 1 as spreads (owner's request)
 - **Scrolling.** Titles and lines of text no longer rise one after another; each block fades in once. The project cards no longer grow as they scroll in, the tool tiles no longer slide, and the timeline dots and map pins no longer overshoot. Hover and tap springs and the hero entrance are unchanged.
 - **Hero name.** Both text shadows removed.

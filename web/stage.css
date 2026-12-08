@@ -83,34 +83,29 @@ html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file.is-active
 /* While a sheet is open the work steps back a little. */
 #project-dialog.has-sheet .gallery-stage { filter: saturate(.85) brightness(.9); transition: filter 320ms var(--ease-out); }
 
+/* Captions were cut off mid-sentence: they are read out, not shown. */
+html body #project-dialog .gallery.gallery > .gallery-caption { grid-area: stage !important; position: absolute; width: 1px !important; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); }
+.ed-cabinet.is-tabbed .ed-file-short, #project-dialog .dialog-title { display: none; }
+
 /* "At a glance" repeated what the Brief and Role sheets say (all widths). */
 html body #project-dialog .project-glance { display: none; }
 
 /* ===== Desktop (1001 px and up): the work on paper ===== */
 @media (min-width: 1001px) {
-  /* A slim title strip: number | eyebrow + title | one-paragraph pitch. */
-  html body #project-dialog .detail-head {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 27rem) !important;
-    grid-template-areas: "num eyebrow desc" "num title desc" !important;
-    column-gap: 20px !important; row-gap: 2px;
-    align-items: center !important;
-    padding-block: 12px 14px !important;
-  }
-  html body #project-dialog .detail-head > .detail-number { grid-area: num !important; align-self: center; margin: 0; font-size: 2.75rem !important; }
-  html body #project-dialog .detail-head > .eyebrow { grid-area: eyebrow !important; }
-  html body #project-dialog .detail-head > #project-title { grid-area: title !important; margin: 0 !important; max-width: none; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.125rem) !important; line-height: 1.05 !important; text-wrap: balance; }
-  html body #project-dialog .detail-head > p:last-child {
-    grid-area: desc !important; margin: 0 !important; max-width: none;
-    font-size: .9375rem !important; line-height: 1.4;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  /* The title sits in the top bar; the heading stays in the page for screen readers and focus.
+     The pitch is not repeated here: the Brief sheet says it. */
+  html body #project-dialog .detail-head.detail-head { position: absolute; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); }
+  html body #project-dialog .dialog-top .dialog-title { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; margin: 0 16px 0 20px; font: 700 1.375rem/1.1 var(--display); text-transform: uppercase; color: var(--ink); }
+  html body #project-dialog .dialog-title b { padding: 5px 9px 3px; background: var(--ink); color: var(--acid); }
+  html body #project-dialog .dialog-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[lang="ko"] body #project-dialog .dialog-top .dialog-title { font-family: var(--read); text-transform: none; font-size: 1.125rem; }
 
-  /* The gallery: [tabs · caption · controls] / work / thumbnails. */
+  /* The work first, then [gallery switch · controls], then the thumbnails. */
   html body #project-dialog .gallery.gallery {
     grid-template-columns: max-content minmax(0, 1fr) max-content !important;
-    grid-template-areas: "tabs cap ctrl" "stage stage stage" "strip strip strip" !important;
+    grid-template-areas: "stage stage stage" "tabs . ctrl" "strip strip strip" !important;
     gap: 10px 20px !important;
-    margin-block: calc(-1 * var(--s6, 64px)) 0 !important; padding-block: 14px 12px !important;
+    margin-block: 0 !important; padding-block: 16px 12px !important;
     align-items: center;
   }
   html body #project-dialog .gallery.gallery::before { display: none; }   /* the tape-X moves to the dock */
@@ -134,8 +129,8 @@ html body #project-dialog .project-glance { display: none; }
   html body #project-dialog .gallery-tabs .tab-n { align-self: center; padding: 3px 7px; border-radius: 6px; background: rgb(73 43 81 / .85); color: var(--paper); font: 700 .8125rem/1 var(--label); }
   html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed][aria-pressed="true"] .tab-n { background: var(--acid) !important; color: var(--ink) !important; }
 
-  /* Caption: one quiet line between the tabs and the controls. */
-  html body #project-dialog .gallery > .gallery-caption { margin: 0; padding-inline: 18px; justify-self: stretch !important; width: auto !important; max-width: none !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9375rem; text-align: center; opacity: .85; }
+  /* One gallery only: the controls sit in the middle under the work. */
+  html body #project-dialog .gallery.gallery:not(:has(> .gallery-tabs)) > .gallery-controls { grid-area: 2 / 1 / 3 / -1 !important; justify-self: center !important; }
 
   /* Thumbnails: a slim strip. */
   html body #project-dialog .gallery-thumbnails { width: 100%; max-width: none; justify-self: stretch; padding: 4px 2px 6px !important; margin: 0; gap: 10px !important; }
@@ -157,27 +152,26 @@ html body #project-dialog .project-glance { display: none; }
     --st-dock-h: 60px; --st-tab-h: 44px; --st-tab-on-h: 50px;
   }
 
-  /* A slim title: the pitch and the number go; the sheets say the rest. */
-  html body #project-dialog .detail-head { padding-block: 12px 14px !important; min-height: 0; }
+  /* A small title on the dark room; the number, kind and pitch go (the sheets say the rest). */
+  html body #project-dialog .detail-head.detail-head { padding-block: 12px 0 !important; min-height: 0; background: var(--ink) !important; border: 0 !important; box-shadow: 0 0 0 100vmax var(--ink) !important; clip-path: inset(0 -100vmax); }
   html body #project-dialog .detail-head > .detail-number,
+  html body #project-dialog .detail-head > .eyebrow,
   html body #project-dialog .detail-head > p:last-child { display: none !important; }
-  html body #project-dialog .detail-head > #project-title { margin: 6px 0 0 !important; max-width: none; font-size: clamp(1.5rem, 1.1rem + 2.4vw, 2rem) !important; line-height: 1.05 !important; }
+  html body #project-dialog .detail-head > #project-title { margin: 0 !important; max-width: none; color: var(--paper) !important; font-size: clamp(1.125rem, .8rem + 1.6vw, 1.625rem) !important; line-height: 1.15 !important; text-wrap: balance; }
 
-  /* The gallery: tabs / work / controls / thumbnails, no caption line. */
+  /* The gallery: work / controls / thumbnails / gallery switch. */
   html body #project-dialog .gallery.gallery {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "tabs" "stage" "count" "strip" !important;
+    grid-template-areas: "stage" "count" "strip" "tabs" !important;
     gap: 10px !important; align-items: stretch;
-    margin-block: 0 !important; padding-block: 12px 10px !important;
+    margin-block: 0 !important; padding-block: 10px !important;
   }
   html body #project-dialog .gallery.gallery { justify-items: stretch; }
-  @media (min-width: 761px) { html body #project-dialog .gallery.gallery { margin-block-start: calc(-1 * var(--s6, 64px)) !important; } }   /* tablets: the page keeps its 64 px gap above the gallery */
   html body #project-dialog .gallery.gallery > * { justify-self: stretch; min-width: 0; }
   /* An older phone rule makes the stage height:auto; the stage must follow the height project-page.js computes so the thumbnails and the dock fit. */
   html body #project-dialog .gallery.gallery > .gallery-stage { height: var(--stage-h, auto) !important; }
   html body #project-dialog .gallery.gallery #gallery-image { max-height: var(--stage-h, none) !important; }
   html body #project-dialog .gallery.gallery::before { display: none; }
-  html body #project-dialog .gallery.gallery > .gallery-caption { grid-area: stage !important; position: absolute; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); }
 
   /* Gallery tabs: one scrolling row of chips (thumbnail · name · count). */
   html body #project-dialog .gallery.gallery > .gallery-tabs {
@@ -186,14 +180,14 @@ html body #project-dialog .project-glance { display: none; }
   }
   html body #project-dialog .gallery-tabs .gallery-tabs-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed] {
-    display: flex !important; flex: 1 1 0; min-width: 0; align-items: center; gap: 8px; scroll-snap-align: start;
-    min-height: 44px; padding: 4px 10px 4px 4px !important;
+    display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; gap: 6px; scroll-snap-align: start;
+    min-height: 44px; padding: 4px 8px !important;
     background: rgb(243 235 221 / .14) !important; color: var(--paper) !important; border: 0 !important; border-radius: 10px;
     transition: background-color 200ms var(--ease-out), transform 420ms var(--spring);
   }
   html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed]:active { transform: scale(.97); }
   html body #project-dialog .gallery.gallery > .gallery-tabs button[aria-pressed][aria-pressed="true"] { background: var(--acid) !important; color: var(--ink) !important; }
-  html body #project-dialog .gallery-tabs .tab-thumb { grid-row: auto; width: 44px; height: 34px; aspect-ratio: auto; border-radius: 6px; object-fit: cover; object-position: top; }
+  html body #project-dialog .gallery-tabs .tab-thumb { display: none; }
   html body #project-dialog .gallery-tabs .tab-name { align-self: center; min-width: 0; font: 700 .8125rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; text-align: start; }
   html[lang="ko"] body #project-dialog .gallery-tabs .tab-name { font-family: var(--read); text-transform: none; font-size: .8125rem; }
   html body #project-dialog .gallery-tabs .tab-n { align-self: center; margin-left: auto; padding: 3px 6px; border-radius: 6px; background: rgb(243 235 221 / .22); color: inherit; font: 700 .75rem/1 var(--label); }
@@ -204,15 +198,17 @@ html body #project-dialog .project-glance { display: none; }
   html body #project-dialog .gallery-thumbnails button { height: 52px !important; width: auto; min-width: 0; flex: 0 0 auto; padding: 0 !important; }
   html body #project-dialog .gallery-thumbnails button img { height: 100%; width: auto; max-width: none; object-fit: cover; }
 
-  /* The dock: a scrolling row of four tabs along the bottom edge of the screen, paper-on-dark. */
+  /* The dock: four equal tabs along the bottom edge of the screen, short names, nothing to scroll. */
   html body #project-dialog .detail-body > .detail-story { position: fixed; left: 0; right: 0; bottom: 0; width: auto; z-index: 12; }
   html body #project-dialog #project-detail { padding-bottom: calc(var(--st-dock-h) + 8px); }
-  html body #project-dialog .detail-story .ed-cabinet.ed-cabinet.is-tabbed { flex-direction: row !important; gap: 6px !important; padding-inline: 14px; scroll-padding-inline: 14px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
-  html body #project-dialog .ed-cabinet.is-tabbed .ed-file-tab { scroll-snap-align: start; }
-  .ed-cabinet.is-tabbed .ed-file-toggle { padding: 10px 16px 0; }
-  .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-title { font-size: 1rem !important; }
-  html[lang="ko"] .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-title { font-size: .9375rem !important; }
-  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-title::after { content: " \00d7"; }   /* "tap again to put it away" */
+  html body #project-dialog .detail-story .ed-cabinet.ed-cabinet.is-tabbed { flex-direction: row !important; gap: 4px !important; padding-inline: 8px; }
+  html body #project-dialog .ed-cabinet.is-tabbed .ed-file-tab { flex: 1 1 0; min-width: 0; }
+  .ed-cabinet.is-tabbed .ed-file-toggle { width: 100%; justify-content: center; align-items: center; padding: 0 4px; }
+  .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-num { display: none; }
+  .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ed-cabinet.is-tabbed .ed-file-short { display: block; font: 700 1rem/1 var(--display); text-transform: uppercase; }
+  html[lang="ko"] .ed-cabinet.is-tabbed .ed-file-short { font: 700 .9375rem/1 var(--read); }
+  .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-short::after { content: " \00d7"; }   /* "tap again to put it away" */
 
   /* The sheet: a paper bottom sheet over the work. Fixed, so the dock's sideways scroll cannot clip it. */
   html body #project-dialog .detail-story .ed-cabinet.is-tabbed .ed-file-body {
@@ -233,19 +229,7 @@ html body #project-dialog .project-glance { display: none; }
 #project-dialog .gallery-end-mark { position: relative; }
 #project-dialog .gallery-end-mark::before { content: ""; position: absolute; inset: -34px -36px; z-index: -1; background: url('assets/riso/lib/stamp-ring--86813261cff8.webp') center / contain no-repeat; pointer-events: none; }
 
-@media (min-width: 1001px) {
-  /* A bookmark ribbon hangs from the title strip beside the project number. */
-  html body #project-dialog .detail-head > .detail-number { position: relative; }
-  html body #project-dialog .detail-head > .detail-number::before { content: ""; position: absolute; left: -46px; top: -26px; width: 40px; height: 47px; background: url('assets/riso/lib/ribbon--9bc75b4fb22a.webp') center / contain no-repeat; pointer-events: none; }
-  /* Halftone shading in the corner of the stage, behind the work. */
-  html body #project-dialog .gallery.gallery::after { content: ""; position: absolute; left: -90px; bottom: 30px; width: 260px; height: 265px; z-index: -1; background: url('assets/riso/lib/halftone-plum--c990707a370d.webp') center / contain no-repeat; opacity: .16; mix-blend-mode: multiply; pointer-events: none; }
-}
-
 @media (max-width: 1000px) {
   /* Lime tape on the open tab, like the desktop one but smaller. */
   .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle::after { content: ""; position: absolute; top: -8px; right: -8px; width: 56px; height: 17px; background: url('assets/riso/lib/tape-lime--4435a0de6558.webp') center / contain no-repeat; pointer-events: none; }
-  /* A hand-drawn arrow nudges the dock sideways until the visitor scrolls it. */
-  html body #project-dialog .detail-body > .detail-story::after { content: ""; position: absolute; right: 8px; bottom: 14px; width: 38px; height: 20px; background: var(--acid); -webkit-mask: url('assets/riso/lib/arrow--462367e31b4f.webp') center / contain no-repeat; mask: url('assets/riso/lib/arrow--462367e31b4f.webp') center / contain no-repeat; pointer-events: none; animation: dock-nudge 2.4s var(--ease-out) infinite; transition: opacity 260ms var(--ease-out); }
-  html body #project-dialog .detail-body > .detail-story.is-scrolled::after { opacity: 0; animation: none; }
-  @keyframes dock-nudge { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 9px 0; } }
 }

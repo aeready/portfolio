@@ -100,3 +100,74 @@
   #project-grid > article.project-card .artifact-main-frame { transition: scale 560ms var(--spring); }
   #project-grid > article.project-card:is(:hover, :focus-within) .artifact-main-frame { scale: 1.03; }
 }
+
+/* ===== Hero (8 Dec 2026) =====
+   The one place the hero is styled; the older layers' hero rules are deleted.
+   Desktop: words in the left column, the whole collage (book included) on the right.
+   Phones and tablets: collage, then the name on one line across its foot.
+   Undo: revert the commit "New hero". */
+#home.hero { position: relative; display: flex; flex-direction: column; align-items: stretch; max-width: none; margin: 0; padding: 0 0 var(--s6, 64px); }
+.hero-art { position: relative; height: min(34vh, 320px); overflow: hidden; pointer-events: none; }
+.hero-art picture { display: contents; }
+.hero-art .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 32%; }
+@media (max-width: 760px) { .hero-art { height: auto; aspect-ratio: 4 / 2.4; } }
+#home .hero-name { position: relative; z-index: 2; margin: -.46em var(--gutter) 0; font: 700 clamp(3.25rem, 15.5vw, 8rem)/1 var(--display); letter-spacing: -.015em; text-transform: uppercase; white-space: nowrap; animation: hero-feed 640ms cubic-bezier(.2, .8, .2, 1) 120ms both; }
+html[lang="ko"] #home .hero-name { font-family: 'Zine Condensed', 'Portfolio Display', Impact, sans-serif; }
+.hero-name span { background: var(--ink); color: var(--acid); padding: .02em .12em .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px var(--gutter) 0; min-width: 0; animation: hero-rise 560ms cubic-bezier(.2, .8, .2, 1) 220ms both; }
+@keyframes hero-feed { from { clip-path: inset(0 100% 0 0); translate: -14px 0; } to { clip-path: inset(0 0 0 0); translate: 0 0; } }
+@keyframes hero-rise { from { opacity: 0; translate: 0 14px; } }
+.hero-copy > * { margin: 0; max-width: 100%; }
+#home .hero-copy > .role { font: 700 clamp(1.3125rem, .5rem + 4vw, 2rem)/1.2 var(--read); text-transform: none; letter-spacing: -.02em; color: var(--ink); text-align: left; text-wrap: balance; }
+html[lang="ko"] #home .hero-copy > .role { line-height: 1.3; word-break: keep-all; }
+#home .hero-copy > .intro { max-width: 36em; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-text); text-align: left; }
+html[lang="ko"] #home .hero-copy > .intro { line-height: 1.8; word-break: keep-all; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+#home .hero-actions > a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border: 0; border-radius: var(--radius-sm, 4px); background: var(--paper-deep); color: var(--ink); font-size: 1.25rem !important; white-space: nowrap;   /* beats the shared .button size */ text-decoration: none; box-shadow: none; }
+html[lang="ko"] #home .hero-actions > a { font-size: 1.0625rem !important; }
+#home .hero-actions > a.primary { background: var(--acid); }
+#home .hero-actions > a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { #home .hero-actions > a:hover { background: var(--ink); color: var(--acid); } }
+.hero-actions > a > span[aria-hidden="true"] { display: none; }
+.hero .location { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.hero .location > span { display: inline-flex; align-items: center; gap: 8px; font: 700 1.125rem/1.2 var(--display); text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+html[lang="ko"] .hero .location > span, .hero .location > span [lang="ko"] { font: 700 1rem/1.3 var(--read); text-transform: none; }
+.hero .location .icon { width: 1em; height: 1em; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: 12px 28px; align-self: stretch; padding-top: 16px; border-top: 2px solid var(--ink); }
+.hero-proof p { display: flex; align-items: center; gap: 10px; margin: 0; max-width: 15.5em; }
+.hero-proof strong { font: 700 2.75rem/1 var(--display); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.hero-proof span { font: 400 .875rem/1.35 var(--read); color: var(--ink-text); }
+@media (max-width: 1000px) {
+  .hero-copy > .hero-actions { order: 1; align-self: stretch; }
+  .hero-copy > .intro { order: 2; }
+  .hero-copy > .location { order: 3; }
+  .hero-copy > .hero-proof { order: 4; }
+  .hero-actions > a { flex: 1 1 11em; }
+}
+/* Phones: the figures repeat the career cards just below, so they stay off (owner, 6 Dec). */
+@media (max-width: 760px) { .hero-proof { display: none; } .hero .location > span { font-size: 1rem; } }
+@media (min-width: 1001px) and (max-width: 1199px) { .hero-proof { gap: 8px 20px; } .hero-proof strong { font-size: 2.25rem; } .hero-proof p { max-width: 12.5em; } }
+@media (min-width: 1001px) {
+  #home.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 48px; max-width: 1220px; margin-inline: auto; padding: 28px 40px var(--s6, 64px); min-height: min(calc(100svh - 76px), 720px); }
+  .hero-art { grid-column: 2; grid-row: 1 / -1; height: auto; min-height: 520px; }
+  .hero-art .hero-image { object-position: 55% 65%; }
+  #home .hero-name { grid-column: 1; grid-row: 2; margin: 0 0 .1em; width: min-content; white-space: normal; word-break: normal; overflow-wrap: normal; font-size: clamp(5.5rem, 1rem + 7.6vw, 8.5rem); line-height: 1.04; }
+  .hero-copy { grid-column: 1; grid-row: 3; padding: 20px 0 0; }
+}
+
+/* ===== Tidy-up (8 Dec 2026) ===== */
+/* The three small projects share their rows, so titles, covers, text and View buttons line up. */
+@media (min-width: 1001px) {
+  html body #project-grid > article.project-card:not(.is-big) { grid-row: span 3 !important; grid-template-rows: subgrid !important; }
+  html body #project-grid > article.project-card:not(.is-big) > .project-heading { align-self: start !important; }
+  html body #project-grid > article.project-card:not(.is-big) > .project-copy { align-self: stretch !important; }
+  #project-grid > article.project-card:not(.is-big) .project-foot { margin-top: auto; }
+}
+/* USA Camp is a tall booklet: one page in a wide frame looked tiny, so three of its pages stand side by side. */
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers > :is(.artifact-main-frame, .artifact-fixed) { display: block !important; position: static !important; width: 100% !important; margin: 0 !important; }
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers > .artifact-main-frame { grid-area: 1 / 2 !important; }
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers > .artifact-fixed { grid-area: 1 / 1 !important; }
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers > .artifact-tertiary { grid-area: 1 / 3 !important; }
+/* Skills: air between the heading's rule and the card. */
+@media (min-width: 1001px) { #background #skills-heading.skills-heading { margin-bottom: 20px !important; } }

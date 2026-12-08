@@ -6,13 +6,7 @@
 
 /* 12 px floor for every label (WCAG legibility; manifesto rule 4).
    Some older rules in style.css shrink these below the gallery layer's 12 px token. */
-.site-header nav a,
-.site-header .nav-contact,
-.language-toggle,
-.menu-toggle,
-.hero-art-note,
-.site-footer,
-.site-footer small {
+.site-header nav a, .site-header .nav-contact, .language-toggle, .menu-toggle, .site-footer, .site-footer small {
   font-size: max(var(--fs-label, .75rem), .75rem) !important;
 }
 

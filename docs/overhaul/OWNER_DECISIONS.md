@@ -9,6 +9,10 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - Fonts: "Zine Condensed" = Open Sans Condensed Bold, "Zine Mono" = Noto Sans Mono. Favicon = AR outlines in that face (`favicon-ar-v3.svg` + PNGs).
 - Buttons: title face (condensed caps; Korean: reading face), like the phone menu. View moves only when itself hovered. Contact: lime band, Email as a solid purple bar, no 01/02/03 numbers (6 Dec).
 
+## Hero and project pages (8 Dec, owner approved from mockups; replaces the older title strip and poster hero)
+- Hero: name on ONE line on phones; stacked beside the collage on desktop. No "Now" box. Intro is the short two-sentence version.
+- Project pages open on the work. Title in the top bar (desktop) or one small line (phones); gallery switch below the work; no title band, visible captions, ribbon or dock arrow; phone tabs are four short names that all fit.
+
 ## Projects
 - Order: Reading for Meaning, Music in English Classes, Clearer Global Communication, then the rest.
 - Bands: colours cycle lime → aubergine → cream by position as shown (also when filtered), via `data-tone`. One layout for all (work one side, text the other, alternating); bands size to content with View visible; cover plus the two other samples all fully visible.

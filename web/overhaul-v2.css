@@ -171,78 +171,6 @@ summary:focus-visible {
 .menu-toggle { display: none; }
 
 /* Hero: the name is printed inside the art, never clipped */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
-  align-items: stretch;
-  gap: 0;
-  width: 100%;
-  margin: 0 auto;
-  padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(38px, 5vw, 64px);
-}
-.hero-art {
-  position: relative;
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  background: var(--ink);
-}
-.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
-.hero-art:after { opacity: .12; mix-blend-mode: multiply; pointer-events: none; }
-.hero-name {
-  position: absolute;
-  z-index: 1;
-  left: clamp(14px, 3vw, 40px);
-  bottom: 16%;
-  max-width: calc(100% - 28px);
-  padding: .12em .18em .16em;
-  overflow: visible;
-  background: var(--ink);
-  color: var(--acid);
-  font: 700 clamp(3rem, 9.1vw, 8rem)/.84 var(--display);
-  letter-spacing: -.02em;
-  white-space: nowrap;
-  -webkit-text-fill-color: var(--acid);
-  filter: none;
-}
-#home .hero-art .hero-name {
-  display: inline-block;
-  width: fit-content;
-  height: auto;
-  margin: 0;
-  line-height: .84;
-  text-align: left;
-}
-.hero-art-note {
-  position: absolute;
-  z-index: 2;
-  top: auto;
-  background: var(--acid);
-  color: var(--ink);
-  font: 600 .62rem/1.2 var(--mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background: transparent;
-  text-align: left;
-}
-.hero .role { max-width: 13ch; font-size: clamp(2rem, 3.7vw, 3.4rem); line-height: .98; }
-#home .hero-copy .role, #home .hero-copy .intro { margin-left: 0; margin-right: 0; text-align: left; }
-.hero .location {
-  flex-wrap: wrap;
-  width: 100%;
-  font: 400 .66rem/1.5 var(--mono);
-}
-.hero .location > span { display: inline-flex; }
-.hero .location > span:not(:last-child)::after { margin-left: 6px; color: var(--ink-70); }
-.hero .location .icon { width: 1em; height: 1em; }
-.hero .hero-actions { flex-wrap: wrap; justify-content: flex-start; margin-top: 4px; }
 
 /* A single static ribbon */
 .section-ribbon {
@@ -430,8 +358,6 @@ dialog[open]::backdrop { animation: backdrop-enter 220ms ease-out both; }
 /* Responsive editorial stack */
 @media (max-width: 1000px) {
   .site-header nav { gap: 10px; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(270px, .9fr); }
-  .hero .location { font-size: .58rem; }
   .project-collection { gap: 0 28px; }
   .background-layout { gap: 26px; }
 }
@@ -440,13 +366,6 @@ dialog[open]::backdrop { animation: backdrop-enter 220ms ease-out both; }
   .site-header nav { display: none; }
   .site-header nav.open { border-bottom: 2px solid var(--ink); }
   .header-tools { gap: 10px; }
-  .hero { display: flex; flex-direction: column; gap: 20px; padding: 24px var(--gutter) 36px; }
-  .hero-art { margin-right: 8px; }
-  #home .hero-art .hero-name { max-width: calc(100% - 28px); }
-  .hero-copy { gap: 14px; border-block: 1px solid var(--ink); }
-  .hero .role { max-width: 15ch; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.05; }
-  .hero .location > span:not(:last-child)::after { margin-left: 4px; }
-  .hero .hero-actions .button { font-size: .66rem; }
   .work-section, .background-section { padding-block: 56px; }
   .filter-group { flex-wrap: nowrap; width: max-content; min-width: 100%; }
   .filter-group button { flex: 0 0 auto; min-height: 48px; padding-inline: 10px; font-size: .6rem; }
@@ -472,8 +391,6 @@ dialog[open]::backdrop { animation: backdrop-enter 220ms ease-out both; }
 @media (max-width: 420px) {
   .header-tools { gap: 7px; }
   .language-toggle, .menu-toggle { min-height: 48px; padding-inline: .72em; font-size: .62rem; }
-  .hero .location { font-size: .54rem; }
-  .hero .location > span { gap: 3px; }
   .project-meta { font-size: .58rem; }
   .project-index { font-size: .68rem; }
   .contact-section .contact-actions .button { padding-inline: .8em; }
@@ -482,10 +399,6 @@ dialog[open]::backdrop { animation: backdrop-enter 220ms ease-out both; }
 /* Round two: unify the masthead mark with the favicon and the Korean hero wordmark with English. */
 .identity img { width: 48px; height: 48px; object-fit: contain; }
 @media (max-width: 760px) { .identity img { width: 44px; height: 44px; } }
-html[lang="ko"] #home .hero-art .hero-name { text-transform: uppercase;
-  font-size: clamp(3rem, 7vw, 8rem); line-height: .84;
-}
-@media (max-width: 760px) { html[lang="ko"] #home .hero-art .hero-name { font-size: clamp(2.4rem, 11.8vw, 5rem); } }
 
 /* Widen preview composition inside each project card while retaining the two-column index. */
 .artifact-arrangement { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 8px; }
