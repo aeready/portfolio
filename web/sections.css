@@ -96,10 +96,6 @@
 }
 
 /* ===== Glide and spring on the project cards (7 Dec 2026, owner: more fun) ===== */
-@supports (animation-timeline: view()) {
-  #project-grid > article.project-card { animation: card-glide linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-  @keyframes card-glide { from { scale: .94; } }
-}
 @media (hover: hover) and (pointer: fine) {
   #project-grid > article.project-card .artifact-main-frame { transition: scale 560ms var(--spring); }
   #project-grid > article.project-card:is(:hover, :focus-within) .artifact-main-frame { scale: 1.03; }

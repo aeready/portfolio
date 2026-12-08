@@ -35,43 +35,43 @@ const countNow = page => page.locator('#slide-count .count-now').textContent();
       const page = await openProject(desktop, base, 'korean-office-survival-guide', errors);
       await page.click('[data-gallery="bookSlides"]');
       await page.waitForSelector('#open-image.is-spread');
-      assert.equal(await countNow(page), '1', 'book starts on the cover');
-      // The cover stands alone: one picture in full screen.
+      assert.equal(await countNow(page), '1–2', 'the book opens as a spread (8 Dec 2026)');
+      // Cover and page 2 open together in full screen.
       await page.click('#gallery-image');
       await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
       let cover = await zoomState(page);
-      assert.deepEqual(cover.srcs.map(pageNumber), [1], 'the cover opens alone');
+      assert.deepEqual(cover.srcs.map(pageNumber), [1, 2], 'the first spread opens whole');
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.zoom-view')?.open);
       await page.click('#next-slide');
-      await page.waitForFunction(() => document.querySelector('#slide-count .count-now')?.textContent === '2–3');
-      assert.equal(pageNumber(await page.getAttribute('#gallery-image', 'src')), 2, 'left page is 2');
-      assert.equal(pageNumber(await page.getAttribute('#gallery-image-b', 'src')), 3, 'right page is 3');
+      await page.waitForFunction(() => document.querySelector('#slide-count .count-now')?.textContent === '3–4');
+      assert.equal(pageNumber(await page.getAttribute('#gallery-image', 'src')), 3, 'left page is 3');
+      assert.equal(pageNumber(await page.getAttribute('#gallery-image-b', 'src')), 4, 'right page is 4');
 
-      // Click the RIGHT page (page 3): full screen shows the whole spread, pages 2 and 3.
+      // Click the RIGHT page (page 4): full screen shows the whole spread, pages 3 and 4.
       await page.click('#gallery-image-b');
       await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
       let z = await zoomState(page);
-      assert.equal(z.count, '2–3 / 31');
-      assert.deepEqual(z.srcs.map(pageNumber), [2, 3], 'full screen shows both pages of the spread');
+      assert.equal(z.count, '3–4 / 31');
+      assert.deepEqual(z.srcs.map(pageNumber), [3, 4], 'full screen shows both pages of the spread');
 
-      // Full-screen "next" moves to the next spread, so page 3 is no longer skipped.
+      // Full-screen "next" moves to the next spread, so page 4 is no longer skipped.
       await page.click('.zv-next');
-      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('4–5'));
+      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('5–6'));
       z = await zoomState(page);
-      assert.deepEqual(z.srcs.map(pageNumber), [4, 5], 'next shows pages 4 and 5');
+      assert.deepEqual(z.srcs.map(pageNumber), [5, 6], 'next shows pages 5 and 6');
       await page.click('.zv-prev');
-      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('2–3'));
+      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('3–4'));
       z = await zoomState(page);
-      assert.deepEqual(z.srcs.map(pageNumber), [2, 3], 'previous returns to pages 2 and 3');
+      assert.deepEqual(z.srcs.map(pageNumber), [3, 4], 'previous returns to pages 3 and 4');
       await page.click('.zv-next');
-      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('4–5'));
+      await page.waitForFunction(() => document.querySelector('.zv-count')?.textContent.startsWith('5–6'));
 
       // Keyboard: arrows do nothing in the full-screen view (TECH-DEBT #10).
       await page.keyboard.press('ArrowRight');
       await page.waitForTimeout(300);
       z = await zoomState(page);
-      assert.deepEqual(z.srcs.map(pageNumber), [4, 5], 'PINNED: the arrow key does not change page in full-screen view');
+      assert.deepEqual(z.srcs.map(pageNumber), [5, 6], 'PINNED: the arrow key does not change page in full-screen view');
 
       // Click the right picture: toggles zoom, both pages stay shown. Escape closes only the full-screen view.
       await page.click('.zoom-view .zv-scroll img:nth-of-type(2)');

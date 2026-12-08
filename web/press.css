@@ -157,7 +157,6 @@ body,
 :is(#work, #background) h2 { text-shadow: -.035em .03em 0 var(--acid); }
 .contact-section h2 { text-shadow: -.035em .03em 0 var(--paper); }
 #trainer h2 { text-shadow: -.035em .03em 0 color-mix(in srgb, var(--acid) 55%, transparent); }
-.hero-name { text-shadow: .03em .03em 0 color-mix(in srgb, var(--paper) 35%, transparent); }
 
 /* ==========================================================================
    Phase 2 — editorial type, the filter index, wall labels
@@ -281,7 +280,7 @@ html[lang="ko"] .project-card .wall-label > div { grid-template-columns: 7em 1fr
 
   @keyframes roller     { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes settle     { from { transform: scale(1.07) translateY(-2%); } to { transform: none; } }
-  @keyframes plate-drop { from { opacity: 0; transform: translateY(.25em); text-shadow: .22em .16em 0 color-mix(in srgb, var(--paper) 60%, transparent); } to { opacity: 1; transform: none; } }
+  @keyframes plate-drop { from { opacity: 0; transform: translateY(.25em); } to { opacity: 1; transform: none; } }
   @keyframes wipe-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes rise       { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 }
@@ -1301,20 +1300,11 @@ html { overflow-x: clip; }
   html.rv-on .rv:not(.is-in) { opacity: 0; }
   html.rv-on .rv.is-in { opacity: 1; }
 
-  /* Lines of type set one after another. */
-  html.rv-on .rv.is-in :is(.project-meta, .project-title, .wall-label, .project-copy > p, .project-foot, .section-heading > p, .work-tools,
-    .timeline-date, .timeline h3, .timeline p, .qualifications > div, .contact-section p, .contact-actions) {
-    animation: v2-rise 700ms var(--ease-press) both; animation-delay: calc(var(--i, 0) * 70ms + 120ms);
-  }
-  html.rv-on .rv.is-in .project-meta { --i: 1; } html.rv-on .rv.is-in .project-title { --i: 2; } html.rv-on .rv.is-in .wall-label { --i: 3; }
-  html.rv-on .rv.is-in .project-copy > p { --i: 4; } html.rv-on .rv.is-in .project-foot { --i: 5; }
-  html.rv-on .rv.is-in .timeline h3 { --i: 1; } html.rv-on .rv.is-in .timeline p { --i: 2; } html.rv-on .rv.is-in .contact-actions { --i: 3; }
+  /* One soft fade per block (owner, 8 Dec: moving titles and lines were too much). */
+  html.rv-on .rv.is-in { animation: v2-in 450ms ease both; }
 
   /* The number: the outline prints, then the second plate slides into register. */
   html.rv-on .rv.is-in .project-index { animation: v2-register 900ms var(--ease-press) both; }
-
-  /* Monumental words: rise out of a baseline mask. */
-  html.rv-on .rv.is-in :is(h2) { animation: v2-mask-up 820ms var(--ease-press) both; }
 
   /* The pile is dealt: the two back prints slide out from under the cover
      to their places, then the cover settles on top. */
@@ -1329,8 +1319,7 @@ html { overflow-x: clip; }
   /* The ribbon feeds through once. */
   html.rv-on .section-ribbon.rv.is-in { animation: wipe-right 900ms var(--ease-plate) both; }
 
-  @keyframes v2-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-  @keyframes v2-mask-up { from { clip-path: inset(0 -20% 100% -20%); transform: translateY(.35em); } to { clip-path: inset(-20% -20% -20% -20%); transform: none; } }
+  @keyframes v2-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes v2-register { from { opacity: 0; text-shadow: .2em .14em 0 transparent; } 40% { opacity: 1; text-shadow: .16em .12em 0 var(--misreg, var(--acid)); } to { opacity: 1; text-shadow: .045em .035em 0 var(--misreg, var(--acid)); } }
   @keyframes v2-deal { from { opacity: 0; translate: -18% 6%; } 30% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
   @keyframes v2-settle { from { opacity: 0; transform: translateY(26px) scale(1.03); } to { opacity: 1; transform: none; } }

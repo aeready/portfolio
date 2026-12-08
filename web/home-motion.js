@@ -453,3 +453,15 @@
   }, {passive: true});
   document.addEventListener('pointerleave', () => { if (current) { release(current); current = null; } });
 })();
+
+/* Tool tiles are focusable only where focusing shows something (the desktop layout). */
+(() => {
+  'use strict';
+  const desktop = window.matchMedia?.(window.PortfolioSite?.DESKTOP_QUERY || '(min-width: 1001px)');
+  if (!desktop) return;
+  const sync = () => document.querySelectorAll('#background .tools-grid > li').forEach(tile => {
+    if (desktop.matches) tile.setAttribute('tabindex', '0'); else tile.removeAttribute('tabindex');
+  });
+  sync();
+  desktop.addEventListener?.('change', sync);
+})();

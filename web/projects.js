@@ -1310,6 +1310,7 @@ window.PORTFOLIO_PROJECTS = [
       null,
       "assets/office-guide/rotating-book--6a0835ace802.mp4"
     ],
+    "bookStartsAsSpread": true,
     "bookSlides": [
       [
         "assets/office-guide/page-01--21c4a5a7610b.webp",

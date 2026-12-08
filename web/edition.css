@@ -272,15 +272,6 @@ html[lang="ko"] .ed-folio { font-family: var(--read); letter-spacing: 0; text-tr
 html[lang="ko"] #project-dialog .gallery-controls .ed-sheet-open { font-size: .875rem !important; }
 #project-dialog .gallery-controls .ed-loupe-hint { grid-column: 1 / -1 !important; grid-row: 2; margin: 4px 0 0 !important; }
 
-/* Band titles print in two plates: the lime plate lands wide, then slides
-   into register under the ink (same motion as the outlined numeral). */
-@media all {
-  html.rv-on .project-card.rv.is-in .project-title {
-    animation: v2-rise 700ms var(--ease-press) both, ed-title-plate 900ms var(--ease-press) both;
-    animation-delay: calc(var(--i, 0) * 70ms + 120ms), calc(var(--i, 0) * 70ms + 260ms);
-  }
-  @keyframes ed-title-plate { from { text-shadow: .14em .1em 0 var(--misreg, var(--acid)); } }
-}
 :root { --ease-print: var(--ease-press); }
 
 /* ---------- Group 5 · Motion ---------------------------------------------- */
@@ -1099,7 +1090,7 @@ html[lang="ko"] .work-map .map-label { font: 700 16px/1 var(--read) !important; 
     #background.tl-motion .timeline article:not(.tl-on) { opacity: 0 !important; }
     #background.tl-motion .timeline article { transition: opacity 600ms ease, translate 800ms var(--ease-press), rotate 800ms var(--ease-press) !important; }
     #background.tl-motion .timeline article:not(.tl-on)::before { scale: 0; }
-    #background.tl-motion .timeline article::before { transition: scale 520ms cubic-bezier(.34, 1.7, .5, 1) 200ms; }
+    #background.tl-motion .timeline article::before { transition: scale 320ms ease 200ms; }
     #background.tl-motion .timeline article.tl-on:hover { translate: 0 -6px !important; rotate: -.6deg !important; }
   }
   #background.tl-motion .work-map:not(.map-on) :is(.map-pin-body, .map-home-body) { opacity: 0; translate: 0 -40px; }
@@ -1297,7 +1288,7 @@ html[lang="ko"] #background .strength-chips li { font-weight: 400; }
     #background.tl-motion .timeline article.tl-on:is(:hover, :focus-within) .timeline-date { translate: 3px 0; }
   }
   #background.tl-motion .work-map :is(.map-pin-body, .map-home-body) {
-    transition: opacity 450ms ease calc(var(--i, 0) * 280ms), translate 950ms cubic-bezier(.3, 1.35, .5, 1) calc(var(--i, 0) * 280ms), scale 300ms var(--ease-press);
+    transition: opacity 450ms ease calc(var(--i, 0) * 280ms), translate 700ms var(--ease-press) calc(var(--i, 0) * 280ms), scale 300ms var(--ease-press);
   }
   #background.tl-motion .work-map .map-route { transition: opacity 1400ms ease 1300ms; }
   .work-map.map-on .map-ring { animation-duration: 3.6s; }
@@ -2492,10 +2483,6 @@ html body #contact .contact-actions > .button.outline:not(:hover) { background: 
     #background .expertise-list li:nth-child(4) .highlight-lime { animation-range: entry 50% cover 55%; }
     @keyframes mk-marker { from { background-size: 0% 100%; } }
 
-    /* Tools: rows slide in one after another. */
-    #background .tools-grid > li { animation: mk-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
-    @keyframes mk-rise { from { opacity: .001; translate: 0 18px; } }
-
     /* Map: the dashed route draws itself as the map scrolls into view. */
     .work-map .map-route { animation: mk-route linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
     @keyframes mk-route { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
@@ -2521,9 +2508,7 @@ html body #background .tools-grid { display: grid; grid-template-columns: repeat
 html body #background .tools-grid > li {
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px !important;
   background: var(--paper); border: 1.5px solid var(--ink) !important;
-  transition: translate 200ms var(--ease-press, ease), background-color 200ms ease;
 }
-html body #background .tools-grid > li:hover { translate: 0 -3px; background: color-mix(in srgb, var(--acid) 35%, var(--paper)); }
 html body #background .tools-grid .tool-mark { width: 40px; height: 40px; }
 html body #background .tools-grid .tool-mark img { width: 40px; height: 40px; object-fit: contain; }
 html body #background .tools-grid h5 { font-size: 1.125rem; }
@@ -2540,10 +2525,6 @@ html body #background .tools-grid .tool-description { font-size: .875rem; line-h
   html body #background .timeline > article { scroll-snap-align: start; margin: 0 !important; grid-row: 1 !important; grid-column: auto !important; }
   html body #background .timeline::before { display: none; }
 }
-
-/* Hero name: a faint lime ghost slips up-left of the letters, like a two-colour print out of register.
-   The existing paper shadow stays; this only adds a second layer. */
-html body #home.hero--poster .hero-name { text-shadow: .022em .022em 0 rgb(243 235 221 / .35), -.03em -.02em 0 rgb(214 223 102 / .5); }
 
 /* Phones: a shorter hero. The 250+ / 30+ figures and the "Now" line repeat the career cards just below,
    so on phones they are left to those cards and the first project arrives a screen sooner. */

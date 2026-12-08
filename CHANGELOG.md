@@ -4,6 +4,14 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 Dec 2026 — Calmer scrolling, no hero shadow, tool tiles still on phones, Chapter 1 as spreads (owner's request)
+- **Scrolling.** Titles and lines of text no longer rise one after another; each block fades in once. The project cards no longer grow as they scroll in, the tool tiles no longer slide, and the timeline dots and map pins no longer overshoot. Hover and tap springs and the hero entrance are unchanged.
+- **Hero name.** Both text shadows removed.
+- **Tool tiles below 1001 px.** No lift, tint or focus on tap (they had nothing to show). Desktop keeps the hover description.
+- **Office guide, Chapter 1.** Opens as two pages (1–2, 3–4 …) on desktop, matching the printed spreads.
+- **Files to upload:** `site.css`, `index.html`, `projects.js`, the new `site--*.js` named in `index.html` (delete the older one); publish the Worker.
+- **Undo:** revert this commit.
+
 ## 8 Dec 2026 — Office guide: new card picture, opens on the cover, new vocabulary deck (owner's request)
 - **Card.** The home card shows the book-and-cards picture (the same file as the old second slide) instead of the flat cover. Previous / Next cards use it too.
 - **Project page.** "Book & videos" now opens on the flat front cover, then the rotating-book video, book and cards, spread, flashcards (5 slides). Every spot on the card opens at the cover. A gallery with videos is never shown as a two-page booklet (`app.js`).

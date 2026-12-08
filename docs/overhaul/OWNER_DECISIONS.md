@@ -3,7 +3,7 @@
 Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 2026.
 
 ## Site-wide (17 Nov)
-- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges and the small project covers (±1.5°, 6 Dec). Only the hero name has a text shadow.
+- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges and the small project covers (±1.5°, 6 Dec). No text shadow on the hero name (8 Dec). On scroll, blocks only fade in: no moving titles or lines (8 Dec); hover and tap springs stay.
 - Riso (7 Dec, owner: "too much"): none on the project cards, Skills or Contact; only the halftone behind PROJECTS, the hero artwork and the stage pieces (ribbon, stamp, tape, arrow) remain. Keep the dotted frames and cloudy texture. Two inks only; fine riso pieces only; Noto Sans body; motion for everyone: the owner removed reduced-motion support on 7 Dec 2026 ("i want motion and fluidity and fun"); the site no longer reads the visitor's setting. Springs and bounce are welcome.
 - Monospace only for tiny index labels (FORMAT/AUDIENCE moved to sans sentence case, 6 Dec). No special cursor. No "fonts and inks" colophon. Tagline ribbon and folio bar removed.
 - Fonts: "Zine Condensed" = Open Sans Condensed Bold, "Zine Mono" = Noto Sans Mono. Favicon = AR outlines in that face (`favicon-ar-v3.svg` + PNGs).
