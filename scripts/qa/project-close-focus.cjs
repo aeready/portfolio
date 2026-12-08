@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.addInitScript(()=>sessionStorage.setItem('press-intro-seen','1'));
   await p.goto('http://localhost:8765/'); await p.waitForTimeout(500);
   const res=[];
-  for (const id of ['reading-for-meaning','epik-music','usa-camp-workbook','adult-communication']) {
+  for (const id of ['reading-for-meaning','epik-music','classkind','adult-communication']) {
     await p.evaluate(id=>document.getElementById('explore-'+id).scrollIntoView(), id); await p.waitForTimeout(300);
     await p.click('#explore-'+id+' .project-title'); await p.waitForTimeout(+(process.env.D||900));
     await p.keyboard.press('Escape'); await p.waitForTimeout(1300);

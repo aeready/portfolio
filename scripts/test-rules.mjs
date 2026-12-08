@@ -28,8 +28,8 @@ test('the rules module is frozen and exposes only plain functions and numbers', 
 test('categories: counts match the project records', () => {
   assert.equal(rules.projectsInCategory(projects, 'all').length, 5);
   assert.equal(rules.projectsInCategory(projects, 'training').length, 3);
-  assert.equal(rules.projectsInCategory(projects, 'curriculum').length, 3);
-  assert.equal(rules.projectsInCategory(projects, 'apps').length, 0);
+  assert.equal(rules.projectsInCategory(projects, 'curriculum').length, 2);
+  assert.equal(rules.projectsInCategory(projects, 'apps').length, 1);
 });
 
 test('localizing: English returns the record itself; Korean swaps text and captions but keeps files', () => {
@@ -64,7 +64,7 @@ test('portrait pages become spreads only on desktop', () => {
   assert.equal(rules.isSpreadLayout({width: 100, height: 114}, true), false, 'just under 1.15 times the width is not portrait');
   assert.equal(rules.isSpreadLayout({width: 100, height: 116}, true), true, 'just over is');
   const first = id => previews[byId(id).slides[0][0]];
-  assert.equal(rules.isSpreadLayout(first('usa-camp-workbook'), true), true, 'USA Camp pages are portrait');
+  assert.equal(rules.isSpreadLayout(first('classkind'), true), false, 'ClassKind screens are landscape');
   assert.equal(rules.isSpreadLayout(first('epik-music'), true), false, 'EPIK slides are landscape');
 });
 
@@ -110,7 +110,7 @@ test('stepping single pages: one at a time, never past either end', () => {
 });
 
 test('what a spread shows: cover alone, facing pages, the last page beside "The end"', () => {
-  const slides = projects.find(p => p.id === 'usa-camp-workbook').slides; // 18 portrait pages
+  const slides = Array.from({length: 18}, (_, i) => [`page-${i + 1}`]); // an 18-page portrait booklet
   const view = index => rules.spreadView({slides, index, spread: true, startsAsSpread: false});
   const cover = view(0);
   assert.deepEqual({pair: cover.pair, showEnd: cover.showEnd, isCover: cover.isCover, label: cover.label, previousDisabled: cover.previousDisabled, nextDisabled: cover.nextDisabled}, {pair: null, showEnd: false, isCover: true, label: '1', previousDisabled: true, nextDisabled: false});

@@ -17,13 +17,13 @@ const { serve, chromium } = require('./lib/harness.cjs');
 
 const [mode, a, b] = process.argv.slice(2);
 const WIDTHS = [320, 390, 768, 1024, 1440];
-const PROJECTS = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
+const PROJECTS = ['reading-for-meaning', 'epik-music', 'teacher-development', 'classkind', 'korean-office-survival-guide'];
 
 // Gallery states: [project, gallery tab or null, [steps]] where a step is 'next' or 'last' (the last thumbnail).
 const GALLERY_STATES = [
   ['reading-for-meaning', 'bookSlides', ['start', 'next', 'next', 'last']],
   ['reading-for-meaning', null, ['start', 'next', 'last']],
-  ['usa-camp-workbook', null, ['start', 'next', 'next', 'last']],
+  ['classkind', null, ['start', 'next', 'next', 'last']],
   ['epik-music', null, ['start', 'next', 'last']],
   ['korean-office-survival-guide', null, ['start', 'next']],
   ['korean-office-survival-guide', 'bookSlides', ['start', 'next', 'next', 'last']],

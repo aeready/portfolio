@@ -19,9 +19,9 @@
     "bytes": 73589192,
     "sha256": "6eee0cd310832fab585a30d581660b724d88a227b8c8196a6144ff780f3e994f"
   },
-  "assets/downloads/usa-camp-book.pdf": {
-    "bytes": 12962063,
-    "sha256": "2b9d68749af6668601511fbb18e93b0060207962185806c8857245231647c8e3"
+  "assets/downloads/classkind-overview-en.pdf": {
+    "bytes": 148114,
+    "sha256": "3bb553d3d60de881b8e9f212b1c7567251199e54e894d2d055f2af67eab72793"
   },
   "assets/downloads/korean-office-survival-guide.pdf": {
     "bytes": 21455781,
@@ -34,5 +34,9 @@
   "assets/downloads/korean-office-anki.apkg": {
     "bytes": 70759,
     "sha256": "7679a22c78ea7b0ab228e8a1bb1d44bab34dc087ca40a9e117ca05449fc1c363"
+  },
+  "assets/downloads/classkind-overview-ko.pdf": {
+    "bytes": 636333,
+    "sha256": "502de6883aad567d7bce6f497f9addab60480d5e2a84bced3b87264fb5dcbfd2"
   }
 }

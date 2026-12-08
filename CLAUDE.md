@@ -49,10 +49,10 @@ Test phones with Playwright devices (`Galaxy S9+`, `Pixel 7`), not just a narrow
 - Removing CSS safely: a declaration is dead only if a later rule has the identical selector, at-rule and property with equal or higher importance (and `404.html` does not load `edition.css`). Prove no-change with `visual-regression.cjs` (byte-identical), not by eye.
 
 ## Open items
-- USA Camp PDF page order (10/12) unverified. Korean job title is our translation; its trailing "·" (mirrors the English "&") wraps oddly at some widths: needs a native speaker.
+- Korean job title is our translation; its trailing "·" (mirrors the English "&") wraps oddly at some widths: needs a native speaker.
 - Owner decisions: GitHub repo is public while the site is meant to be private and the repo holds the CV PDF (contact details); Contact email row is not visually primary (17 Nov decision kept).
 - To check live: the six R2-only originals/downloads (HEAD, Content-Type, bytes vs `web/originals.js`); Worker bundle is 47 MB and the upload route caps files at 25 MB (`epik-workshop-full.pdf` is 21.5 MB); response compression; real-phone and Safari/Firefox pass.
-- USA Camp has no Project brief / Design choices cards and an empty `h2` (needs owner content). Project-page title band (~440 px) pushes the booklet spread below the first screen at 1440×900: owner decision.
+- Project-page title band (~440 px) pushes the booklet spread below the first screen at 1440×900: owner decision.
 - Small: committed old material (`archive/`, `claude-code/`, `design/`, about 107 MB) and about 90 unused files in `web/assets` (4.8 MB) are not deleted; owner decision, tracked in `docs/TECH-DEBT.md`.
 - Résumé PDF (owner's file): Korean pages come first; no Compass job (starts Dec 2026); Teacher Trainer reads "Mar 2026 – Present" (site: Mar–Dec 2026).
 - Decor refresh (22 Nov) is in; unused pieces (icons, crop marks, colour bar, graph paper, generated maps) are in `archive/unused-assets/decor-refresh-2026-11/`. Owner rejected a Contact envelope drawing: don't add one.

@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   for (const W of [320,375,430,768,1024,1280,1440]) for (const lang of ['en','ko']) for (const page of ['home','project']) {
     const p = await b.newPage({ viewport:{width:W,height:W<800?812:900} });
     await p.addInitScript(()=>sessionStorage.setItem('press-intro-seen','1'));
-    await p.goto('http://localhost:8765/'+(page==='project'?'#project/usa-camp-workbook':''));
+    await p.goto('http://localhost:8765/'+(page==='project'?'#project/classkind':''));
     if (lang==='ko') await p.click(page==='project'?'#dialog-language-toggle':'#language-toggle');
     await p.waitForTimeout(900);
     await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,20));}scrollTo(0,0)});

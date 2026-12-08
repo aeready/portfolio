@@ -394,10 +394,6 @@ html[lang="ko"] .project-card .project-title { color: var(--band-ink); }
   background: var(--mark) center / contain no-repeat; pointer-events: none;
 }
 
-/* USA Camp workbook: three portrait pages side by side */
-[data-project-card="usa-camp-workbook"] .artifact-arrangement { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: auto !important; }
-[data-project-card="usa-camp-workbook"] .artifact-main-frame { grid-column: auto !important; aspect-ratio: 3 / 4 !important; }
-[data-project-card="usa-camp-workbook"] .artifact-fixed { aspect-ratio: 3 / 4 !important; }
 
 /* Phones and tablets: same bands, stacked samples then text */
 @media (max-width: 1000px) {
@@ -452,7 +448,7 @@ html[lang="ko"] .project-collection .project-card .project-title { word-break: k
    ========================================================================== */
 @font-face {
   font-family: 'Portfolio KR Display';
-  src: url('assets/fonts/NotoSans-Korean-site-Black--6635188d84a7.woff2') format('woff2');
+  src: url('assets/fonts/NotoSans-Korean-site-Black--8e2d229ad6bf.woff2') format('woff2');
   font-style: normal; font-weight: 900; font-display: swap;
   unicode-range: U+AC00-D7AF;
 }

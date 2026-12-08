@@ -127,11 +127,11 @@ const countNow = page => page.locator('#slide-count .count-now').textContent();
     // 4. Phone tap-to-zoom (Galaxy S9+).
     {
       const phone = await browser.newContext({ ...devices['Galaxy S9+'], deviceScaleFactor: 1 });
-      const page = await openProject(phone, base, 'usa-camp-workbook', errors);
+      const page = await openProject(phone, base, 'classkind', errors);
       await page.evaluate(() => document.querySelector('#open-image').scrollIntoView({ block: 'center' }));
       await page.tap('#gallery-image');
       await page.waitForFunction(() => document.querySelector('.zoom-view')?.open);
-      await page.tap('.zoom-view img', { position: { x: 150, y: 200 } });
+      await page.tap('.zoom-view img');
       assert.equal((await zoomState(page)).zoomed, true, 'phone: second tap zooms in');
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.zoom-view')?.open);

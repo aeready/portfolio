@@ -39,12 +39,22 @@ window.PORTFOLIO_ORIGINALS = {
     "sha256": "6eee0cd310832fab585a30d581660b724d88a227b8c8196a6144ff780f3e994f",
     "url": "assets/downloads/teacher-development-final.pdf"
   },
-  "usa-camp-workbook": {
+  "classkind": {
     "available": false,
-    "filename": "new usa camp book.pdf",
-    "bytes": 34070904,
-    "sha256": "03036d56d8ab14acaf87ebffea36877492ce05f8836102d4130709432195676e",
-    "url": "assets/originals/usa-camp-workbook.pdf"
+    "filename": "classkind-overview-en.pdf",
+    "bytes": 0,
+    "relatedFiles": [
+      {
+        "url": "assets/downloads/classkind-overview-en.pdf",
+        "bytes": 148114,
+        "sha256": "3bb553d3d60de881b8e9f212b1c7567251199e54e894d2d055f2af67eab72793"
+      },
+      {
+        "url": "assets/downloads/classkind-overview-ko.pdf",
+        "bytes": 636333,
+        "sha256": "502de6883aad567d7bce6f497f9addab60480d5e2a84bced3b87264fb5dcbfd2"
+      }
+    ]
   },
   "korean-office-survival-guide": {
     "available": false,

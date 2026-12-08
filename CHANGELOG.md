@@ -4,6 +4,12 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 Dec 2026 (evening): USA Camp replaced by ClassKind (owner's request)
+- **Card and project page 04** are now ClassKind: 10 slides (8 screens captured from ClassKind 2.1.0 with its fictional sample class, 2 AI-assisted brand sheets), the four usual cards, and the owner's English and Korean overview PDFs. The Apps filter is now live.
+- **Removed:** USA Camp data, 72 images, its styles and the five-page band decoration. Old addresses are retired (410). Korean font subsets rebuilt.
+- **Upload:** `web/index.html`, `web/site.css`, `web/site--43204f258875.js` (delete `site--634c59dddd2a.js`), `web/assets/classkind-*.webp`, `web/assets/previews/classkind-*`, the three new `NotoSans-Korean-site*.woff2` (delete the old three), `web/assets/downloads/classkind-overview-en.pdf` and `-ko.pdf`; publish the Worker. Delete the `usa-camp` files from the bucket.
+- **Undo:** revert this commit (upload the USA Camp files again if deleted).
+
 ## 8 Dec 2026 (later): audit fixes
 
 - Korean view: the Adobe skill tile shows its name again.

@@ -113,15 +113,12 @@ body,
 .project-collection > .project-card:nth-child(odd) .artifact-arrangement::after { left: 22%; rotate: -5deg; }
 .project-collection > .project-card:nth-child(even) .artifact-arrangement::after { left: 78%; rotate: 4deg; }
 
-/* Phones and tablets: the cover fills its mount, at its own proportions
-   (USA Camp was a quarter-width thumbnail in an empty frame; R2). */
+/* Phones and tablets: the cover fills its mount, at its own proportions (R2). */
 @media (max-width: 900px) {
-  .project-card .artifact-arrangement,
-  [data-project-card="usa-camp-workbook"] .artifact-arrangement {
+  .project-card .artifact-arrangement {
     display: block !important; aspect-ratio: auto !important; padding: 10px !important;
   }
-  .project-card .artifact-main-frame,
-  [data-project-card="usa-camp-workbook"] .artifact-main-frame {
+  .project-card .artifact-main-frame {
     width: 100% !important; aspect-ratio: auto !important; height: auto !important;
   }
   .project-card .artifact-main-frame .preview-open,
@@ -130,7 +127,6 @@ body,
     display: block; width: 100% !important; height: auto !important; max-height: 72vh;
     object-fit: contain !important; margin-inline: auto;
   }
-  [data-project-card="usa-camp-workbook"] .artifact-main-frame img { width: auto !important; max-width: 100%; }
   .project-card .artifact-arrangement::before { inset: -12px; --t: 14px; }
   .project-card .artifact-arrangement::after { width: 92px; top: -14px; }
 }
@@ -1257,7 +1253,6 @@ html { overflow-x: clip; }
   .project-collection > .project-card:nth-child(6) { grid-column: 2; grid-row: 3 / span 2; --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: var(--acid); --tag-ink: var(--ink); }
   .project-collection > [data-project-card="reading-for-meaning"] { --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > [data-project-card="epik-music"] { --band: var(--ink); --band-ink: var(--paper); --band-text: var(--paper); --tag-bg: transparent; --tag-ink: var(--paper); }
-  .project-collection > [data-project-card="usa-camp-workbook"] { --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > [data-project-card="teacher-development"] { --band: var(--paper); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > [data-project-card="korean-office-survival-guide"] { --band: var(--acid); --band-ink: var(--ink); --band-text: var(--ink); }
   .project-collection > .project-card .project-heading,
@@ -1428,7 +1423,6 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card :is(.artifact-fixed, .preview-papers > :not(.artifact-main-frame), .artifact-arrangement > :not(.project-cover)) { display: none !important; }
   html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::before,
   html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::after { content: none !important; display: none !important; }
-  html body #project-grid > article[data-project-card="usa-camp-workbook"] .preview-papers { display: none !important; }
   html body #project-grid > article.project-card .project-copy { grid-area: copy !important; position: static !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 14px !important; }
   html body #project-grid > article.project-card .project-copy > p { display: block !important; margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; max-width: 46ch !important; }
   html body #project-grid > article.project-card .project-copy .wall-label { display: none !important; }

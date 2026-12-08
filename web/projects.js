@@ -940,300 +940,191 @@ window.PORTFOLIO_PROJECTS = [
     "source": "The gallery and PDF contain the same complete 16-slide presentation."
   },
   {
-    "id": "usa-camp-workbook",
+    "id": "classkind",
     "number": "04",
-    "title": "USA Camp",
-    "label": "Learning materials · Camp curriculum",
+    "title": "ClassKind",
+    "label": "Education tool · Classroom seating",
     "categories": [
-      "curriculum"
+      "apps"
     ],
     "audiences": [
-      "young"
+      "teachers"
     ],
-    "audienceLabel": "High-level first- and second-year middle-school students; taught with 14 learners",
-    "format": "Three days, 12 × 45-minute periods; 16-page mini-booklet, presentations and activities",
-    "context": "Middle-school summer camp on US culture, food and school life",
-    "summary": "A taught 12-period US culture curriculum combining speaking, making tasks, food, school life, and “when” clauses.",
-    "intro": "A three-day US culture camp taught to 14 high-level middle-school students. The program connected food, school life, presentations, and “when” clauses.",
-    "role": "Curriculum sequence, original booklet, selected activities, adaptation and delivery",
-    "contribution": "I planned the 12-period sequence, made its 16-page mini-booklet, adapted and created activities, and taught the camp.",
+    "audienceLabel": "K–12 teachers working in English or Korean",
+    "format": "Offline desktop web app in a single HTML file, version 2.1.0",
+    "context": "A self-initiated tool for classroom seating and live lessons",
+    "summary": "An offline seating planner and classroom toolkit that keeps student names on the teacher’s own computer.",
+    "intro": "Seating a class is a small job that keeps coming back: keep two students apart, put one near the board, change it all before the lesson. ClassKind does this offline, with no account and no server.",
+    "role": "Product design, brand direction and front-end build, with AI assistance",
+    "contribution": "I set the product and privacy rules, directed the interface and brand, and built and audited the app with AI assistance.",
     "decisions": [
-      "Use the booklet to connect the topics across lessons.",
-      "Alternate cultural input with student speaking and making.",
-      "Offer an anonymous question box, including Korean-language questions."
+      "Keep student names on the teacher’s computer: no accounts, cloud or tracking.",
+      "Treat the projector as a public screen, so private notes never appear in Present view.",
+      "Let teacher judgement win: rules can be required or preferred, seats can be locked and changes undone.",
+      "Work in English and Korean."
     ],
-    "evidence": "The sequence links cultural topics to recipes, schedules, presentations, and language practice.",
+    "evidence": "A seating planner with rules and a projector view, plus a name wheel, group maker, dice and timers. Not yet tried by other teachers or on a real projector.",
     "note": "",
-    "caseStudy": {
-      "facts": [
-        "3 days · 12 × 45-minute periods",
-        "14 students in the taught group",
-        "Approximately ₩120,000 spent, including food materials and candy"
-      ],
-      "brief": "Build a coherent, high-level English camp in which US culture gives students reasons to read, ask questions, speak and produce work. The design was for first- and second-year middle school; third-year students could also use it. Lower-level first-year groups would need substantial simplification and more Korean support.",
-      "sequence": [
-        {
-          "day": "Day 1 · Places & food",
-          "periods": "Icebreakers, rules and question box → USA knowledge check and country profile → regional foods → make Bananas Foster and complete a guided recipe."
-        },
-        {
-          "day": "Day 2 · School life & prom",
-          "periods": "Review and M.A.S.H. → compare school life and subjects → prom introduction → plan and construct a team outfit."
-        },
-        {
-          "day": "Day 3 · Present & apply",
-          "periods": "Finish and present outfits → revisit school schedules and anonymous questions → team photo hunt → study present/past “when” clauses and play a meme-caption game."
-        }
-      ],
-      "delivery": "The question box let students ask about US culture anonymously, including in Korean. The booklet supplied a reusable record of the camp while team games and making tasks varied the pace. I planned the two-team games so they could be adapted for roughly 6–30 students; the taught group had 14. Removing the food-making activity would make a paper-and-tape version possible for an estimated budget under ₩20,000.",
-      "credits": "I developed the overall sequence and booklet, while adapting shared activities: an icebreaker from an unidentified Korshare contributor; M.A.S.H. from thepatrickinator; parts of the school-life materials from seayang; prom materials from treesofgreen; a music-video game from aghowell; and the meme game from sara_k. One landmarks page was modified from 영어권 문화 자료집."
-    },
-    "cover": "assets/usa-camp-booklet-01--8017678e0abb.webp",
-    "coverAlt": "Vertical USA Camp workbook cover with a collage of US landmarks and the camp title.",
-    "previewSecondary": "assets/usa-camp-booklet-06--286c27ebc402.webp",
-    "previewTertiary": "assets/usa-camp-booklet-03--01d747209e68.webp",
-    "previewTertiaryAlt": "USA Camp workbook country profile page with a map, flag, national symbols, and key facts about the United States.",
-    "previewCaption": "Workbook cover + country profile + Bananas Foster reading",
+    "coverAlt": "ClassKind seating plan with 16 fictional students in four colour-coded desk groups, all rules met.",
+    "previewTertiaryAlt": "ClassKind start screen offering a saved room, a pasted class list or a sample room.",
+    "previewCaption": "Seating plan + name wheel + start screen",
     "color": "rose",
     "slides": [
       [
-        "assets/usa-camp-booklet-01--8017678e0abb.webp",
-        "USA Camp workbook, page 1: Cover.",
-        "Booklet page 1 of 18"
+        "assets/classkind-room--10484bb0d613.webp",
+        "ClassKind seating plan with 16 fictional students in four colour-coded desk groups, all rules met.",
+        "Seating plan"
       ],
       [
-        "assets/usa-camp-booklet-02--708acbabd371.webp",
-        "USA Camp workbook, page 2: Camp rules.",
-        "Booklet page 2 of 18"
+        "assets/classkind-start--c45af9169a3a.webp",
+        "ClassKind start screen offering a saved room, a pasted class list or a sample room.",
+        "Start screen"
       ],
       [
-        "assets/usa-camp-booklet-03--01d747209e68.webp",
-        "USA Camp workbook, page 3: Country profile.",
-        "Booklet page 3 of 18"
+        "assets/classkind-rules--904ba29389fe.webp",
+        "Seating rules panel with keep apart, pair together and front row rules beside the room plan.",
+        "Seating rules"
       ],
       [
-        "assets/usa-camp-booklet-04--233b57d04de2.webp",
-        "USA Camp workbook, page 4: US landmarks (1–5).",
-        "Booklet page 4 of 18"
+        "assets/classkind-present--2d87f552469a.webp",
+        "Present view for a projector with large names and no private notes.",
+        "Present view"
       ],
       [
-        "assets/usa-camp-booklet-05--bb5ce97cbd7e.webp",
-        "USA Camp workbook, page 5: US landmarks (6–9).",
-        "Booklet page 5 of 18"
+        "assets/classkind-wheel--0711adf28424.webp",
+        "Classroom tools showing the name picker wheel.",
+        "Name wheel"
       ],
       [
-        "assets/usa-camp-booklet-06--286c27ebc402.webp",
-        "USA Camp workbook, page 6: Bananas Foster reading.",
-        "Booklet page 6 of 18"
+        "assets/classkind-groups--c6a98b61975e.webp",
+        "Group maker with 16 students sorted into six groups, with copy, Excel export and print.",
+        "Group maker"
       ],
       [
-        "assets/usa-camp-booklet-07--d1b81598ccdc.webp",
-        "USA Camp workbook, page 7: Guided recipe.",
-        "Booklet page 7 of 18"
+        "assets/classkind-timer--de4e5b19b09e.webp",
+        "Classroom timer set to five minutes with quick time presets.",
+        "Timers"
       ],
       [
-        "assets/usa-camp-booklet-08--fe9b6c20a382.webp",
-        "USA Camp workbook, page 8: US school life.",
-        "Booklet page 8 of 18"
+        "assets/classkind-korean--060dddbe8c2f.webp",
+        "The same seating plan with the interface and sample class in Korean.",
+        "Korean interface"
       ],
       [
-        "assets/usa-camp-booklet-09--76df68ffda07.webp",
-        "USA Camp workbook, page 9: School lunch.",
-        "Booklet page 9 of 18"
+        "assets/classkind-logo--1f68842d17c9.webp",
+        "ClassKind logo sheet: horizontal, stacked, icon, dark, black and reversed versions.",
+        "Logo versions · AI-assisted"
       ],
       [
-        "assets/usa-camp-booklet-12--8e05c2e834c4.webp",
-        "USA Camp workbook, page 10: My school schedule.",
-        "Booklet page 10 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-11--5992375c827f.webp",
-        "USA Camp workbook, page 11: School M.A.S.H.",
-        "Booklet page 11 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-10--6791401b2953.webp",
-        "USA Camp workbook, page 12: School subjects.",
-        "Booklet page 12 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-13--7fc42345a886.webp",
-        "USA Camp workbook, page 13: “When” clauses.",
-        "Booklet page 13 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-14--1112b67e8b7c.webp",
-        "USA Camp workbook, page 14: “When” writing practice.",
-        "Booklet page 14 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-15--1880728d7a7b.webp",
-        "USA Camp workbook, page 15: “When” listening practice.",
-        "Booklet page 15 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-16--6ced7510d0e2.webp",
-        "USA Camp workbook, page 16: Prom introduction.",
-        "Booklet page 16 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-17--c879bfedf2ef.webp",
-        "USA Camp workbook, page 17: Prom outfit design.",
-        "Booklet page 17 of 18"
-      ],
-      [
-        "assets/usa-camp-booklet-18--fb1823431be5.webp",
-        "USA Camp workbook, page 18: Word search.",
-        "Booklet page 18 of 18"
+        "assets/classkind-brand--d969ac35dfd9.webp",
+        "ClassKind brand guide with colour palette, typefaces and logo clear space.",
+        "Brand guide · AI-assisted"
       ]
     ],
     "documents": [
       [
-        "assets/downloads/usa-camp-book.pdf",
-        "USA Camp book",
+        "assets/downloads/classkind-overview-en.pdf",
+        "ClassKind overview (English)",
+        "PDF"
+      ],
+      [
+        "assets/downloads/classkind-overview-ko.pdf",
+        "ClassKind overview (Korean)",
         "PDF"
       ]
     ],
-    "materialsNote": "The gallery is a later 18-page redesign; the taught camp used a separate 16-page booklet.",
-    "source": "The gallery shows the later redesign; the sequence and credits describe the 2023 camp. Classroom slides are not shown.",
-    "original": "usa-camp-workbook",
+    "materialsNote": "Screens show version 2.1.0 with fictional students. The brand sheets are AI-assisted.",
+    "source": "Screens from ClassKind 2.1.0 with the built-in sample class.",
+    "original": "classkind",
     "originalFormat": "pdf",
+    "cover": "assets/classkind-room--10484bb0d613.webp",
+    "previewSecondary": "assets/classkind-wheel--0711adf28424.webp",
+    "previewTertiary": "assets/classkind-start--c45af9169a3a.webp",
+    "displayTitle": "ClassKind",
+    "displayLabel": "Classroom app",
+    "previewIndices": [
+      0,
+      4,
+      1
+    ],
     "ko": {
-      "title": "미국 문화 캠프",
-      "label": "학습 자료 · 캠프 교육과정",
-      "audienceLabel": "영어 수준이 높은 중학교 1·2학년 대상, 실제 수업 인원 14명",
-      "format": "3일간 45분 수업 12차시, 16쪽 미니북, 발표 자료 및 활동",
-      "context": "미국의 음식과 학교생활을 주제로 한 중학교 여름 캠프",
-      "summary": "미국의 음식과 학교생활을 말하기, 제작 활동과 when절 학습으로 연결한 12차시 교육과정입니다.",
-      "intro": "영어 수준이 높은 중학교 1·2학년 학생 14명을 대상으로 진행한 3일간의 미국 문화 캠프입니다. 음식, 학교생활, 발표와 when절 학습을 연결했습니다.",
-      "role": "교육과정 구성, 자체 워크북 및 일부 활동 제작, 기존 자료 변형, 수업 운영",
-      "contribution": "12차시를 계획하고 16쪽 미니북을 제작했으며, 활동을 개발·변형하고 수업을 진행했습니다.",
+      "title": "ClassKind",
+      "label": "교육 도구 · 자리 배치",
+      "audienceLabel": "영어 또는 한국어를 쓰는 초·중·고 교사",
+      "format": "HTML 파일 하나로 된 오프라인 데스크톱 웹 앱, 2.1.0 버전",
+      "context": "교실 자리 배치와 수업 진행을 위해 직접 시작한 도구",
+      "summary": "학생 이름을 교사의 컴퓨터에만 저장하는 오프라인 자리 배치 도구이자 수업 도구 모음입니다.",
+      "intro": "자리 배치는 작지만 계속 반복되는 일입니다. 두 학생을 떨어뜨리고, 한 학생은 칠판 가까이에 앉히고, 수업 전에 다시 바꿉니다. ClassKind는 계정과 서버 없이 오프라인에서 이 일을 처리합니다.",
+      "role": "AI를 활용한 제품 디자인, 브랜드 방향 설정, 프런트엔드 제작",
+      "contribution": "제품과 개인정보 보호 원칙을 정하고 화면과 브랜드 방향을 이끌었으며, AI를 활용해 앱을 만들고 점검했습니다.",
       "decisions": [
-        "미니북으로 여러 주제를 수업 간 연결했습니다.",
-        "문화 정보와 학생의 말하기·제작 활동을 번갈아 배치했습니다.",
-        "한국어 질문도 가능한 익명 질문함을 운영했습니다."
+        "학생 이름은 교사의 컴퓨터에만 저장합니다. 계정, 클라우드, 추적이 없습니다.",
+        "프로젝터는 공개 화면으로 보고, 발표 화면에는 개인 메모를 표시하지 않습니다.",
+        "교사의 판단을 우선합니다. 규칙은 필수 또는 선호로 정하고, 자리를 고정하거나 변경을 취소할 수 있습니다.",
+        "영어와 한국어로 사용할 수 있습니다."
       ],
-      "evidence": "문화 주제를 레시피, 시간표, 발표, 언어 연습으로 연결한 흐름입니다.",
+      "evidence": "규칙 기반 자리 배치와 발표 화면에 이름 돌림판, 모둠 만들기, 주사위, 타이머를 더했습니다. 다른 교사의 사용이나 실제 프로젝터 확인은 아직 하지 않았습니다.",
       "note": "",
-      "caseStudy": {
-        "facts": [
-          "3일 · 45분 수업 12차시",
-          "실제 수업 인원 14명",
-          "음식 재료와 간식을 포함해 약 12만 원 사용"
-        ],
-        "brief": "미국 문화를 통해 읽고, 질문하고, 말하고, 결과물을 만드는 영어 캠프를 구성했습니다. 영어 수준이 높은 중학교 1·2학년을 위해 설계했으며 3학년에도 활용할 수 있습니다. 수준이 낮은 1학년에게 적용하려면 내용 단순화와 한국어 지원이 상당히 더 필요합니다.",
-        "sequence": [
-          {
-            "day": "1일 차 · 지역과 음식",
-            "periods": "친해지기·규칙·질문함 → 미국 사전 지식 확인과 국가 프로필 → 지역 음식 → 바나나 포스터 만들기와 레시피 쓰기."
-          },
-          {
-            "day": "2일 차 · 학교생활과 프롬",
-            "periods": "복습과 M.A.S.H. → 미국 학교생활·과목 비교 → 프롬 소개 → 팀별 의상 기획 및 제작."
-          },
-          {
-            "day": "3일 차 · 발표와 언어 적용",
-            "periods": "의상 완성·발표 → 시간표와 익명 질문 다시 보기 → 팀별 사진 찾기 → 현재·과거의 when절 학습과 밈 문구 게임."
-          }
-        ],
-        "delivery": "학생들은 질문함을 통해 한국어를 포함한 익명 질문을 할 수 있었습니다. 미니북은 캠프 내용을 기록하는 중심 자료였고 팀 게임과 제작 활동으로 수업의 리듬을 바꿨습니다. 두 팀으로 진행하는 게임은 약 6~30명에게 조정할 수 있도록 계획했으며 실제 수업 인원은 14명이었습니다. 음식 만들기를 제외하면 종이와 테이프 중심의 버전을 2만 원 미만의 예상 예산으로 운영할 수 있습니다.",
-        "credits": "전체 흐름과 워크북은 제가 구성했습니다. 일부 공유 자료는 변형해 사용했습니다: 원저자를 확인하지 못한 Korshare 아이스브레이커, thepatrickinator의 M.A.S.H., seayang의 학교생활 자료 일부, treesofgreen의 프롬 자료, aghowell의 뮤직비디오 게임, sara_k의 밈 게임. 명소 한 페이지는 영어권 문화 자료집을 수정했습니다."
-      },
-      "materialsNote": "갤러리는 이후 재구성한 18쪽 자료이며 실제 캠프에서는 별도의 16쪽 미니북을 사용했습니다.",
-      "source": "갤러리는 이후 재구성본입니다. 수업 구성과 출처는 2023년 캠프 기준이며, 수업 슬라이드는 게시하지 않았습니다.",
-      "coverAlt": "미국 명소 콜라주와 USA Camp 제목이 있는 세로형 워크북 표지.",
-      "previewCaption": "워크북 표지 + 바나나 포스터 읽기",
+      "coverAlt": "가상의 학생 16명을 네 가지 색 모둠 책상에 배치하고 모든 규칙을 충족한 ClassKind 자리 배치도.",
+      "previewTertiaryAlt": "저장한 교실, 명단 붙여넣기, 샘플 교실 중에서 고르는 ClassKind 시작 화면.",
+      "previewCaption": "자리 배치도 + 이름 돌림판 + 시작 화면",
       "slides": [
         [
-          "USA Camp 워크북 1쪽: 표지.",
-          "워크북 1/18쪽"
+          "가상의 학생 16명을 네 가지 색 모둠 책상에 배치하고 모든 규칙을 충족한 ClassKind 자리 배치도.",
+          "자리 배치도"
         ],
         [
-          "USA Camp 워크북 2쪽: 캠프 규칙.",
-          "워크북 2/18쪽"
+          "저장한 교실, 명단 붙여넣기, 샘플 교실 중에서 고르는 ClassKind 시작 화면.",
+          "시작 화면"
         ],
         [
-          "USA Camp 워크북 3쪽: 국가 프로필.",
-          "워크북 3/18쪽"
+          "교실 배치도 옆의 자리 규칙 패널: 떨어뜨리기, 짝 묶기, 앞자리 규칙.",
+          "자리 규칙"
         ],
         [
-          "USA Camp 워크북 4쪽: 미국 명소 (1–5).",
-          "워크북 4/18쪽"
+          "개인 메모 없이 이름을 크게 보여 주는 프로젝터용 발표 화면.",
+          "발표 화면"
         ],
         [
-          "USA Camp 워크북 5쪽: 미국 명소 (6–9).",
-          "워크북 5/18쪽"
+          "이름 뽑기 돌림판이 열린 수업 도구 화면.",
+          "이름 돌림판"
         ],
         [
-          "USA Camp 워크북 6쪽: 바나나 포스터 읽기.",
-          "워크북 6/18쪽"
+          "학생 16명을 여섯 모둠으로 나누고 복사, 엑셀 내보내기, 인쇄를 할 수 있는 모둠 만들기 화면.",
+          "모둠 만들기"
         ],
         [
-          "USA Camp 워크북 7쪽: 레시피 쓰기.",
-          "워크북 7/18쪽"
+          "5분으로 설정한 수업 타이머와 빠른 시간 선택 버튼.",
+          "타이머"
         ],
         [
-          "USA Camp 워크북 8쪽: 미국 학교생활.",
-          "워크북 8/18쪽"
+          "화면과 샘플 학급이 한국어로 표시된 자리 배치도.",
+          "한국어 화면"
         ],
         [
-          "USA Camp 워크북 9쪽: 학교 급식.",
-          "워크북 9/18쪽"
+          "ClassKind 로고 시트: 가로형, 세로형, 아이콘, 어두운 배경, 흑백, 반전 버전.",
+          "로고 · AI 활용"
         ],
         [
-          "USA Camp 워크북 10쪽: 나의 학교 시간표.",
-          "워크북 10/18쪽"
-        ],
-        [
-          "USA Camp 워크북 11쪽: 학교 M.A.S.H.",
-          "워크북 11/18쪽"
-        ],
-        [
-          "USA Camp 워크북 12쪽: 학교 과목.",
-          "워크북 12/18쪽"
-        ],
-        [
-          "USA Camp 워크북 13쪽: when절.",
-          "워크북 13/18쪽"
-        ],
-        [
-          "USA Camp 워크북 14쪽: when절 쓰기 연습.",
-          "워크북 14/18쪽"
-        ],
-        [
-          "USA Camp 워크북 15쪽: when절 듣기 연습.",
-          "워크북 15/18쪽"
-        ],
-        [
-          "USA Camp 워크북 16쪽: 프롬 소개.",
-          "워크북 16/18쪽"
-        ],
-        [
-          "USA Camp 워크북 17쪽: 프롬 의상 디자인.",
-          "워크북 17/18쪽"
-        ],
-        [
-          "USA Camp 워크북 18쪽: 단어 찾기.",
-          "워크북 18/18쪽"
+          "색상, 서체, 로고 여백을 정리한 ClassKind 브랜드 가이드.",
+          "브랜드 가이드 · AI 활용"
         ]
       ],
       "documents": [
         [
-          "USA Camp 책자",
+          "ClassKind 개요 (영어)",
+          "PDF"
+        ],
+        [
+          "ClassKind 개요 (한국어)",
           "PDF"
         ]
       ],
-      "displayTitle": "미국 문화 캠프",
-      "displayLabel": "캠프 교육과정",
-      "previewTertiaryAlt": "미국 지도, 국기, 국가 상징과 주요 정보를 담은 USA Camp 국가 프로필 페이지."
-    },
-    "displayTitle": "USA Camp",
-    "displayLabel": "Camp curriculum",
-    "previewIndices": [
-      0,
-      5,
-      2
-    ]
+      "materialsNote": "화면은 가상의 학생을 사용한 2.1.0 버전입니다. 브랜드 시트는 AI를 활용해 만들었습니다.",
+      "source": "ClassKind 2.1.0의 샘플 학급 화면입니다.",
+      "displayTitle": "ClassKind",
+      "displayLabel": "교실 앱"
+    }
   },
   {
     "id": "korean-office-survival-guide",

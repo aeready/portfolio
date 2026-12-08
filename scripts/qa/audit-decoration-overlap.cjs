@@ -5,7 +5,7 @@ const { PNG } = (()=>{ try { return require('pngjs'); } catch { return {}; } })(
   const HIDE = `.flourish, .press-plate-cursor { visibility:hidden !important }
     .project-card::after, .project-card .artifact-arrangement::after, .project-card .artifact-arrangement::before, #home::after, #background::after, #trainer::after, #contact::after, .contact-actions::before, .section-ribbon::after, .section-ribbon::before, #project-dialog .gallery::before, #project-dialog .detail-head::after, #project-dialog .gallery-stage::before { content: none !important; background: none !important }`;
   const out=[];
-  for (const W of (process.env.WS||'375,768,1440').split(',').map(Number)) for (const lang of ['en','ko']) for (const pg of (process.env.PAGES||'home,usa-camp-workbook,epik-music,advice-suggestions-lesson').split(',')) {
+  for (const W of (process.env.WS||'375,768,1440').split(',').map(Number)) for (const lang of ['en','ko']) for (const pg of (process.env.PAGES||'home,classkind,epik-music,advice-suggestions-lesson').split(',')) {
     const p = await b.newPage({ viewport:{width:W,height:W<800?812:900}, reducedMotion:'reduce' });
     await p.addInitScript(()=>sessionStorage.setItem('press-intro-seen','1'));
     await p.goto('http://localhost:8765/'+(pg==='home'?'':'#project/'+pg));

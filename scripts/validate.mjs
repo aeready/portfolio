@@ -94,7 +94,7 @@ const assetPaths=new Set(['preview-assets.js','assets/identity-cutouts--302c2dee
 for(const match of html.matchAll(/\s(?:src|href)="([^"]+)"/g)){const url=match[1];if(!url.startsWith('#')&&!url.startsWith('mailto:'))assetPaths.add(url);if(url.startsWith('#')&&!url.startsWith('#project/'))assert(all.has(url.slice(1)),`Broken anchor ${url}`);}
 for(const entry of Object.values(window.PORTFOLIO_PREVIEWS))for(const output of entry.outputs){assetPaths.add(output.path);assert.equal(fs.statSync(path.join(root,output.path)).size,output.bytes);}
 for(const match of fs.readFileSync(path.join(root,'style.css'),'utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)){if(!match[1].startsWith('data:'))assetPaths.add(match[1]);}
-const r2HostedAssets=new Set(['assets/downloads/editing-skills.pdf','assets/downloads/usa-camp-book.pdf','assets/downloads/how-does-it-taste-complete.pdf','assets/downloads/dogica-font-pack.zip','assets/downloads/teacher-development-final.pdf',...Object.values(window.PORTFOLIO_ORIGINALS).flatMap(file=>file.relatedFiles?.map(record=>record.url)||[])]);
+const r2HostedAssets=new Set(['assets/downloads/editing-skills.pdf','assets/downloads/classkind-overview-en.pdf','assets/downloads/classkind-overview-ko.pdf','assets/downloads/how-does-it-taste-complete.pdf','assets/downloads/dogica-font-pack.zip','assets/downloads/teacher-development-final.pdf',...Object.values(window.PORTFOLIO_ORIGINALS).flatMap(file=>file.relatedFiles?.map(record=>record.url)||[])]);
 for(const asset of assetPaths){if(!asset||asset.startsWith('https://')||asset==='assets/teacher-development-full.pdf'||r2HostedAssets.has(asset))continue;const [file,fragment]=asset.split('#');assert(fs.existsSync(path.join(root,file)),`Missing asset ${file}`);assert(fs.statSync(path.join(root,file)).size>0,`Empty asset ${file}`);if(fragment)assert(fs.readFileSync(path.join(root,file),'utf8').includes(`id="${fragment}"`),`Missing SVG symbol ${fragment}`);}
 for(const lang of ['en','ko']){
  if(document.documentElement.getAttribute('lang')!==lang)await byId('language-toggle').emit('click');
@@ -108,8 +108,8 @@ if(document.documentElement.getAttribute('lang')!=='en')await byId('language-tog
 await byId('empty-reset').emit('click');assert.equal(cards(),projects.length);history.replaceState(null,'','#work');
 assert(projects.every(p=>p.categories.every(category=>['training','curriculum','apps'].includes(category))));
 assert(projects.find(p=>p.id==='teacher-development').categories.includes('training'));
-assert.deepEqual([...projects.find(p=>p.id==='usa-camp-workbook').categories],['curriculum']);
-assert.equal(projects.filter(p=>p.audiences?.includes('young')).length,1);
+assert.deepEqual([...projects.find(p=>p.id==='classkind').categories],['apps']);
+assert.equal(projects.filter(p=>p.audiences?.includes('young')).length,0);
 for(const p of projects){
  const target=byId('project-link-'+p.id);document.activeElement=target;await grid.emit('click',{target});assert(byId('project-dialog').open);assert(location.hash.endsWith(p.id));assert(byId('project-detail').innerHTML.includes(p.title.replaceAll('&','&amp;')));
  assert.equal(byId('gallery-image').src,(p.opensOnBook?p.bookSlides:p.slides)[0][0]);assert(byId('previous-slide').disabled);

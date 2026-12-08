@@ -14,7 +14,7 @@ const { serve, openProject, chromium, devices } = require('./lib/harness.cjs');
 
 const EN_FILES = ['My role', 'Project brief', 'Design choices', 'What it includes'];
 const KO_FILES = ['담당 역할', '프로젝트 목표', '설계 의도', '구성'];
-const PROJECTS = ['reading-for-meaning', 'epik-music', 'teacher-development', 'usa-camp-workbook', 'korean-office-survival-guide'];
+const PROJECTS = ['reading-for-meaning', 'epik-music', 'teacher-development', 'classkind', 'korean-office-survival-guide'];
 
 const cabinet = page => page.evaluate(() => {
   const d = document.querySelector('#project-detail');
@@ -93,7 +93,7 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       await page.waitForSelector('.ed-next-button');
       n = await neighbors(page);
       assert.equal(n.next.hidden, true, 'last project: no Next');
-      assert.deepEqual(n.previous, { hidden: false, kicker: '← Previous · 04', title: 'USA Camp' });
+      assert.deepEqual(n.previous, { hidden: false, kicker: '← Previous · 04', title: 'ClassKind' });
       assert.equal(await footerSingle(page), true);
       await ctx.close();
 

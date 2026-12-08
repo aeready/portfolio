@@ -1,5 +1,5 @@
-@font-face{font-family:Portfolio Sans;src:url('assets/fonts/NotoSans-Korean-site--6d9a4609d49b.woff2') format('woff2');font-weight:400;unicode-range:U+AC00-D7AF;font-display:swap}
-@font-face{font-family:Portfolio Sans;src:url('assets/fonts/NotoSans-Korean-site-Bold--5bbcb1d3ff4c.woff2') format('woff2');font-weight:700;unicode-range:U+AC00-D7AF;font-display:swap}
+@font-face{font-family:Portfolio Sans;src:url('assets/fonts/NotoSans-Korean-site--1bc77895bf96.woff2') format('woff2');font-weight:400;unicode-range:U+AC00-D7AF;font-display:swap}
+@font-face{font-family:Portfolio Sans;src:url('assets/fonts/NotoSans-Korean-site-Bold--73600b6d3fe6.woff2') format('woff2');font-weight:700;unicode-range:U+AC00-D7AF;font-display:swap}
 @font-face{font-family:Portfolio Sans;src:url('assets/fonts/NotoSans-Latin-site--a5bfd251417a.woff2') format('woff2');font-weight:400;unicode-range:U+0000-02FF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2600-26FF,U+3000-303F;font-display:swap}
 @font-face{font-family:Portfolio Sans;src:url('assets/fonts/NotoSans-Latin-site-Bold--89434a12cb65.woff2') format('woff2');font-weight:700;unicode-range:U+0000-02FF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2600-26FF,U+3000-303F;font-display:swap}
 @font-face{font-family:Portfolio Display;src:url('assets/fonts/PlusJakartaSans-Latin--153fc85b7029.woff2') format('woff2');font-style:normal;font-weight:600 800;font-display:swap}
@@ -574,17 +574,6 @@ html[lang="ko"] .project-title{
 }
 .artifact-fixed.artifact-tertiary{transform:rotate(var(--extra-tilt))!important}
 .preview-open img{display:block;filter:grayscale(.2) sepia(.06)}
-[data-project-card="usa-camp-workbook"] .preview-papers{
- position:relative;
- display:block;
- aspect-ratio:1.15/1;
- overflow:hidden;
-}
-[data-project-card="usa-camp-workbook"] .artifact-fixed{
- z-index:1;
-}
-[data-project-card="usa-camp-workbook"] .artifact-fixed:not(.artifact-tertiary){right:var(--project-mat-padding)!important}
-[data-project-card="usa-camp-workbook"] .artifact-fixed.artifact-tertiary{left:var(--project-mat-padding)!important}
 .project-card:hover .preview-open img,.project-card:focus-within .preview-open img{filter:none}
 .project-card:hover .preview-open,.project-card:focus-within .preview-open{box-shadow:0 3px 8px #27534c26,0 16px 30px #203c351b}
 .preview-open:focus-visible{outline-offset:6px}

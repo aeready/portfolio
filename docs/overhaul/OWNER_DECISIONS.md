@@ -20,7 +20,8 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - **Stage layout (7 Dec, desktop, owner's brief): the work is on screen the moment a project opens. Slim title strip, one row of gallery tabs + controls, the work, thumbnails, and a dock of four folder tabs whose aubergine sheets rise over the work. "At a glance" is dropped on desktop (the Brief and Role sheets say the same). This replaces the 2×2 card bento on desktop; phones still stack the four cards.**
 - File cabinet: coloured cards, Korean spines upright, four cards on every project: My role, Project brief, Design choices, What it includes / 구성 (was "Evidence"; rename back when real outcomes are added). On desktop these four are the folder tabs above.
 - Foot: files card, then Previous / Next cards (name and cover; no wrap-around; no sticky bar on phones).
-- Booklets (USA Camp, Reading "Being a Bee", Music course guide): spreads on desktop, lime "The end!" / "끝!" facing the last page. USA pages 10 and 12 swapped in the gallery only.
+- 8 Dec 2026: USA Camp removed; ClassKind takes its slot (04), under the Apps filter.
+- Booklets (Reading "Being a Bee", Music course guide): spreads on desktop, lime "The end!" / "끝!" facing the last page.
 
 ## Background
 - Map of South Korea with job-coloured pins: Seoul = Compass, Seongnam = GIGE, Pyeongchang → Gangneung = teacher, Suwon = home (house, "SUWON (HOME!)"). Seoul and Seongnam deliberately pulled apart.

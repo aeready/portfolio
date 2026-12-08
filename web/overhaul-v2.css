@@ -407,11 +407,6 @@ dialog[open]::backdrop { animation: backdrop-enter 220ms ease-out both; }
 .artifact-main-frame .artifact-main { position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; transform: none !important; }
 .artifact-fixed { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; transform: none !important; grid-column: auto; }
 
-/* USA Camp: show a clear landscape workbook lead with two supporting pages beneath. */
-[data-project-card="usa-camp-workbook"] .artifact-arrangement { align-items: stretch; aspect-ratio: auto; }
-[data-project-card="usa-camp-workbook"] .artifact-main-frame { grid-row: auto; position: relative !important; left: auto !important; bottom: auto !important; width: auto !important; transform: none !important; z-index: auto; }
-[data-project-card="usa-camp-workbook"] .artifact-main-frame .artifact-main { position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; transform: none !important; }
-[data-project-card="usa-camp-workbook"] .artifact-fixed { position: relative !important; top: auto !important; right: auto !important; left: auto !important; width: 100% !important; transform: none !important; }
 
 /* Education and skills: clearer section titles and room for university names. */
 .qualifications { display: grid; grid-template-columns: minmax(0, 1fr); border-left: 0; }
