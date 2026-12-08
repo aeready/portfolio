@@ -466,6 +466,16 @@
   desktop.addEventListener?.('change', sync);
 })();
 
+/* On phones the career cards are a sideways strip: let a keyboard reach it too. */
+(() => {
+  'use strict';
+  const strip = document.querySelector('#background .timeline');
+  if (!strip || !window.ResizeObserver) return;
+  new ResizeObserver(() => {
+    if (strip.scrollWidth > strip.clientWidth + 1) strip.setAttribute('tabindex', '0'); else strip.removeAttribute('tabindex');
+  }).observe(strip);
+})();
+
 /* Phone card stack: a card sticks under the header, or, if it is taller than the screen,
    only once its last line has arrived. */
 (() => {

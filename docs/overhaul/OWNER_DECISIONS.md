@@ -44,3 +44,7 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - No tilt on project covers (replaces the 6 Dec ±1.5°).
 - No focus outlines on cards on touch screens.
 - Korean Office Survival Guide opens on the Chapter 1 preview.
+
+## Audit follow-up (8 Dec 2026)
+- Owner: ignore the résumé-PDF mismatch and the public-repo points for now; fix the rest.
+- Project card 03 is aubergine (proposed by Claude, included in "fix the rest").

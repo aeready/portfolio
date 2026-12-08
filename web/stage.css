@@ -195,7 +195,7 @@ html body #project-dialog .project-glance { display: none; }
 
   /* Thumbnails: a slim, swipeable strip. */
   html body #project-dialog .gallery-thumbnails { width: 100%; max-width: none; padding: 2px 0 4px !important; margin: 0; gap: 8px !important; }
-  html body #project-dialog .gallery-thumbnails button { height: 52px !important; width: auto; min-width: 0; flex: 0 0 auto; padding: 0 !important; }
+  html body #project-dialog .gallery-thumbnails button { height: 63px !important; width: auto; min-width: 0; flex: 0 0 auto; padding: 0 !important; }
   html body #project-dialog .gallery-thumbnails button img { height: 100%; width: auto; max-width: none; object-fit: cover; }
 
   /* The dock: four equal tabs along the bottom edge of the screen, short names, nothing to scroll. */
@@ -206,8 +206,8 @@ html body #project-dialog .project-glance { display: none; }
   .ed-cabinet.is-tabbed .ed-file-toggle { width: 100%; justify-content: center; align-items: center; padding: 0 4px; }
   .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-num { display: none; }
   .ed-cabinet.is-tabbed .ed-file-toggle .ed-file-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ed-cabinet.is-tabbed .ed-file-short { display: block; font: 700 1rem/1 var(--display); text-transform: uppercase; }
-  html[lang="ko"] .ed-cabinet.is-tabbed .ed-file-short { font: 700 .9375rem/1 var(--read); }
+  .ed-cabinet.is-tabbed .ed-file-short { display: block; font: 700 min(1rem, 4.4vw)/1 var(--display); text-transform: uppercase; }
+  html[lang="ko"] .ed-cabinet.is-tabbed .ed-file-short { font: 700 min(.9375rem, 4.2vw)/1 var(--read); }
   .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-short::after { content: " \00d7"; }   /* "tap again to put it away" */
 
   /* The sheet: a paper bottom sheet over the work. Fixed, so the dock's sideways scroll cannot clip it. */
@@ -232,4 +232,9 @@ html body #project-dialog .project-glance { display: none; }
 @media (max-width: 1000px) {
   /* Lime tape on the open tab, like the desktop one but smaller. */
   .ed-cabinet.is-tabbed .ed-file.is-active .ed-file-toggle::after { content: ""; position: absolute; top: -8px; right: -8px; width: 56px; height: 17px; background: url('assets/riso/lib/tape-lime--4435a0de6558.webp') center / contain no-repeat; pointer-events: none; }
+}
+
+/* A phone held sideways: slimmer tabs leave more room for the work. */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) {
+  html body #project-dialog { --st-dock-h: 44px; --st-tab-h: 36px; --st-tab-on-h: 40px; }
 }

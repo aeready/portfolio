@@ -4,6 +4,17 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 Dec 2026 (later): audit fixes
+
+- Korean view: the Adobe skill tile shows its name again.
+- Larger phone text: the hero name stays whole on one line; project-page tab labels stay inside their tabs.
+- Phone held sideways: the whole page of work fits above slimmer tabs; shorter hero collage.
+- Phone thumbnails are wider (about 44 px) to tap.
+- Screen readers and keyboards: language button name starts with its visible word; the career strip can be reached by keyboard.
+- Project card 03 is aubergine, so the phone stacking is easier to see.
+- Upload: `web/index.html`, `web/site.css`, the new `web/site--*.js`.
+- Undo: revert this commit.
+
 ## 8 December 2026 (afternoon): phone card stack, Chapter 1 first, phone fixes
 
 - **Phones:** each project card slides up and over the one before, and grows in as it arrives. Cards fill the screen height.

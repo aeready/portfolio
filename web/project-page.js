@@ -124,7 +124,10 @@
       return r && r.height && r.top > box.top + 40 ? r.bottom - box.bottom : 0;
     }));
     const dockH = document.querySelector('#project-dialog .ed-cabinet.is-tabbed') ? (isDesktop ? STAGE_DOCK_PX : STAGE_DOCK_PHONE_PX) : 0;
-    const cap = Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - (isDesktop ? 0 : STAGE_PHONE_EXTRA_GAP_PX) - under - dockH);
+    // A phone held sideways is too short to hold everything: the whole page of work fits above the tabs, controls follow below.
+    const sideways = !isDesktop && window.innerWidth > window.innerHeight && window.innerHeight < 520;
+    const cap = sideways ? window.innerHeight - stageTop - (document.querySelector('#project-dialog .ed-cabinet.is-tabbed .ed-file-toggle')?.offsetHeight || dockH) - 14
+      : Math.max(STAGE_MIN_HEIGHT_PX, window.innerHeight - stageTop - STAGE_BOTTOM_GAP_PX - (isDesktop ? 0 : STAGE_PHONE_EXTRA_GAP_PX) - under - dockH);
     const spread = isDesktop && tallest > PORTRAIT_RATIO;
     const h = Math.min(cap, STAGE_MAX_HEIGHT_PX, stage.getBoundingClientRect().width * tallest / (spread ? 2 : 1));
     if (h > 0) stage.style.setProperty('--stage-h', `${Math.round(h)}px`);

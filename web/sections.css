@@ -111,7 +111,7 @@
 .hero-art picture { display: contents; }
 .hero-art .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 32%; }
 @media (max-width: 760px) { .hero-art { height: auto; aspect-ratio: 4 / 2.4; } }
-#home .hero-name { position: relative; z-index: 2; margin: -.46em var(--gutter) 0; font: 700 clamp(3.25rem, 15.5vw, 8rem)/1 var(--display); letter-spacing: -.015em; text-transform: uppercase; white-space: nowrap; animation: hero-feed 640ms cubic-bezier(.2, .8, .2, 1) 120ms both; }
+#home .hero-name { position: relative; z-index: 2; margin: -.46em var(--gutter) 0; font: 700 min(15.5vw, 8rem)/1 var(--display); letter-spacing: -.015em; text-transform: uppercase; white-space: nowrap; animation: hero-feed 640ms cubic-bezier(.2, .8, .2, 1) 120ms both; }
 html[lang="ko"] #home .hero-name { font-family: 'Zine Condensed', 'Portfolio Display', Impact, sans-serif; }
 .hero-name span { background: var(--ink); color: var(--acid); padding: .02em .12em .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px var(--gutter) 0; min-width: 0; animation: hero-rise 560ms cubic-bezier(.2, .8, .2, 1) 220ms both; }
@@ -203,3 +203,6 @@ html body #project-grid > article.project-card.project-card.is-returning > :is(.
   html body #project-dialog .gallery-thumbnails { scrollbar-width: none; }
   html body #project-dialog .gallery-thumbnails::-webkit-scrollbar { display: none; }
 }
+
+/* A phone held sideways: a shorter collage, so the name is on the first screen. */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) { .hero-art { aspect-ratio: auto; height: 38svh; } }

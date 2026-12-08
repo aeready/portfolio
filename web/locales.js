@@ -118,7 +118,7 @@ window.PORTFOLIO_LOCALES = {
     "ui": {
       "siteTitle": "Anna Ready — Education Portfolio",
       "description": "Anna Ready designs teacher training, learning materials, curriculum and education tools for Korean and international contexts.",
-      "languageLabel": "Switch website to Korean",
+      "languageLabel": "한국어: switch website to Korean",
       "languageButton": "한국어",
       "resultOne": "1 project",
       "resultMany": "{count} projects",
@@ -329,7 +329,7 @@ window.PORTFOLIO_LOCALES = {
     "ui": {
       "siteTitle": "Anna Ready — 교육 포트폴리오",
       "description": "한국과 국제 교육 맥락을 위한 교사 연수, 학습 자료, 교육과정과 교육 도구를 설계합니다.",
-      "languageLabel": "웹사이트를 영어로 전환",
+      "languageLabel": "English: 웹사이트를 영어로 전환",
       "languageButton": "English",
       "resultOne": "프로젝트 1개",
       "resultMany": "프로젝트 {count}개",
