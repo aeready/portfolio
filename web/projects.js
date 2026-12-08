@@ -1023,6 +1023,11 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "documents": [
       [
+        "assets/downloads/classkind-2-1-0.zip",
+        "ClassKind app (for computers)",
+        "ZIP"
+      ],
+      [
         "assets/downloads/classkind-overview-en.pdf",
         "ClassKind overview (English)",
         "PDF"
@@ -1033,7 +1038,7 @@ window.PORTFOLIO_PROJECTS = [
         "PDF"
       ]
     ],
-    "materialsNote": "Screens show version 2.1.0 with fictional students. The brand sheets are AI-assisted.",
+    "materialsNote": "The app is version 2.1.0, free under the MIT licence: unzip and open ClassKind.html on a computer. Screens use fictional students; the brand sheets are AI-assisted.",
     "source": "Screens from ClassKind 2.1.0 with the built-in sample class.",
     "original": "classkind",
     "originalFormat": "pdf",
@@ -1112,6 +1117,10 @@ window.PORTFOLIO_PROJECTS = [
       ],
       "documents": [
         [
+          "ClassKind 앱 (컴퓨터용)",
+          "ZIP"
+        ],
+        [
           "ClassKind 개요 (영어)",
           "PDF"
         ],
@@ -1120,7 +1129,7 @@ window.PORTFOLIO_PROJECTS = [
           "PDF"
         ]
       ],
-      "materialsNote": "화면은 가상의 학생을 사용한 2.1.0 버전입니다. 브랜드 시트는 AI를 활용해 만들었습니다.",
+      "materialsNote": "앱은 2.1.0 버전이며 MIT 라이선스로 무료입니다. 컴퓨터에서 압축을 풀고 ClassKind.html을 여세요. 화면의 학생은 가상이며 브랜드 시트는 AI를 활용해 만들었습니다.",
       "source": "ClassKind 2.1.0의 샘플 학급 화면입니다.",
       "displayTitle": "ClassKind",
       "displayLabel": "교실 앱"

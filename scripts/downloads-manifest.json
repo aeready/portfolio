@@ -38,5 +38,9 @@
   "assets/downloads/classkind-overview-ko.pdf": {
     "bytes": 636333,
     "sha256": "502de6883aad567d7bce6f497f9addab60480d5e2a84bced3b87264fb5dcbfd2"
+  },
+  "assets/downloads/classkind-2-1-0.zip": {
+    "bytes": 552790,
+    "sha256": "309ef2998a623bdeb375cd236462559bc7b967f5b4b9fb0ad447e87c8ed53eb3"
   }
 }

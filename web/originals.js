@@ -45,6 +45,11 @@ window.PORTFOLIO_ORIGINALS = {
     "bytes": 0,
     "relatedFiles": [
       {
+        "url": "assets/downloads/classkind-2-1-0.zip",
+        "bytes": 552790,
+        "sha256": "309ef2998a623bdeb375cd236462559bc7b967f5b4b9fb0ad447e87c8ed53eb3"
+      },
+      {
         "url": "assets/downloads/classkind-overview-en.pdf",
         "bytes": 148114,
         "sha256": "3bb553d3d60de881b8e9f212b1c7567251199e54e894d2d055f2af67eab72793"

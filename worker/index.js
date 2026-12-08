@@ -11,7 +11,7 @@ const immutableAsset=path=>/^\/assets\/.+--[a-f0-9]{12}\.(?:svg|png|jpe?g|webp|a
 const siteContentType=key=>{
  if(!key.startsWith('site/'))return null;
  const extension=key.slice(key.lastIndexOf('.')+1).toLowerCase();
- return {html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',apkg:'application/zip',avif:'image/avif',ico:'image/x-icon',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',pdf:'application/pdf',txt:'text/plain; charset=utf-8',xml:'application/xml; charset=utf-8',json:'application/json; charset=utf-8'}[extension]||null;
+ return {html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',apkg:'application/zip',zip:'application/zip',avif:'image/avif',ico:'image/x-icon',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',pdf:'application/pdf',txt:'text/plain; charset=utf-8',xml:'application/xml; charset=utf-8',json:'application/json; charset=utf-8'}[extension]||null;
 };
 function getVideoRange(header, size) {
  const match = /^bytes=(\d*)-(\d*)$/.exec(header);
