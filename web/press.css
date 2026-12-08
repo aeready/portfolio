@@ -809,15 +809,15 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 }
 /* Mirror on bands whose work sits on the right (desktop). */
 @media (min-width: 1001px) {
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)) .artifact-main-frame { margin-left: auto !important; rotate: 1deg; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)) .artifact-fixed { right: auto !important; left: 0 !important; rotate: -4deg; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)) .artifact-fixed.artifact-tertiary { left: 9% !important; rotate: 5deg; }
+  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)) .artifact-main-frame { margin-left: auto !important; }
+  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)) .artifact-fixed { right: auto !important; left: 0 !important; }
+  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)) .artifact-fixed.artifact-tertiary { left: 9% !important; }
   .project-collection > .project-card:nth-child(7n+6) .artifact-arrangement { rotate: none !important; }
 }
 /* Fan open on hover / focus (desktop). */
 @media (hover: hover) {
   .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-arrangement { transform: none !important; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-main-frame { translate: 3% -3%; rotate: 2.5deg; }
+  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-main-frame { translate: 3% -3%; }
 }
 /* Phones and tablets: the pile fans as it scrolls in. */
 @supports (animation-timeline: view()) {
@@ -1162,15 +1162,15 @@ html { overflow-x: clip; }
 .project-collection > .project-card:nth-child(7n+6) .artifact-arrangement { rotate: none !important; }
 /* The pile: square, ordered. The top print sits straight; the two behind
    it are set at a fixed ±2°, the same on every band (a system, not noise). */
-.project-collection > .project-card.project-card.is-big .artifact-main-frame { rotate: 0deg !important; } /* small covers tilt (owner, 6 Dec 2026) */
-.project-collection > .project-card.project-card .artifact-fixed { rotate: 2deg !important; }
-.project-collection > .project-card.project-card .artifact-fixed.artifact-tertiary { rotate: -2deg !important; }
+.project-collection > .project-card.project-card.is-big .artifact-main-frame { }
+.project-collection > .project-card.project-card .artifact-fixed { }
+.project-collection > .project-card.project-card .artifact-fixed.artifact-tertiary { }
 @media (hover: hover) {
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-main-frame { translate: 0 -8px !important; rotate: 0deg !important; }
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-fixed { translate: 6% -4% !important; rotate: 3.5deg !important; }
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-fixed.artifact-tertiary { translate: -4% 6% !important; rotate: -3.5deg !important; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-fixed { translate: -6% -4% !important; rotate: -3.5deg !important; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-fixed.artifact-tertiary { translate: 4% 6% !important; rotate: 3.5deg !important; }
+  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-main-frame { translate: 0 -8px !important; }
+  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-fixed { translate: 6% -4% !important; }
+  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-fixed.artifact-tertiary { translate: -4% 6% !important; }
+  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-fixed { translate: -6% -4% !important; }
+  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-fixed.artifact-tertiary { translate: 4% 6% !important; }
 }
 
 /* 2. The choreography. */

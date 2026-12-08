@@ -2,7 +2,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "reading-for-meaning",
     "original": "reading-for-meaning",
-    "number": "01",
+    "number": "04",
     "title": "Reading for Meaning",
     "label": "Teacher training · Reading",
     "categories": [
@@ -941,7 +941,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "classkind",
-    "number": "04",
+    "number": "01",
     "title": "ClassKind",
     "label": "Education tool · Classroom seating",
     "categories": [

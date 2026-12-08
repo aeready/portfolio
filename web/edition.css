@@ -768,19 +768,19 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
   }
   .project-collection > .project-card.project-card[data-tone] .artifact-main-frame {
     grid-column: 1 !important; grid-row: 1 / 3 !important; justify-self: end; margin: 0 !important;
-    width: min(100%, calc(min(44vh, 420px) * var(--arn, 1.78))) !important; rotate: -1deg; z-index: 2;
+    width: min(100%, calc(min(44vh, 420px) * var(--arn, 1.78))) !important; z-index: 2;
   }
   .project-collection > .project-card.project-card[data-tone] .artifact-fixed,
   .project-collection > .project-card.project-card[data-tone] .artifact-fixed.artifact-tertiary {
     position: relative !important; inset: auto !important; grid-column: 2 !important; width: 118% !important; margin: 0 0 0 -18% !important;
     z-index: 1; align-self: end; rotate: 3deg;
   }
-  .project-collection > .project-card.project-card[data-tone] .artifact-fixed.artifact-tertiary { grid-row: 2 !important; align-self: start; rotate: -2.5deg; margin-left: -10% !important; }
+  .project-collection > .project-card.project-card[data-tone] .artifact-fixed.artifact-tertiary { grid-row: 2 !important; align-self: start; margin-left: -10% !important; }
   .project-collection > .project-card.project-card[data-tone] .artifact-fixed:not(.artifact-tertiary) { grid-row: 1 !important; }
   /* Even bands: cover on the right, samples on the left. */
-  .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-main-frame { grid-column: 2 !important; justify-self: start; rotate: 1deg; }
-  .project-collection > .project-card.project-card[data-tone]:nth-child(even) :is(.artifact-fixed, .artifact-fixed.artifact-tertiary) { grid-column: 1 !important; margin: 0 -18% 0 0 !important; rotate: -3deg; }
-  .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-fixed.artifact-tertiary { margin-right: -10% !important; rotate: 2.5deg; }
+  .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-main-frame { grid-column: 2 !important; justify-self: start; }
+  .project-collection > .project-card.project-card[data-tone]:nth-child(even) :is(.artifact-fixed, .artifact-fixed.artifact-tertiary) { grid-column: 1 !important; margin: 0 -18% 0 0 !important; }
+  .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-fixed.artifact-tertiary { margin-right: -10% !important; }
   /* Hover: the samples slide out a little further. */
   .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) :is(.artifact-main-frame, .artifact-fixed) { translate: none !important; }
   .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) .artifact-fixed { translate: 8% 0 !important; }
@@ -1075,8 +1075,8 @@ html[lang="ko"] .work-map .map-label { font: 700 16px/1 var(--read) !important; 
    pile fans in. */
 @media (min-width: 1001px) and (hover: hover) {
   .project-collection > .project-card.project-card[data-tone] .artifact-main-frame { transition: translate 480ms var(--ease-press), rotate 480ms var(--ease-press), box-shadow 480ms var(--ease-press) !important; }
-  .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) .artifact-main-frame { translate: -2% -10px !important; rotate: -2deg !important; }
-  .project-collection > .project-card.project-card[data-tone]:nth-child(even):is(:hover, :focus-visible) .artifact-main-frame { translate: 2% -10px !important; rotate: 2deg !important; }
+  .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) .artifact-main-frame { translate: -2% -10px !important; }
+  .project-collection > .project-card.project-card[data-tone]:nth-child(even):is(:hover, :focus-visible) .artifact-main-frame { translate: 2% -10px !important; }
 }
 @supports (animation-timeline: view()) {
   @media (hover: none) {

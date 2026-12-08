@@ -14,7 +14,7 @@ const { serve, openProject, chromium, devices } = require('./lib/harness.cjs');
 
 const EN_FILES = ['My role', 'Project brief', 'Design choices', 'What it includes'];
 const KO_FILES = ['담당 역할', '프로젝트 목표', '설계 의도', '구성'];
-const PROJECTS = ['reading-for-meaning', 'epik-music', 'teacher-development', 'classkind', 'korean-office-survival-guide'];
+const PROJECTS = ['classkind', 'epik-music', 'teacher-development', 'reading-for-meaning', 'korean-office-survival-guide'];
 
 const cabinet = page => page.evaluate(() => {
   const d = document.querySelector('#project-detail');
@@ -72,7 +72,7 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
     // 2. Previous / Next, running foot.
     {
       const ctx = await desktop();
-      let page = await openProject(ctx, base, 'reading-for-meaning', errors);
+      let page = await openProject(ctx, base, 'classkind', errors);
       await page.waitForSelector('.ed-next-button');
       let n = await neighbors(page);
       assert.equal(n.previous.hidden, true, 'first project: no Previous');
@@ -83,7 +83,7 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       page = await openProject(ctx, base, 'epik-music', errors);
       await page.waitForSelector('.ed-next-button');
       n = await neighbors(page);
-      assert.deepEqual(n.previous, { hidden: false, kicker: '← Previous · 01', title: 'Reading for Meaning' });
+      assert.deepEqual(n.previous, { hidden: false, kicker: '← Previous · 01', title: 'ClassKind' });
       assert.deepEqual(n.next, { hidden: false, kicker: 'Next · 03', title: 'Beyond Teacher Induction' });
       assert.equal(await footerSingle(page), false);
       assert.deepEqual(await folio(page), { hidden: false, parts: ['Anna Ready · Portfolio', '02 · Music in English Classes'] });
@@ -93,7 +93,7 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       await page.waitForSelector('.ed-next-button');
       n = await neighbors(page);
       assert.equal(n.next.hidden, true, 'last project: no Next');
-      assert.deepEqual(n.previous, { hidden: false, kicker: '← Previous · 04', title: 'ClassKind' });
+      assert.deepEqual(n.previous, { hidden: false, kicker: '← Previous · 04', title: 'Reading for Meaning' });
       assert.equal(await footerSingle(page), true);
       await ctx.close();
 

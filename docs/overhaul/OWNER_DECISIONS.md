@@ -3,7 +3,7 @@
 Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 2026.
 
 ## Site-wide (17 Nov)
-- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges and the small project covers (±1.5°, 6 Dec). No text shadow on the hero name (8 Dec). On scroll, blocks only fade in: no moving titles or lines (8 Dec); hover and tap springs stay.
+- No purple outlines, no hard offset shadows, nothing tilted except NOW / IN PROGRESS badges (project covers are straight, including on hover: owner, 8 Dec). No text shadow on the hero name (8 Dec). On scroll, blocks only fade in: no moving titles or lines (8 Dec); hover and tap springs stay.
 - Riso (7 Dec, owner: "too much"): none on the project cards, Skills or Contact; only the halftone behind PROJECTS, the hero artwork and the stage pieces (ribbon, stamp, tape, arrow) remain. Keep the dotted frames and cloudy texture. Two inks only; fine riso pieces only; Noto Sans body; motion for everyone: the owner removed reduced-motion support on 7 Dec 2026 ("i want motion and fluidity and fun"); the site no longer reads the visitor's setting. Springs and bounce are welcome.
 - Monospace only for tiny index labels (FORMAT/AUDIENCE moved to sans sentence case, 6 Dec). No special cursor. No "fonts and inks" colophon. Tagline ribbon and folio bar removed.
 - Fonts: "Zine Condensed" = Open Sans Condensed Bold, "Zine Mono" = Noto Sans Mono. Favicon = AR outlines in that face (`favicon-ar-v3.svg` + PNGs).
@@ -14,13 +14,13 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - Project pages open on the work. Title in the top bar (desktop) or one small line (phones); gallery switch below the work; no title band, visible captions, ribbon or dock arrow; phone tabs are four short names that all fit.
 
 ## Projects
-- Order: Reading for Meaning, Music in English Classes, Clearer Global Communication, then the rest.
+- Order (8 Dec 2026): ClassKind (big), Music in English Classes, Beyond Teacher Induction, Reading for Meaning, Korean Office Survival Guide (big).
 - Bands: colours cycle lime → aubergine → cream by position as shown (also when filtered), via `data-tone`. One layout for all (work one side, text the other, alternating); bands size to content with View visible; cover plus the two other samples all fully visible.
 - Project pages: gallery and controls visible together (desktop, 22 Nov: compact title strip, work centred on paper, one control bar under it; phones: one-row top bar, compact strip). No Close button (Back only). Click the image to zoom.
 - **Stage layout (7 Dec, desktop, owner's brief): the work is on screen the moment a project opens. Slim title strip, one row of gallery tabs + controls, the work, thumbnails, and a dock of four folder tabs whose aubergine sheets rise over the work. "At a glance" is dropped on desktop (the Brief and Role sheets say the same). This replaces the 2×2 card bento on desktop; phones still stack the four cards.**
 - File cabinet: coloured cards, Korean spines upright, four cards on every project: My role, Project brief, Design choices, What it includes / 구성 (was "Evidence"; rename back when real outcomes are added). On desktop these four are the folder tabs above.
 - Foot: files card, then Previous / Next cards (name and cover; no wrap-around; no sticky bar on phones).
-- 8 Dec 2026: USA Camp removed; ClassKind takes its slot (04), under the Apps filter.
+- 8 Dec 2026: USA Camp removed; ClassKind replaces it, under the Apps filter, as the big first card (Reading for Meaning moved to 04).
 - Booklets (Reading "Being a Bee", Music course guide): spreads on desktop, lime "The end!" / "끝!" facing the last page.
 
 ## Background

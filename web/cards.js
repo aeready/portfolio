@@ -8,11 +8,11 @@
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const projectTitleMarkup = value => escape(value)
     .replace(/12-period/g, '<span class="nowrap">12-period</span>');
-  const FEATURED = ['reading-for-meaning', 'epik-music', 'korean-office-survival-guide'];
-  // Bento layout: two big cards lead two groups — Reading for Meaning (aubergine), Office guide (lime); the rest cream.
+  const FEATURED = ['classkind', 'epik-music', 'korean-office-survival-guide'];
+  // Bento layout: two big cards lead two groups — ClassKind (aubergine), Office guide (lime); the rest cream.
   const TONES = ['ink', 'cream', 'ink', 'cream', 'lime'];
   // Display order of the projects (data order in projects.js is not the page order).
-  const ORDER = ['reading-for-meaning', 'epik-music', 'teacher-development', 'classkind', 'korean-office-survival-guide'];
+  const ORDER = ['classkind', 'epik-music', 'teacher-development', 'reading-for-meaning', 'korean-office-survival-guide'];
   const BIG = [0, 4]; // 1 big, 3 small, 1 big
   function previewImage(variants, src, sizes, eager = false, pending = true) {
     const cls = pending ? 'preview-image image-pending' : 'preview-image';
