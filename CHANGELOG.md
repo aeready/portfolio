@@ -10,7 +10,7 @@ Each entry: what changed, the rule it serves, how to undo it. Nothing here is li
 - **Hero.** Desktop: name stacked beside the whole collage; phones: name on one line as before. Shorter intro (English and Korean), buttons under it (above it on phones), numbers in one row, the "Now" box removed.
 - **Tidy-up.** No purple outline or lime offset shadow on project covers; no borders on phone tool tiles; Contact button text centred, LinkedIn mark beside its word; the three small projects line up; USA Camp shows three pages side by side; the halftone behind PROJECTS moved off the letters; air above the Skills card.
 - **Under the hood.** The old hero rules in five sheets are deleted; the hero is styled in one place (`sections.css`). About 165 `!important` marks removed net.
-- **Files to upload:** `site.css`, `index.html`, `locales.js`, `projects.js`, `originals.js`, `preview-assets.js`, `site--6f2b1bf4d9fc.js` (delete older `site--*.js`), plus the new deck PDF from the entry below; publish the Worker.
+- **Files to upload:** `site.css`, `index.html`, `locales.js`, `projects.js`, `originals.js`, `preview-assets.js`, `site--6f2b1bf4d9fc.js` (delete older `site--*.js`), plus `assets/previews/book-and-cards-480--1ae1229180dc.webp` and `-960--dcd2a05ba567.webp` and the new deck PDF from the entry below; publish the Worker.
 - **Undo:** revert this commit.
 
 ## 8 Dec 2026 — Calmer scrolling, no hero shadow, tool tiles still on phones, Chapter 1 as spreads (owner's request)
