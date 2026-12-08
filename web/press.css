@@ -826,8 +826,8 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 /* Phones and tablets: the pile fans as it scrolls in. */
 @supports (animation-timeline: view()) {
   @media (hover: none) {
-    .project-collection > .project-card.project-card .artifact-fixed { animation: fan-2 linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
-    .project-collection > .project-card.project-card .artifact-fixed.artifact-tertiary { animation-name: fan-3; }
+    .project-collection > .project-card.is-big .artifact-fixed { animation: fan-2 linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+    .project-collection > .project-card.is-big .artifact-fixed.artifact-tertiary { animation-name: fan-3; }
     @keyframes fan-2 { from { translate: -30% 4%; rotate: 0deg; } to { translate: 0 0; rotate: 4deg; } }
     @keyframes fan-3 { from { translate: -40% -6%; rotate: 0deg; } to { translate: 0 0; rotate: -5deg; } }
   }
@@ -1282,10 +1282,6 @@ html { overflow-x: clip; }
   .project-collection > .project-card:nth-child(n+2):nth-child(-n+5) .artifact-arrangement { margin-top: auto; }
 }
 
-/* Phones deliberately keep the original one-band rhythm, including slot 06. */
-@media (max-width: 1000px) {
-  .project-collection { display: block !important; }
-}
 
 /* ==========================================================================
    Fourth pass (17 Nov 2026)
@@ -1402,11 +1398,13 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card.project-card {
     grid-column: span 4 !important; grid-row: auto;
     display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr;
-    grid-template-areas: 'head' 'media' 'copy' !important; align-content: stretch !important; gap: 18px !important;
-    min-height: 0 !important; margin: 0 !important; padding: 28px !important;
-    border: 0 !important; box-shadow: none !important; clip-path: none !important; background: var(--band) !important;
+    grid-template-areas: 'head' 'media' 'copy' !important; gap: 18px !important;
+    margin: 0 !important; padding: 28px !important;
+    border: 0 !important; box-shadow: var(--stack-shadow, none) !important; clip-path: none !important; background: var(--band) !important;
     overflow: hidden !important; isolation: isolate !important;
   }
+  /* Phones stack these cards, one over the next (sections.css), so these two are for wider screens. */
+  @media (min-width: 761px) { html body #project-grid > article.project-card.project-card { min-height: 0 !important; align-content: stretch !important; } }
   html body #project-grid > article.project-card.project-card.is-big {
     grid-column: 1 / -1 !important; grid-template-columns: var(--big-cols, minmax(0, 1.1fr) minmax(0, 1fr)) !important;
     grid-template-rows: auto 1fr !important; grid-template-areas: var(--big-areas, 'media head' 'media copy') !important; column-gap: 32px !important; padding: 32px !important;
@@ -1431,7 +1429,6 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::before,
   html body #project-grid > article.project-card :is(.artifact-arrangement, .artifact-main-frame)::after { content: none !important; display: none !important; }
   html body #project-grid > article[data-project-card="usa-camp-workbook"] .preview-papers { display: none !important; }
-  html body #project-grid > article[data-project-card="usa-camp-workbook"] .artifact-arrangement { background: var(--paper) url("assets/previews/usa-camp-booklet-01-960--0ee2933b9ab6.webp") center / contain no-repeat !important; }
   html body #project-grid > article.project-card .project-copy { grid-area: copy !important; position: static !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 14px !important; }
   html body #project-grid > article.project-card .project-copy > p { display: block !important; margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; max-width: 46ch !important; }
   html body #project-grid > article.project-card .project-copy .wall-label { display: none !important; }

@@ -465,3 +465,21 @@
   sync();
   desktop.addEventListener?.('change', sync);
 })();
+
+/* Phone card stack: a card sticks under the header, or, if it is taller than the screen,
+   only once its last line has arrived. */
+(() => {
+  'use strict';
+  const grid = document.querySelector('#project-grid');
+  if (!grid || !window.ResizeObserver || !window.MutationObserver) return;
+  const place = () => {
+    const header = document.querySelector('.site-header')?.offsetHeight || 0;
+    grid.querySelectorAll(':scope > article.project-card').forEach(card =>
+      card.style.setProperty('--stick-top', `${Math.min(header, window.innerHeight - card.offsetHeight)}px`));
+  };
+  const sizes = new ResizeObserver(place);
+  const watch = () => { sizes.disconnect(); grid.querySelectorAll(':scope > article.project-card').forEach(card => sizes.observe(card)); };
+  new MutationObserver(watch).observe(grid, {childList: true});
+  window.addEventListener('resize', place, {passive: true});
+  watch();
+})();

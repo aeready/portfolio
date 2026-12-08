@@ -171,3 +171,35 @@ html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-paper
 html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers > .artifact-tertiary { grid-area: 1 / 3 !important; }
 /* Skills: air between the heading's rule and the card. */
 @media (min-width: 1001px) { #background #skills-heading.skills-heading { margin-bottom: 20px !important; } }
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers .artifact-main-frame :is(.preview-open, img) { object-fit: contain; background: none; }
+html body #project-grid > #explore-usa-camp-workbook:not(.is-big) .preview-papers > .artifact-main-frame { background: none; }
+
+/* Touch screens: returning from a project must not draw keyboard focus rings round the card (owner, 8 Dec). */
+@media (hover: none) {
+  html body #project-grid > article.project-card:has(:focus-visible),
+  html body #project-grid > article.project-card:has(:focus-visible) :is(.artifact-arrangement, .project-action),
+  html body #project-grid > article.project-card a:focus-visible { outline: 0; }
+}
+
+/* ===== Phones: each project slides up and over the one before (owner, 8 Dec) =====
+   --stick-top comes from home-motion.js, so a card taller than the screen is read to its end first. */
+@media (max-width: 760px) {
+  html body #project-grid.project-collection { display: flex !important; flex-direction: column; }
+  html body #project-grid > article.project-card.project-card { position: sticky; top: var(--stick-top, var(--header-h, 72px)); min-height: calc(100svh - var(--header-h, 58px)); grid-template-rows: auto auto auto; align-content: center; --stack-shadow: 0 -10px 26px rgb(55 36 60 / .18); }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 760px) {
+    #project-grid > article.project-card { animation: card-glide linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes card-glide { from { scale: .94; } }
+  }
+}
+
+/* Coming back from a project, the stamp and sweep float over the card instead of stretching it. */
+html body #project-grid > article.project-card.project-card.is-returning > :is(.return-stamp, .return-sweep) { position: absolute; }
+/* Phone project page: the title wears the same grain as the gallery under it (no seam), and the thumbnail strip has no scrollbar. */
+@media (max-width: 1000px) {
+  html body #project-dialog .detail-head.detail-head { margin-bottom: -1px; }
+  html body #project-dialog .detail-head.detail-head::before { background-image: url('assets/riso/grain-paper--a248cb0ef8c4.webp'), url('assets/riso/mottle-light--8bdc971fc779.webp'); }
+  html body #project-dialog .gallery-thumbnails { scrollbar-width: none; }
+  html body #project-dialog .gallery-thumbnails::-webkit-scrollbar { display: none; }
+}

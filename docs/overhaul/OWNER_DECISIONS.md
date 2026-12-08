@@ -37,3 +37,10 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - Project labels are short plain phrases (no chips). Phones: one full-width card per row, cover whole on top; desktop keeps the bento.
 - Phones: hero hides the 250+/30+ figures and "Now" line (they repeat the career cards); career cards are a swipe row that lights map pins.
 - Logos and seals stay in original colours (hard no on recolouring). LinkedIn mark back to original colours.
+
+## Phone cards and office guide (8 Dec 2026, afternoon)
+
+- Phones: project cards stack, each sliding up and over the one before.
+- No tilt on project covers (replaces the 6 Dec ±1.5°).
+- No focus outlines on cards on touch screens.
+- Korean Office Survival Guide opens on the Chapter 1 preview.

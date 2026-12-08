@@ -4,6 +4,14 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 December 2026 (afternoon): phone card stack, Chapter 1 first, phone fixes
+
+- **Phones:** each project card slides up and over the one before, and grows in as it arrives. Cards fill the screen height.
+- **Office guide** opens on "Read Chapter 1" (its tab is first). `opensOnBook` in `projects.js`.
+- **Fixed on phones:** focus outlines round a card after going Back; the ghost cover behind the USA Camp pages; tilted small covers (tilt removed at every width); the return stamp stretching the card; the seam under a project's title; the scrollbar under thumbnails.
+- **Upload:** `web/index.html`, `web/site.css`, the new `web/site--*.js` (delete `site--6f2b1bf4d9fc.js`).
+- **Undo:** revert this commit.
+
 ## 8 Dec 2026 — Work-first project pages, new hero, tidy-up (owner approved from mockups)
 - **Project pages, desktop.** The title moved into the top bar (number + name). The work is first, then the gallery switch and controls, then thumbnails, then the four tabs. The title strip, its description, the cut-off captions (still read by screen readers), the bookmark ribbon and the corner halftone are gone.
 - **Project pages, phones.** Small title, work, controls, thumbnails, then the gallery switch. Four equal tabs with short names (Role, Brief, Design, Includes) replace the sideways-scrolling row and its arrow. "Training presentation" no longer runs into its count.

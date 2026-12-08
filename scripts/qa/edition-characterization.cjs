@@ -166,6 +166,8 @@ const focusClass = page => page.evaluate(() => document.activeElement?.id || doc
       const ctx = await desktop();
       const page = await openProject(ctx, base, 'korean-office-survival-guide', errors);
       await page.waitForSelector('.ed-sheet-open');
+      await page.click('[data-gallery="slides"]'); // the project opens on Chapter 1 (8 Dec); this part is about the video tab
+      await page.waitForFunction(() => document.querySelector('.ed-sheet-open .ed-sheet-label')?.textContent === 'All previews');
       assert.equal(await page.textContent('.ed-sheet-open .ed-sheet-label'), 'All previews', 'video tab uses "All previews"');
       await page.waitForFunction(() => !document.documentElement.classList.contains('vt-open')); // the open animation is over
       // The video stays inside its stage and never covers the controls (TECH-DEBT #18, fixed). The controls sit under the

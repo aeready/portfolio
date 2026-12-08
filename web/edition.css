@@ -1080,7 +1080,7 @@ html[lang="ko"] .work-map .map-label { font: 700 16px/1 var(--read) !important; 
 }
 @supports (animation-timeline: view()) {
   @media (hover: none) {
-    .project-collection > .project-card.project-card .artifact-main-frame { animation: fan-1 linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .project-collection > .project-card.is-big .artifact-main-frame { animation: fan-1 linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
     @keyframes fan-1 { from { translate: 0 8%; rotate: -2deg; scale: .94; } to { translate: 0 0; rotate: 0deg; scale: 1; } }
   }
 }
@@ -1340,7 +1340,7 @@ html body #project-dialog #gallery-image { border-width: 0 !important; }
    Undo: delete this block. */
 /* 1–2. Project bands size to their content (no forced full-screen height),
    which also removes the empty strip before Background. */
-html body .project-collection > .project-card.project-card { min-height: 0 !important; padding-block: clamp(56px, 7vw, 104px) !important; }
+html body .project-collection > .project-card.project-card { padding-block: clamp(56px, 7vw, 104px) !important; }
 #background { padding-top: clamp(56px, 6vw, 88px) !important; }
 
 /* 3. One space before every arrow. */
@@ -2448,8 +2448,6 @@ html body #background .tools-grid .tool-description { font-size: .875rem; line-h
    so on phones they are left to those cards and the first project arrives a screen sooner. */
 
 /* Small project covers sit like pinned paper: alternate slight tilts (owner approved, 6 Dec 2026). */
-#project-grid > article.project-card:not(.is-big) .artifact-main-frame { rotate: -1.5deg; }
-#project-grid > article.project-card:not(.is-big):nth-of-type(odd) .artifact-main-frame { rotate: 1.5deg; }
 
 /* ===== Riso layer back on desktop (owner, 6 Dec 2026: "we used to have them") =====
    7 Dec 2026 (owner: "too much"): the pieces on the project cards, the colour bars beside the Projects heading

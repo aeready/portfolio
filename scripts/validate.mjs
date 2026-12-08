@@ -66,6 +66,8 @@ const book=projects.find(p=>p.id==='korean-office-survival-guide');
 assert.equal(window.PortfolioCards.ORDER.at(-1),book.id);
 await grid.emit('click',{target:byId('project-link-'+book.id)});
 assert.equal(byId('video-stage').hidden,true,'the project opens on the front cover');
+assert.equal(byId('gallery-image').src,book.bookSlides[0][0],'it opens on the Chapter 1 preview (owner, 8 Dec 2026)');
+await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='slides')});
 assert.equal(byId('gallery-image').src,book.slides[0][0]);
 await byId('project-dialog').emit('click',{target:byId('next-slide')});
 assert.equal(byId('video-stage').hidden,false);
@@ -110,7 +112,7 @@ assert.deepEqual([...projects.find(p=>p.id==='usa-camp-workbook').categories],['
 assert.equal(projects.filter(p=>p.audiences?.includes('young')).length,1);
 for(const p of projects){
  const target=byId('project-link-'+p.id);document.activeElement=target;await grid.emit('click',{target});assert(byId('project-dialog').open);assert(location.hash.endsWith(p.id));assert(byId('project-detail').innerHTML.includes(p.title.replaceAll('&','&amp;')));
- assert.equal(byId('gallery-image').src,p.slides[0][0]);assert(byId('previous-slide').disabled);
+ assert.equal(byId('gallery-image').src,(p.opensOnBook?p.bookSlides:p.slides)[0][0]);assert(byId('previous-slide').disabled);
  const detail=byId('project-detail').innerHTML,unavailable=window.PORTFOLIO_ORIGINALS[p.original].available===false;
  assert(detail.includes('class="file-scope"'),'Every project explains its file availability');
  {const d=detail.indexOf('id="download-original"');assert(d===-1?!detail.includes('original-material'):detail.indexOf('id="open-image"')<d,'Samples come before the full original; no empty original-material block when there is no file');}
@@ -119,6 +121,7 @@ for(const p of projects){
 
  if(p.documents.length){const materials=byId('project-detail').innerHTML;assert(materials.includes('class="document-card primary"'),'First PDF is the primary material card');assert(materials.includes(`href="${p.documents[0][0]}" download`),'First PDF retains a direct download action');}
 
+ if(p.opensOnBook)await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='slides')});
  for(let i=1;i<p.slides.length;i++){await byId('project-dialog').emit('click',{target:byId('next-slide')});assert.equal(byId('gallery-image').src,p.slides[i][0]);}
  assert(byId('next-slide').disabled);
  await byId('project-dialog').emit('keydown',{key:'ArrowLeft',target:byId('gallery-image')});assert.equal(byId('gallery-image').src,p.slides[p.slides.length-2][0]);
@@ -128,7 +131,8 @@ for(const p of projects){
 await byId('language-toggle').emit('click');assert.equal(document.documentElement.getAttribute('lang'),'ko');assert.equal(storage.get('portfolio-language'),'ko');
 assert.equal(byId('result-count').textContent,'프로젝트 5개');
 for(const p of projects){
- await grid.emit('click',{target:new Element({'data-project':p.id})});assert(byId('project-detail').innerHTML.includes(p.ko.title));assert.equal(byId('gallery-image').alt,p.ko.slides[0][0]);
+ await grid.emit('click',{target:new Element({'data-project':p.id})});assert(byId('project-detail').innerHTML.includes(p.ko.title));assert.equal(byId('gallery-image').alt,(p.opensOnBook?p.ko.bookSlides:p.ko.slides)[0][0]);
+ if(p.opensOnBook)await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='slides')});
  for(let i=1;i<p.slides.length;i++){await byId('project-dialog').emit('click',{target:byId('next-slide')});assert.equal(byId('gallery-image').alt,p.ko.slides[i][0]);}
  assert(byId('next-slide').disabled);await byId('close-dialog').emit('click');
 }
@@ -147,7 +151,7 @@ for(const lang of ['en','ko']){
  if(document.documentElement.getAttribute('lang')!==lang)await byId('language-toggle').emit('click');
  for(const p of projects){for(let i=0;i<p.previewIndices.length;i++){
   const preview=byId('preview-'+p.id+'-'+i);await grid.emit('click',{target:preview});
-  assert.equal(byId('gallery-image').src,p.slides[p.previewIndices[i]][0]);
+  assert.equal(byId('gallery-image').src,(p.opensOnBook&&!p.previewIndices[i]?p.bookSlides[0]:p.slides[p.previewIndices[i]])[0]);
   const detail=byId('project-detail').innerHTML;assert(detail.indexOf('class="gallery"')<detail.indexOf('class="detail-role"'),'Gallery comes before role details in mobile reading order');if(detail.includes('class="project-materials"')){assert(detail.indexOf('class="gallery"')<detail.indexOf('class="project-materials"'),'Project files follow the gallery');assert(detail.indexOf('class="project-materials"')<detail.indexOf('class="detail-role"'),'Project files stay with the gallery before role details');}
   await byId('back-projects').emit('click');assert(!byId('project-dialog').open);assert.equal(document.activeElement,byId('project-link-'+p.id));
  }}

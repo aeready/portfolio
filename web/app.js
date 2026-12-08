@@ -361,10 +361,15 @@
   function projectGlanceHtml(p) {
     return `<section class="project-glance" aria-label="${escape(t('projectAtGlance'))}"><h3>${escape(t('projectAtGlance'))}</h3><div class="glance-grid"><div><strong>${escape(t('audience'))}</strong><span>${escape(p.audienceLabel)}</span></div><div><strong>${escape(t('format'))}</strong><span>${escape(p.format)}</span></div><div><strong>${escape(t('contribution'))}</strong><span>${escape(p.role)}</span></div></div></section>`;
   }
+  // The two gallery switches of a project with a book; the one it opens on comes first.
+  function galleryTabsHtml(p) {
+    const tabs = [`<button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><img class="tab-thumb" src="${escape(p.slides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button>`, `<button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><img class="tab-thumb" src="${escape(p.bookSlides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button>`];
+    return (p.opensOnBook ? tabs.reverse() : tabs).join('');
+  }
   // The gallery: tabs for projects with a book, the picture, the video, controls, caption and thumbnails.
   function galleryHtml(p, mainSample, dimensions) {
     return `<div class="gallery" tabindex="0" role="group" aria-label="${escape(t('galleryLabel'))}">
-      ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span><button type="button" data-gallery="slides" aria-pressed="${activeGallery === 'slides'}"><img class="tab-thumb" src="${escape(p.slides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[0] || t('trainingGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.slides.length}</span></button><button type="button" data-gallery="bookSlides" aria-pressed="${activeGallery === 'bookSlides'}"><img class="tab-thumb" src="${escape(p.bookSlides[0][0])}" alt="" loading="lazy" decoding="async"><span class="tab-name">${escape(p.galleryLabels?.[1] || t('bookGallery'))}</span><span class="tab-sep"> · </span><span class="tab-n">${p.bookSlides.length}</span></button></div>` : ''}
+      ${p.bookSlides ? `<div class="gallery-tabs" role="group" aria-label="${escape(t('galleryGroup'))}"><span class="gallery-tabs-label" aria-hidden="true">${escape(t('galleryGroup'))}</span>${galleryTabsHtml(p)}</div>` : ''}
       <a id="open-image" class="gallery-stage" target="_blank" rel="noopener noreferrer" href="${escape(mainSample[0])}" aria-label="${escape(t('openImage') + t('imageNewTab'))}"><img id="gallery-image" src="${escape(mainSample[0])}" alt="${escape(mainSample[1])}" width="${dimensions.width}" height="${dimensions.height}"><span id="gallery-media-status" class="gallery-media-status" role="status" hidden></span><span class="image-enlarge" aria-hidden="true">↗</span></a>
       ${p.videos ? `<div id="video-stage" class="gallery-stage" hidden><video id="gallery-video" controls playsinline preload="metadata">${escape(t('videoFallback'))}</video><div id="gallery-video-fallback" class="gallery-video-fallback" hidden><img alt=""><p role="status">${escape(t('videoFallback'))}</p><a target="_blank" rel="noopener noreferrer">${escape(t('openVideo'))}</a></div></div>` : ''}
       <div class="gallery-controls"><span id="slide-count"></span><div><button id="previous-slide" type="button" aria-label="${escape(t('previousSample'))}">←</button><button id="next-slide" type="button" aria-label="${escape(t('nextSample'))}">→</button></div></div>
@@ -392,7 +397,7 @@
     const p = projects.find(item => item.id === id); if (!p) return;
     const wasOpen = dialog.open;
     if (!wasOpen) { lastFocus = document.activeElement; listScrollY = window.scrollY; }
-    if (!wasOpen || activeProject?.id !== id) activeGallery = 'slides';
+    if (!wasOpen || activeProject?.id !== id) activeGallery = p.opensOnBook && !keepSlide ? 'bookSlides' : 'slides';
     $('#gallery-video')?.pause?.();
     activeProject = p;
     const gallerySamples = currentSlides();
