@@ -4,6 +4,12 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 8 Dec 2026 (night): Skills card on every screen, logos centred (owner's request)
+- The aubergine languages and strengths card with level bars now shows on phones and narrow windows too, not only at 1001 px and wider.
+- Tool logos and names are centred. Phones show one tile per row with the description visible; 761 to 1000 px shows three across.
+- **Upload:** `web/site.css` only (on top of the ClassKind upload below). No Worker publish needed for this change.
+- **Undo:** revert this commit.
+
 ## 8 Dec 2026 (evening): USA Camp replaced by ClassKind (owner's request)
 - **ClassKind is the big 01 card** (Reading for Meaning moved to 04): 10 slides (8 screens captured from ClassKind 2.1.0 with its fictional sample class, 2 AI-assisted brand sheets), the four usual cards, and the owner's English and Korean overview PDFs. The Apps filter is now live.
 - **Card cover:** the owner's ClassKind logo on green (`classkind-cover--ec191d4f75b8.webp`), picked from three mock-ups.
