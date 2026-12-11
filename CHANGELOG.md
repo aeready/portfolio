@@ -4,6 +4,14 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 11 Dec 2026: hero on one line, new ClassKind guides, equal career cards (owner's request)
+- Hero: "Anna Ready" on one line on desktop, so the whole collage fits the first screen. "Now at Compass Publishing." starts its own line.
+- Halftone dots behind the PROJECTS heading removed.
+- Career cards: equal width and height, descriptions start on one line, date tabs level.
+- ClassKind overview PDFs (English, Korean) replaced with the owner's new visual guides, same file names.
+- **Upload:** `web/index.html`, `web/site.css`, `web/site--4bdd54a465a8.js` (delete `site--0d93ff26d4d1.js`), `web/assets/downloads/classkind-overview-en.pdf` and `-ko.pdf`; publish the Worker.
+- **Undo:** revert this commit.
+
 ## 8 Dec 2026 (night): Skills card on every screen, logos centred (owner's request)
 - The aubergine languages and strengths card with level bars now shows on phones and narrow windows too, not only at 1001 px and wider.
 - Tool logos and names are centred. Phones show one tile per row with the description visible; 761 to 1000 px shows three across.

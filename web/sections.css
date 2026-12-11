@@ -173,10 +173,10 @@ html[lang="ko"] .hero .location > span, .hero .location > span [lang="ko"] { fon
 @media (max-width: 760px) { .hero-proof { display: none; } .hero .location > span { font-size: 1rem; } }
 @media (min-width: 1001px) and (max-width: 1199px) { .hero-proof { gap: 8px 20px; } .hero-proof strong { font-size: 2.25rem; } .hero-proof p { max-width: 12.5em; } }
 @media (min-width: 1001px) {
-  #home.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 48px; max-width: 1220px; margin-inline: auto; padding: 28px 40px var(--s6, 64px); min-height: min(calc(100svh - 76px), 720px); }
-  .hero-art { grid-column: 2; grid-row: 1 / -1; height: auto; min-height: 520px; }
+  #home.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 48px; max-width: 1220px; margin-inline: auto; padding: 20px 40px 24px; min-height: min(calc(100svh - 76px), 720px); }
+  .hero-art { grid-column: 2; grid-row: 1 / -1; height: auto; min-height: 0; }
   .hero-art .hero-image { object-position: 55% 65%; }
-  #home .hero-name { grid-column: 1; grid-row: 2; margin: 0 0 .1em; width: min-content; white-space: normal; word-break: normal; overflow-wrap: normal; font-size: clamp(5.5rem, 1rem + 7.6vw, 8.5rem); line-height: 1.04; }
+  #home .hero-name { grid-column: 1; grid-row: 2; margin: 0 0 .1em; white-space: nowrap; font-size: clamp(4.25rem, .5rem + 6.8vw, 6.75rem); line-height: 1.1; }
   .hero-copy { grid-column: 1; grid-row: 3; padding: 20px 0 0; }
 }
 

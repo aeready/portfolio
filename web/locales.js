@@ -11,7 +11,7 @@ window.PORTFOLIO_LOCALES = {
       "nav.resume": "Résumé <span aria-hidden=\"true\">↗</span>",
       "nav.label": "Main navigation",
       "home.role": "Teacher trainer &<br>ELT content developer",
-      "home.intro": "I design teacher training and ELT materials that work in real classrooms, drawing on seven years in Korean public schools. Now at Compass Publishing.",
+      "home.intro": "I design teacher training and ELT materials that work in real classrooms, drawing on seven years in Korean public schools.<br>Now at Compass Publishing.",
       "home.location": "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"assets/icons--cd41737cde0a.svg#pin\"></use></svg>Suwon, South Korea",
       "home.languages": "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"assets/icons--cd41737cde0a.svg#chat\"></use></svg>English &amp; <span lang=\"ko\">한국어</span>",
       "home.visa": "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"assets/icons--cd41737cde0a.svg#id-card\"></use></svg>F-6 visa",

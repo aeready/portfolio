@@ -51,13 +51,13 @@ window.PORTFOLIO_ORIGINALS = {
       },
       {
         "url": "assets/downloads/classkind-overview-en.pdf",
-        "bytes": 148114,
-        "sha256": "3bb553d3d60de881b8e9f212b1c7567251199e54e894d2d055f2af67eab72793"
+        "bytes": 1347308,
+        "sha256": "6c494e329fbef41e5e99d44779f81065de94368e7315ac5741d272afd2d4ed62"
       },
       {
         "url": "assets/downloads/classkind-overview-ko.pdf",
-        "bytes": 636333,
-        "sha256": "502de6883aad567d7bce6f497f9addab60480d5e2a84bced3b87264fb5dcbfd2"
+        "bytes": 1792643,
+        "sha256": "752ed585a54eb173de2c5e3786364e330cc97ce6405da7d964de5aed12ae2208"
       }
     ]
   },
