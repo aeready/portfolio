@@ -120,11 +120,6 @@ html[lang="ko"] body #background .skills-directory .expertise-list li .expertise
   }
 }
 
-/* ===== Glide and spring on the project cards (7 Dec 2026, owner: more fun) ===== */
-@media (hover: hover) and (pointer: fine) {
-  #project-grid > article.project-card .artifact-main-frame { transition: scale 560ms var(--spring); }
-  #project-grid > article.project-card:is(:hover, :focus-within) .artifact-main-frame { scale: 1.03; }
-}
 
 /* ===== Hero (8 Dec 2026) =====
    The one place the hero is styled; the older layers' hero rules are deleted.

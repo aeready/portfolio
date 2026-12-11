@@ -7,6 +7,8 @@ Each entry: what changed, the rule it serves, how to undo it. Nothing here is li
 ## 11 Dec 2026: hero on one line, new ClassKind guides, equal career cards (owner's request)
 - Hero: "Anna Ready" on one line on desktop, so the whole collage fits the first screen. "Now at Compass Publishing." starts its own line.
 - Halftone dots behind the PROJECTS heading removed.
+- Project cards, desktop hover: "lift together" (the artwork rises as one piece with a soft shadow); the older slide, tilt and scale rules are removed.
+- The English Teacher career card has an aubergine date tab.
 - Career cards: equal width and height, descriptions start on one line, date tabs level.
 - ClassKind overview PDFs (English, Korean) replaced with the owner's new visual guides, same file names.
 - **Upload:** `web/index.html`, `web/site.css`, `web/site--4bdd54a465a8.js` (delete `site--0d93ff26d4d1.js`), `web/assets/downloads/classkind-overview-en.pdf` and `-ko.pdf`; publish the Worker.

@@ -629,7 +629,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
   box-shadow: 0 1px 1px rgb(0 0 0 / .2), 0 14px 26px -12px rgb(0 0 0 / .55), 0 40px 70px -30px rgb(0 0 0 / .55) !important;
 }
 @media (hover: hover) {
-  .project-card:hover .artifact-arrangement, .project-collection > .project-card:nth-child(n):hover .artifact-arrangement { transform: translateY(-4px) !important; }
 }
 .project-card:has(:focus-visible) .artifact-arrangement { outline: 3px solid var(--band-ink, var(--ink)); outline-offset: 6px; }
 
@@ -688,7 +687,7 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 /* One motion family: every hover/press uses the same two curves and three
    durations (fast 140 ms feedback, 260 ms state, 620 ms choreography). */
 :root { --t-fast: 140ms; --t-state: 260ms; --t-chor: 620ms; }
-.project-card .artifact-arrangement { transition: transform var(--t-state) var(--ease-press), box-shadow var(--t-state) var(--ease-press) !important; }
+.project-card .artifact-arrangement { transition: translate 320ms var(--ease-press), filter 320ms var(--ease-press) !important; }
 
 /* Designed focus: a two-ink ring, aubergine with a lime halo, everywhere. (Card title links are excluded:
    the whole card shows the ring, see .project-card:has(:focus-visible).) */
@@ -817,7 +816,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
 /* Fan open on hover / focus (desktop). */
 @media (hover: hover) {
   .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-arrangement { transform: none !important; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-main-frame { translate: 3% -3%; }
 }
 /* Phones and tablets: the pile fans as it scrolls in. */
 @supports (animation-timeline: view()) {
@@ -834,7 +832,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
   .project-collection > .project-card:nth-child(7n+5) :is(.artifact-main-frame, .artifact-fixed, .artifact-fixed.artifact-tertiary) {
     position: relative !important; width: 100% !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important; rotate: none; translate: none;
   }
-  .project-collection > .project-card:nth-child(7n+5):is(:hover, :focus-visible) :is(.artifact-main-frame, .artifact-fixed) { translate: 0 -6px !important; rotate: none !important; }
 }
 
 /* View: a solid button in the band's contrast ink, never the band colour. */
@@ -865,12 +862,6 @@ html[lang="ko"] #project-dialog .detail-head h2 { font-size: clamp(2.25rem, 1.2r
   background: radial-gradient(circle, var(--dot-ink) 1.15px, transparent 1.45px) 0 0 / 5px 5px !important;
   -webkit-mask-image: linear-gradient(150deg, transparent 18%, #000 62%); mask-image: linear-gradient(150deg, transparent 18%, #000 62%);
   opacity: 1 !important; border: 0 !important; box-shadow: none !important; transform: none !important;
-}
-/* The contact-sheet band uses the same shadow on its three proofs. */
-@media (hover: hover) {
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) :is(.artifact-main-frame, .artifact-fixed)::before {
-    translate: clamp(12px, 1.5vw, 22px) clamp(14px, 1.8vw, 24px); transition: translate 520ms var(--ease-press);
-  }
 }
 
 /* Project page gallery: the same halftone shadow as the print piles
@@ -1166,11 +1157,6 @@ html { overflow-x: clip; }
 .project-collection > .project-card.project-card .artifact-fixed { }
 .project-collection > .project-card.project-card .artifact-fixed.artifact-tertiary { }
 @media (hover: hover) {
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-main-frame { translate: 0 -8px !important; }
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-fixed { translate: 6% -4% !important; }
-  .project-collection > .project-card.project-card:is(:hover, :focus-visible) .artifact-fixed.artifact-tertiary { translate: -4% 6% !important; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-fixed { translate: -6% -4% !important; }
-  .project-collection > .project-card:is(:nth-child(7n+4), :nth-child(7n+7)):is(:hover, :focus-visible) .artifact-fixed.artifact-tertiary { translate: 4% 6% !important; }
 }
 
 /* 2. The choreography. */
@@ -1415,7 +1401,7 @@ html { overflow-x: clip; }
   html body #project-grid > article.project-card .artifact-arrangement {
     grid-area: media !important; position: relative !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important;
     aspect-ratio: 16 / 9 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important;
-    translate: none !important; rotate: none; transform: none; background: var(--paper) !important; align-self: start !important;
+    rotate: none; transform: none; background: var(--paper) !important; align-self: start !important;
   }
   html body #project-grid > article.project-card.is-big .artifact-arrangement { align-self: center !important; }
   html body #project-grid > article.project-card :is(.project-cover, .preview-papers, .artifact-main-frame, .artifact-main-frame .preview-open) { display: block !important; position: static !important; width: 100% !important; height: 100% !important; min-height: 0 !important; overflow: hidden !important; }

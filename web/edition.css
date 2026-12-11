@@ -277,11 +277,6 @@ html[lang="ko"] #project-dialog .gallery-controls .ed-sheet-open { font-size: .8
 }
 .site-header nav a[aria-current="location"] { color: var(--ink); }
 
-/* Print piles fan only when the pointer stays a moment (no flicker when a
-   cursor just passes over a band). Closing is immediate. */
-@media (hover: hover) {
-  .project-collection > .project-card:is(:hover, :focus-visible) :is(.artifact-main-frame, .artifact-fixed) { transition-delay: 70ms; }
-}
 
 /* Hero figures: the lime plate lands in register as the count finishes. */
 
@@ -583,6 +578,7 @@ html[lang="ko"] .ed-file-title { font-family: var(--read); text-transform: none;
 }
 #background .timeline article:nth-of-type(even) { grid-column: 2; margin-top: clamp(80px, 9vw, 140px) !important; rotate: 1deg; }
 #background .timeline article:nth-of-type(3n+1) { --c-bg: var(--acid); --c-tag-bg: var(--ink); --c-tag-ink: var(--acid); }
+#background .timeline article:nth-of-type(3n+3) { --c-tag-bg: var(--ink); --c-tag-ink: var(--acid); }
 #background .timeline article:nth-of-type(3n+2) { --c-bg: var(--ink); --c-ink: var(--paper); --c-text: var(--paper); background-image: var(--grain-paper) !important; }
 @media (hover: hover) { #background .timeline article:hover { rotate: 0deg; translate: 0 -4px; } }
 #background .timeline article > :not(.tl-year):not(.timeline-now):not(.timeline-date) { position: relative; z-index: 1; }
@@ -781,10 +777,6 @@ html[lang="ko"] .filter-toggle :is(.ft-label, .ft-value) { font-family: var(--re
   .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-main-frame { grid-column: 2 !important; justify-self: start; }
   .project-collection > .project-card.project-card[data-tone]:nth-child(even) :is(.artifact-fixed, .artifact-fixed.artifact-tertiary) { grid-column: 1 !important; margin: 0 -18% 0 0 !important; }
   .project-collection > .project-card.project-card[data-tone]:nth-child(even) .artifact-fixed.artifact-tertiary { margin-right: -10% !important; }
-  /* Hover: the samples slide out a little further. */
-  .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) :is(.artifact-main-frame, .artifact-fixed) { translate: none !important; }
-  .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) .artifact-fixed { translate: 8% 0 !important; }
-  .project-collection > .project-card.project-card[data-tone]:nth-child(even):is(:hover, :focus-visible) .artifact-fixed { translate: -8% 0 !important; }
 }
 /* The registration grid leaves the USA band (too loud there) and moves to
    the contact section, lower right. */
@@ -1071,14 +1063,11 @@ html[lang="ko"] .work-map .map-label { font: 700 16px/1 var(--read) !important; 
    breaks on a stretched, non-scaling stroke). */
 #background .tl-wave-ink { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; clip-path: inset(-10px calc((1 - var(--tl-p, 1)) * 100%) -10px 0); }
 
-/* Project bands: the cover moves with its samples (owner: not the two small
-   ones moving while the big one stands still). Hover lifts and tips the
-   cover the opposite way to the samples; phones: the cover rises as the
-   pile fans in. */
+/* Project bands, hover (11 Dec 2026, owner chose "lift together"): the cover
+   and its samples rise as one piece with a soft shadow; nothing moves apart. */
 @media (min-width: 1001px) and (hover: hover) {
   .project-collection > .project-card.project-card[data-tone] .artifact-main-frame { transition: translate 480ms var(--ease-press), rotate 480ms var(--ease-press), box-shadow 480ms var(--ease-press) !important; }
-  .project-collection > .project-card.project-card[data-tone]:is(:hover, :focus-visible) .artifact-main-frame { translate: -2% -10px !important; }
-  .project-collection > .project-card.project-card[data-tone]:nth-child(even):is(:hover, :focus-visible) .artifact-main-frame { translate: 2% -10px !important; }
+  .project-collection > .project-card:is(:hover, :has(:focus-visible)) .artifact-arrangement { translate: 0 -8px; filter: drop-shadow(0 18px 16px rgb(20 8 24 / .35)); }
 }
 @supports (animation-timeline: view()) {
   @media (hover: none) {
@@ -1787,7 +1776,6 @@ html body #background .timeline article[data-job="gige"] .timeline-date {
     font-size: .875rem !important;
   }
   html body #background .timeline article[data-job="compass"] .timeline-date { background: var(--paper-deep) !important; color: var(--ink) !important; }
-  html body #background .timeline article[data-job="teacher"] .timeline-date { background: var(--paper) !important; }
   html body #background .timeline article[data-job="gige"] .timeline-date { background: var(--paper-deep) !important; color: var(--ink) !important; }
   html body #background .timeline article .timeline-now {
     position: static;
