@@ -229,12 +229,15 @@
       const target = +m[2], sr = document.createElement('span');
       sr.className = 'sr-only'; sr.textContent = final; strong.after(sr); strong.setAttribute('aria-hidden', 'true');
       strong.classList.add('ed-counting');
+      /* Hold the final figure's width while counting so the label beside it stays still. */
+      strong.style.minWidth = `${strong.getBoundingClientRect().width}px`;
       const t0 = performance.now(), dur = COUNT_UP_MS;
       const tick = now => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        /* The first frame's time can be a little before t0; clamp so the count never goes below 0. */
+        const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
         strong.textContent = m[1] + Math.round(target * e) + (k === 1 ? m[3] : '');
         if (k < 1) requestAnimationFrame(tick);
-        else { strong.textContent = final; strong.removeAttribute('aria-hidden'); sr.replaceWith(); strong.classList.remove('ed-counting'); strong.classList.add('ed-counted'); }
+        else { strong.textContent = final; strong.removeAttribute('aria-hidden'); sr.replaceWith(); strong.classList.remove('ed-counting'); strong.classList.add('ed-counted'); strong.style.minWidth = ''; }
       };
       requestAnimationFrame(tick);
     };

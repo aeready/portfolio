@@ -193,7 +193,7 @@ html[lang="ko"] .contact-section h2 { max-width: 5em; }
   font-size: .875rem !important; font-weight: 700; letter-spacing: .07em;
 }
 #category-filters button:not(:last-child)::before {
-  content: '/'; position: absolute; right: -5px; top: 50%; translate: 0 -50%;
+  content: '/' / ''; position: absolute; /* decorative: silent for screen readers */ right: -5px; top: 50%; translate: 0 -50%;
   color: var(--ink-45, rgba(73, 43, 81, .45)); font-weight: 400;
 }
 #category-filters button::after {

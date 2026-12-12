@@ -741,82 +741,82 @@ window.PORTFOLIO_PROJECTS = [
       [
         "assets/teacher-development/slide-01--697f58a3f054.webp",
         "Title slide: From Orientation to Ongoing Professional Learning.",
-        "Slide 1"
+        "Title slide"
       ],
       [
         "assets/teacher-development/slide-02--7546e3dbbe70.webp",
         "The presentation asks whether training for foreign English teachers meets their continuing professional-learning needs.",
-        "Slide 2"
+        "Research question"
       ],
       [
         "assets/teacher-development/slide-03--d63b0b31fcb4.webp",
         "Key definitions and the Korean public-education context frame the analysis.",
-        "Slide 3"
+        "Definitions and context"
       ],
       [
         "assets/teacher-development/slide-04--4bdca6c2f447.webp",
         "EPIK orientation is eight days long, supports peer networking, and does not fully prepare teachers for complex classroom practice.",
-        "Slide 4"
+        "EPIK orientation"
       ],
       [
         "assets/teacher-development/slide-05--a0be4cfe069d.webp",
         "The problem is considered through the perspective of a long-serving NET and emerging teacher trainer.",
-        "Slide 5"
+        "My perspective"
       ],
       [
         "assets/teacher-development/slide-06--63d4f5b761e5.webp",
         "Different school contexts make sustained professional support important after orientation.",
-        "Slide 6"
+        "Different school contexts"
       ],
       [
         "assets/teacher-development/slide-07--8455409722a8.webp",
         "Professional-development research positions teacher learning as situated and sustained rather than a one-off event.",
-        "Slide 7"
+        "Professional-development research"
       ],
       [
         "assets/teacher-development/slide-08--51fe379c92aa.webp",
         "Kennedy’s CPD framework values transformative and inquiry-based learning over transmission and deficit models.",
-        "Slide 8"
+        "Kennedy’s CPD framework"
       ],
       [
         "assets/teacher-development/slide-09--1a1aeeb4a12d.webp",
         "Effective mentoring needs structure, clear functions, and support for professional growth.",
-        "Slide 9"
+        "Effective mentoring"
       ],
       [
         "assets/teacher-development/slide-10--05e2b61c2dc6.webp",
         "Professional identity and institutional conditions shape teachers’ development opportunities.",
-        "Slide 10"
+        "Identity and working conditions"
       ],
       [
         "assets/teacher-development/slide-11--f39072ce5962.webp",
         "The EPIK Teachers Training Program is presented as an example of practice-based professional development.",
-        "Slide 11"
+        "EPIK Teachers Training Program"
       ],
       [
         "assets/teacher-development/slide-12--b364bfd6490c.webp",
         "The EPIK Teachers Training Program demonstrates stronger development while access remains uneven.",
-        "Slide 12"
+        "Gains and uneven access"
       ],
       [
         "assets/teacher-development/slide-13--629d3d77885a.webp",
         "Critical reflection highlights the need for protected time, structured mentoring, and sustained follow-up.",
-        "Slide 13"
+        "Critical reflection"
       ],
       [
         "assets/teacher-development/slide-14--39ad09523104.webp",
         "Recommendations address induction, sustained CPD, structured mentoring, practice-based learning, and equitable access.",
-        "Slide 14"
+        "Recommendations"
       ],
       [
         "assets/teacher-development/slide-15--af71c4c16bf6.webp",
         "The conclusion calls for more consistent and formalized professional learning beyond initial orientation.",
-        "Slide 15"
+        "Conclusion"
       ],
       [
         "assets/teacher-development/slide-16--f7fbe4aa20c0.webp",
         "References supporting the analysis and recommendations.",
-        "Slide 16"
+        "References"
       ]
     ],
     "documents": [
@@ -850,67 +850,67 @@ window.PORTFOLIO_PROJECTS = [
       "slides": [
         [
           "발표 제목: 입문 연수에서 지속적인 전문적 학습으로.",
-          "슬라이드 1"
+          "제목 슬라이드"
         ],
         [
           "원어민 영어보조교사 연수가 지속적인 전문적 학습 요구를 충족하는지 살펴봅니다.",
-          "슬라이드 2"
+          "연구 질문"
         ],
         [
           "주요 용어와 한국 공교육의 맥락을 통해 분석의 틀을 제시합니다.",
-          "슬라이드 3"
+          "용어와 맥락"
         ],
         [
           "EPIK 오리엔테이션은 8일 동안 진행되며 동료 네트워킹을 지원하지만 복잡한 교실 실천을 충분히 준비시키지는 못합니다.",
-          "슬라이드 4"
+          "EPIK 오리엔테이션"
         ],
         [
           "7년 이상 근무한 원어민 영어보조교사이자 예비 교사 연수 강사의 관점에서 문제를 살펴봅니다.",
-          "슬라이드 5"
+          "발표자의 관점"
         ],
         [
           "학교마다 다른 근무 환경은 오리엔테이션 이후의 지속적인 전문성 지원을 필요로 합니다.",
-          "슬라이드 6"
+          "학교마다 다른 환경"
         ],
         [
           "전문성 개발 연구는 교사 학습을 일회성 행사가 아닌 맥락에 기반한 지속적 과정으로 봅니다.",
-          "슬라이드 7"
+          "전문성 개발 연구"
         ],
         [
           "Kennedy의 CPD 모형은 전달 및 결핍 모형보다 변혁적이고 탐구 중심적인 학습을 강조합니다.",
-          "슬라이드 8"
+          "Kennedy의 CPD 모형"
         ],
         [
           "효과적인 멘토링에는 구조, 명확한 기능, 전문적 성장을 위한 지원이 필요합니다.",
-          "슬라이드 9"
+          "효과적인 멘토링"
         ],
         [
           "전문적 정체성과 제도적 조건은 교사의 성장 기회에 영향을 줍니다.",
-          "슬라이드 10"
+          "정체성과 제도적 조건"
         ],
         [
           "EPIK 교사 연수 프로그램을 실천 중심 전문성 개발의 사례로 제시합니다.",
-          "슬라이드 11"
+          "EPIK 교사 연수 프로그램"
         ],
         [
           "EPIK 교사 연수 프로그램은 더 나은 전문성 개발의 가능성을 보여 주지만 참여 기회는 여전히 고르지 않습니다.",
-          "슬라이드 12"
+          "성과와 고르지 않은 참여 기회"
         ],
         [
           "비판적 성찰을 통해 보장된 시간, 구조화된 멘토링, 지속적인 후속 지원의 필요성을 제시합니다.",
-          "슬라이드 13"
+          "비판적 성찰"
         ],
         [
           "입문 교육, 지속적 CPD, 구조화된 멘토링, 실천 중심 학습, 공정한 접근성에 관한 제언입니다.",
-          "슬라이드 14"
+          "제언"
         ],
         [
           "결론에서는 초기 오리엔테이션 이후 더 일관되고 공식화된 전문적 학습을 제안합니다.",
-          "슬라이드 15"
+          "결론"
         ],
         [
           "분석과 제언의 근거가 되는 참고문헌입니다.",
-          "슬라이드 16"
+          "참고문헌"
         ]
       ],
       "documents": [

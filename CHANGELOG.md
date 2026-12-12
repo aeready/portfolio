@@ -4,6 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 12 Dec 2026: quick fixes, no design change (owner's request)
+- Hero figures (250+, 30+): the count-up no longer dips below 0 on its first frame, and the number holds its final width while counting, so the label beside it stays still. (`home-motion.js`)
+- Link previews: `og:title` now says "Teacher trainer & ELT content developer", the same as the hero.
+- Filter separators ("/") are decorative and silent for screen readers (the filter bar itself is still hidden).
+- Beyond Teacher Induction: the 16 slide labels are short names (Title slide, Research question … References) instead of "Slide 1–16", in English and Korean, taken from the existing slide descriptions.
+- Checks: `npm run check` passes except the four browser checks, which could not run here (no Chrome installed).
+- **Upload:** `web/index.html`, `web/site.css`, `web/site--aa7d8761efc7.js` (delete `site--4bdd54a465a8.js`); publish the Worker.
+- **Undo:** revert this commit.
+
 ## 11 Dec 2026: hero on one line, new ClassKind guides, equal career cards (owner's request)
 - Hero: "Anna Ready" on one line on desktop, so the whole collage fits the first screen. "Now at Compass Publishing." starts its own line.
 - Halftone dots behind the PROJECTS heading removed.
