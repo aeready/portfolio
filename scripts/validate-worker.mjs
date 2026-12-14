@@ -14,7 +14,7 @@ for(const route of ['/','/index.html']){
  assert.equal(res.status,200,'A stale incorrectly typed cache entry must be replaced');
  assert.equal(res.headers.get('content-type'),'text/html; charset=utf-8');assert.equal(await res.text(),'<h1>Test</h1>');
 }
-for(const [name,type]of [['app.js','text/javascript; charset=utf-8'],['style.css','text/css; charset=utf-8'],['assets/name-cutouts.svg','image/svg+xml'],['assets/fonts/NotoSans-Regular.woff2','font/woff2'],['assets/anna-ready-cv.pdf','application/pdf']]){
+for(const [name,type]of [['app.js','text/javascript; charset=utf-8'],['style.css','text/css; charset=utf-8'],['assets/favicon-ar-v3.svg','image/svg+xml'],['assets/fonts/NotoSans-Latin-site--a5bfd251417a.woff2','font/woff2'],['assets/anna-ready-cv.pdf','application/pdf']]){
  objects.set('site/'+name,{bytes,opts:{httpMetadata:{contentType:'text/plain'}}});
  res=await worker.fetch(new Request('https://test/'+name,{method:'HEAD'}),env);assert.equal(res.headers.get('content-type'),type);assert.equal(await res.text(),'');
 }

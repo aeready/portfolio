@@ -4,6 +4,15 @@ Base: the colour-band layout (`claude/wizardly-newton-mtmf99`). This branch: `cl
 Each entry: what changed, the rule it serves, how to undo it. Nothing here is live until the owner uploads and publishes.
 
 
+## 14 Dec 2026: tidy-up, no design change (owner's request)
+- Browser tab title: "Anna Ready — Teacher trainer & ELT content developer" (Korean: "Anna Ready — 교사 연수 강사 · ELT 콘텐츠 개발자"), the same as the hero.
+- Beyond Teacher Induction: a second download, "Revised presentation, smaller file" (5.3 MB, made from the 16 gallery slides at 1600 × 900; the text is part of the slide pictures). The full 73.6 MB PDF stays.
+- Project filter bar removed: its markup, code, strings and tests. All five projects always show. Old filter CSS selectors remain and do nothing.
+- Removed from the repository: `archive/`, `claude-code/`, `design/` (about 107 MB) and 197 unused files in `web/assets`. The 103 not yet retired are added to `worker/retired-assets.json`, so the live site answers 410 for them. They remain in Git history.
+- Checks: `npm run check -- --quick` and the Korean font check pass; the browser checks could not run here (no Chrome).
+- **Upload:** `web/index.html`, `web/site.css`, `web/site--2c8ceab94d16.js` (delete `site--aa7d8761efc7.js` and, if it was uploaded, `site--4bdd54a465a8.js`), `web/assets/downloads/teacher-development-small.pdf`; publish the Worker (new 410 list). The removed asset files can be deleted from the bucket.
+- **Undo:** revert this commit.
+
 ## 12 Dec 2026: quick fixes, no design change (owner's request)
 - Hero figures (250+, 30+): the count-up no longer dips below 0 on its first frame, and the number holds its final width while counting, so the label beside it stays still. (`home-motion.js`)
 - Link previews: `og:title` now says "Teacher trainer & ELT content developer", the same as the hero.

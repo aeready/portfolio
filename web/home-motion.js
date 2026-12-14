@@ -17,28 +17,6 @@
   setHeader(); window.addEventListener('resize', setHeader, {passive: true});
   if (header && 'ResizeObserver' in window) new ResizeObserver(setHeader).observe(header);
 
-  /* ---------- Phone filters: a single "Filter: …" control ------------------ */
-  const tools = document.querySelector('.work-tools');
-  const filters = document.querySelector('#category-filters');
-  if (tools && filters) {
-    const toggle = document.createElement('button');
-    toggle.type = 'button'; toggle.className = 'filter-toggle';
-    toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'category-filters');
-    tools.prepend(toggle); tools.classList.add('has-toggle');
-    const label = () => {
-      const active = filters.querySelector('[aria-pressed="true"]');
-      const span = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
-      toggle.replaceChildren(span('ft-label', ui().filterBy || 'Filter'), span('ft-value', `${active?.textContent.trim() || ''} ${active?.dataset.count || ''}`.trim()), span('ft-caret', '▾'));
-      toggle.lastChild.setAttribute('aria-hidden', 'true');
-    };
-    const setOpen = open => { tools.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    filters.addEventListener('click', event => { if (event.target.closest('button[data-filter]')) { setOpen(false); toggle.focus({preventScroll: true}); } });
-    new MutationObserver(label).observe(filters, {subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'data-count'], childList: true, characterData: true});
-    new MutationObserver(label).observe(root, {attributes: true, attributeFilter: ['lang']});
-    label();
-  }
-
   /* ---------- Band ornaments keep 16 px clear of the work ----
      Each band's riso piece is placed by CSS; here it is measured against the
      images it sits beside and nudged up (then outward) until clear. */
@@ -70,7 +48,7 @@
 
   /* ---------- Motion v2: print each element once when it arrives ---------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    const selector = '.project-card, #work .section-heading, .work-tools, .section-ribbon, .background-intro, .timeline article, .qualifications, .contact-section > div, .contact-links';
+    const selector = '.project-card, #work .section-heading, .section-ribbon, .background-intro, .timeline article, .qualifications, .contact-section > div, .contact-links';
     const io = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-in'); io.unobserve(entry.target);

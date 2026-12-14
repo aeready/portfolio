@@ -15,10 +15,9 @@ Before any visual change: read `docs/overhaul/OWNER_DECISIONS.md` (owner's stand
 - `web/edition.css`: newest work. Prefer editing the rule that actually wins over appending another override; every new `!important` must be paid for by removing one (`scripts/lint-source.mjs`).
 - `web/press.css`: motion, bands, gallery sizing, phone filter, tap-to-zoom.
 - **Scripts by what they touch** (each starts with a header: what it owns, needs, promises): `web/site-core.js` is the one place for shared browser-facing rules (which project is open, which language's strings apply, saved language, clipboard, the desktop/phone breakpoints; change a breakpoint there and in the CSS only). `web/viewer-rules.js` holds the viewer's rules as pure functions (category filter, Korean text, spreads, stepping, neighbor project, swipes, the portrait ratio): change those rules there, and `node scripts/test-rules.mjs` tests them with no browser. Architecture and its decisions: `docs/ARCHITECTURE.md`. `web/project-page.js` decorates a project page after `app.js` draws it (band, full-screen view, gallery sizing, file cabinet, "All pages" sheet, loupe, foot, Previous/Next, tab title, focus, position, progress, sizes). `web/home-motion.js` is the home page's motion and small controls (reveals, ornaments, Background timeline and map, menu bar, hero counters, phone filter).
-- `web/app.js`: projects, filters, gallery, booklet spreads, `data-tone`, `projectOrder`.
+- `web/app.js`: projects, gallery, booklet spreads, `data-tone`, `projectOrder`.
 - `web/projects.js`: project data (JSON in JS; edit via JSON round-trip, indent 2). `web/locales.js`: all EN + KO strings.
 - `scripts/build-previews.py`: 160/480/960 px WebP previews + `preview-assets.js`.
-- `archive/unused-assets/`: old unreferenced assets, never uploaded.
 
 ## Korean text
 - Every new Korean syllable must be in the font subset: run `python3 scripts/check-korean-font.py`; if missing, `scripts/build-korean-font.py` (needs npm). If npm is blocked, reword using syllables already in the subset.
@@ -53,9 +52,9 @@ Test phones with Playwright devices (`Galaxy S9+`, `Pixel 7`), not just a narrow
 - Owner decisions: GitHub repo is public while the site is meant to be private and the repo holds the CV PDF (contact details); Contact email row is not visually primary (17 Nov decision kept).
 - To check live: the six R2-only originals/downloads (HEAD, Content-Type, bytes vs `web/originals.js`); Worker bundle is 47 MB and the upload route caps files at 25 MB (`epik-workshop-full.pdf` is 21.5 MB); response compression; real-phone and Safari/Firefox pass.
 - Project-page title band (~440 px) pushes the booklet spread below the first screen at 1440×900: owner decision.
-- Small: committed old material (`archive/`, `claude-code/`, `design/`, about 107 MB) and about 90 unused files in `web/assets` (4.8 MB) are not deleted; owner decision, tracked in `docs/TECH-DEBT.md`.
+- 14 Dec 2026 (owner's request): `archive/`, `claude-code/` and `design/` and the unused files in `web/assets` were removed; the unused assets are in `worker/retired-assets.json` (410). They are still in Git history. The project filter bar was removed too; its old CSS selectors are still in the stylesheets (inert), to go with the planned stylesheet rewrite.
 - Résumé PDF (owner's file): Korean pages come first; no Compass job (starts Dec 2026); Teacher Trainer reads "Mar 2026 – Present" (site: Mar–Dec 2026).
-- Decor refresh (22 Nov) is in; unused pieces (icons, crop marks, colour bar, graph paper, generated maps) are in `archive/unused-assets/decor-refresh-2026-11/`. Owner rejected a Contact envelope drawing: don't add one.
+- Decor refresh (22 Nov) is in; unused pieces (icons, crop marks, colour bar, graph paper, generated maps) were in `archive/` (removed 14 Dec; in Git history). Owner rejected a Contact envelope drawing: don't add one.
 - Owner to-dos: photos of printed materials, more project context, textbook 첫 출근 했습니다!.
 
 ## Planned: hub site

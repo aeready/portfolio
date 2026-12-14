@@ -14,7 +14,6 @@
   const SWIPE_SIDEWAYS_BIAS = 1.4;        // …and be this many times more sideways than vertical
 
   // Projects shown under a category filter ('all' shows every project).
-  const projectsInCategory = (projects, category) => projects.filter(p => category === 'all' || p.categories.includes(category));
 
   // A project record in the given language: Korean text replaces English; slide, document and book entries
   // keep their file and swap their captions.
@@ -92,5 +91,5 @@
   // Whether a downward drag of dy pixels on a folder sheet, whose own scroll is at scrollTop, should put the sheet away.
   const sheetDismissed = (dy, scrollTop) => dy >= SHEET_DISMISS_PX && scrollTop <= 0;
 
-  window.PortfolioRules = Object.freeze({PORTRAIT_RATIO, stepTab, sheetDismissed, projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection});
+  window.PortfolioRules = Object.freeze({PORTRAIT_RATIO, stepTab, sheetDismissed, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection});
 })();

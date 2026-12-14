@@ -25,11 +25,8 @@ test('the rules module is frozen and exposes only plain functions and numbers', 
   for (const [key, value] of Object.entries(rules)) assert.ok(['function', 'number'].includes(typeof value), key);
 });
 
-test('categories: counts match the project records', () => {
-  assert.equal(rules.projectsInCategory(projects, 'all').length, 5);
-  assert.equal(rules.projectsInCategory(projects, 'training').length, 3);
-  assert.equal(rules.projectsInCategory(projects, 'curriculum').length, 2);
-  assert.equal(rules.projectsInCategory(projects, 'apps').length, 1);
+test('categories: the project filter is gone', () => {
+  assert.equal(rules.projectsInCategory, undefined, 'The project filter is removed (14 Dec 2026)');
 });
 
 test('localizing: English returns the record itself; Korean swaps text and captions but keeps files', () => {

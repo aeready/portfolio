@@ -90,7 +90,7 @@ assert(byId('next-slide').disabled);
 await byId('dialog-language-toggle').emit('click');
 await byId('close-dialog').emit('click');
 
-const assetPaths=new Set(['preview-assets.js','assets/identity-cutouts--302c2deed319.svg','locales.js','originals.js','downloads.js','assets/contact-cutouts-ko--ca73061fcfe0.svg','assets/learning-collage-ko.svg']);for(const p of projects){assert(p.contribution.length>50);assert(p.slides.length>=2);for(const s of p.slides)assetPaths.add(s[0]);for(const video of p.videos||[])assetPaths.add(video);for(const s of p.bookSlides||[])assetPaths.add(s[0]);for(const d of p.documents)assetPaths.add(d[0]);assetPaths.add(p.cover);if(p.previewSecondary)assetPaths.add(p.previewSecondary);if(p.previewTertiary){assetPaths.add(p.previewTertiary);assert(p.previewTertiary!==p.cover&&p.previewTertiary!==p.previewSecondary);}}
+const assetPaths=new Set(['preview-assets.js','locales.js','originals.js','downloads.js','assets/contact-cutouts-ko--ca73061fcfe0.svg']);for(const p of projects){assert(p.contribution.length>50);assert(p.slides.length>=2);for(const s of p.slides)assetPaths.add(s[0]);for(const video of p.videos||[])assetPaths.add(video);for(const s of p.bookSlides||[])assetPaths.add(s[0]);for(const d of p.documents)assetPaths.add(d[0]);assetPaths.add(p.cover);if(p.previewSecondary)assetPaths.add(p.previewSecondary);if(p.previewTertiary){assetPaths.add(p.previewTertiary);assert(p.previewTertiary!==p.cover&&p.previewTertiary!==p.previewSecondary);}}
 for(const match of html.matchAll(/\s(?:src|href)="([^"]+)"/g)){const url=match[1];if(!url.startsWith('#')&&!url.startsWith('mailto:'))assetPaths.add(url);if(url.startsWith('#')&&!url.startsWith('#project/'))assert(all.has(url.slice(1)),`Broken anchor ${url}`);}
 for(const entry of Object.values(window.PORTFOLIO_PREVIEWS))for(const output of entry.outputs){assetPaths.add(output.path);assert.equal(fs.statSync(path.join(root,output.path)).size,output.bytes);}
 for(const match of fs.readFileSync(path.join(root,'style.css'),'utf8').matchAll(/url\(["']?([^"')]+)["']?\)/g)){if(!match[1].startsWith('data:'))assetPaths.add(match[1]);}
@@ -98,14 +98,11 @@ const r2HostedAssets=new Set(['assets/downloads/editing-skills.pdf','assets/down
 for(const asset of assetPaths){if(!asset||asset.startsWith('https://')||asset==='assets/teacher-development-full.pdf'||r2HostedAssets.has(asset))continue;const [file,fragment]=asset.split('#');assert(fs.existsSync(path.join(root,file)),`Missing asset ${file}`);assert(fs.statSync(path.join(root,file)).size>0,`Empty asset ${file}`);if(fragment)assert(fs.readFileSync(path.join(root,file),'utf8').includes(`id="${fragment}"`),`Missing SVG symbol ${fragment}`);}
 for(const lang of ['en','ko']){
  if(document.documentElement.getAttribute('lang')!==lang)await byId('language-toggle').emit('click');
-for(const category of ['all','training','curriculum','apps']){
-  const b=filters().find(x=>x.dataset.filter===category);await byId('category-filters').emit('click',{target:b});
-  const expected=projects.filter(p=>category==='all'||p.categories.includes(category)).length;
-  assert.equal(cards(),expected);assertCardActions();assert.equal(byId('empty-state').hidden,expected>0);assert.equal(byId('result-count').textContent,lang==='ko'?`프로젝트 ${expected}개`:`${expected} ${expected===1?'project':'projects'}`);
-}
+ assert.equal(cards(),projects.length);assertCardActions();
+ assert(!all.has('category-filters')&&!all.has('result-count')&&!all.has('empty-state'),'The project filter bar is removed (14 Dec 2026)');
 }
 if(document.documentElement.getAttribute('lang')!=='en')await byId('language-toggle').emit('click');
-await byId('empty-reset').emit('click');assert.equal(cards(),projects.length);history.replaceState(null,'','#work');
+assert.equal(cards(),projects.length);history.replaceState(null,'','#work');
 assert(projects.every(p=>p.categories.every(category=>['training','curriculum','apps'].includes(category))));
 assert(projects.find(p=>p.id==='teacher-development').categories.includes('training'));
 assert.deepEqual([...projects.find(p=>p.id==='classkind').categories],['apps']);
@@ -129,7 +126,6 @@ for(const p of projects){
  await byId('close-dialog').emit('click');assert(!byId('project-dialog').open);assert(!document.body.classList.contains('modal-open'));assert.equal(location.hash,'#work');assert.equal(document.activeElement,byId('project-link-'+p.id),'Closing returns to the single card action');
 }
 await byId('language-toggle').emit('click');assert.equal(document.documentElement.getAttribute('lang'),'ko');assert.equal(storage.get('portfolio-language'),'ko');
-assert.equal(byId('result-count').textContent,'프로젝트 5개');
 for(const p of projects){
  await grid.emit('click',{target:new Element({'data-project':p.id})});assert(byId('project-detail').innerHTML.includes(p.ko.title));assert.equal(byId('gallery-image').alt,(p.opensOnBook?p.ko.bookSlides:p.ko.slides)[0][0]);
  if(p.opensOnBook)await byId('project-dialog').emit('click',{target:active.find(e=>e.dataset.gallery==='slides')});

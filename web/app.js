@@ -1,5 +1,5 @@
 /* app.js — the project list and the project viewer.
-   Owns: drawing the project cards (via cards.js), filters, the project page's markup and gallery (slides,
+   Owns: drawing the project cards (via cards.js), the project page's markup and gallery (slides,
    booklet spreads, video, thumbnails, counter), opening and closing a project with the address and browser
    history, the English/Korean switch, the main menu, the email reveal.
    Needs: the data scripts (projects, locales, originals, previews), cards.js and site-core.js, loaded first.
@@ -13,17 +13,17 @@
   const $$ = selector => [...document.querySelectorAll(selector)];
   const {escape, projectTitleMarkup, ORDER} = window.PortfolioCards;
   let language = window.PortfolioSite.savedLanguage();
-  let category = 'all', activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
+  let activeProject = null, slideIndex = 0, activeGallery = 'slides', lastFocus = null, projects = [];
   const dialog = $('#project-dialog'), grid = $('#project-grid');
   const reduceMotion = window.__PORTFOLIO_STATIC__ === true;
   // Breakpoints come from site-core.js and the viewer's rules from viewer-rules.js; the timings below belong to this file.
   const {DESKTOP_QUERY, PHONE_QUERY, saveLanguage, copyText} = window.PortfolioSite;
-  const {projectsInCategory, localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection} = window.PortfolioRules;
+  const {localizeProject, slidesOf, startsAsSpread, isSpreadLayout, spreadStart, stepIndex, spreadView, neighborProject, swipeDirection} = window.PortfolioRules;
   const SLIDE_LOADING_DELAY_MS = 450;    // a slide slower than this shows "Loading…"
   const LANGUAGE_SWITCH_ANIMATION_MS = 240; // length of the language button's switch animation
   const COPIED_MESSAGE_MS = 3000;         // how long "Copied!" stays after copying the email address
   const REVEAL_STEP_MS = 50, REVEAL_MAX_STEPS = 3; // scroll-in delay between siblings, up to this many steps
-  const revealSelectors = '.hero-art,.hero-copy,.section-heading,.work-tools,.project-card,.section-intro,.training-rows,.timeline article,.qualifications,.contact-section';
+  const revealSelectors = '.hero-art,.hero-copy,.section-heading,.project-card,.section-intro,.training-rows,.timeline article,.qualifications,.contact-section';
   let revealObserver = null;
   let listScrollY = 0, closingProject = false;
   let sectionObserver = null, timelineObserver = null;
@@ -122,13 +122,12 @@
       if (img.complete) ready();
     });
   }
-  const matchedProjects = () => projectsInCategory(projects, category);
   // Hydrate: index.html ships the cards pre-rendered (scripts/build-html.mjs). On the first English
-  // render with no filter we keep that DOM and only wire it up; any other state re-renders from data.
+  // render we keep that DOM and only wire it up; any other state re-renders from data.
   let hydrate = typeof grid.querySelectorAll === 'function' && grid.dataset?.prerendered === 'true';
   function renderProjects() {
-    const visible = matchedProjects();
-    if (hydrate && language === 'en' && category === 'all' && grid.querySelectorAll('[data-project-card]').length === visible.length) {
+    const visible = projects;
+    if (hydrate && language === 'en' && grid.querySelectorAll('[data-project-card]').length === visible.length) {
       grid.removeAttribute?.('data-prerendered');
     } else {
       grid.innerHTML = visible.map((p, position) => window.PortfolioCards.renderCard(p, position, {t, variants})).join('');
@@ -136,17 +135,7 @@
     hydrate = false;
     wirePreviewImages(grid);
     grid.setAttribute('aria-busy', 'false');
-    $('#result-count').textContent = visible.length === 1 ? t('resultOne') : t('resultMany', {count:visible.length});
-    $('#empty-state').hidden = visible.length > 0;
-    $$('#category-filters button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === category));
-      button.setAttribute('data-count', String(projectsInCategory(projects, button.dataset.filter).length));
-    });
     if (revealObserver) prepareReveals(grid);
-  }
-  function setFilters(nextCategory = 'all') {
-    category = nextCategory;
-    withViewTransition(renderProjects);
   }
   const currentSlides = () => slidesOf(activeProject, activeGallery);
   function renderThumbnails() {
@@ -484,8 +473,6 @@
     if (!reduceMotion) { button.classList.add('is-switching'); window.setTimeout(() => button.classList.remove('is-switching'), LANGUAGE_SWITCH_ANIMATION_MS); }
     setLanguage(language === 'en' ? 'ko' : 'en'); button.focus();
   });
-  $('#category-filters').addEventListener('click', event => { const button = event.target.closest('button[data-filter]'); if (button) setFilters(button.dataset.filter); });
-  $('#empty-reset').addEventListener('click', () => setFilters());
   grid.addEventListener('click', event => {
     const hit = event.target.closest('[data-project]'); if (!hit) return;
     const card = event.target.closest('[data-project-card]') || hit;
@@ -509,7 +496,7 @@
     const download = event.target.closest('[data-original]');
     if (download) { const id = download.dataset.original; window.PortfolioDownloads.download(id, () => { if (activeProject?.original === id) renderDownloadState(); }, t('powerpointType')); return; }
     const neighbor = event.target.closest('[data-neighbor]');
-    if (neighbor) openProject(neighborProject(matchedProjects(), projects, activeProject.id, neighbor.dataset.neighbor === 'next' ? 1 : -1).id);
+    if (neighbor) openProject(neighborProject(projects, projects, activeProject.id, neighbor.dataset.neighbor === 'next' ? 1 : -1).id);
   });
   let touchStart = null;
   dialog.addEventListener('touchstart', event => {

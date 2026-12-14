@@ -42,5 +42,9 @@
   "assets/downloads/classkind-2-1-0.zip": {
     "bytes": 552790,
     "sha256": "309ef2998a623bdeb375cd236462559bc7b967f5b4b9fb0ad447e87c8ed53eb3"
+  },
+  "assets/downloads/teacher-development-small.pdf": {
+    "bytes": 5253226,
+    "sha256": "0c7fdb5686665fbe6d686510a0f0649cc5659025fc3e242fb5b83300ead5698d"
   }
 }

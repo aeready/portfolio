@@ -50,3 +50,10 @@ Read before any visual or content change. Moved here from `CLAUDE.md`, 17 Nov 20
 - Owner: ignore the résumé-PDF mismatch and the public-repo points for now; fix the rest.
 - Project card 03 is aubergine (proposed by Claude, included in "fix the rest").
 - 8 Dec 2026: the Skills card with level bars shows at every width; tool logos are centred.
+
+## Tidy-up (14 Dec 2026)
+- The project filter bar is removed ("remove filter. dont need it"). All five projects always show.
+- Old material is cut from the repository: `archive/`, `claude-code/`, `design/` and the unused files in `web/assets` (retired with 410).
+- The browser tab title matches the hero: "Teacher trainer & ELT content developer" (Korean: 교사 연수 강사 · ELT 콘텐츠 개발자).
+- Beyond Teacher Induction offers a smaller PDF made from the 16 gallery slides beside the full one.
+- Résumé PDF stays as it is; English Teacher dates (Feb 2019–Feb 2026) stay.

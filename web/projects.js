@@ -824,6 +824,11 @@ window.PORTFOLIO_PROJECTS = [
         "assets/downloads/teacher-development-final.pdf",
         "Revised presentation",
         "PDF · 16 pages"
+      ],
+      [
+        "assets/downloads/teacher-development-small.pdf",
+        "Revised presentation, smaller file",
+        "PDF · 16 pages"
       ]
     ],
     "materialsNote": "The gallery and PDF contain the same complete 16-slide presentation.",
@@ -916,6 +921,10 @@ window.PORTFOLIO_PROJECTS = [
       "documents": [
         [
           "개정된 발표 자료",
+          "PDF · 16쪽"
+        ],
+        [
+          "개정된 발표 자료(작은 파일)",
           "PDF · 16쪽"
         ]
       ],
