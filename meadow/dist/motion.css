@@ -1,0 +1,41 @@
+@media(prefers-reduced-motion:no-preference){
+.intro{position:fixed;inset:0;z-index:99;pointer-events:none;display:grid;place-items:center;overflow:hidden;background:repeating-linear-gradient(0deg,#6380c32b 0 1px,transparent 1px 23px),repeating-linear-gradient(90deg,#6380c32b 0 1px,transparent 1px 23px),#fffbee;animation:tear .48s steps(7,end) 1.05s forwards}
+.bundle{position:relative;width:min(68vw,115vh,1040px);aspect-ratio:3;container-type:inline-size;perspective:1600px}
+.bundle>*,.topfile img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 7px 7px #311f1438)}
+.bundle>:first-child{--turn:-7deg;--y:-22%;--x:-3%;--exit:-122%;animation:land .24s steps(4) both,fly .37s steps(6) .96s forwards}
+.bundle>:nth-child(2){--turn:6deg;--y:-7%;--x:2%;--exit:128%;animation:land .24s steps(4) .09s both,fly .37s steps(6) .86s forwards}
+.bundle .topfile{--turn:-3deg;--y:9%;--x:0%;--exit:-118%;animation:land .24s steps(4) .18s both,fly .42s steps(7) .76s forwards}
+.bundle .flower{inset:35% auto auto -4%;width:19%;height:auto;--turn:15deg;--y:0%;--x:0%;--exit:70vw;animation:land .21s steps(4) .34s both,fly .4s steps(6) .7s forwards}
+.stamp,.tag{position:absolute;background:#fffdf4;box-shadow:1px 3px 4px #25151536}
+.stamp{top:28%;left:20%;font:bold 9cqw/1 Arial;letter-spacing:-.08em;padding:.08em .22em;rotate:1deg;animation:print .22s steps(4) .4s both}
+.stamp i{font:italic 1.1em Georgia}
+.tag{right:4%;bottom:11%;rotate:-3deg;font:bold 1.55cqw monospace;text-transform:uppercase;padding:1cqw}
+.barcode{height:2.4cqw;margin-top:.5cqw;background:repeating-linear-gradient(90deg,#111 0 .22cqw,transparent .22cqw .5cqw,#111 .5cqw 1cqw,transparent 1cqw 1.17cqw,#111 1.17cqw 1.3cqw,transparent 1.3cqw 1.8cqw)}
+@keyframes land{from{transform:translate(-14%,-90%) rotate(-15deg) scale(1.2);opacity:0}to{transform:translate(var(--x),var(--y)) rotate(var(--turn))}}
+@keyframes fly{from{transform:translate(var(--x),var(--y)) rotate(var(--turn))}to{transform:translate(var(--exit),-75vh) rotate(33deg)}}
+@keyframes print{0%{opacity:0;transform:scale(1.65) rotate(-8deg)}80%{opacity:1;transform:scale(.96)}}
+@keyframes tear{from{clip-path:polygon(0 0,100% 0,100% 105%,84% 110%,62% 105%,40% 115%,21% 110%,0 115%)}to{clip-path:polygon(0 0,100% 0,100% 0,84% -6%,62% -4%,40% -8%,21% -2%,0 0)}}
+.opening .hero h1 span,.opening .cta{animation:paste .36s steps(6) 1.28s both}
+.opening .hero h1 span:nth-child(2){animation-delay:1.39s}
+.opening .hero h1 span:nth-child(3){animation-delay:1.5s}
+.opening .hero h1 span:nth-child(4){animation-delay:1.61s}
+.opening .cta{animation-delay:1.76s}
+@keyframes paste{0%{opacity:0;transform:translate(-10%,40%) rotate(-8deg)}45%{opacity:1;transform:translate(3%,-6%) rotate(3deg)}75%{transform:rotate(-1deg)}100%{transform:none}}
+body:not(.opening) .hero h1 span{animation:none}
+#work .file.arrive,.job.arrive,.paper.arrive,.board.arrive,.selector.arrive button{animation:shuffle .48s steps(7) backwards;animation-timeline:auto}
+@keyframes shuffle{0%{transform:translate(calc(var(--way)*7%),34px) rotate(calc(var(--way)*4deg))}65%{transform:translate(-1%,0) rotate(-1deg)}100%{transform:none}}
+.board.arrive .map-route{animation:stitch 1.3s steps(15)}
+@keyframes stitch{from{stroke-dasharray:0 400}to{stroke-dasharray:400 400}}
+.board.arrive .map-pin-body{animation:print .45s steps(6) .28s backwards}
+.selector.arrive button:nth-child(2){animation-delay:.11s}
+.selector.arrive button:nth-child(3){animation-delay:.22s}
+.monitor.arrive .screen{animation:boot .64s steps(9)}
+@keyframes boot{0%{transform:scale(.06,.01);opacity:0}35%{transform:scale(1,.015);background:white;opacity:.7}65%{transform:scaleY(1);opacity:1}78%{opacity:.64}100%{opacity:1}}
+.screen{isolation:isolate}
+.screen:after{content:'';position:absolute;inset:-3%;background:repeating-linear-gradient(#1434130d 0 1px,transparent 1px 4px);pointer-events:none}
+.meadow.arrive{animation:grow .58s steps(8);transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.67)}75%{transform:scaleY(1.05)}}
+.label[aria-expanded=true] .face{transition-timing-function:steps(9)}
+.label[aria-expanded=true]+.drawer .grid>div{transition-timing-function:steps(8)}
+@media(max-width:700px){.bundle{width:91vw;aspect-ratio:2.1}.stamp{font-size:10cqw;left:15%;top:31%}.tag{font-size:2.2cqw}.bundle .flower{top:46%}footer .replay{font-size:10px}}
+}

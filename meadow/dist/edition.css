@@ -1,0 +1,33 @@
+.hero .cta{font-size:clamp(16px,1.27vw,19px);min-height:44px}
+.hero h1{ text-shadow:0 2px 5px #10397760 }
+#work .label .title .kind{display:block;margin:1cqw 0 0;font:normal clamp(12px,1.38cqw,18px)/1.2 Type,monospace;letter-spacing:.045em;text-transform:uppercase;text-align:left}
+#work .file .label .face .title{width:66%;text-align:left}
+html:lang(ko) #work .file:not(#file-0) .label .face .title{font-family:DisplayKR,Hangul,serif;letter-spacing:-.045em;line-height:1.18}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #work .file .label[aria-expanded=false]:hover .face{transform:translateY(-4px) rotateX(-2deg)}
+}
+.dossier .folio .folioMark{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px;margin:20px auto 8px;font:13px/1.35 Type,monospace;letter-spacing:.045em;text-transform:uppercase}
+.folioMark span{padding:7px 12px;background:var(--file);color:#162d28;clip-path:polygon(0 0,91% 0,100% 100%,0 100%)}
+.rationale .skipFiles{margin-inline-start:20px}
+.edNote{max-width:65ch;line-height:1.55;margin:12px 0 22px;font-size:16px;text-wrap:pretty}
+.downloads h2{scroll-margin-top:48px}
+#about .paper>p{line-height:1.6;text-wrap:pretty}
+.history .academic{max-width:1140px;margin:clamp(48px,7vw,108px) auto 0;padding:0 4%;color:#18392f}
+.history .academic h2,.history>h2.toolsTitle{text-align:center;font:normal clamp(36px,4.3vw,65px)/1.12 var(--book);letter-spacing:-.045em;margin:0 0 .85em}
+.history>h2.toolsTitle{margin:clamp(55px,7vw,110px) auto .7em}
+#contact .extras button{background:#143e36;color:#fffdf4;padding:8px 12px;min-height:44px}
+:focus-visible{outline:3px solid #165da0;outline-offset:4px;box-shadow:0 0 0 4px #fff}
+@media(min-width:701px){main #about{padding-top:clamp(58px,7vw,110px)}}
+@media(max-width:700px){
+ #work .file .label .face .title{font-size:5.25cqw;top:8.5cqw;width:65%}
+ #work .file .label .face .title .kind{font-size:clamp(10px,2.75cqw,14px);letter-spacing:0;margin-top:1.35cqw;white-space:nowrap}
+ .rationale .skipFiles{margin:0 0 0 14px}
+ .history .academic{padding:0 6%}
+}
+@media(max-width:450px){.rationale .skipFiles{margin:0;display:block}}
+.paper .links{flex-wrap:wrap}
+@media(max-width:700px){
+ main #work+.meadow{margin-top:-13vw}
+ #work .file .label .face .title .kind{font-size:clamp(10px,2.6cqw,14px)}
+ .paper .links{gap:10px 18px}
+}
