@@ -12,7 +12,7 @@ function bellGame(m,signal){
  area.innerHTML='<canvas width="180" height="108" aria-hidden=true></canvas><div class=brief role=status></div>'
  m.append(area)
  const [left,mid,right]=pad.children,[canvas,brief]=area.children,ctx=canvas.getContext('2d')
- let state,items,pos,score,elapsed,spawn,last,id,streak,hit,bag
+ let caught,avoided,state,items,pos,score,elapsed,spawn,last,id,streak,hit,bag
  const sprites=[
  ['0000110','0001111','0011110','0111100','1111000','1100000','1000000'],
  ['1111111','1000001','1011101','1000001','1000001','1111111','1000000','1111111'],
@@ -49,7 +49,7 @@ function bellGame(m,signal){
   localStorage.bellBest=best;sessionStorage.bellTicket=score
   receipts()
   const remark=[text('The vice principal wants a word.','교감 선생님이 찾으세요.'),text('Who borrowed the HDMI adapter?','HDMI 젠더 누가 가져갔죠?'),text('You have a lesson. Technically.','일단 수업은 되겠어요.'),text('Copies made. Crisis averted.','복사 끝! 위기 탈출.'),text('Time for coffee!','커피 마실 시간도 있네요!'),text('Suspiciously prepared.','이렇게 완벽하다니, 수상한데요?')][Math.min(5,Math.floor(score/5))]
-  message(text('Score ','점수 ')+score+text(' · Best ',' · 최고 ')+best,remark,text('Retry','다시'))
+  message(text('Score ','점수 ')+score+text(' · Best ',' · 최고 ')+best,text('Collected ','수집 ')+caught+text(' · Dodged ',' · 회피 ')+avoided,text('Retry','다시'))
   const a=document.createElement('a');a.href='#contact';a.textContent=text('Score ticket ↓','점수표 ↓');a.onclick=()=>{sessionStorage.issueScore='1';if($('#contact'))issueScore()}
   brief.append(a);noise('bird')
  }
@@ -64,12 +64,14 @@ function bellGame(m,signal){
   for(let o of items){
    o.y+=dt*(33+elapsed*1.1)
    if(o.y>=76&&o.x===pos){
+    if(o.type!==2)caught++
     o.y=120
     if(o.type===5){score+=5;bag="+5"}else if(o.type===2){score=Math.max(0,score-2);streak=0;bag='-2'}
     else{streak++;score+=streak%4?1:3;bag=streak%4?'+1':'+3!'}
     hit=elapsed+.45;noise(o.type===2?'paper':'click')
    }
   }
+  avoided+=items.filter(o=>o.y>=92&&o.y<120&&o.type===2).length
   items=items.filter(o=>o.y<92)
   draw();id=requestAnimationFrame(tick)
  }
@@ -80,7 +82,7 @@ function bellGame(m,signal){
  }
  function play(){
   if(state==='run'){pause();return}
-  if(state!=='pause'){elapsed=spawn=score=streak=hit=0;pos=2;items=[]}
+  if(state!=='pause'){caught=avoided=elapsed=spawn=score=streak=hit=0;pos=2;items=[]}
   state='run';brief.hidden=true;left.disabled=right.disabled=false
   mid.textContent=text('Pause','일시 정지');last=performance.now();area.focus({preventScroll:true});draw();id=requestAnimationFrame(tick)
  }

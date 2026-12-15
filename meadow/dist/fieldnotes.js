@@ -37,7 +37,10 @@ function fieldNotes(i){
  const showCount=()=>{
  const [group,n]=JSON.parse(sessionStorage.getItem('page'+i)||'[0,0]')
  label.textContent=(i===0&&group===3?t('Visual identity','시각 디자인'):group?$('.sets [aria-pressed=true]')?.textContent:names[i])||names[i]
- if(i===1)label.dataset.count=String(n+1).padStart(3,'0')
+ if(i===1){
+  const count=String(n+1).padStart(2,'0')+' / '+String(plates[i][group].length).padStart(2,'0')
+  if(label.dataset.count!==count){label.dataset.count=count;twitch(label,[{translate:'0 -2px'},{translate:'0 0'}],130,'ease-out')}
+ }
  if(i===4)tab.style.setProperty('--progress',(n+1)/plates[i][group].length*100+'%')
  }
  showCount()
@@ -75,7 +78,9 @@ function beeSequence(box){
  const examples=t(['It drinks nectar.','Pollen rubs off.'],['꿀을 먹습니다.','꽃가루가 떨어집니다.'])
  examples.forEach((line,j)=>{
  const btn=document.createElement('button');btn.textContent=line
+ btn.setAttribute('aria-pressed','false')
  btn.onclick=()=>{
+ for(const el of btn.parentNode.children)el.setAttribute('aria-pressed',el===btn)
  status.textContent=j===0?t('That tells us what the bee eats. What leaves its legs?','벌의 먹이에 대한 내용이에요. 다리에서 무엇이 떨어지나요?'):n?t('You predicted pollen and found the evidence.','예측한 꽃가루의 근거를 찾았어요.'):t('The evidence changes the prediction from honey to pollen.','근거를 보고 처음 예상한 꿀을 꽃가루로 바꿀 수 있어요.')
  if(j){const go=document.createElement('button');go.textContent=t('See the sample text ↓','예시 본문 보기 ↓');go.onclick=()=>showPlate(1,3);status.append(document.createElement('br'),go)}
  }
@@ -87,17 +92,26 @@ function beeSequence(box){
 function seatingSample(){
  const sample=document.createElement('details')
  sample.className='lab miniSeats'
- sample.innerHTML='<summary>'+t('Browser demo · Shuffle eight seats','브라우저 체험 · 8명 자리 섞기')+'</summary><div class="exercise"><p>'+t('This simulation uses eight fictional students. The full desktop app also includes seating rules, Present Mode, groups, a name wheel and a timer.','가상의 학생 8명으로 자리 섞기만 체험합니다. PC용 전체 앱에서는 자리 배치 규칙, 발표 모드, 모둠 편성, 이름 룰렛과 타이머도 사용할 수 있습니다.')+'</p><small>'+t('Front of class','칠판')+'</small><div class="chairs" aria-live="polite" aria-atomic="true"></div><button>'+t('Shuffle seats','자리 섞기')+' ↻</button></div>'
+ sample.innerHTML='<summary>'+t('Lite browser demo · Shuffle eight seats','간단한 웹 체험 · 8명 자리 섞기')+'</summary><div class="exercise"><p>'+t('This simulation uses eight fictional students. The early desktop release also includes seating rules, Present Mode, groups, a name wheel and a timer.','가상의 학생 8명으로 자리 섞기만 체험합니다. PC용 초기 버전에서는 자리 배치 규칙, 발표 모드, 모둠 편성, 이름 룰렛과 타이머도 사용할 수 있습니다.')+'</p><small>'+t('Front of class','칠판')+'</small><div class="chairs" aria-live="polite" aria-atomic="true"></div><button>'+t('Shuffle seats','자리 섞기')+' ↻</button></div>'
  const room=sample.querySelector('.chairs')
- const students=t(['Min','Sol','Kai','Jo','Tae','Yu','Bea','Bo'],['민','솔','카이','조','태','유','비','보'])
- const draw=()=>room.innerHTML=students.map(n=>'<span>'+n+'</span>').join('')
+ const names=t(['Min','Sol','Kai','Jo','Tae','Yu','Bea','Bo'],['민','솔','카이','조','태','유','비','보'])
+ const students=names.map((_,i)=>i)
+ const draw=()=>{
+  room.dataset.order=JSON.stringify(students)
+  room.innerHTML=students.map(n=>'<span data-id="'+n+'">'+names[n]+'</span>').join('')
+ }
+ room.restoreOrder=ids=>{students.splice(0,8,...ids);draw()}
  draw()
  sample.querySelector('button').onclick=()=>{
+  const old=new Map([...room.children].map(el=>[el.dataset.id,el.getBoundingClientRect()]))
   const before=students.join()
   for(let i=students.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[students[i],students[j]]=[students[j],students[i]]}
   if(before===students.join())students.push(students.shift())
   draw()
-  twitch(room,[{opacity:.5,translate:'0 -3px'},{opacity:1,translate:'0 0'}],180,'ease-out')
+  for(const el of room.children){
+   const a=old.get(el.dataset.id),b=el.getBoundingClientRect()
+   twitch(el,[{transform:'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px)'},{transform:'none'}],310,'ease-out')
+  }
  }
  $('.viewer').after(sample)
 }

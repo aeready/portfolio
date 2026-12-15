@@ -23,3 +23,18 @@ for(const prefix of ['work','ko/work']){
  for(const dir of dirs)assert(input(prefix+'/'+dir+'/index.html').includes('src=fieldnotes.js'))
 }
 console.log(count+' full previews and matching thumbnails, both sets of captions, download targets and ten project pages verified.')
+import {createHash} from 'node:crypto'
+for (const page of ['index.html',...['work','ko/work'].flatMap(dir=>fs.readdirSync(dir).map(slug=>dir+'/'+slug+'/index.html'))]){
+ const html=input(page)
+ assert(html.includes('<style>'+input('portfolio.css')+'</style>'))
+ assert(html.includes('class="fallback"')&&html.includes('rel="canonical"'))
+ const resources=[...html.matchAll(/(?:src|href)="?([\w.-]+\.(?:css|js))\?v=(\w+)/g)]
+ assert.equal(resources.length,14)
+ for(const [,path,digest] of resources)assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex').slice(0,12),digest)
+}
+for(const [file] of data.flatMap(d=>d.docs)){
+ const start=fs.readFileSync(file).subarray(0,4).toString()
+ if(file.endsWith('.pdf'))assert.equal(start,'%PDF')
+ if(/\.(zip|apkg)$/.test(file))assert(start.startsWith('PK'))
+}
+console.log('Cache fingerprints, fallbacks, canonical links and file signatures passed.')

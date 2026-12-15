@@ -20,27 +20,7 @@
  main #work+.meadow{margin-top:-10vw}
 }
 .history .academic{width:100%;max-width:1110px;padding-inline:3%}
-.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:2;background:url(register.webp) center/100% 100% no-repeat;filter:drop-shadow(2px 8px 6px #19261729);container-type:inline-size}
-.spread article{text-align:center;align-self:center;padding:0 10% 11%;line-height:1.38;color:#263e31}
-.spread article>span{font:clamp(12px,1.42cqw,16px)/1.5 var(--mono);color:#634629;border-bottom:1px solid #8c6c4377;padding-bottom:.42em;letter-spacing:.02em;text-transform:uppercase}
-.spread h3{font:540 clamp(23px,3.6cqw,41px)/1.12 var(--book);letter-spacing:-.04em;margin:.8em 0 .32em;text-wrap:balance}
-.spread p{font:510 clamp(15px,2cqw,22px)/1.4 var(--copy);margin:0 auto .75em;text-wrap:balance}
-.spread em,.spread a{font:italic 480 clamp(14px,1.78cqw,19px)/1.42 var(--book)}
-.spread a{display:inline-flex;align-items:center;min-height:44px;font-style:normal;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#846d40}
-.spread a:hover{color:#234a75}
-:lang(ko) .spread h3,:lang(ko) .academic h2{font-family:DisplayKR,serif}
-:lang(ko) .spread em{font-style:normal}
-@media(max-width:700px){
- .history .academic{padding:0 4%}
- .spread{display:flex;flex-direction:column;justify-content:center;margin:auto;width:min(100%,430px);aspect-ratio:auto;min-height:clamp(445px,119vw,560px);padding:14% 10% 12%;background:none}
- .spread:before{content:'';position:absolute;inset:0;z-index:-1;background:url(register.webp) right center/200% 100% no-repeat;border-radius:3% 1% 2% 4%}
- .spread article{width:100%;padding:7% 0}
- .spread article+article{border-top:1px solid #88684855}
- .spread h3{font-size:clamp(23px,7vw,32px);margin:.65em auto .25em}
- .spread p{font-size:clamp(15px,4vw,18px);margin-bottom:.35em}
- .spread article>span{font-size:clamp(11px,3vw,14px)}
- .spread em,.spread a{font-size:16px}
-}
+
 #contact #slip .receiptActions{display:flex;align-items:center;justify-content:center;gap:4%;flex-wrap:wrap;margin:0}
 #contact #slip .receiptActions :is(a,button){width:auto;min-height:38px;display:inline-flex;align-items:center;font:650 clamp(12px,2.8cqw,16px)/1.2 var(--copy);color:#163a2e;padding:4px 1px;margin:0;border-bottom:1px dashed;text-decoration:none}
 #contact #slip .receiptActions a:hover{background:#e5e9da}
@@ -145,7 +125,6 @@ body .hero h1,body .hero h1 em{text-shadow:0 2px 5px #102f5b58}
 .dossier .viewer .controls output{padding-inline:21px 8px}
 .dossier .viewer .controls output:before{left:8px;top:calc(50% - 3px)}
 @media(max-width:400px){.dossier .viewer .controls output:before{display:none}.dossier .viewer .controls output{padding-inline:6px}}
-@media(max-width:700px){.spread article>span{font-size:clamp(12px,3.3vw,15px)}}
 body:has(dialog[open]){overflow:hidden}
 .screen[data-mode="1"] #readout{line-height:1.15}
 #certificate .seal{display:block;margin:auto;width:28mm}
@@ -163,4 +142,53 @@ dialog.dispatch{background:#fffcf0;color:#1a3d31;border:1px solid #c7bfa4;paddin
  .stowaway img{transition:translate 1.2s ease}
  .stowaway:is(:hover,:focus-visible) img{translate:7px -2px}
  [data-project="3"] .stowaway:is(:hover,:focus-visible) img{translate:-7px -2px}
+}
+
+/* Reading, keyboard navigation and the bound register */
+#skipWork{position:fixed;z-index:99999;top:8px;left:8px;transform:translateY(-160%);padding:12px 20px;background:#fffcef;color:#153f34}
+#skipWork:focus{transform:none}
+main#content:focus{outline:none}
+body :is(button,a,summary,input):focus-visible{outline:3px solid #125784;outline-offset:3px;box-shadow:0 0 0 6px #fffdf1}
+:where(button,a,summary,input){scroll-margin-block:100px 24px}
+.fallback{max-width:680px;margin:8vh auto;padding:24px;line-height:1.55;overflow-wrap:anywhere}
+.fallback a{display:block;text-decoration:underline;color:#164d42;padding:10px 0}
+.dossier :is(h1,h2,h3),.paper h1{text-wrap:balance}
+.dossier :is(p,li),.job p{text-wrap:pretty}
+.dossier .evidence button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.dossier .chairs span{position:relative;font-variant-numeric:tabular-nums}
+.dossier .readerCap span[data-count]:after{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:390px){.dossier .readerCap{flex-wrap:wrap;gap:0 10px}.dossier .readerCap button{margin-left:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .dossier[data-project="4"] .readerCap:after{transition:width .22s ease-out}
+}
+@media(prefers-reduced-motion:reduce){html,body,body *{scroll-behavior:auto!important}body *,body *:before,body *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.history .academic{padding-inline:5%}
+.studyCard{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:2rem auto 1rem;background:#fffbee;color:#173f36;border:1px solid #c6bfa7;border-radius:5px;padding:0 4% 24px;box-shadow:1px 3px 3px #30261230,2px 7px #e2d8b6,2px 8px #b3a98b,3px 14px 18px #30261229;text-align:left}
+.studyCard:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(94deg,#98774408 0 1px,transparent 1px 4px);filter:url(#grain);opacity:.32}
+.studyCard .catalogue{display:flex;align-items:center;gap:12px;grid-column:1/-1;height:58px;border-bottom:3px double #467898;color:#355a71;font:14px var(--mono);letter-spacing:.07em}
+.catalogue i{width:14px;height:14px;border-radius:50%;background:#e8e7dd;box-shadow:inset 1px 2px 3px #31271077,0 1px white}
+.catalogue b{height:20px;width:66px;background:repeating-linear-gradient(90deg,#264955 0 2px,transparent 2px 4px,#264955 4px 5px,transparent 5px 7px,#264955 7px 11px,transparent 11px 14px)}
+.studyCard .sprig{position:absolute;right:14px;top:-29px;width:92px;height:95px;object-fit:contain;rotate:17deg;filter:drop-shadow(1px 3px 2px #392d1840);pointer-events:none}
+.studyCard article{padding:27px 6% 0 0;min-width:0}
+.studyCard article+article{border-left:1px solid #46789866;padding-inline:8% 0}
+.studyCard article>span{font:550 clamp(12px,1.35vw,15px)/1.5 var(--mono);color:#275976;text-transform:uppercase}
+.studyCard h3{font:550 clamp(26px,3.1vw,38px)/1.1 var(--book);margin:12px 0 7px;letter-spacing:-.035em}
+.studyCard p{margin:0;font:500 clamp(16px,1.7vw,20px)/1.4 var(--copy);text-wrap:balance}
+.studyCard :is(em,a){display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:italic 550 18px/1.35 var(--book)}
+.studyCard a{color:#225777;text-decoration:underline;text-underline-offset:4px}
+:lang(ko) .studyCard h3{font-family:DisplayKR,serif}
+:lang(ko) .studyCard :is(em,a){font:550 16px var(--copy)}
+@media(max-width:800px){
+ .studyCard{display:block;max-width:460px;padding:0 6% 4px;margin-top:25px}
+ .studyCard article,.studyCard article+article{padding:19px 0 7px;border-left:0}
+ .studyCard article+article{border-top:1px solid #46789866}
+ .studyCard .sprig{width:75px;height:80px;top:-20px}
+ .studyCard .catalogue{height:48px;font-size:12px}
+ .studyCard h3{margin:7px 0}
+ .studyCard :is(em,a){margin:0;font-size:17px}
+}
+.nextFile:before{content:'';display:block;margin:0 auto 6px;width:68px;height:65px;background:url(field-4.webp) center/contain no-repeat;rotate:-8deg;filter:drop-shadow(1px 3px 2px #30261233)}
+@media(prefers-reduced-motion:no-preference){
+ .nextFile:before,.studyCard .sprig{transition:rotate .24s ease}
+ .nextFile:is(:hover,:focus-visible):before,.studyCard:focus-within .sprig{rotate:4deg}
 }

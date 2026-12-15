@@ -5,9 +5,12 @@ function gCount(i,j){
  return count?' · '+count+t(' pp.','쪽'):''
 }
 function switchLanguage(){
+ const notesOpen=$('.fieldnote')?.open,gridOpen=!!$('.thumbs.grid')
+ const answers=['.prediction','.evidence div'].map(q=>[...document.querySelectorAll(q+' button')].findIndex(el=>el.getAttribute('aria-pressed')==='true'))
+ const seats=$('.chairs')?.dataset.order
  const open=[...document.querySelectorAll('.file:has(.label[aria-expanded=true])')].map(f=>f.id)
  const skill=[...document.querySelectorAll('.selector button')].findIndex(b=>b.getAttribute('aria-pressed')==='true')
- const anchor=['.viewer','.downloads','.skills','.academic','.jobs','#contact','#about','#work'].find(q=>{
+ const anchor=['.fieldnote','.lab','.readerCap','.viewer','.downloads','.skills','.academic','.jobs','#contact','#about','#work'].find(q=>{
   const r=$(q)?.getBoundingClientRect();return r&&r.top<innerHeight*.45&&r.bottom>95
  })
  const oldScroll=scrollY
@@ -22,7 +25,11 @@ function switchLanguage(){
  if(skill>=0)switchSkill(skill)
  if($('.console')&&!still.matches)$('.console').classList.add('languageFlip')
  if(off)powerDesk(false)
- if(expanded)$('.lab').open=true
+ if(expanded&&$('.lab'))$('.lab').open=true
+ if(notesOpen&&$('.fieldnote'))$('.fieldnote').open=true
+ if(gridOpen&&!$('.thumbs.grid'))$('.viewer .controls button')?.click()
+ if(seats)$('.chairs')?.restoreOrder(JSON.parse(seats))
+ ;['.prediction','.evidence div'].forEach((q,i)=>document.querySelectorAll(q+' button')[answers[i]]?.click())
  if(prints){const p=$('.printer');p.dataset.prints=prints-1;printAddress(p)}
  const restore=()=>scrollTo({top:anchor&&$(anchor)?scrollY+$(anchor).getBoundingClientRect().top-y:oldScroll,behavior:'instant'})
  restore()

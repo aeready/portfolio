@@ -14,7 +14,8 @@ function reader(i){
  const gridLabel=()=>i===1&&!g?t('All 8 preview slides','발췌 슬라이드 8장 보기'):t('All '+mode(),mode()+' 전체 보기')
  const pageName=()=>g===3?t('Image ','이미지 '):g>0?t('Page ','쪽 '):i===0?t('Screenshot ','화면 '):i===4?t('Preview ','미리보기 '):t('Slide ','슬라이드 ')
  function select(index,initial=Number(sessionStorage.getItem('place-'+i+'-'+index)||0)){
-  g=index
+  g=groups[index]?index:0
+  initial=Number.isInteger(initial)&&initial>=0&&initial<groups[g].length?initial:0
   step=g>0&&g!==3&&!mobile.matches?2:1
   v.innerHTML='<div class=sets>'+labels.map((l,j)=>'<button aria-pressed="'+(g===j)+'"><span>'+l+'</span></button>').join('')+'</div><div class=stage></div><div class=controls><output aria-live=polite></output>'+btn(gridLabel(),'all')+'<button aria-label="'+t('Previous','이전')+'">←</button><button aria-label="'+t('Next','다음')+'">→</button></div><div class=thumbs></div>'
   if(groups.length===1) $('.sets').remove()

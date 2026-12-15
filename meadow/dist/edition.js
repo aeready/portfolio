@@ -10,8 +10,8 @@ function catalog(i){
 }
 function libraryDesk(){
  return `<section class="academic" aria-labelledby="degreeTitle"><h2 id="degreeTitle">${t('Education','학력')}</h2>
- <div class="spread">
- <article><span>${t('Graduated · 2018','2018년 졸업')}</span><h3>${t('BA in History','역사학 학사')}</h3><p>${t('University of California,<br>Santa Cruz','캘리포니아 대학교<br>산타크루즈')}</p><em>${t('Honors in the Major','전공 우등 졸업')}</em></article>
+ <div class="studyCard"><div class="catalogue" aria-hidden="true"><i></i> AR / 02 <b></b></div><img class="sprig" src="/field-12.webp" loading="lazy" alt="">
+ <article><span>${t('Graduated · 2018','2018년 졸업')}</span><h3>${t('BA in History','역사학 학사')}</h3><p>${t('University of California, Santa Cruz','캘리포니아 대학교 산타크루즈')}</p><em>${t('Honors in the Major','전공 우등 졸업')}</em></article>
  <article><span>${t('In progress · Expected 2028','재학 중 · 2028년 졸업 예정')}</span><h3>${t('MSc in Education','교육학 석사과정')}</h3><p>${t('University of Southampton','사우샘프턴 대학교')}</p><a href="#project/beyond-teacher-induction">${t('Read my research','연구 발표 보기')} →</a></article>
  </div></section>`
 }

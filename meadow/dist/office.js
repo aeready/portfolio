@@ -47,7 +47,7 @@ function office(active){
    powerDesk(true);disk.disabled=true
    try{
     if(!window.bellGame)await new Promise((resolve,reject)=>{
-     const s=document.createElement('script');s.src='bell.js';s.onload=resolve;s.onerror=reject;document.head.append(s)
+     const s=document.createElement('script');s.src='bell.js?v=20261216';s.onload=resolve;s.onerror=reject;document.head.append(s)
     })
     if(!signal.aborted){
      bellGame(m,signal)
