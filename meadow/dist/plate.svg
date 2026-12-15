@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+<defs>
+<linearGradient id="metal" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset=".16" stop-color="#b3aea3"/><stop offset=".32" stop-color="#ece7dc"/><stop offset=".9" stop-color="#b7b2a8"/><stop offset="1" stop-color="#776e64"/></linearGradient>
+<radialGradient id="chrome" cx=".34" cy=".21" r=".85"><stop stop-color="white"/><stop offset=".56" stop-color="#b5b0a6"/><stop offset=".81" stop-color="#4e463c"/><stop offset="1" stop-color="#c6c0b7"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="s"><circle r="9" fill="#706354"/><circle cy="-1" r="8" fill="url(#chrome)"/><path d="M-6 3L6 -4" stroke="#f8edd7" stroke-width="4"/><path d="M-6 2L6 -5" stroke="#413c32" stroke-width="3"/></g>
+</defs>
+<rect x="2" y="8" width="116" height="67" rx="9" fill="#554e44"/>
+<rect x="2" y="6" width="116" height="66" rx="9" fill="url(#metal)" stroke="#f8f7f1" stroke-width="2"/>
+<rect x="4" y="9" width="112" height="61" rx="8" filter="url(#grain)" opacity=".38"/>
+<use href="#s" x="17" y="40"/><use href="#s" transform="translate(103 40) rotate(63)"/>
+<path d="M32 40L46 17H74L88 40L74 64H46Z" fill="url(#metal)" stroke="#70695c" stroke-width="2"/>
+<circle cx="60" cy="40" r="21" fill="url(#chrome)"/><circle cx="60" cy="40" r="16" fill="#292620" stroke="#d9cfb9" stroke-width="2"/>
+<circle cx="60" cy="40" r="12" fill="url(#chrome)"/>
+</svg>

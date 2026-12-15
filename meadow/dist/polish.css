@@ -1,0 +1,40 @@
+@font-face{font-family:Hangul;src:url(hangul-Regular.otf);font-display:swap;unicode-range:U+AC00-D7A3}
+@font-face{font-family:Hangul;src:url(hangul-Bold.otf);font-weight:700;font-display:swap;unicode-range:U+AC00-D7A3}
+:root{--copy:Instrument,Hangul,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--book:Fraunces,Hangul,"Apple SD Gothic Neo","Malgun Gothic",serif;--mono:Plex,Hangul,monospace}
+.dossier .carousel{width:100%;display:block}
+.rationale{max-width:68ch;margin:18px auto 8px;padding:0 1rem;border-left:3px solid var(--file);color:var(--ink)}
+.dossier .rationale h2{font:650 clamp(1.25rem,2vw,1.6rem)/1.18 var(--book);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.rationale p{font:1.05rem/1.55 var(--copy);text-wrap:pretty;margin:.6em 0 0}
+.rationale button{min-height:44px;text-align:left;font:650 1rem/1.4 var(--copy);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#769694}
+.viewer{scroll-margin-top:10px}
+.printer img{aspect-ratio:2}
+:lang(ko) :is(.paper p,.folio p,.rationale p,.caption,.job span,.job b,.downloads a,.lab,.repair p){word-break:keep-all;overflow-wrap:anywhere;line-break:strict;line-height:1.72;letter-spacing:-.018em}
+html:lang(ko) :is(.rationale h2,.jobs strong,.hero h1,.dossier h1,#work .file .label .title){line-height:1.27;letter-spacing:-.035em;word-break:keep-all}
+:lang(ko) :is(.sets button,.controls button,.selector button,.station button,.exercise button,nav a){word-break:keep-all;letter-spacing:-.015em}
+:lang(ko) .screen{line-height:1.43}
+:lang(ko) .rationale button{font-size:.96rem}
+:lang(ko) .title{line-break:strict}
+:where(a,button,summary,input,[role=button]):focus-visible{outline:3px solid #175888;outline-offset:3px;box-shadow:0 0 0 5px #fff}
+nav :is(a,button){align-content:center;min-height:44px}
+:where(.disk,.snail,.carousel,.power,.printer,.map-pin,.selector button,.controls button,.sets button,summary){touch-action:manipulation}
+:is(.moss,.bells,.hopper,.wings,.beetle,.specimen,.disk,.snail){filter:saturate(.82) brightness(1.02) drop-shadow(1px 3px 2px #142e3952)}
+:is(.snail,.carousel,.disk,.power,.map-pin):active{scale:.95}
+@media(hover:hover){
+ :is(.snail,.carousel,.disk,.map-pin):hover{scale:1.045}
+ .power:hover{outline:2px solid #22463f;outline-offset:-6px;border-radius:10px}
+ :is(.rationale button,.repair button,.lab summary,.back,.cta):hover{text-decoration-thickness:2px}
+}
+@media(prefers-reduced-motion:no-preference){:is(.snail,.carousel,.disk,.power){transition:scale .16s,rotate .22s,translate .22s}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+@media(max-width:700px){
+ .rationale{margin:14px 3%;padding:0 0 0 12px}
+ .rationale p{font-size:1rem}
+ .folio>*{min-width:0}
+ .dossier .viewer .controls button{padding-inline:9px}
+ .dossier .viewer .controls output{font-size:13px;padding-inline:6px}
+ .dossier .viewer .sets button{font-size:clamp(13px,3.45vw,16px)}
+ .lab summary,.repair button{font-size:1rem}
+}
+.skills .screen:after{inset:0}
+.skills .screen{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+@media(max-width:700px){.history .jobs .job .specimen{right:3%}}
